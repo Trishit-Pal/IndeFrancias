@@ -47,7 +47,8 @@ Key automated regressions (detail in [testing.md](./testing.md)):
 
 ## Deploy
 
-Live since 2026-11-30 (soft launch): <https://frenchpath.vercel.app>.
+Live since 2026-11-30 (soft launch): <https://frenchpath.vercel.app>. Production went out as a soft
+launch to a few testers; the unticked Automated and Manual rows above gate the public announcement.
 
 - [x] Vercel project linked with `frenchpath` as root (project `frenchpath`; production deploys from `main`, a preview per PR behind Vercel login)
 - [x] Vercel build command is `npm run vercel-build`, set in `frenchpath/vercel.json` with the output directory (fetches the pinned Vosk model before `vite build`; plain `npm run build` is model-free)
