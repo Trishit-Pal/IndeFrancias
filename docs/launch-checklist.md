@@ -6,11 +6,11 @@ Use before promoting a production deploy on Vercel (root directory: `frenchpath/
 
 - [ ] `npm run check` — types clean
 - [ ] `npm run lint` — formatting + ESLint
-- [ ] `npm run test:unit -- --run` — **256** unit tests green (see [testing.md](./testing.md))
+- [ ] `npm run test:unit -- --run` — unit tests green (current count: [SPEC §5](./spec/SPEC.md#5-architecture-overview); detail in [testing.md](./testing.md))
 - [ ] `npm run content:validate` — all packs valid
 - [ ] `npm run content:proofread:launch` — A1/A2 proofread clean ([content-curation.md](./content-curation.md); B1–C1 templates may fail full proofread)
 - [ ] `npm run build` — static build succeeds
-- [ ] `npm run test:e2e` — **42** Playwright journeys green (backup round-trip, sync round-trip, progression, checkpoint, speaking/shadowing, CSP on 10 routes)
+- [ ] `npm run test:e2e` — Playwright journeys green (current count: [SPEC §5](./spec/SPEC.md#5-architecture-overview)) (backup round-trip, sync round-trip, progression, checkpoint, speaking/shadowing, CSP on 10 routes)
 
 Key automated regressions (detail in [testing.md](./testing.md)):
 
@@ -47,11 +47,13 @@ Key automated regressions (detail in [testing.md](./testing.md)):
 
 ## Deploy
 
-- [ ] Vercel project linked with `frenchpath` as root
-- [ ] Vercel build command is `npm run vercel-build`, set in `frenchpath/vercel.json` with the output directory (fetches the pinned Vosk model before `vite build`; plain `npm run build` is model-free)
-- [ ] Custom domain configured (optional: `frenchpath.in`)
-- [ ] `robots.txt` allows crawling
-- [ ] OG meta tags present (see `+layout.svelte`)
+Live since 2026-11-30 (soft launch): <https://frenchpath.vercel.app>.
+
+- [x] Vercel project linked with `frenchpath` as root (project `frenchpath`; production deploys from `main`, a preview per PR behind Vercel login)
+- [x] Vercel build command is `npm run vercel-build`, set in `frenchpath/vercel.json` with the output directory (fetches the pinned Vosk model before `vite build`; plain `npm run build` is model-free)
+- [ ] Custom domain configured (optional: `frenchpath.in`) — decide before the public announcement: learner data is stored per address
+- [x] `robots.txt` allows crawling
+- [x] OG meta tags present (see `+layout.svelte`)
 
 ## Desktop (.exe) & Android (.apk) packaging
 
