@@ -14,6 +14,10 @@ Thumbs.db
 # Session artifacts (design critiques, not versioned docs)
 .impeccable/
 
+# Local git worktrees
+.worktrees
+.worktrees/
+
 # Env / secrets
 .env
 .env.*
