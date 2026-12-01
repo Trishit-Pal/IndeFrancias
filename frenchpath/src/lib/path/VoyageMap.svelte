@@ -19,6 +19,7 @@
 		states,
 		lockReasons,
 		currentUnitId,
+		pendingGate = null,
 		reduceMotion = false,
 		dueCount = 0,
 		stats
@@ -27,6 +28,8 @@
 		states: Map<string, LessonStatus>;
 		lockReasons: Map<string, string | null>;
 		currentUnitId: string | undefined;
+		/** Open checkpoint when no unit is available. The hero's one filled action. */
+		pendingGate?: { id: string; label: string } | null;
 		reduceMotion: boolean;
 		/** Cards due for review; >0 adds the review link to the hero (the loop's other half). */
 		dueCount?: number;
@@ -299,6 +302,19 @@
 					<span class="fp-voyage-hero-cta-text">
 						<span class="fp-voyage-hero-cta-label">{m.voyage_next()}</span>
 						<span class="fp-voyage-hero-cta-title">{currentUnit.title}</span>
+					</span>
+					<Icon name="chevron-right" size={18} />
+				</a>
+			{:else if pendingGate}
+				<a
+					class="btn-primary fp-voyage-hero-cta"
+					href={resolve('/checkpoint/[groupId]', { groupId: pendingGate.id })}
+					data-testid="voyage-next"
+				>
+					<Icon name="check" size={18} />
+					<span class="fp-voyage-hero-cta-text">
+						<span class="fp-voyage-hero-cta-label">{m.checkpoint_start()}</span>
+						<span class="fp-voyage-hero-cta-title">{pendingGate.label}</span>
 					</span>
 					<Icon name="chevron-right" size={18} />
 				</a>

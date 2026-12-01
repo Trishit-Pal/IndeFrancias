@@ -9,6 +9,7 @@
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import UpdateToast from '$lib/components/UpdateToast.svelte';
 	import { isSessionRoute } from '$lib/pwa/updatePrompt';
+	import { shellChrome } from '$lib/shell/chrome.svelte';
 	import type { IconName } from '$lib/components/icons';
 	import { LANGUAGES } from '$lib/i18n/languages';
 	import * as m from '$lib/paraglide/messages';
@@ -60,6 +61,13 @@
 		{ href: '/settings', label: m.nav_settings, icon: 'settings' as IconName }
 	] as const;
 	const path = $derived(page.url.pathname);
+	// Lesson and review keep an in-screen Home control. Checkpoint and exam keep the tabs.
+	// Onboarding sets shellChrome.hideNav from the home page.
+	const hideNav = $derived(
+		shellChrome.hideNav ||
+			page.route.id === '/review' ||
+			(page.route.id?.startsWith('/learn/') ?? false)
+	);
 
 	// Cross-fade between routes. Skipped under reduced motion (in-app setting OR
 	// OS preference), and a no-op when the browser lacks View Transitions
@@ -229,40 +237,42 @@
 		{m.skip_to_content()}
 	</a>
 	<div role="status" aria-live="polite" class="sr-only">{routeAnnouncement}</div>
-	<!-- Desktop sidebar (lg+) -->
-	<aside
-		class="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card"
-		aria-label="Primary"
-	>
-		<div class="flex items-center gap-3 border-b border-border px-5 py-5">
-			<img src="/icon.svg" alt="" class="h-9 w-9 rounded-lg shadow-sm" />
-			<div>
-				<p class="fp-wordmark text-foreground">FrenchPath</p>
-				<p class="text-xs text-muted">{m.home_subtitle()}</p>
+	<!-- Desktop sidebar (lg+). Hidden during a lesson, a review, and onboarding. -->
+	{#if !hideNav}
+		<aside
+			class="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card"
+			aria-label="Primary"
+		>
+			<div class="flex items-center gap-3 border-b border-border px-5 py-5">
+				<img src="/icon.svg" alt="" class="h-9 w-9 rounded-lg shadow-sm" />
+				<div>
+					<p class="fp-wordmark text-foreground">FrenchPath</p>
+					<p class="text-xs text-muted">{m.home_subtitle()}</p>
+				</div>
 			</div>
-		</div>
-		<nav class="flex-1 px-3 py-4">
-			<ul class="space-y-1">
-				{#each tabs as tab (tab.href)}
-					{@const active = tabActive(tab.href)}
-					<li>
-						<a
-							href={resolve(tab.href)}
-							class="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary {active
-								? 'bg-jaipur-light text-primary'
-								: 'text-muted hover:bg-subtle hover:text-foreground'}"
-							aria-current={active ? 'page' : undefined}
-						>
-							<Icon name={tab.icon} size={19} />
-							{tab.label()}
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</nav>
-	</aside>
+			<nav class="flex-1 px-3 py-4">
+				<ul class="space-y-1">
+					{#each tabs as tab (tab.href)}
+						{@const active = tabActive(tab.href)}
+						<li>
+							<a
+								href={resolve(tab.href)}
+								class="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary {active
+									? 'bg-jaipur-light text-primary'
+									: 'text-muted hover:bg-subtle hover:text-foreground'}"
+								aria-current={active ? 'page' : undefined}
+							>
+								<Icon name={tab.icon} size={19} />
+								{tab.label()}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</nav>
+		</aside>
+	{/if}
 
-	<div class="flex min-h-dvh flex-1 flex-col lg:ml-64">
+	<div class="flex min-h-dvh flex-1 flex-col {hideNav ? '' : 'lg:ml-64'}">
 		{#if !network.online}
 			<div
 				class="border-b border-saffron/40 bg-saffron/15 px-4 py-1.5 text-center text-xs font-medium text-saffron-text"
@@ -321,7 +331,9 @@
 		<div
 			id="main"
 			tabindex="-1"
-			class="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] outline-none lg:pb-6"
+			class="flex-1 outline-none {hideNav
+				? 'pb-6'
+				: 'pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-6'}"
 			style="padding-top: env(safe-area-inset-top)"
 		>
 			{@render children()}
@@ -335,29 +347,31 @@
 			<UpdateToast onupdate={applyUpdate} onlater={() => (updateReady = false)} />
 		{/if}
 
-		<!-- Mobile bottom nav (< lg) -->
-		<nav
-			class="fp-mobile-nav fixed inset-x-0 bottom-0 z-10 border-t border-border bg-nav pb-[env(safe-area-inset-bottom)] lg:hidden"
-			aria-label="Primary"
-		>
-			<ul class="mx-auto flex max-w-xl">
-				{#each tabs as tab (tab.href)}
-					{@const active = tabActive(tab.href)}
-					<li class="flex-1">
-						<a
-							href={resolve(tab.href)}
-							class="flex min-h-11 flex-col items-center justify-center gap-0.5 py-2 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary {active
-								? 'text-primary'
-								: 'text-muted'}"
-							aria-current={active ? 'page' : undefined}
-						>
-							<Icon name={tab.icon} size={21} />
-							{tab.label()}
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</nav>
+		<!-- Mobile bottom nav (< lg). Same hide rule as the sidebar. -->
+		{#if !hideNav}
+			<nav
+				class="fp-mobile-nav fixed inset-x-0 bottom-0 z-10 border-t border-border bg-nav pb-[env(safe-area-inset-bottom)] lg:hidden"
+				aria-label="Primary"
+			>
+				<ul class="mx-auto flex max-w-xl">
+					{#each tabs as tab (tab.href)}
+						{@const active = tabActive(tab.href)}
+						<li class="flex-1">
+							<a
+								href={resolve(tab.href)}
+								class="flex min-h-11 flex-col items-center justify-center gap-0.5 py-2 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary {active
+									? 'text-primary'
+									: 'text-muted'}"
+								aria-current={active ? 'page' : undefined}
+							>
+								<Icon name={tab.icon} size={21} />
+								{tab.label()}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</nav>
+		{/if}
 	</div>
 </div>
 

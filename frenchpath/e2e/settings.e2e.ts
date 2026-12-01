@@ -84,3 +84,33 @@ test('Reset also clears localStorage', async ({ page }) => {
 	await expect(page.getByTestId('reset-progress')).toBeVisible({ timeout: 15_000 });
 	expect(await page.evaluate(() => localStorage.getItem('frenchpath:probe'))).toBeNull();
 });
+
+test('a reset blocked by another connection finishes on this page', async ({ page }) => {
+	test.setTimeout(60_000);
+	await gotoHome(page);
+	await page.goto('/settings');
+	await expect(page.getByTestId('reset-progress')).toBeVisible();
+
+	await page.evaluate(
+		() =>
+			new Promise<void>((resolve, reject) => {
+				const request = indexedDB.open('frenchpath');
+				request.onerror = () => reject(request.error ?? new Error('indexedDB.open failed'));
+				request.onsuccess = () => {
+					(window as unknown as { __heldDb: IDBDatabase }).__heldDb = request.result;
+					resolve();
+				};
+			})
+	);
+
+	await page.getByTestId('reset-progress').click();
+	await page.getByTestId('reset-confirm').click();
+	await expect(page.getByTestId('settings-message')).toContainText('Close other FrenchPath tabs');
+
+	await page.evaluate(() => {
+		(window as unknown as { __heldDb: IDBDatabase }).__heldDb.close();
+	});
+	await expect(page.getByTestId('reset-complete')).toBeVisible({ timeout: 15_000 });
+	await expect(page.getByTestId('reset-reload')).toBeVisible();
+	expect(page.url().endsWith('/settings')).toBe(true);
+});
