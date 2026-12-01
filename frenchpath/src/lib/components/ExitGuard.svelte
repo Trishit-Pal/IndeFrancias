@@ -10,9 +10,11 @@
 	import Modal from '$lib/components/Modal.svelte';
 	import * as m from '$lib/paraglide/messages';
 
-	let { active }: { active: () => boolean } = $props();
+	let { active, beforeLeave }: { active: () => boolean; beforeLeave?: () => Promise<boolean> } =
+		$props();
 
 	let open = $state(false);
+	let saving = $state(false);
 	/** Where a confirmed exit goes: the tab the learner tapped, or home from a close control. */
 	let target = $state<string | null>(null);
 	let leaving = false;
@@ -24,7 +26,17 @@
 		else void goto(resolve('/'));
 	}
 
-	function confirmExit() {
+	async function confirmExit() {
+		if (saving) return;
+		if (beforeLeave) {
+			saving = true;
+			try {
+				const ok = await beforeLeave();
+				if (!ok) return;
+			} finally {
+				saving = false;
+			}
+		}
 		leaving = true;
 		// target is the pathname SvelteKit handed us in beforeNavigate (already app-resolved).
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
@@ -53,16 +65,18 @@
 	<div class="mt-5 flex flex-wrap justify-end gap-2">
 		<button
 			type="button"
-			class="btn-secondary text-sm"
+			class="btn-primary min-h-11 text-sm"
 			data-testid="lesson-exit-stay"
+			disabled={saving}
 			onclick={() => (open = false)}
 		>
 			{m.lesson_exit_stay()}
 		</button>
 		<button
 			type="button"
-			class="btn-primary text-sm"
+			class="btn-secondary min-h-11 text-sm"
 			data-testid="lesson-exit-leave"
+			disabled={saving}
 			onclick={confirmExit}
 		>
 			{m.lesson_exit_confirm()}

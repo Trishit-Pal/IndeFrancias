@@ -12,7 +12,10 @@ test('checkpoint appears after 3 units and blocks unit 4 until passed', async ({
 		await page.getByRole('link', { name: /Back to path|रास्ते|Home/i }).click();
 	}
 
-	await expect(page.getByTestId('checkpoint-node-g1')).toBeVisible();
+	const hero = page.getByTestId('voyage-next');
+	await expect(hero).toBeVisible();
+	await expect(hero).toHaveAttribute('href', /\/checkpoint\/g1$/);
+	await expect(page.locator('a.btn-primary[href*="/checkpoint/"]')).toHaveCount(1);
 	await expect(page.locator('a[href*="a1-unit-04"]')).toHaveCount(0);
 	await expect(page.getByTestId('gate-banner')).toContainText(/Checkpoint 1 \(A1 Units 1–3\)/);
 });
@@ -27,7 +30,7 @@ test('passing checkpoint g1 unlocks unit 4', async ({ page }) => {
 		await page.getByRole('link', { name: /Back to path|रास्ते|Home/i }).click();
 	}
 
-	await page.getByTestId('checkpoint-node-g1').click();
+	await page.getByTestId('voyage-next').click();
 	await completeCheckpoint(page);
 	await expect(page.getByText('Checkpoint passed')).toBeVisible();
 

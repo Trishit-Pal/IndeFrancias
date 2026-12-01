@@ -29,6 +29,7 @@
 		dalfC1Unlocked
 	} from '$lib/lesson/progression';
 	import VoyageMap from '$lib/path/VoyageMap.svelte';
+	import { shellChrome } from '$lib/shell/chrome.svelte';
 	import JourneySky from '$lib/path/JourneySky.svelte';
 	import DailyRitual from '$lib/components/DailyRitual.svelte';
 	import CharacterCoco from '$lib/components/CharacterCoco.svelte';
@@ -132,6 +133,14 @@
 	}
 
 	let loadError = $state(false);
+
+	// The wizard replaces the path. Hide the tab bar so leaving cannot throw the step away.
+	$effect(() => {
+		shellChrome.hideNav = loaded && !loadError && !onboarded;
+		return () => {
+			shellChrome.hideNav = false;
+		};
+	});
 
 	onMount(async () => {
 		try {
@@ -354,20 +363,6 @@
 						<CoachTip tip={adaptiveTip} />
 					{/if}
 
-					{#each openGates as gate (gate.id)}
-						<a
-							href={resolve('/checkpoint/[groupId]', { groupId: gate.id })}
-							class="btn-primary flex items-center justify-between gap-2"
-							data-testid="checkpoint-node-{gate.id}"
-						>
-							<span class="flex items-center gap-2">
-								<Icon name="check" size={17} />
-								{gate.label}
-							</span>
-							<Icon name="chevron-right" size={18} />
-						</a>
-					{/each}
-
 					{#if a2Completed || b1Completed || b2Completed || c1ExamUnlocked}
 						<section class="surface-card p-4" aria-label={m.home_mock_exams()}>
 							<p class="fp-serif mb-2 text-sm font-semibold">{m.home_mock_exams()}</p>
@@ -424,6 +419,7 @@
 						{states}
 						{lockReasons}
 						{currentUnitId}
+						{pendingGate}
 						{reduceMotion}
 						dueCount={due}
 						stats={heroStats}

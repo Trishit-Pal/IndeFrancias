@@ -7,6 +7,7 @@
 	import { loadCaps } from '$lib/srs/caps';
 	import type { Caps } from '$lib/gamification/todayPlan';
 	import { resolve } from '$app/paths';
+	import ExitGuard from '$lib/components/ExitGuard.svelte';
 	import * as m from '$lib/paraglide/messages';
 	import { getReviewQueue } from '$lib/srs/queue';
 	import { recordReview, parseCardId } from '$lib/srs/review';
@@ -209,13 +210,14 @@
 	// learner when it comes back, so ending the session must save it, not drop it.
 	let pendingAnswer: { grade: ReviewGrade; durationMs: number } | null = null;
 
-	async function endSession() {
+	async function endSession(): Promise<boolean> {
 		const pending = pendingAnswer;
 		// A pending answer is saved first and the session ends from inside that save, so the
 		// next card is never shown. If the save fails the session stays open with the answer kept.
-		if (pending) await grade(pending.grade, pending.durationMs, true);
+		if (pending) return grade(pending.grade, pending.durationMs, true);
 		// Nothing waiting to be saved: end now, even if an earlier grade failed to save.
-		else if (phase === 'reviewing') finishSession();
+		if (phase === 'reviewing') finishSession();
+		return true;
 	}
 
 	async function gradeItem(
@@ -508,4 +510,8 @@
 			<a class="btn-primary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
 		</div>
 	{/if}
+	<ExitGuard
+		active={() => phase === 'reviewing' && (reviewedCount > 0 || pendingAnswer !== null)}
+		beforeLeave={endSession}
+	/>
 </main>

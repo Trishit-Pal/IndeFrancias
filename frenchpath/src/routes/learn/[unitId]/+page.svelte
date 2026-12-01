@@ -273,13 +273,33 @@
 
 <main class="page-shell">
 	{#if phase === 'loading'}
-		<p class="text-muted">{m.lesson_loading()}</p>
-	{:else if phase === 'error'}
-		<div class="rounded-xl border border-error bg-error/10 p-4 text-foreground">
-			<p class="font-semibold">{m.lesson_load_error_title()}</p>
-			<p class="text-sm">{m.lesson_load_error_body()}</p>
-			<a class="mt-3 inline-block text-primary underline" href={resolve('/')}>{m.error_home()}</a>
+		<div class="mt-5 space-y-6" aria-busy="true">
+			<p class="sr-only" role="status">{m.lesson_loading()}</p>
+			<div class="fp-skeleton h-8 w-44"></div>
+			<div class="fp-skeleton mt-6 h-40 w-full"></div>
+			<div class="fp-skeleton mt-4 h-24 w-full"></div>
 		</div>
+	{:else if phase === 'error'}
+		<InfoBanner variant="error" role="alert" class="mt-2">
+			<p class="font-semibold text-foreground">{m.lesson_load_error_title()}</p>
+			<p class="mt-1 text-sm">{m.lesson_load_error_body()}</p>
+			<div class="mt-3 flex flex-wrap gap-2">
+				<button
+					type="button"
+					class="btn-primary min-h-11 text-sm"
+					data-testid="lesson-load-retry"
+					onclick={() => {
+						const unitId = page.params.unitId;
+						if (unitId) void loadLesson(unitId);
+					}}
+				>
+					{m.common_retry()}
+				</button>
+				<a class="btn-secondary inline-flex min-h-11 items-center text-sm" href={resolve('/')}>
+					{m.error_home()}
+				</a>
+			</div>
+		</InfoBanner>
 	{:else if phase === 'locked'}
 		<div class="surface-card p-6 text-center" data-testid="locked">
 			<span class="fp-medallion fp-medallion--quiet" aria-hidden="true">

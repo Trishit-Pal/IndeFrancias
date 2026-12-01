@@ -12,3 +12,12 @@ test('onboarding wizard collects difficulty tier and lands in the first lesson',
 	await page.goto('/settings');
 	await expect(page.getByTestId('difficulty-tier-select')).toHaveValue('regular');
 });
+
+test('onboarding moves focus to the next step and hides the tab bar', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.getByTestId('onboarding-wizard')).toBeVisible();
+	await expect(page.locator('nav.fp-mobile-nav')).toHaveCount(0);
+	await expect(page.locator('aside')).toHaveCount(0);
+	await page.getByTestId('onboarding-next').click();
+	await expect(page.getByTestId('onboarding-heading')).toBeFocused();
+});

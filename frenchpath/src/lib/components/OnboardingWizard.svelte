@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import * as m from '$lib/paraglide/messages';
 	import {
@@ -38,6 +39,12 @@
 	type Step = (typeof STEPS)[number];
 
 	let step = $state<Step>('welcome');
+	let headingEl = $state<HTMLElement | null>(null);
+
+	async function focusStepHeading() {
+		await tick();
+		headingEl?.focus();
+	}
 	let nativeLanguage = $state<NativeLanguage>(defaultNativeLanguage(getLocale()));
 	let learningGoal = $state<LearningGoal>('general');
 	let targetExamDate = $state('');
@@ -76,12 +83,18 @@
 
 	function next() {
 		const i = STEPS.indexOf(step);
-		if (i < STEPS.length - 1) step = STEPS[i + 1]!;
+		if (i < STEPS.length - 1) {
+			step = STEPS[i + 1]!;
+			void focusStepHeading();
+		}
 	}
 
 	function back() {
 		const i = STEPS.indexOf(step);
-		if (i > 0) step = STEPS[i - 1]!;
+		if (i > 0) {
+			step = STEPS[i - 1]!;
+			void focusStepHeading();
+		}
 	}
 
 	async function finish() {
@@ -135,7 +148,10 @@
 						<CharacterMira size="xl" animate={!reduceMotion} />
 					</div>
 					<h1
-						class="mt-4 text-foreground"
+						bind:this={headingEl}
+						tabindex="-1"
+						data-testid="onboarding-heading"
+						class="mt-4 text-foreground outline-none focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-primary"
 						style="font-family: var(--fp-font-display); font-size: 40px; font-weight: 400; line-height: 1.05"
 					>
 						{m.onb_title()}
@@ -170,7 +186,14 @@
 					</button>
 				</div>
 			{:else if step === 'language'}
-				<h2 class="text-xl font-bold text-foreground">{m.onb_native_title()}</h2>
+				<h2
+					bind:this={headingEl}
+					tabindex="-1"
+					data-testid="onboarding-heading"
+					class="text-xl font-bold text-foreground outline-none focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-primary"
+				>
+					{m.onb_native_title()}
+				</h2>
 				<p class="mt-2 text-sm text-muted">{m.onb_native_desc()}</p>
 				<div
 					class="mt-4 grid grid-cols-2 gap-2"
@@ -208,7 +231,14 @@
 					</button>
 				</div>
 			{:else if step === 'goal'}
-				<h2 class="text-xl font-bold text-foreground">{m.onb_goal_title()}</h2>
+				<h2
+					bind:this={headingEl}
+					tabindex="-1"
+					data-testid="onboarding-heading"
+					class="text-xl font-bold text-foreground outline-none focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-primary"
+				>
+					{m.onb_goal_title()}
+				</h2>
 				<p class="mt-2 text-sm text-muted">{m.onb_goal_desc()}</p>
 				<div class="mt-4 space-y-2" role="radiogroup" aria-label={m.onb_goal_title()}>
 					{#each goals as goal (goal)}
@@ -254,7 +284,14 @@
 					</button>
 				</div>
 			{:else if step === 'difficulty'}
-				<h2 class="text-xl font-bold text-foreground">{m.onb_difficulty_title()}</h2>
+				<h2
+					bind:this={headingEl}
+					tabindex="-1"
+					data-testid="onboarding-heading"
+					class="text-xl font-bold text-foreground outline-none focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-primary"
+				>
+					{m.onb_difficulty_title()}
+				</h2>
 				<p class="mt-2 text-sm text-muted">{m.onb_difficulty_desc()}</p>
 				<div class="mt-4 space-y-2" role="radiogroup" aria-label={m.onb_difficulty_title()}>
 					{#each tiers as t (t.value)}
@@ -289,7 +326,14 @@
 					</button>
 				</div>
 			{:else if step === 'rhythm'}
-				<h2 class="text-xl font-bold text-foreground">{m.onb_rhythm_title()}</h2>
+				<h2
+					bind:this={headingEl}
+					tabindex="-1"
+					data-testid="onboarding-heading"
+					class="text-xl font-bold text-foreground outline-none focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-primary"
+				>
+					{m.onb_rhythm_title()}
+				</h2>
 				<p class="mt-2 text-sm text-muted">{m.onb_rhythm_desc()}</p>
 				<div class="mt-4 space-y-2" role="radiogroup" aria-label={m.onb_rhythm_title()}>
 					{#each presets as preset (preset.value)}
@@ -324,7 +368,14 @@
 					</button>
 				</div>
 			{:else if step === 'sovereignty'}
-				<h2 class="text-xl font-bold text-foreground">{m.onb_sovereignty_title()}</h2>
+				<h2
+					bind:this={headingEl}
+					tabindex="-1"
+					data-testid="onboarding-heading"
+					class="text-xl font-bold text-foreground outline-none focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-primary"
+				>
+					{m.onb_sovereignty_title()}
+				</h2>
 				<ul class="mt-4 space-y-3 text-sm text-foreground">
 					<li class="surface-card flex items-center gap-3 p-3">
 						<Icon name="lock" size={18} class="shrink-0 text-muted" />
@@ -367,7 +418,12 @@
 					<div class="flex justify-center {reduceMotion ? '' : 'fp-confetti-lite'}">
 						<CharacterCoco size="xl" animate={!reduceMotion} level={1} />
 					</div>
-					<h2 class="fp-serif mt-4 text-3xl font-normal text-foreground">
+					<h2
+						bind:this={headingEl}
+						tabindex="-1"
+						data-testid="onboarding-heading"
+						class="fp-serif mt-4 text-3xl font-normal text-foreground outline-none focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-primary"
+					>
 						{m.onb_ready_title()}
 					</h2>
 					<p class="mt-2 text-muted">{m.onb_ready_desc()}</p>
