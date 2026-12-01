@@ -198,3 +198,48 @@ test("a refused backup file is explained in the learner's language", async ({ pa
 	await expect(message).toContainText(/[ऀ-ॿ]/);
 	await expect(message).not.toContainText('valid JSON');
 });
+
+test('failed safety copy keeps the restore preview open until the learner restores anyway', async ({
+	page
+}) => {
+	test.setTimeout(60_000);
+	await gotoHome(page);
+	await page.getByTestId('unit-card').first().click();
+	await page.getByTestId('start-lesson').click();
+	await completeLesson(page);
+	await page.getByRole('link', { name: 'Back to path' }).click();
+
+	// Export while digest still works, then open the preview, and only then break hashing.
+	const backupJson = await exportBackupViaSettings(page);
+	await importBackupFile(page, backupJson, false);
+	await expect(page.getByTestId('import-preview')).toBeVisible();
+
+	await page.evaluate(() => {
+		const win = window as unknown as { __restoreDigest: () => void };
+		const original = SubtleCrypto.prototype.digest;
+		win.__restoreDigest = () => {
+			SubtleCrypto.prototype.digest = original;
+		};
+		SubtleCrypto.prototype.digest = function () {
+			return Promise.reject(new Error('digest failed'));
+		};
+	});
+
+	try {
+		await page.getByTestId('import-confirm').click();
+		await expect(page.getByTestId('safety-copy-failed')).toBeVisible();
+		await expect(page.getByTestId('import-confirm-anyway')).toBeVisible();
+		await expect(page.getByTestId('import-preview')).toBeVisible();
+		await expect(page.getByTestId('restore-complete')).toHaveCount(0);
+
+		await page.evaluate(() =>
+			(window as unknown as { __restoreDigest: () => void }).__restoreDigest()
+		);
+		await page.getByTestId('import-confirm-anyway').click();
+		await expect(page.getByTestId('restore-complete')).toBeVisible({ timeout: 15_000 });
+	} finally {
+		await page.evaluate(() => {
+			(window as unknown as { __restoreDigest?: () => void }).__restoreDigest?.();
+		});
+	}
+});
