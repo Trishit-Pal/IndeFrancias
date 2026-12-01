@@ -1,21 +1,16 @@
 import { test, expect } from '@playwright/test';
-import { gotoHome, completeLesson, reachFlipCard } from './helpers';
+import { gotoHome, seedReviewQueue } from './helpers';
 
 // Flip-card path: grading awaits an IndexedDB write. A second tap while that
 // write is pending must not grade the same card twice (it would corrupt FSRS).
 test('a double tap on a grade button records exactly one review', async ({ page }) => {
 	await gotoHome(page);
-	await page.getByTestId('unit-card').first().click();
-	await page.getByTestId('start-lesson').click();
-	await completeLesson(page);
+	await seedReviewQueue(page, ['flip', 'flip', 'flip']);
 	await page.goto('/review');
-	// New cards open as context cards (graded from evidence) when their sentence
-	// allows it; the rest are flip cards with grade buttons.
-	test.skip(!(await reachFlipCard(page)), 'no flip card (grade buttons) reached in this queue');
 
 	const progress = page.getByText(/^\d+ \/ \d+ due$/);
+	await expect(page.getByTestId('reveal')).toBeVisible({ timeout: 15_000 });
 	const [before, total] = (await progress.textContent())!.match(/\d+/g)!.map(Number);
-	test.skip(total < before + 2, 'need at least two more cards to observe a double advance');
 
 	await page.getByTestId('reveal').click();
 	const good = page.locator('[data-grade="good"]');
@@ -36,13 +31,11 @@ test('a double tap on a grade button records exactly one review', async ({ page 
 // Each grade says when the card would come back, and 1–4 grade it once revealed.
 test('flip card: grades show their interval and a number key grades the card', async ({ page }) => {
 	await gotoHome(page);
-	await page.getByTestId('unit-card').first().click();
-	await page.getByTestId('start-lesson').click();
-	await completeLesson(page);
+	await seedReviewQueue(page, ['flip', 'flip', 'flip']);
 	await page.goto('/review');
-	test.skip(!(await reachFlipCard(page)), 'no flip card (grade buttons) reached in this queue');
 
 	const progress = page.getByText(/^\d+ \/ \d+ due$/);
+	await expect(page.getByTestId('reveal')).toBeVisible({ timeout: 15_000 });
 	const [before, total] = (await progress.textContent())!.match(/\d+/g)!.map(Number);
 
 	// Before the answer is shown a digit is not a grade.
@@ -58,6 +51,5 @@ test('flip card: grades show their interval and a number key grades the card', a
 	await expect(page.getByTestId('grade-buttons')).toBeFocused();
 
 	await page.keyboard.press('3');
-	if (before < total) await expect(progress).toHaveText(`${before + 1} / ${total} due`);
-	else await expect(page.getByTestId('review-done')).toBeVisible();
+	await expect(progress).toHaveText(`${before + 1} / ${total} due`);
 });

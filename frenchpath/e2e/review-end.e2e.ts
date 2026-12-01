@@ -1,11 +1,11 @@
 import { test, expect, type Page } from '@playwright/test';
-import { gotoHome, completeLesson, reachFlipCard } from './helpers';
+import { gotoHome, seedReviewQueue } from './helpers';
 
 // Ending a review session, and what happens when saving a review fails.
 // recordReview writes in one transaction that includes the reviewLog store;
 // the hook below refuses that transaction while `__failReviewSave` is set.
 
-async function openReviewWithFailureHook(page: Page) {
+async function openReviewWithFailureHook(page: Page, kinds: Array<'choice' | 'flip'>) {
 	await page.addInitScript(() => {
 		const original = IDBDatabase.prototype.transaction;
 		IDBDatabase.prototype.transaction = function (
@@ -21,9 +21,7 @@ async function openReviewWithFailureHook(page: Page) {
 		} as IDBDatabase['transaction'];
 	});
 	await gotoHome(page);
-	await page.getByTestId('unit-card').first().click();
-	await page.getByTestId('start-lesson').click();
-	await completeLesson(page);
+	await seedReviewQueue(page, kinds);
 	await page.goto('/review');
 	await expect(page.getByTestId('context-card').or(page.getByTestId('reveal')).first()).toBeVisible(
 		{ timeout: 15_000 }
@@ -35,15 +33,6 @@ const failSaves = (page: Page, on: boolean) =>
 		(window as unknown as { __failReviewSave?: boolean }).__failReviewSave = value;
 	}, on);
 
-const enabledChoice = (page: Page) =>
-	page.locator('[data-testid="context-choice"]:enabled').first();
-
-async function hasChoiceCard(page: Page): Promise<boolean> {
-	return enabledChoice(page)
-		.isVisible()
-		.catch(() => false);
-}
-
 const progress = (page: Page) => page.getByText(/^\d+ \/ \d+ due$/);
 
 async function progressNumbers(page: Page): Promise<[number, number]> {
@@ -54,10 +43,8 @@ async function progressNumbers(page: Page): Promise<[number, number]> {
 test('a failed save keeps the answered card, and Continue saves it on the next try', async ({
 	page
 }) => {
-	await openReviewWithFailureHook(page);
-	test.skip(!(await hasChoiceCard(page)), 'the first due card is not a 4-choice card');
+	await openReviewWithFailureHook(page, ['choice', 'choice']);
 	const [current, total] = await progressNumbers(page);
-	test.skip(total < current + 1, 'need a next card to observe the advance');
 
 	await page.keyboard.press('1');
 	await expect(page.getByTestId('context-next-in')).toBeVisible();
@@ -76,14 +63,12 @@ test('a failed save keeps the answered card, and Continue saves it on the next t
 test('End session saves an answer whose first save failed, then shows the summary', async ({
 	page
 }) => {
-	await openReviewWithFailureHook(page);
-	test.skip(!(await hasChoiceCard(page)), 'the first due card is not a 4-choice card');
+	await openReviewWithFailureHook(page, ['choice', 'choice']);
 
 	await page.keyboard.press('1');
 	await page.getByTestId('continue').click();
 	const end = page.getByTestId('review-end');
 	await expect(end).toBeVisible();
-	test.skip(!(await hasChoiceCard(page)), 'the second due card is not a 4-choice card');
 
 	await page.keyboard.press('1');
 	await expect(page.getByTestId('context-next-in')).toBeVisible();
@@ -105,16 +90,13 @@ test('End session saves an answer whose first save failed, then shows the summar
 test('End session with an answered card goes to the summary without showing the next card', async ({
 	page
 }) => {
-	await openReviewWithFailureHook(page);
-	test.skip(!(await hasChoiceCard(page)), 'the first due card is not a 4-choice card');
+	await openReviewWithFailureHook(page, ['choice', 'choice']);
 
 	await page.keyboard.press('1');
 	await page.getByTestId('continue').click();
 	const end = page.getByTestId('review-end');
 	await expect(end).toBeVisible();
-	test.skip(!(await hasChoiceCard(page)), 'the second due card is not a 4-choice card');
-	const [current, total] = await progressNumbers(page);
-	test.skip(total < current + 1, 'need a next card that could be shown by mistake');
+	const [current] = await progressNumbers(page);
 
 	await page.keyboard.press('1');
 	await expect(page.getByTestId('context-next-in')).toBeVisible();
@@ -143,10 +125,12 @@ test('End session with an answered card goes to the summary without showing the 
 test('End session still ends the session after a flip-card grade failed to save', async ({
 	page
 }) => {
-	await openReviewWithFailureHook(page);
-	test.skip(!(await reachFlipCard(page)), 'no flip card (grade buttons) reached in this queue');
+	await openReviewWithFailureHook(page, ['choice', 'flip']);
+	await page.keyboard.press('1');
+	await page.getByTestId('continue').click();
 	const end = page.getByTestId('review-end');
-	test.skip(!(await end.isVisible().catch(() => false)), 'no card reviewed before the flip card');
+	await expect(end).toBeVisible();
+	await expect(page.getByTestId('reveal')).toBeVisible();
 
 	await page.getByTestId('reveal').click();
 	await failSaves(page, true);
