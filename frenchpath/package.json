@@ -34,7 +34,7 @@
 		"vercel-build": "npm run model:fetch && npm run version:emit && npm run build && npm run verify:dist"
 	},
 	"devDependencies": {
-		"@anthropic-ai/sdk": "^0.100.1",
+		"@anthropic-ai/sdk": "^1.14.0",
 		"@axe-core/playwright": "^4.14.0",
 		"@capacitor/assets": "^3.0.5",
 		"@capacitor/cli": "^8.6.2",
