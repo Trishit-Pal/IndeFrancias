@@ -90,7 +90,7 @@ test('End session saves an answer whose first save failed, then shows the summar
 test('End session with an answered card goes to the summary without showing the next card', async ({
 	page
 }) => {
-	await openReviewWithFailureHook(page, ['choice', 'choice']);
+	await openReviewWithFailureHook(page, ['choice', 'choice', 'choice']);
 
 	await page.keyboard.press('1');
 	await page.getByTestId('continue').click();

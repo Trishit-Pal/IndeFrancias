@@ -92,15 +92,22 @@ export async function seedReviewQueue(page: Page, kinds: Array<'choice' | 'flip'
 
 	const pools = { choice: CHOICE_CONTENT_IDS, flip: FLIP_CONTENT_IDS };
 	const cursor = { choice: 0, flip: 0 };
+	const seen = new Set<string>();
 	const now = Date.now();
-	const seeded = kinds.map((kind, i) => {
+	const records = kinds.map((kind, i) => {
 		const pool = pools[kind];
-		// A longer request repeats these ids. It does not substitute a different card.
-		const contentId = pool[cursor[kind] % pool.length];
-		if (!contentId) throw new Error(`seedReviewQueue: no known ${kind} cards`);
+		const contentId = pool[cursor[kind]];
 		cursor[kind] += 1;
+		if (!contentId) {
+			throw new Error(
+				`seedReviewQueue: a ${kind} entry would repeat a cardId; only ${pool.length} known ${kind} cards`
+			);
+		}
+		const cardId = `${REVIEW_UNIT_ID}:${contentId}`;
+		if (seen.has(cardId)) throw new Error(`seedReviewQueue: ${cardId} would be stored twice`);
+		seen.add(cardId);
 		const card = createSrsCard({
-			cardId: `${REVIEW_UNIT_ID}:${contentId}`,
+			cardId,
 			contentId,
 			cefrLevel: 'A1',
 			skill: 'reading'
@@ -112,13 +119,6 @@ export async function seedReviewQueue(page: Page, kinds: Array<'choice' | 'flip'
 		card.due = new Date(now - (kinds.length - i) * 86_400_000);
 		const { last_review: lastReview, ...rest } = card;
 		return lastReview === undefined ? rest : card;
-	});
-	// cardId is the store key. A repeated id keeps its first, oldest due.
-	const seen = new Set<string>();
-	const records = seeded.filter((card) => {
-		if (seen.has(card.cardId)) return false;
-		seen.add(card.cardId);
-		return true;
 	});
 
 	await page.evaluate(async (cards) => {

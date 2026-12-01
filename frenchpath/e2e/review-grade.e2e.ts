@@ -1,17 +1,34 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { gotoHome, seedReviewQueue } from './helpers';
+
+async function reviewLogCount(page: Page): Promise<number> {
+	return page.evaluate(async () => {
+		const db = await new Promise<IDBDatabase>((resolve, reject) => {
+			const request = indexedDB.open('frenchpath', 2);
+			request.onerror = () => reject(request.error);
+			request.onsuccess = () => resolve(request.result);
+		});
+		try {
+			return await new Promise<number>((resolve, reject) => {
+				const tx = db.transaction('reviewLog', 'readonly');
+				const request = tx.objectStore('reviewLog').count();
+				request.onsuccess = () => resolve(request.result);
+				request.onerror = () => reject(request.error);
+			});
+		} finally {
+			db.close();
+		}
+	});
+}
 
 // Flip-card path: grading awaits an IndexedDB write. A second tap while that
 // write is pending must not grade the same card twice (it would corrupt FSRS).
 test('a double tap on a grade button records exactly one review', async ({ page }) => {
 	await gotoHome(page);
-	await seedReviewQueue(page, ['flip', 'flip', 'flip']);
+	await seedReviewQueue(page, ['flip', 'flip']);
 	await page.goto('/review');
 
-	const progress = page.getByText(/^\d+ \/ \d+ due$/);
 	await expect(page.getByTestId('reveal')).toBeVisible({ timeout: 15_000 });
-	const [before, total] = (await progress.textContent())!.match(/\d+/g)!.map(Number);
-
 	await page.getByTestId('reveal').click();
 	const good = page.locator('[data-grade="good"]');
 	await expect(good).toBeVisible();
@@ -25,13 +42,31 @@ test('a double tap on a grade button records exactly one review', async ({ page 
 		(b as HTMLButtonElement).click();
 		(b as HTMLButtonElement).click();
 	});
-	await expect(progress).toHaveText(new RegExp(`^${before + 1} / ${total} due$`));
+
+	// The progress line can read "2 / 2" and then disappear. Count the log only
+	// after the same count has been read three times, so a second write still in
+	// flight is not missed, and the session must still be open.
+	let previous = '';
+	let matches = 0;
+	await expect
+		.poll(
+			async () => {
+				const count = await reviewLogCount(page);
+				const done = await page.getByTestId('review-done').isVisible();
+				const snapshot = `${count}:${done}`;
+				matches = snapshot === previous ? matches + 1 : 1;
+				previous = snapshot;
+				return matches >= 3 ? snapshot : 'pending';
+			},
+			{ timeout: 10_000, intervals: [100, 100, 200, 400] }
+		)
+		.toBe('1:false');
 });
 
 // Each grade says when the card would come back, and 1–4 grade it once revealed.
 test('flip card: grades show their interval and a number key grades the card', async ({ page }) => {
 	await gotoHome(page);
-	await seedReviewQueue(page, ['flip', 'flip', 'flip']);
+	await seedReviewQueue(page, ['flip', 'flip']);
 	await page.goto('/review');
 
 	const progress = page.getByText(/^\d+ \/ \d+ due$/);
