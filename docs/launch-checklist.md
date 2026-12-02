@@ -4,13 +4,16 @@ Use before promoting a production deploy on Vercel (root directory: `frenchpath/
 
 ## Automated (CI)
 
-- [ ] `npm run check` — types clean
-- [ ] `npm run lint` — formatting + ESLint
-- [ ] `npm run test:unit -- --run` — unit tests green (current count: [SPEC §5](./spec/SPEC.md#5-architecture-overview); detail in [testing.md](./testing.md))
-- [ ] `npm run content:validate` — all packs valid
-- [ ] `npm run content:proofread:launch` — A1/A2 proofread clean ([content-curation.md](./content-curation.md); B1–C1 templates may fail full proofread)
-- [ ] `npm run build` — static build succeeds
-- [ ] `npm run test:e2e` — Playwright journeys green (current count: [SPEC §5](./spec/SPEC.md#5-architecture-overview)) (backup round-trip, sync round-trip, progression, checkpoint, speaking/shadowing, CSP on 10 routes)
+Ticked rows here and under Security & privacy were verified on 2026-12-01 against `main` at
+`7e11a7f` (go/no-go review). Run them again if `main` has moved before the announcement.
+
+- [x] `npm run check` — types clean
+- [x] `npm run lint` — formatting + ESLint
+- [x] `npm run test:unit -- --run` — unit tests green (current count: [SPEC §5](./spec/SPEC.md#5-architecture-overview); detail in [testing.md](./testing.md))
+- [x] `npm run content:validate` — all packs valid
+- [x] `npm run content:proofread:launch` — A1/A2 proofread clean ([content-curation.md](./content-curation.md); B1–C1 templates may fail full proofread)
+- [x] `npm run build` — static build succeeds
+- [x] `npm run test:e2e` — Playwright journeys green (current count: [SPEC §5](./spec/SPEC.md#5-architecture-overview)) (backup round-trip, sync round-trip, progression, checkpoint, speaking/shadowing, CSP on 10 routes)
 
 Key automated regressions (detail in [testing.md](./testing.md)):
 
@@ -41,9 +44,9 @@ Key automated regressions (detail in [testing.md](./testing.md)):
 
 ## Security & privacy
 
-- [ ] No runtime analytics or third-party trackers
-- [ ] CSP: no console violations on `/`, `/learn/a1-unit-01`, `/review`, `/progress`, `/settings`, `/exam/delf-a2`, `/exam/delf-b1`, `/exam/delf-b2`, `/exam/dalf-c1` (E2E covers this)
-- [ ] `vercel.json` / `static/_headers`: `microphone=(self)` for pronunciation
+- [x] No runtime analytics or third-party trackers
+- [x] CSP: no console violations on `/`, `/learn/a1-unit-01`, `/review`, `/progress`, `/settings`, `/exam/delf-a2`, `/exam/delf-b1`, `/exam/delf-b2`, `/exam/dalf-c1` (E2E covers this)
+- [x] `vercel.json` / `static/_headers`: `microphone=(self)` for pronunciation
 
 ## Deploy
 
