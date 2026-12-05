@@ -5,6 +5,41 @@ test('fresh learner sees empty review state', async ({ page }) => {
 	await gotoHome(page);
 	await page.goto('/review');
 	await expect(page.getByTestId('no-reviews')).toBeVisible();
+	await expect(page.locator('nav.fp-mobile-nav')).toHaveCount(0);
+	await expect(page.getByRole('link', { name: /home/i })).toBeVisible();
+});
+
+test('home from an answered review asks before leaving', async ({ page }) => {
+	test.setTimeout(60_000);
+	await gotoHome(page);
+	await page.getByTestId('unit-card').first().click();
+	await page.getByTestId('start-lesson').click();
+	await completeLesson(page);
+	await page.goto('/review');
+	await expect(page.getByTestId('context-card').or(page.getByTestId('reveal')).first()).toBeVisible(
+		{
+			timeout: 15_000
+		}
+	);
+	if (
+		await page
+			.getByTestId('context-choice')
+			.first()
+			.isVisible()
+			.catch(() => false)
+	) {
+		await page.keyboard.press('1');
+	} else {
+		await page.getByTestId('reveal').click();
+		await page.locator('[data-grade="good"]').click();
+	}
+	await expect(
+		page.getByTestId('review-end').or(page.getByTestId('context-next-in'))
+	).toBeVisible();
+	await page.getByRole('link', { name: /home/i }).click();
+	await expect(page.getByTestId('lesson-exit-confirm')).toBeVisible();
+	await page.getByTestId('lesson-exit-stay').click();
+	await expect(page).toHaveURL(/\/review$/);
 });
 
 // Flip cards only appear for young cards without an example sentence, which the

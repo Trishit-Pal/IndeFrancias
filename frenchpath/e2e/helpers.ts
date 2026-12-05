@@ -6,6 +6,8 @@ import { buildCheckpointPool, gateById } from '../src/lib/assessment/checkpoint.
 import { unitSchema, type Unit } from '../src/lib/content/schema.js';
 import type { DifficultyTier } from '../src/lib/db/schema.js';
 import type { Exercise } from '../src/lib/content/schema.js';
+import { buildContextPrompt, type CandidateCard } from '../src/lib/srs/contextCard.js';
+import { createSrsCard } from '../src/lib/srs/fsrs.js';
 
 const repoRoot = path.join(fileURLToPath(import.meta.url), '..', '..');
 
@@ -45,6 +47,103 @@ export async function gotoHome(page: Page, overrides: Record<string, unknown> = 
 		await page.reload();
 	}
 	await expect(page.getByTestId('unit-card').first()).toBeVisible({ timeout: 15_000 });
+}
+
+const REVIEW_UNIT_ID = 'a1-unit-01';
+/** Known choice cards, in the order a seeded queue uses them. */
+const CHOICE_CONTENT_IDS = [
+	'a1-greet-bonjour',
+	'a1-greet-salut',
+	'a1-greet-merci',
+	'a1-greet-aurevoir'
+] as const;
+/** Known flip cards, in the order a seeded queue uses them. */
+const FLIP_CONTENT_IDS = ['a1-noun-ami', 'a1-noun-amie'] as const;
+
+/**
+ * Replaces the review queue with known a1-unit-01 cards. Index 0 is the oldest due.
+ * Call after gotoHome, which creates the database. Pass `due` as a Date; a string
+ * does not match the due index and the queue comes back empty.
+ */
+export async function seedReviewQueue(page: Page, kinds: Array<'choice' | 'flip'>): Promise<void> {
+	const unit = loadUnitForE2e(REVIEW_UNIT_ID);
+	const candidates: CandidateCard[] = unit.cards.map((card) => ({ card, unitId: unit.id }));
+	const byId = new Map(unit.cards.map((card) => [card.id, card]));
+
+	const classify = (contentId: string): 'choice' | 'flip' | 'other' => {
+		const content = byId.get(contentId);
+		if (!content) throw new Error(`seedReviewQueue: ${REVIEW_UNIT_ID} has no card ${contentId}`);
+		const prompt = buildContextPrompt(content, unit.id, candidates, `${unit.id}:${contentId}`);
+		if (prompt === null) return 'flip';
+		if (prompt.choices.length === 4) return 'choice';
+		return 'other';
+	};
+
+	const requireKind = (contentId: string, expected: 'choice' | 'flip') => {
+		const actual = classify(contentId);
+		if (actual !== expected) {
+			throw new Error(
+				`seedReviewQueue: ${contentId} classifies as ${actual}, expected ${expected}`
+			);
+		}
+	};
+	for (const id of CHOICE_CONTENT_IDS) requireKind(id, 'choice');
+	for (const id of FLIP_CONTENT_IDS) requireKind(id, 'flip');
+
+	const pools = { choice: CHOICE_CONTENT_IDS, flip: FLIP_CONTENT_IDS };
+	const cursor = { choice: 0, flip: 0 };
+	const seen = new Set<string>();
+	const now = Date.now();
+	const records = kinds.map((kind, i) => {
+		const pool = pools[kind];
+		const contentId = pool[cursor[kind]];
+		cursor[kind] += 1;
+		if (!contentId) {
+			throw new Error(
+				`seedReviewQueue: a ${kind} entry would repeat a cardId; only ${pool.length} known ${kind} cards`
+			);
+		}
+		const cardId = `${REVIEW_UNIT_ID}:${contentId}`;
+		if (seen.has(cardId)) throw new Error(`seedReviewQueue: ${cardId} would be stored twice`);
+		seen.add(cardId);
+		const card = createSrsCard({
+			cardId,
+			contentId,
+			cefrLevel: 'A1',
+			skill: 'reading'
+		});
+		if (card.stability >= 21) {
+			throw new Error(`seedReviewQueue: new-card stability ${card.stability} is not below 21`);
+		}
+		// Index 0 subtracts the most, so it is the oldest due and sorts first.
+		card.due = new Date(now - (kinds.length - i) * 86_400_000);
+		const { last_review: lastReview, ...rest } = card;
+		return lastReview === undefined ? rest : card;
+	});
+
+	await page.evaluate(async (cards) => {
+		const db = await new Promise<IDBDatabase>((resolve, reject) => {
+			const request = indexedDB.open('frenchpath', 2);
+			request.onerror = () => reject(request.error);
+			request.onsuccess = () => resolve(request.result);
+		});
+		try {
+			if (!db.objectStoreNames.contains('srsCards')) {
+				throw new Error('seedReviewQueue: srsCards is missing; call gotoHome first');
+			}
+			await new Promise<void>((resolve, reject) => {
+				const tx = db.transaction('srsCards', 'readwrite');
+				const store = tx.objectStore('srsCards');
+				store.clear();
+				for (const card of cards) store.put(card);
+				tx.oncomplete = () => resolve();
+				tx.onerror = () => reject(tx.error);
+				tx.onabort = () => reject(tx.error);
+			});
+		} finally {
+			db.close();
+		}
+	}, records);
 }
 
 /** Seed onboarded settings for stable E2E (UI wizard tested separately). */

@@ -249,3 +249,50 @@ test('wrong passphrase on sync import shows a friendly error, not a raw exceptio
 	await expect(page.getByTestId('settings-message')).toContainText(/passphrase/i);
 	await expect(page.getByTestId('sync-preview')).not.toBeVisible();
 });
+
+test('failed safety copy keeps the sync preview open until the learner merges anyway', async ({
+	page
+}) => {
+	test.setTimeout(60_000);
+	await gotoHome(page);
+	await page.getByTestId('unit-card').first().click();
+	await page.getByTestId('start-lesson').click();
+	await completeLesson(page);
+	await page.getByRole('link', { name: 'Back to path' }).click();
+
+	// Export while digest still works, then open the preview, and only then break hashing.
+	const syncJson = await exportSyncJson(page);
+	await chooseSyncFile(page, syncJson);
+	await expect(page.getByTestId('sync-preview')).toBeVisible();
+
+	await page.evaluate(() => {
+		const win = window as unknown as { __restoreDigest: () => void };
+		const original = SubtleCrypto.prototype.digest;
+		win.__restoreDigest = () => {
+			SubtleCrypto.prototype.digest = original;
+		};
+		SubtleCrypto.prototype.digest = function () {
+			return Promise.reject(new Error('digest failed'));
+		};
+	});
+
+	try {
+		await page.getByTestId('sync-confirm').click();
+		await expect(page.getByTestId('sync-safety-copy-failed')).toBeVisible();
+		await expect(page.getByTestId('sync-confirm-anyway')).toBeVisible();
+		await expect(page.getByTestId('sync-preview')).toBeVisible();
+		await expect(page.getByTestId('sync-complete')).toHaveCount(0);
+		await expect(page.getByTestId('sync-passphrase')).toHaveValue(PASSPHRASE);
+
+		await page.evaluate(() =>
+			(window as unknown as { __restoreDigest: () => void }).__restoreDigest()
+		);
+		await page.getByTestId('sync-confirm-anyway').click();
+		await expect(page.getByTestId('sync-complete')).toBeVisible();
+		await expect(page.getByTestId('sync-passphrase')).toHaveValue(PASSPHRASE);
+	} finally {
+		await page.evaluate(() => {
+			(window as unknown as { __restoreDigest?: () => void }).__restoreDigest?.();
+		});
+	}
+});

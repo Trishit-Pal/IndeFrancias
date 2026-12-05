@@ -25,6 +25,19 @@ export function shouldRunOptimizer(
 	return now - lastOptimizedAt > FSRS_OPTIMIZER_INTERVAL_MS;
 }
 
+/** Rejects a weight vector ts-fsrs cannot schedule with. Length is checked first. */
+export function assertUsableOptimizerWeights(
+	weights: readonly number[],
+	expectedLength: number
+): void {
+	if (weights.length !== expectedLength) {
+		throw new Error(`optimizer returned ${weights.length} weights, expected ${expectedLength}`);
+	}
+	if (weights.some((weight) => !Number.isFinite(weight))) {
+		throw new Error('optimizer returned a non-finite weight');
+	}
+}
+
 /** Trains in a worker; resolves with tuned weights. Throws on worker failure. */
 export async function runFsrsOptimizer(): Promise<FsrsOptimizerResult> {
 	const logs = await reviewLogRepo.getAllReviewLogs();
@@ -44,9 +57,7 @@ export async function runFsrsOptimizer(): Promise<FsrsOptimizerResult> {
 		if (!res.ok) throw new Error(res.error);
 		// Only accept a weight vector ts-fsrs understands (FSRS-6: 21 params).
 		const expected = generatorParameters().w.length;
-		if (res.weights.length !== expected) {
-			throw new Error(`optimizer returned ${res.weights.length} weights, expected ${expected}`);
-		}
+		assertUsableOptimizerWeights(res.weights, expected);
 		return { weights: res.weights, reviewCount: logs.length, optimizedAt: Date.now() };
 	} finally {
 		worker.terminate();

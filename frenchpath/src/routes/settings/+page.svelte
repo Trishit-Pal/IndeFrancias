@@ -36,6 +36,7 @@
 		importSyncMerge,
 		MAX_SYNC_BYTES
 	} from '$lib/sync/mergeFile';
+	import { saveJsonDownload } from '$lib/pwa/blobDownload';
 	import { dataFileMessage } from '$lib/pwa/dataFileMessage';
 	import type { MergeSummary } from '$lib/pwa/merge';
 	import { ensurePersistence, isPersisted, migrateLegacyLastExport } from '$lib/pwa/persist';
@@ -52,7 +53,6 @@
 	import * as m from '$lib/paraglide/messages';
 	import { getLocale, setLocale } from '$lib/paraglide/runtime';
 
-	const REVOKE_URL_DELAY_MS = 10_000;
 	const MIN_SYNC_PASSPHRASE_LENGTH = 8;
 
 	let settings = $state<Settings | null>(null);
@@ -162,16 +162,6 @@
 		message = persisted ? m.settings_persist_granted() : m.settings_persist_denied();
 	}
 
-	// Revoking synchronously after click() cancels the download on Safari.
-	function saveViaBrowser(json: string, filename: string) {
-		const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
-		const link = document.createElement('a');
-		link.href = url;
-		link.download = filename;
-		link.click();
-		setTimeout(() => URL.revokeObjectURL(url), REVOKE_URL_DELAY_MS);
-	}
-
 	/**
 	 * Resolves true when the backup was handed off. A safety copy (taken before a
 	 * restore) is not a learner-initiated backup: it neither records `lastExportAt`
@@ -184,7 +174,7 @@
 			if (isNativePlatform()) {
 				await exportBackupNative(json, filename);
 			} else {
-				saveViaBrowser(json, filename);
+				saveJsonDownload(json, filename, isSafetyCopy);
 			}
 			if (!isSafetyCopy) {
 				settings = await settingsRepo.saveSettings({ lastExportAt: new Date().toISOString() });
@@ -263,7 +253,7 @@
 			if (isNativePlatform()) {
 				await exportBackupNative(json, filename);
 			} else {
-				saveViaBrowser(json, filename);
+				saveJsonDownload(json, filename, false);
 			}
 			message = m.sync_success();
 		} catch (error) {
