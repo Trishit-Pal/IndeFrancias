@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import {
 		settingsRepo,
 		resetDatabase,
@@ -42,13 +44,20 @@
 	import { isNativePlatform } from '$lib/platform';
 	import { exportBackupNative } from '$lib/platform/backup';
 	import { applyTheme } from '$lib/theme/apply';
-	import { configureTts, listFrenchVoices, voicesReady } from '$lib/audio/tts';
+	import {
+		configureTts,
+		listFrenchVoices,
+		speakFrench,
+		ttsAvailable,
+		voicesReady
+	} from '$lib/audio/tts';
 	import { revisionNotificationBody, showLocalNotification } from '$lib/pwa/revisionNotify';
 	import { wipeLocalData, completeBlockedReset } from '$lib/pwa/wipeLocalData';
-	import { checkForUpdate, UpdateCheckError, type UpdateInfo } from '$lib/platform/updates';
+	import { checkForUpdate, type UpdateInfo } from '$lib/platform/updates';
 	import pkg from '../../../package.json';
 	import Modal from '$lib/components/Modal.svelte';
 	import AboutSection from '$lib/components/AboutSection.svelte';
+	import Icon from '$lib/components/Icon.svelte';
 	import * as m from '$lib/paraglide/messages';
 	import { getLocale, setLocale } from '$lib/paraglide/runtime';
 
@@ -65,6 +74,7 @@
 	let safetyCopyFailed = $state(false);
 	let restoreDone = $state(false);
 	let syncPassphrase = $state('');
+	let showPassphrase = $state(false);
 	let syncPreview = $state<MergeSummary | null>(null);
 	let pendingSyncJson = $state('');
 	let syncImporting = $state(false);
@@ -73,8 +83,10 @@
 	let updateChecking = $state(false);
 	let updateResult = $state<UpdateInfo | null>(null);
 	let updateStatus = $state('');
+	let previewingVoice = $state(false);
 
 	const languages = UI_LANGUAGES;
+	const canSpeak = ttsAvailable();
 
 	const presetOptions: { value: Preset; label: () => string }[] = [
 		{ value: 'casual', label: () => m.settings_preset_casual({ xp: xpFromPreset('casual') }) },
@@ -121,6 +133,14 @@
 		if (patch.ttsVoice !== undefined || patch.audioSpeed !== undefined) {
 			configureTts(settings.ttsVoice, settings.audioSpeed);
 		}
+	}
+
+	function previewVoice() {
+		if (!canSpeak) return;
+		previewingVoice = true;
+		speakFrench('Bonjour, ravi de vous rencontrer !', {
+			onEnd: () => (previewingVoice = false)
+		});
 	}
 
 	async function toggleRevisionNotifications(enabled: boolean) {
@@ -367,7 +387,7 @@
 
 	async function rerunSetupTour() {
 		await settingsRepo.saveSettings({ onboarded: false });
-		location.href = '/';
+		await goto(resolve('/'));
 	}
 
 	async function runUpdateCheck() {
@@ -376,8 +396,8 @@
 		try {
 			updateResult = await checkForUpdate(pkg.version);
 			updateStatus = updateResult ? '' : m.updates_current();
-		} catch (error) {
-			updateStatus = error instanceof UpdateCheckError ? error.message : m.updates_current();
+		} catch {
+			updateStatus = m.updates_error();
 		}
 		updateChecking = false;
 	}
@@ -389,479 +409,560 @@
 	<h1 class="fp-display-lg text-balance text-foreground">{m.settings_title()}</h1>
 
 	{#if settings}
+		<div class="fp-jump-pills mt-4" role="group" aria-label={m.settings_title()}>
+			<a class="fp-jump-pill" href="#learning">{m.settings_my_learning()}</a>
+			<a class="fp-jump-pill" href="#appearance">{m.settings_section_appearance_audio()}</a>
+			<a class="fp-jump-pill" href="#data">{m.settings_section_data_privacy()}</a>
+			<a class="fp-jump-pill" href="#about">{m.settings_section_updates_about()}</a>
+		</div>
+
 		<div class="mt-5 space-y-6">
-			<section class="surface-card p-4" data-testid="my-learning-section">
-				<h2 class="font-semibold text-balance text-foreground">{m.settings_my_learning()}</h2>
-
-				<label class="mt-3 block text-sm text-muted" for="native-language">
-					{m.settings_native_language()}
-				</label>
-				<select
-					id="native-language"
-					class="field-input mt-1"
-					value={settings.nativeLanguage}
-					onchange={(e) => update({ nativeLanguage: e.currentTarget.value as NativeLanguage })}
-					data-testid="native-language-select"
-				>
-					{#each NATIVE_LANGUAGES as lang (lang)}
-						<option value={lang}>{NATIVE_LANGUAGE_LABELS[lang]}</option>
-					{/each}
-				</select>
-
-				<label class="mt-4 block text-sm text-muted" for="learning-goal">
-					{m.settings_learning_goal()}
-				</label>
-				<select
-					id="learning-goal"
-					class="field-input mt-1"
-					value={settings.learningGoal}
-					onchange={(e) => update({ learningGoal: e.currentTarget.value as LearningGoal })}
-					data-testid="learning-goal-select"
-				>
-					{#each Object.entries(LEARNING_GOAL_LABELS) as [value, label] (value)}
-						<option {value}>{label}</option>
-					{/each}
-				</select>
-
-				<label class="mt-4 block text-sm text-muted" for="exam-date-setting">
-					{m.settings_exam_date()}
-				</label>
-				<input
-					id="exam-date-setting"
-					type="date"
-					class="field-input mt-1"
-					value={settings.targetExamDate ?? ''}
-					onchange={(e) => update({ targetExamDate: e.currentTarget.value || null })}
-					data-testid="exam-date-setting"
-				/>
-
-				<label class="mt-4 block text-sm text-muted" for="daily-preset">
-					{m.settings_daily_preset()}
-				</label>
-				<select
-					id="daily-preset"
-					class="field-input mt-1"
-					value={settings.dailyGoalPreset}
-					onchange={(e) => {
-						const preset = e.currentTarget.value as DailyGoalPreset;
-						update({ dailyGoalPreset: preset, dailyGoalXp: xpFromPreset(preset) });
-					}}
-					data-testid="daily-preset-select"
-				>
-					{#each presetOptions as opt (opt.value)}
-						<option value={opt.value}>{opt.label()}</option>
-					{/each}
-				</select>
-
-				<label class="mt-4 block text-sm text-muted" for="celebration">
-					{m.settings_celebration()}
-				</label>
-				<select
-					id="celebration"
-					class="field-input mt-1"
-					value={settings.celebrationLevel}
-					onchange={(e) => update({ celebrationLevel: e.currentTarget.value as CelebrationLevel })}
-					data-testid="celebration-select"
-				>
-					<option value="full">{m.settings_celebration_full()}</option>
-					<option value="minimal">{m.settings_celebration_minimal()}</option>
-				</select>
-
-				<label class="mt-4 flex min-h-11 items-center justify-between">
-					<span class="text-sm text-muted">{m.settings_french_tips()}</span>
-					<input
-						type="checkbox"
-						class="h-5 w-5 accent-primary"
-						checked={settings.showFrenchTips}
-						onchange={(e) => update({ showFrenchTips: e.currentTarget.checked })}
-					/>
-				</label>
-
-				<label class="mt-4 block text-sm text-muted" for="difficulty-tier">
-					{m.onb_difficulty_title()}
-				</label>
-				<select
-					id="difficulty-tier"
-					class="field-input mt-1"
-					value={settings.difficultyTier}
-					onchange={(e) => update({ difficultyTier: e.currentTarget.value as DifficultyTier })}
-					data-testid="difficulty-tier-select"
-				>
-					{#each tierOptions as opt (opt.value)}
-						<option value={opt.value}>{opt.label()}</option>
-					{/each}
-				</select>
-
-				<label class="mt-4 flex min-h-11 items-center justify-between">
-					<span class="text-sm text-muted">{m.settings_revision_reminders()}</span>
-					<input
-						type="checkbox"
-						class="h-5 w-5 accent-primary"
-						checked={settings.revisionNotifications}
-						onchange={(e) => void toggleRevisionNotifications(e.currentTarget.checked)}
-						data-testid="revision-notifications"
-					/>
-				</label>
-
-				<button
-					type="button"
-					class="btn-secondary mt-2 text-sm"
-					data-testid="test-notification"
-					onclick={sendTestNotification}
-				>
-					{m.settings_test_notification()}
-				</button>
-
-				<button
-					type="button"
-					class="btn-secondary mt-4 text-sm"
-					onclick={rerunSetupTour}
-					data-testid="rerun-onboarding"
-				>
-					{m.settings_rerun_onboarding()}
-				</button>
-			</section>
-
-			<section class="surface-card p-4" data-testid="sovereignty-panel">
-				<h2 class="font-semibold text-balance text-foreground">{m.settings_sovereignty()}</h2>
-				<p class="mt-2 text-sm text-muted">{m.settings_sovereignty_desc()}</p>
-				<ul class="mt-3 list-inside list-disc text-sm text-muted">
-					<li>{m.settings_sovereignty_item_ondevice()}</li>
-					<li>{m.settings_sovereignty_item_export()}</li>
-					<li>{m.settings_sovereignty_item_sync()}</li>
-				</ul>
-				<p class="mt-3 text-xs text-muted">
-					{m.settings_sovereignty_doc()}
-				</p>
-			</section>
-
-			<section class="surface-card p-4">
-				<h2 class="font-semibold text-balance text-foreground">{m.settings_language()}</h2>
-				<label class="mt-3 block text-sm text-muted" for="language">
-					{m.settings_ui_language_label()}
-				</label>
-				<select
-					id="language"
-					class="field-input mt-1"
-					value={currentLocale}
-					onchange={changeLanguage}
-					data-testid="language-select"
-				>
-					{#each languages as lang (lang)}
-						<option value={lang}>{uiLanguageLabel(lang)}</option>
-					{/each}
-				</select>
-			</section>
-
-			<section class="surface-card p-4" data-testid="tts-section">
-				<h2 class="font-semibold text-balance text-foreground">{m.settings_tts_section()}</h2>
-				<p class="mt-1 text-sm text-muted">
-					{m.settings_tts_desc()}
-				</p>
-
-				<label class="mt-3 block text-sm text-muted" for="tts-voice">
-					{m.settings_tts_voice()}
-				</label>
-				<select
-					id="tts-voice"
-					class="field-input mt-1"
-					value={settings.ttsVoice ?? ''}
-					onchange={(e) => update({ ttsVoice: e.currentTarget.value || null })}
-					data-testid="tts-voice-select"
-				>
-					<option value="">{m.settings_tts_voice_default()}</option>
-					{#each frenchVoices as voice (voice.uri)}
-						<option value={voice.uri}>{voice.label}</option>
-					{/each}
-				</select>
-
-				<label class="mt-4 block text-sm text-muted" for="tts-speed">
-					{m.settings_tts_speed()} ({settings.audioSpeed.toFixed(2)}×)
-				</label>
-				<input
-					id="tts-speed"
-					type="range"
-					min="0.75"
-					max="1.25"
-					step="0.05"
-					class="mt-2 w-full accent-primary"
-					value={settings.audioSpeed}
-					oninput={(e) => update({ audioSpeed: Number(e.currentTarget.value) })}
-					data-testid="tts-speed-slider"
-				/>
-			</section>
-
-			<section class="surface-card p-4">
-				<h2 class="font-semibold text-balance text-foreground">{m.settings_theme()}</h2>
-				<label class="mt-3 block text-sm text-muted" for="theme">
-					{m.settings_theme()}
-				</label>
-				<select
-					id="theme"
-					class="field-input mt-1"
-					value={settings.theme}
-					onchange={(e) => update({ theme: e.currentTarget.value as Theme })}
-					data-testid="theme-select"
-				>
-					{#each themeOptions as opt (opt.value)}
-						<option value={opt.value}>{opt.label()}</option>
-					{/each}
-				</select>
-			</section>
-
-			<section class="surface-card p-4">
-				<h2 class="font-semibold text-balance text-foreground">{m.settings_review_section()}</h2>
-				<label class="mt-3 block text-sm text-muted" for="retention">
-					{m.settings_retention_label()}
-				</label>
-				<select
-					id="retention"
-					class="field-input mt-1"
-					value={settings.targetRetention}
-					onchange={(e) => update({ targetRetention: Number(e.currentTarget.value) })}
-					data-testid="retention-select"
-				>
-					{#each retentionOptions as opt (opt.value)}
-						<option value={opt.value}>{opt.label()}</option>
-					{/each}
-				</select>
-
-				<label class="mt-4 block text-sm text-muted" for="goal">
-					{m.settings_daily_goal_label()}
-				</label>
-				<select
-					id="goal"
-					class="field-input mt-1"
-					value={settings.dailyGoalXp}
-					onchange={(e) => update({ dailyGoalXp: Number(e.currentTarget.value) })}
-					data-testid="goal-select"
-				>
-					{#each goalOptions as goal (goal)}
-						<option value={goal}>{m.settings_goal_xp({ xp: goal })}</option>
-					{/each}
-				</select>
-			</section>
-
-			<section class="surface-card p-4">
-				<h2 class="font-semibold text-balance text-foreground">
-					{m.settings_accessibility_section()}
+			<!-- Section 1: Learning, Review & Reminders -->
+			<section
+				id="learning"
+				class="surface-card fp-anchor-section p-5"
+				data-testid="my-learning-section"
+			>
+				<h2 class="fp-serif text-lg font-semibold text-balance text-foreground">
+					{m.settings_my_learning()}
 				</h2>
-				<label class="mt-3 flex min-h-11 items-center justify-between">
-					<span class="text-sm text-muted">{m.settings_reduce_motion_label()}</span>
-					<input
-						type="checkbox"
-						class="h-5 w-5 accent-primary"
-						checked={settings.reduceMotion}
-						onchange={(e) => update({ reduceMotion: e.currentTarget.checked })}
-						data-testid="reduce-motion"
-					/>
-				</label>
-			</section>
 
-			<section class="surface-card p-4" data-testid="updates-section">
-				<h2 class="font-semibold text-balance text-foreground">{m.updates_title()}</h2>
-				<label class="mt-3 flex min-h-11 items-center justify-between">
-					<span class="text-sm text-muted">{m.updates_toggle_label()}</span>
-					<input
-						type="checkbox"
-						class="h-5 w-5 accent-primary"
-						checked={settings.updateCheckEnabled}
-						onchange={(e) => update({ updateCheckEnabled: e.currentTarget.checked })}
-						data-testid="update-check-toggle"
-					/>
-				</label>
-				<p class="mt-2 text-xs text-muted">{m.updates_privacy_note()}</p>
-				{#if settings.updateCheckEnabled}
+				<div class="mt-4 grid gap-4 sm:grid-cols-2">
+					<div>
+						<label class="block text-sm text-muted" for="native-language">
+							{m.settings_native_language()}
+						</label>
+						<select
+							id="native-language"
+							class="field-input mt-1"
+							value={settings.nativeLanguage}
+							onchange={(e) => update({ nativeLanguage: e.currentTarget.value as NativeLanguage })}
+							data-testid="native-language-select"
+						>
+							{#each NATIVE_LANGUAGES as lang (lang)}
+								<option value={lang}>{NATIVE_LANGUAGE_LABELS[lang]}</option>
+							{/each}
+						</select>
+					</div>
+
+					<div>
+						<label class="block text-sm text-muted" for="learning-goal">
+							{m.settings_learning_goal()}
+						</label>
+						<select
+							id="learning-goal"
+							class="field-input mt-1"
+							value={settings.learningGoal}
+							onchange={(e) => update({ learningGoal: e.currentTarget.value as LearningGoal })}
+							data-testid="learning-goal-select"
+						>
+							{#each Object.entries(LEARNING_GOAL_LABELS) as [value, label] (value)}
+								<option {value}>{label}</option>
+							{/each}
+						</select>
+					</div>
+
+					<div>
+						<label class="block text-sm text-muted" for="exam-date-setting">
+							{m.settings_exam_date()}
+						</label>
+						<input
+							id="exam-date-setting"
+							type="date"
+							class="field-input mt-1"
+							value={settings.targetExamDate ?? ''}
+							onchange={(e) => update({ targetExamDate: e.currentTarget.value || null })}
+							data-testid="exam-date-setting"
+						/>
+					</div>
+
+					<div>
+						<label class="block text-sm text-muted" for="daily-preset">
+							{m.settings_daily_preset()}
+						</label>
+						<select
+							id="daily-preset"
+							class="field-input mt-1"
+							value={settings.dailyGoalPreset}
+							onchange={(e) => {
+								const preset = e.currentTarget.value as DailyGoalPreset;
+								update({ dailyGoalPreset: preset, dailyGoalXp: xpFromPreset(preset) });
+							}}
+							data-testid="daily-preset-select"
+						>
+							{#each presetOptions as opt (opt.value)}
+								<option value={opt.value}>{opt.label()}</option>
+							{/each}
+						</select>
+					</div>
+
+					<div>
+						<label class="block text-sm text-muted" for="goal">
+							{m.settings_daily_goal_label()}
+						</label>
+						<select
+							id="goal"
+							class="field-input mt-1"
+							value={settings.dailyGoalXp}
+							onchange={(e) => update({ dailyGoalXp: Number(e.currentTarget.value) })}
+							data-testid="goal-select"
+						>
+							{#each goalOptions as goal (goal)}
+								<option value={goal}>{m.settings_goal_xp({ xp: goal })}</option>
+							{/each}
+						</select>
+					</div>
+
+					<div>
+						<label class="block text-sm text-muted" for="difficulty-tier">
+							{m.onb_difficulty_title()}
+						</label>
+						<select
+							id="difficulty-tier"
+							class="field-input mt-1"
+							value={settings.difficultyTier}
+							onchange={(e) => update({ difficultyTier: e.currentTarget.value as DifficultyTier })}
+							data-testid="difficulty-tier-select"
+						>
+							{#each tierOptions as opt (opt.value)}
+								<option value={opt.value}>{opt.label()}</option>
+							{/each}
+						</select>
+					</div>
+
+					<div class="sm:col-span-2">
+						<label class="block text-sm text-muted" for="retention">
+							{m.settings_retention_label()}
+						</label>
+						<select
+							id="retention"
+							class="field-input mt-1"
+							value={settings.targetRetention}
+							onchange={(e) => update({ targetRetention: Number(e.currentTarget.value) })}
+							data-testid="retention-select"
+						>
+							{#each retentionOptions as opt (opt.value)}
+								<option value={opt.value}>{opt.label()}</option>
+							{/each}
+						</select>
+					</div>
+				</div>
+
+				<div class="mt-4 divide-y divide-border border-t border-border pt-2">
+					<label class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-1">
+						<span class="text-sm text-foreground">{m.settings_french_tips()}</span>
+						<input
+							type="checkbox"
+							class="h-5 w-5 accent-primary"
+							checked={settings.showFrenchTips}
+							onchange={(e) => update({ showFrenchTips: e.currentTarget.checked })}
+						/>
+					</label>
+
+					<label class="flex min-h-11 cursor-pointer items-center justify-between gap-3 py-1">
+						<span class="text-sm text-foreground">{m.settings_revision_reminders()}</span>
+						<input
+							type="checkbox"
+							class="h-5 w-5 accent-primary"
+							checked={settings.revisionNotifications}
+							onchange={(e) => void toggleRevisionNotifications(e.currentTarget.checked)}
+							data-testid="revision-notifications"
+						/>
+					</label>
+				</div>
+
+				<div class="mt-4 flex flex-wrap gap-2">
 					<button
 						type="button"
-						class="btn-secondary mt-3 text-sm"
-						onclick={runUpdateCheck}
-						disabled={updateChecking}
-						data-testid="update-check-now"
+						class="btn-secondary text-sm"
+						data-testid="test-notification"
+						onclick={sendTestNotification}
 					>
-						{m.updates_check_now()}
+						{m.settings_test_notification()}
 					</button>
-					{#if updateResult}
-						<p class="mt-2 text-sm text-foreground" data-testid="updates-status">
-							<!-- eslint-disable svelte/no-navigation-without-resolve -- external download URL, not an app route -->
-							<a
-								href={updateResult.downloadUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="underline"
+					<button
+						type="button"
+						class="btn-secondary text-sm"
+						onclick={rerunSetupTour}
+						data-testid="rerun-onboarding"
+					>
+						{m.settings_rerun_onboarding()}
+					</button>
+				</div>
+			</section>
+
+			<!-- Section 2: Appearance, Language & Audio -->
+			<section id="appearance" class="surface-card fp-anchor-section p-5" data-testid="tts-section">
+				<h2 class="fp-serif text-lg font-semibold text-balance text-foreground">
+					{m.settings_section_appearance_audio()}
+				</h2>
+
+				<div class="mt-4 grid gap-4 sm:grid-cols-2">
+					<div>
+						<label class="block text-sm text-muted" for="language">
+							{m.settings_ui_language_label()}
+						</label>
+						<select
+							id="language"
+							class="field-input mt-1"
+							value={currentLocale}
+							onchange={changeLanguage}
+							data-testid="language-select"
+						>
+							{#each languages as lang (lang)}
+								<option value={lang}>{uiLanguageLabel(lang)}</option>
+							{/each}
+						</select>
+					</div>
+
+					<div>
+						<label class="block text-sm text-muted" for="theme">
+							{m.settings_theme()}
+						</label>
+						<select
+							id="theme"
+							class="field-input mt-1"
+							value={settings.theme}
+							onchange={(e) => update({ theme: e.currentTarget.value as Theme })}
+							data-testid="theme-select"
+						>
+							{#each themeOptions as opt (opt.value)}
+								<option value={opt.value}>{opt.label()}</option>
+							{/each}
+						</select>
+					</div>
+
+					<div>
+						<label class="block text-sm text-muted" for="celebration">
+							{m.settings_celebration()}
+						</label>
+						<select
+							id="celebration"
+							class="field-input mt-1"
+							value={settings.celebrationLevel}
+							onchange={(e) =>
+								update({ celebrationLevel: e.currentTarget.value as CelebrationLevel })}
+							data-testid="celebration-select"
+						>
+							<option value="full">{m.settings_celebration_full()}</option>
+							<option value="minimal">{m.settings_celebration_minimal()}</option>
+						</select>
+					</div>
+
+					<div class="flex items-end">
+						<label class="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3">
+							<span class="text-sm text-foreground">{m.settings_reduce_motion_label()}</span>
+							<input
+								type="checkbox"
+								class="h-5 w-5 accent-primary"
+								checked={settings.reduceMotion}
+								onchange={(e) => update({ reduceMotion: e.currentTarget.checked })}
+								data-testid="reduce-motion"
+							/>
+						</label>
+					</div>
+				</div>
+
+				<div class="mt-5 border-t border-border pt-4">
+					<h3 class="text-sm font-semibold text-foreground">{m.settings_tts_section()}</h3>
+					<p class="mt-1 text-sm text-muted">{m.settings_tts_desc()}</p>
+
+					<div class="mt-3 grid gap-4 sm:grid-cols-2">
+						<div>
+							<label class="block text-sm text-muted" for="tts-voice">
+								{m.settings_tts_voice()}
+							</label>
+							<select
+								id="tts-voice"
+								class="field-input mt-1"
+								value={settings.ttsVoice ?? ''}
+								onchange={(e) => update({ ttsVoice: e.currentTarget.value || null })}
+								data-testid="tts-voice-select"
 							>
-								{m.updates_available({ version: updateResult.version })}
-							</a>
-							<!-- eslint-enable svelte/no-navigation-without-resolve -->
+								<option value="">{m.settings_tts_voice_default()}</option>
+								{#each frenchVoices as voice (voice.uri)}
+									<option value={voice.uri}>{voice.label}</option>
+								{/each}
+							</select>
+						</div>
+
+						<div>
+							<label class="block text-sm text-muted" for="tts-speed">
+								{m.settings_tts_speed()} (<span class="fp-figure">
+									{settings.audioSpeed.toFixed(2)}×
+								</span>)
+							</label>
+							<input
+								id="tts-speed"
+								type="range"
+								min="0.75"
+								max="1.25"
+								step="0.05"
+								class="mt-3 w-full accent-primary"
+								value={settings.audioSpeed}
+								oninput={(e) => update({ audioSpeed: Number(e.currentTarget.value) })}
+								data-testid="tts-speed-slider"
+							/>
+						</div>
+					</div>
+
+					<button
+						type="button"
+						class="btn-secondary mt-3 gap-2 text-sm {previewingVoice ? 'fp-tts-pulse' : ''}"
+						data-testid="tts-preview"
+						disabled={!canSpeak}
+						onclick={previewVoice}
+					>
+						<Icon name="speaker" size={16} />
+						{m.settings_tts_preview()}
+					</button>
+				</div>
+			</section>
+
+			<!-- Section 3: Data, Backup & Sync -->
+			<section id="data" class="surface-card fp-anchor-section space-y-6 p-5">
+				<div data-testid="sovereignty-panel">
+					<h2 class="fp-serif text-lg font-semibold text-balance text-foreground">
+						{m.settings_section_data_privacy()}
+					</h2>
+					<p class="mt-1 text-sm text-muted">{m.settings_sovereignty_desc()}</p>
+					<ul class="mt-2.5 list-inside list-disc space-y-1 text-sm text-muted">
+						<li>{m.settings_sovereignty_item_ondevice()}</li>
+						<li>{m.settings_sovereignty_item_export()}</li>
+						<li>{m.settings_sovereignty_item_sync()}</li>
+					</ul>
+					<p class="mt-2 text-xs text-muted">{m.settings_sovereignty_doc()}</p>
+				</div>
+
+				<div id="backup" class="fp-anchor-section border-t border-border pt-5">
+					<h3 class="font-semibold text-balance text-foreground">
+						{m.settings_storage_section()}
+					</h3>
+					<div class="fp-data-card mt-2" data-testid="data-local-notice">
+						<p class="text-sm font-medium">{m.settings_storage_notice()}</p>
+					</div>
+					<p class="mt-2 text-sm text-muted">
+						{m.settings_persisted_label()}
+						<span class="font-medium text-foreground">
+							{persisted ? m.settings_persisted_on() : m.settings_persisted_best_effort()}
+						</span>
+					</p>
+					{#if settings.lastExportAt}
+						<p class="mt-1 text-sm text-muted" data-testid="last-export">
+							{m.settings_last_export({ date: new Date(settings.lastExportAt).toLocaleString() })}
 						</p>
-					{:else if updateStatus}
-						<p class="mt-2 text-sm text-muted" data-testid="updates-status">{updateStatus}</p>
 					{/if}
-				{/if}
-			</section>
-
-			<section class="surface-card p-4" id="backup">
-				<h2 class="font-semibold text-balance text-foreground">{m.settings_storage_section()}</h2>
-				<div class="fp-data-card mt-2" data-testid="data-local-notice">
-					<p class="text-sm font-medium">
-						{m.settings_storage_notice()}
-					</p>
-				</div>
-				<p class="mt-1 text-sm text-muted">
-					{m.settings_persisted_label()}
-					<span class="font-medium text-foreground">
-						{persisted ? m.settings_persisted_on() : m.settings_persisted_best_effort()}
-					</span>
-				</p>
-				{#if settings.lastExportAt}
-					<p class="mt-1 text-sm text-muted" data-testid="last-export">
-						{m.settings_last_export({ date: new Date(settings.lastExportAt).toLocaleString() })}
-					</p>
-				{/if}
-				{#if !persisted}
-					<button type="button" class="btn-secondary mt-2 text-sm" onclick={requestPersist}>
-						{m.settings_request_persist()}
-					</button>
-				{/if}
-				<div class="mt-3 flex flex-wrap gap-2">
-					<button
-						type="button"
-						class="btn-primary text-sm"
-						onclick={() => download()}
-						data-testid="backup-export"
-					>
-						{m.settings_backup_export()}
-					</button>
-					<label class="btn-secondary cursor-pointer text-sm" data-testid="backup-import">
-						{m.settings_backup_import()}
-						<input
-							type="file"
-							accept="application/json"
-							class="sr-only"
-							onchange={onFile}
-							data-testid="backup-file-input"
-						/>
-					</label>
-				</div>
-				{#if restoreDone}
-					<p class="mt-3 text-sm text-foreground" role="status" data-testid="restore-complete">
-						{m.settings_restore_complete()}
-					</p>
-					<button
-						type="button"
-						class="btn-primary mt-2 text-sm"
-						onclick={() => location.reload()}
-						data-testid="restore-reload"
-					>
-						{m.settings_reset_reload()}
-					</button>
-				{/if}
-			</section>
-
-			<section class="surface-card p-4" data-testid="sync-section">
-				<h2 class="font-semibold text-balance text-foreground">{m.sync_title()}</h2>
-				<p class="mt-1 text-sm text-muted">{m.sync_body()}</p>
-
-				<label class="mt-3 block text-sm text-muted" for="sync-passphrase">
-					{m.sync_passphrase_label()}
-				</label>
-				<input
-					id="sync-passphrase"
-					type="password"
-					class="field-input mt-1"
-					bind:value={syncPassphrase}
-					data-testid="sync-passphrase"
-				/>
-				<p class="mt-1 text-xs text-muted">
-					{m.sync_passphrase_hint({ min: MIN_SYNC_PASSPHRASE_LENGTH })}
-				</p>
-
-				<div class="mt-3 flex flex-wrap gap-2">
-					<button
-						type="button"
-						class="btn-primary text-sm"
-						onclick={syncExport}
-						data-testid="sync-export"
-					>
-						{m.sync_export()}
-					</button>
-					<label class="btn-secondary cursor-pointer text-sm">
-						{m.sync_import()}
-						<input
-							type="file"
-							accept="application/json,.fpsync"
-							class="sr-only"
-							onchange={onSyncFile}
-							data-testid="sync-import"
-						/>
-					</label>
-				</div>
-				{#if syncDone}
-					<p class="mt-3 text-sm text-foreground" role="status" data-testid="sync-complete">
-						{m.sync_complete()}
-					</p>
-					<button
-						type="button"
-						class="btn-primary mt-2 text-sm"
-						onclick={() => location.reload()}
-						data-testid="sync-reload"
-					>
-						{m.settings_reset_reload()}
-					</button>
-				{/if}
-			</section>
-
-			<section class="fp-danger-zone">
-				<h2 class="fp-danger-title font-semibold text-balance">
-					{m.settings_danger_zone()}
-				</h2>
-				{#if resetDone}
-					<p class="fp-danger-text mt-2 text-sm" role="status" data-testid="reset-complete">
-						{m.settings_reset_complete()}
-					</p>
-					<button
-						type="button"
-						class="btn-primary mt-2 text-sm"
-						onclick={() => location.reload()}
-						data-testid="reset-reload"
-					>
-						{m.settings_reset_reload()}
-					</button>
-				{:else if confirmingReset}
-					<p class="fp-danger-text mt-2 text-sm">
-						{m.settings_reset_confirm_desc()}
-					</p>
-					<div class="mt-2 flex gap-2">
-						<button
-							type="button"
-							class="fp-danger-btn min-h-11 rounded-lg px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-							onclick={reset}
-							disabled={resetPending}
-							data-testid="reset-confirm"
-						>
-							{m.settings_reset_yes()}
+					{#if !persisted}
+						<button type="button" class="btn-secondary mt-2 text-sm" onclick={requestPersist}>
+							{m.settings_request_persist()}
 						</button>
+					{/if}
+					<div class="mt-3 flex flex-wrap gap-2">
 						<button
 							type="button"
-							class="btn-secondary text-sm"
-							onclick={() => (confirmingReset = false)}
+							class="btn-primary text-sm"
+							onclick={() => download()}
+							data-testid="backup-export"
 						>
-							{m.common_cancel()}
+							{m.settings_backup_export()}
+						</button>
+						<label
+							class="btn-secondary fp-focus-within cursor-pointer text-sm"
+							data-testid="backup-import"
+						>
+							{m.settings_backup_import()}
+							<input
+								type="file"
+								accept="application/json"
+								class="sr-only"
+								onchange={onFile}
+								data-testid="backup-file-input"
+							/>
+						</label>
+					</div>
+					{#if restoreDone}
+						<p class="mt-3 text-sm text-foreground" role="status" data-testid="restore-complete">
+							{m.settings_restore_complete()}
+						</p>
+						<button
+							type="button"
+							class="btn-primary mt-2 text-sm"
+							onclick={() => location.reload()}
+							data-testid="restore-reload"
+						>
+							{m.settings_reset_reload()}
+						</button>
+					{/if}
+				</div>
+
+				<div class="border-t border-border pt-5" data-testid="sync-section">
+					<h3 class="font-semibold text-balance text-foreground">{m.sync_title()}</h3>
+					<p class="mt-1 text-sm text-muted">{m.sync_body()}</p>
+
+					<label class="mt-3 block text-sm text-muted" for="sync-passphrase">
+						{m.sync_passphrase_label()}
+					</label>
+					<div class="mt-1 flex items-center gap-2">
+						<input
+							id="sync-passphrase"
+							type={showPassphrase ? 'text' : 'password'}
+							autocomplete="off"
+							spellcheck={false}
+							class="field-input flex-1"
+							bind:value={syncPassphrase}
+							data-testid="sync-passphrase"
+						/>
+						<button
+							type="button"
+							class="btn-secondary shrink-0 px-3"
+							data-testid="sync-passphrase-toggle"
+							aria-pressed={showPassphrase}
+							aria-label={showPassphrase
+								? m.settings_passphrase_hide()
+								: m.settings_passphrase_show()}
+							onclick={() => (showPassphrase = !showPassphrase)}
+						>
+							<Icon name={showPassphrase ? 'eye-off' : 'eye'} size={18} />
 						</button>
 					</div>
-				{:else}
-					<button
-						type="button"
-						class="fp-danger-btn-outline mt-2 min-h-11 rounded-lg px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-						onclick={() => (confirmingReset = true)}
-						data-testid="reset-progress"
-					>
-						{m.settings_reset_progress()}
-					</button>
-				{/if}
+					<p class="mt-1 text-xs text-muted">
+						{m.sync_passphrase_hint({ min: MIN_SYNC_PASSPHRASE_LENGTH })}
+					</p>
+
+					<div class="mt-3 flex flex-wrap gap-2">
+						<button
+							type="button"
+							class="btn-primary text-sm"
+							onclick={syncExport}
+							data-testid="sync-export"
+						>
+							{m.sync_export()}
+						</button>
+						<label class="btn-secondary fp-focus-within cursor-pointer text-sm">
+							{m.sync_import()}
+							<input
+								type="file"
+								accept="application/json,.fpsync"
+								class="sr-only"
+								onchange={onSyncFile}
+								data-testid="sync-import"
+							/>
+						</label>
+					</div>
+					{#if syncDone}
+						<p class="mt-3 text-sm text-foreground" role="status" data-testid="sync-complete">
+							{m.sync_complete()}
+						</p>
+						<button
+							type="button"
+							class="btn-primary mt-2 text-sm"
+							onclick={() => location.reload()}
+							data-testid="sync-reload"
+						>
+							{m.settings_reset_reload()}
+						</button>
+					{/if}
+				</div>
 			</section>
 
-			<AboutSection version={pkg.version} />
+			<!-- Section 4: Updates, About & Danger Zone -->
+			<div id="about" class="fp-anchor-section space-y-6">
+				<section class="surface-card p-5" data-testid="updates-section">
+					<h2 class="fp-serif text-lg font-semibold text-balance text-foreground">
+						{m.updates_title()}
+					</h2>
+					<label class="mt-3 flex min-h-11 cursor-pointer items-center justify-between gap-3">
+						<span class="text-sm text-foreground">{m.updates_toggle_label()}</span>
+						<input
+							type="checkbox"
+							class="h-5 w-5 accent-primary"
+							checked={settings.updateCheckEnabled}
+							onchange={(e) => update({ updateCheckEnabled: e.currentTarget.checked })}
+							data-testid="update-check-toggle"
+						/>
+					</label>
+					<p class="mt-2 text-xs text-muted">{m.updates_privacy_note()}</p>
+					{#if settings.updateCheckEnabled}
+						<button
+							type="button"
+							class="btn-secondary mt-3 text-sm"
+							onclick={runUpdateCheck}
+							disabled={updateChecking}
+							data-testid="update-check-now"
+						>
+							{m.updates_check_now()}
+						</button>
+						{#if updateResult}
+							<p class="mt-2 text-sm text-foreground" data-testid="updates-status">
+								<!-- eslint-disable svelte/no-navigation-without-resolve -- external download URL, not an app route -->
+								<a
+									href={updateResult.downloadUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="underline"
+								>
+									{m.updates_available({ version: updateResult.version })}
+								</a>
+								<!-- eslint-enable svelte/no-navigation-without-resolve -->
+							</p>
+						{:else if updateStatus}
+							<p class="mt-2 text-sm text-muted" data-testid="updates-status">{updateStatus}</p>
+						{/if}
+					{/if}
+				</section>
+
+				<AboutSection version={pkg.version} />
+
+				<section class="fp-danger-zone">
+					<h2 class="fp-danger-title font-semibold text-balance">
+						{m.settings_danger_zone()}
+					</h2>
+					{#if resetDone}
+						<p class="fp-danger-text mt-2 text-sm" role="status" data-testid="reset-complete">
+							{m.settings_reset_complete()}
+						</p>
+						<button
+							type="button"
+							class="btn-primary mt-2 text-sm"
+							onclick={() => location.reload()}
+							data-testid="reset-reload"
+						>
+							{m.settings_reset_reload()}
+						</button>
+					{:else if confirmingReset}
+						<p class="fp-danger-text mt-2 text-sm">
+							{m.settings_reset_confirm_desc()}
+						</p>
+						<div class="mt-2 flex gap-2">
+							<button
+								type="button"
+								class="fp-danger-btn min-h-11 rounded-lg px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+								onclick={reset}
+								disabled={resetPending}
+								data-testid="reset-confirm"
+							>
+								{m.settings_reset_yes()}
+							</button>
+							<button
+								type="button"
+								class="btn-secondary text-sm"
+								onclick={() => (confirmingReset = false)}
+							>
+								{m.common_cancel()}
+							</button>
+						</div>
+					{:else}
+						<button
+							type="button"
+							class="fp-danger-btn-outline mt-2 min-h-11 rounded-lg px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+							onclick={() => (confirmingReset = true)}
+							data-testid="reset-progress"
+						>
+							{m.settings_reset_progress()}
+						</button>
+					{/if}
+				</section>
+			</div>
 
 			<Modal
 				open={!!importPreview}
@@ -1059,7 +1160,7 @@
 	.fp-danger-btn {
 		background: var(--fp-error);
 		color: var(--fp-on-error);
-		outline-color: var(--fp-error);
+		outline-color: var(--fp-ink);
 	}
 	.fp-danger-btn:hover {
 		background: color-mix(in srgb, var(--fp-error) 85%, #000);
@@ -1067,7 +1168,7 @@
 	.fp-danger-btn-outline {
 		border: 1px solid color-mix(in srgb, var(--fp-error) 45%, transparent);
 		color: color-mix(in srgb, var(--fp-error) 80%, var(--fp-ink));
-		outline-color: var(--fp-error);
+		outline-color: var(--fp-ink);
 	}
 	.fp-danger-btn-outline:hover {
 		border-color: var(--fp-error);

@@ -2,7 +2,7 @@
 	import type { Exercise } from '$lib/content/schema';
 	import type { ExerciseResponse } from '$lib/lesson/engine';
 	import type { Lexicon } from '$lib/content/lexicon';
-	import { speakFrench, ttsAvailable } from '$lib/audio/tts';
+	import { speakFrench, stopSpeaking, ttsAvailable } from '$lib/audio/tts';
 	import { preloadAsr, hasAsrStub } from '$lib/speech/asr';
 	import { startRecording, type Recording } from '$lib/speech/recordAndScore';
 	import { getModelStatus, downloadModel } from '$lib/speech/modelSource';
@@ -54,18 +54,18 @@
 			.catch(() => (modelStatus = 'failed'));
 	});
 
-	// Cleanup microphone and AudioContext on component unmount or if recording is interrupted
+	// Cleanup microphone, AudioContext and TTS on component unmount
 	$effect(() => {
 		return () => {
 			abortCtl?.abort();
 			recorder?.cancel();
+			stopSpeaking();
 		};
 	});
 
 	function play() {
 		playing = true;
-		speakFrench(exercise.audioText ?? exercise.phrase);
-		setTimeout(() => (playing = false), 1200);
+		speakFrench(exercise.audioText ?? exercise.phrase, { onEnd: () => (playing = false) });
 	}
 
 	async function startDownload() {
@@ -177,7 +177,7 @@
 		</div>
 	{:else if modelStatus === 'ready' && !asrFailed}
 		<IconButton
-			icon="mic"
+			icon={recording ? 'stop' : 'mic'}
 			label={recording ? m.speak_stop() : m.speak_record()}
 			pressed={recording}
 			disabled={submitted || busy}

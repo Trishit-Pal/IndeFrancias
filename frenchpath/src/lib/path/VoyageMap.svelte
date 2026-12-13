@@ -12,13 +12,16 @@
 	import type { LessonStatus } from '$lib/db/schema';
 	import * as m from '$lib/paraglide/messages';
 	import Icon from '$lib/components/Icon.svelte';
+	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import CharacterCoco from '$lib/components/CharacterCoco.svelte';
+	import { buildUnitLegGroups } from './legGroups';
 
 	let {
 		units,
 		states,
 		lockReasons,
 		currentUnitId,
+		pendingGate = null,
 		reduceMotion = false,
 		dueCount = 0,
 		stats
@@ -27,6 +30,8 @@
 		states: Map<string, LessonStatus>;
 		lockReasons: Map<string, string | null>;
 		currentUnitId: string | undefined;
+		/** Open checkpoint when no unit is available. The hero's one filled action. */
+		pendingGate?: { id: string; label: string } | null;
 		reduceMotion: boolean;
 		/** Cards due for review; >0 adds the review link to the hero (the loop's other half). */
 		dueCount?: number;
@@ -66,6 +71,24 @@
 			bands[0] ??
 			null
 	);
+
+	// The learner can tap any city along the route to preview its units; the hero stays on activeBand.
+	let selectedLevel = $state<CefrLevel | null>(null);
+	let showBetaInfo = $state(false);
+	const viewedBand = $derived(bands.find((b) => b.level === selectedLevel) ?? activeBand);
+	const viewingOther = $derived(
+		!!viewedBand && !!activeBand && viewedBand.level !== activeBand.level
+	);
+	const viewedGroups = $derived(
+		viewedBand ? buildUnitLegGroups(viewedBand.units, states, lockReasons) : []
+	);
+	const viewedAllLocked = $derived(
+		viewedBand ? viewedBand.units.every((u) => unitStatus(u.id) === 'locked') : false
+	);
+
+	function selectCity(level: CefrLevel) {
+		selectedLevel = level === activeBand?.level ? null : level;
+	}
 
 	function completedCount(band: { units: UnitSummary[] }) {
 		return band.units.filter((u) => unitStatus(u.id) === 'completed').length;
@@ -277,12 +300,23 @@
 							{m.voyage_leg({ n: String(currentIndex + 1), total: String(bands.length) })}
 						</span>
 						· {m.voyage_lessons_done({ done: String(legDone), total: String(legTotal) })}
-						{#if BETA_LEVELS.has(activeBand.level)}&nbsp;<span class="fp-beta-badge">
+						{#if BETA_LEVELS.has(activeBand.level)}&nbsp;<button
+								type="button"
+								class="fp-beta-badge fp-beta-badge--btn"
+								aria-expanded={showBetaInfo}
+								data-testid="beta-info-trigger"
+								onclick={() => (showBetaInfo = !showBetaInfo)}
+							>
 								{m.beta_badge()}
-							</span>{/if}
+							</button>{/if}
 					</p>
 				</div>
 			</div>
+			{#if showBetaInfo}
+				<InfoBanner variant="note" class="mt-3 text-xs" data-testid="beta-info-banner">
+					{m.beta_explain()}
+				</InfoBanner>
+			{/if}
 			{#if stats}
 				<div class="fp-voyage-hero-stats">{@render stats()}</div>
 			{/if}
@@ -299,6 +333,19 @@
 					<span class="fp-voyage-hero-cta-text">
 						<span class="fp-voyage-hero-cta-label">{m.voyage_next()}</span>
 						<span class="fp-voyage-hero-cta-title">{currentUnit.title}</span>
+					</span>
+					<Icon name="chevron-right" size={18} />
+				</a>
+			{:else if pendingGate}
+				<a
+					class="btn-primary fp-voyage-hero-cta"
+					href={resolve('/checkpoint/[groupId]', { groupId: pendingGate.id })}
+					data-testid="voyage-next"
+				>
+					<Icon name="check" size={18} />
+					<span class="fp-voyage-hero-cta-text">
+						<span class="fp-voyage-hero-cta-label">{m.checkpoint_start()}</span>
+						<span class="fp-voyage-hero-cta-title">{pendingGate.label}</span>
 					</span>
 					<Icon name="chevron-right" size={18} />
 				</a>
@@ -371,42 +418,49 @@
 		{#each bands as band, hi (band.level)}
 			{@const done = bandDone(band)}
 			{@const active = isCurrentLevel(band.level)}
-			<div
-				class="fp-voyage-city"
+			{@const selected = viewedBand?.level === band.level}
+			<button
+				type="button"
+				class="fp-voyage-city fp-voyage-city-btn"
 				class:fp-voyage-city--done={done}
 				class:fp-voyage-city--active={active}
+				class:fp-voyage-city--selected={selected && viewingOther}
 				class:fp-voyage-city--locked={!done && !active}
+				aria-pressed={selected}
+				aria-label={m.voyage_show_city({ city: band.city.city })}
+				data-testid="voyage-city-{band.level}"
+				onclick={() => selectCity(band.level)}
 			>
-				<div class="fp-voyage-city-label">{band.city.city}</div>
-				<div class="fp-voyage-city-sublabel">
+				<span class="fp-voyage-city-label">{band.city.city}</span>
+				<span class="fp-voyage-city-sublabel">
 					{band.level}{#if BETA_LEVELS.has(band.level)}&nbsp;<span class="fp-beta-badge">
 							{m.beta_badge()}
 						</span>{/if}
-				</div>
-				<div
+				</span>
+				<span
 					class="fp-voyage-city-node"
 					style="--city-color:{band.city.color}"
 					class:fp-pulse={active && !reduceMotion}
 					bind:this={hNodeEls[hi]}
 				>
 					{#if active}
-						<div class="fp-city-marker" aria-hidden="true">
+						<span class="fp-city-marker" aria-hidden="true">
 							<CharacterCoco size="xs" animate={!reduceMotion} />
-						</div>
+						</span>
 					{/if}
 					<svg class="fp-city-glyph" viewBox="0 0 24 24" aria-hidden="true">
 						{@render glyph(band.city.glyph)}
 					</svg>
-				</div>
-				<div class="fp-voyage-city-status">
+				</span>
+				<span class="fp-voyage-city-status">
 					{#if done}<Icon name="check" size={12} />
 						{completedCount(band)}/{band.units.length}{:else if active}<Icon
 							name="play"
 							size={12}
 						/>
 						{completedCount(band)}/{band.units.length}{:else}<Icon name="lock" size={13} />{/if}
-				</div>
-			</div>
+				</span>
+			</button>
 		{/each}
 	</div>
 
@@ -463,8 +517,19 @@
 		{#each bands as band, bi (band.level)}
 			{@const done = bandDone(band)}
 			{@const active = isCurrentLevel(band.level)}
-			<div class="fp-voyage-city-row {bi % 2 === 0 ? 'fp-row-right' : 'fp-row-left'}">
-				<div class="fp-voyage-city-info">
+			{@const selected = viewedBand?.level === band.level}
+			<button
+				type="button"
+				class="fp-voyage-city-row fp-voyage-city-row-btn {bi % 2 === 0
+					? 'fp-row-right'
+					: 'fp-row-left'}"
+				class:fp-voyage-city--selected={selected && viewingOther}
+				aria-pressed={selected}
+				aria-label={m.voyage_show_city({ city: band.city.city })}
+				data-testid="voyage-city-v-{band.level}"
+				onclick={() => selectCity(band.level)}
+			>
+				<span class="fp-voyage-city-info">
 					<span class="fp-city-name" class:fp-active-city={active}>{band.city.city}</span>
 					<span class="fp-city-cefr">
 						{band.level} · {active
@@ -477,8 +542,8 @@
 								{m.beta_badge()}
 							</span>{/if}
 					</span>
-				</div>
-				<div
+				</span>
+				<span
 					class="fp-voyage-city-node-v"
 					style="--city-color:{band.city.color}"
 					class:fp-voyage-city--done={done}
@@ -488,66 +553,121 @@
 					bind:this={vNodeEls[bi]}
 				>
 					{#if active}
-						<div class="fp-city-marker fp-city-marker--v" aria-hidden="true">
+						<span class="fp-city-marker fp-city-marker--v" aria-hidden="true">
 							<CharacterCoco size="xs" animate={!reduceMotion} />
-						</div>
+						</span>
 					{/if}
 					<svg class="fp-city-glyph" viewBox="0 0 24 24" aria-hidden="true">
 						{@render glyph(band.city.glyph)}
 					</svg>
-				</div>
-			</div>
+				</span>
+			</button>
 		{/each}
 	</div>
 
-	<!-- Active leg: the current city's lessons — ticket-stub unit entries -->
-	{#if activeBand}
-		<div class="fp-voyage-leg">
-			<p class="fp-voyage-leg-label">
-				<svg class="fp-leg-glyph" viewBox="0 0 24 24" aria-hidden="true">
-					{@render glyph(activeBand.city.glyph)}
-				</svg>
-				{activeBand.city.city} · {activeBand.level}{#if BETA_LEVELS.has(activeBand.level)}&nbsp;<span
-						class="fp-beta-badge"
+	<!-- Viewed leg: the selected (or current) city's lessons — grouped by checkpoint leg -->
+	{#if viewedBand}
+		<div class="fp-voyage-leg" data-testid="voyage-leg">
+			<div class="fp-voyage-leg-head">
+				<p class="fp-voyage-leg-label">
+					<svg class="fp-leg-glyph" viewBox="0 0 24 24" aria-hidden="true">
+						{@render glyph(viewedBand.city.glyph)}
+					</svg>
+					<span>{viewedBand.city.city} · {viewedBand.level}</span>
+					{#if BETA_LEVELS.has(viewedBand.level)}<span class="fp-beta-badge">
+							{m.beta_badge()}
+						</span>{/if}
+				</p>
+				{#if viewingOther && activeBand}
+					<button
+						type="button"
+						class="btn-secondary min-h-11 px-3 py-1.5 text-xs"
+						data-testid="voyage-return-active"
+						onclick={() => (selectedLevel = null)}
 					>
-						{m.beta_badge()}
-					</span>{/if}
-			</p>
-			<ul class="fp-lesson-nodes">
-				{#each activeBand.units as unit (unit.id)}
-					{@const st = unitStatus(unit.id)}
-					{@const isCur = unit.id === currentUnitId}
-					<li>
-						<a
-							href={st !== 'locked' ? resolve('/learn/[unitId]', { unitId: unit.id }) : undefined}
-							class="fp-lesson-node"
-							class:fp-lesson-node--done={st === 'completed'}
-							class:fp-lesson-node--current={isCur}
-							class:fp-lesson-node--locked={st === 'locked'}
-							class:fp-pulse={isCur && !reduceMotion}
-							data-testid="unit-card"
-							aria-label={st === 'locked'
-								? `${unit.title} – ${m.voyage_locked()}. ${lockReasons.get(unit.id) ?? ''}`
-								: `${unit.title} – ${st === 'completed' ? m.voyage_done() : m.voyage_available()}`}
-						>
-							<span class="fp-lesson-node-icon" aria-hidden="true">
-								{#if st === 'completed'}✓{:else if isCur}<Icon name="play" size={14} />{:else}<Icon
-										name="lock"
-										size={14}
-									/>{/if}
-							</span>
-							<span class="fp-lesson-node-text">
-								<span class="fp-lesson-node-title">{unit.title}</span>
-								{#if st === 'locked'}
-									<span class="fp-lesson-node-reason">
-										{lockReasons.get(unit.id) ?? m.voyage_locked()}
+						{m.voyage_back_to_current({ city: activeBand.city.city })}
+					</button>
+				{/if}
+			</div>
+
+			{#if viewedAllLocked}
+				<InfoBanner variant="note" class="mb-3 text-xs" data-testid="voyage-city-locked-note">
+					{m.voyage_city_locked_note({ city: viewedBand.city.city })}
+				</InfoBanner>
+			{/if}
+
+			{#snippet unitList(list: UnitSummary[], hideReasons: boolean)}
+				<ul class="fp-lesson-nodes">
+					{#each list as unit (unit.id)}
+						{@const st = unitStatus(unit.id)}
+						{@const isCur = unit.id === currentUnitId}
+						<li>
+							<a
+								href={st !== 'locked' ? resolve('/learn/[unitId]', { unitId: unit.id }) : undefined}
+								class="fp-lesson-node"
+								class:fp-lesson-node--done={st === 'completed'}
+								class:fp-lesson-node--current={isCur}
+								class:fp-lesson-node--locked={st === 'locked'}
+								class:fp-pulse={isCur && !reduceMotion}
+								data-testid="unit-card"
+								aria-label={st === 'locked'
+									? `${unit.title} – ${m.voyage_locked()}. ${lockReasons.get(unit.id) ?? ''}`
+									: `${unit.title} – ${st === 'completed' ? m.voyage_done() : m.voyage_available()}`}
+							>
+								<span class="fp-lesson-node-icon" aria-hidden="true">
+									{#if st === 'completed'}✓{:else if isCur}<Icon
+											name="play"
+											size={14}
+										/>{:else}<Icon name="lock" size={14} />{/if}
+								</span>
+								<span class="fp-lesson-node-text">
+									<span class="fp-lesson-node-title">{unit.title}</span>
+									{#if st === 'locked' && !hideReasons}
+										<span class="fp-lesson-node-reason">
+											{lockReasons.get(unit.id) ?? m.voyage_locked()}
+										</span>
+									{/if}
+								</span>
+							</a>
+						</li>
+					{/each}
+				</ul>
+			{/snippet}
+
+			{#if viewedGroups.length <= 1}
+				{@render unitList(viewedBand.units, viewedAllLocked)}
+			{:else}
+				<div class="fp-leg-groups">
+					{#each viewedGroups as group (group.id)}
+						{@const groupLocked = group.lockReason !== null}
+						<details class="fp-leg-group" open={group.openByDefault} data-testid="voyage-leg-group">
+							<summary class="fp-leg-group-summary">
+								<span class="fp-leg-group-heading">
+									<span class="fp-leg-group-title">
+										{m.voyage_leg_units({
+											start: String(group.fromOrder),
+											end: String(group.toOrder)
+										})}
 									</span>
-								{/if}
-							</span>
-						</a>
-					</li>
-				{/each}
-			</ul>
+									{#if groupLocked && !viewedAllLocked && group.lockReason}
+										<span class="fp-leg-group-reason">{group.lockReason}</span>
+									{/if}
+								</span>
+								<span class="fp-leg-group-meta">
+									{#if groupLocked}<Icon name="lock" size={13} />{/if}
+									<span class="fp-figure">{group.completedCount}/{group.units.length}</span>
+									<span class="fp-leg-group-chevron" aria-hidden="true">
+										<Icon name="chevron-right" size={15} />
+									</span>
+								</span>
+							</summary>
+							<div class="fp-leg-group-body">
+								{@render unitList(group.units, viewedAllLocked || groupLocked)}
+							</div>
+						</details>
+					{/each}
+				</div>
+			{/if}
 		</div>
 	{/if}
 </div>
@@ -636,6 +756,42 @@
 		z-index: 2;
 		text-align: center;
 	}
+	.fp-voyage-city-btn {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+		min-width: 0;
+		padding: 4px 2px;
+		border: 0;
+		border-radius: var(--fp-r-md);
+		background: transparent;
+		cursor: pointer;
+	}
+	.fp-voyage-city-btn:focus-visible {
+		outline: 2px solid var(--fp-ink);
+		outline-offset: 2px;
+	}
+	.fp-voyage-city-btn:hover .fp-voyage-city-node {
+		transform: translateY(-2px);
+		box-shadow: var(--fp-elevation-2);
+	}
+	:global(html.reduce-motion) .fp-voyage-city-btn:hover .fp-voyage-city-node {
+		transform: none;
+	}
+	.fp-voyage-city--selected .fp-voyage-city-node,
+	.fp-voyage-city--selected .fp-voyage-city-node-v {
+		opacity: 1;
+		border-style: solid;
+		border-color: var(--fp-ink);
+		box-shadow:
+			var(--fp-elevation-2),
+			0 0 0 3px color-mix(in srgb, var(--fp-ink) 25%, transparent);
+	}
+	.fp-voyage-city-label,
+	.fp-voyage-city-sublabel {
+		display: block;
+	}
 	.fp-city-marker {
 		position: absolute;
 		left: 50%;
@@ -657,7 +813,7 @@
 		letter-spacing: 0.14em;
 		text-transform: uppercase;
 		color: var(--fp-muted);
-		margin-bottom: 10px;
+		margin-bottom: 34px;
 	}
 	.fp-voyage-city-node {
 		position: relative;
@@ -726,15 +882,29 @@
 	}
 
 	/* ── Vertical (mobile) winding route ── */
-	/* Rows are a 1fr / 46px / 1fr grid so every node sits on the centre spine the SVG draws. */
+	/* Rows are a minmax(0,1fr) / 46px / minmax(0,1fr) grid so every node sits on the centre spine. */
 	.fp-voyage-city-row {
 		display: grid;
-		grid-template-columns: 1fr 46px 1fr;
+		grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr);
 		align-items: center;
 		column-gap: 10px;
 		margin-bottom: 14px;
 		position: relative;
 		z-index: 2;
+	}
+	.fp-voyage-city-row-btn {
+		width: 100%;
+		min-height: 48px;
+		padding: 2px 0;
+		border: 0;
+		border-radius: var(--fp-r-md);
+		background: transparent;
+		text-align: inherit;
+		cursor: pointer;
+	}
+	.fp-voyage-city-row-btn:focus-visible {
+		outline: 2px solid var(--fp-ink);
+		outline-offset: 2px;
 	}
 	.fp-voyage-city-row:last-child {
 		margin-bottom: 0;
@@ -754,9 +924,11 @@
 	}
 	.fp-voyage-city-info {
 		flex: 1;
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		gap: 2px;
+		overflow-wrap: break-word;
 	}
 	.fp-city-name {
 		font-family: var(--fp-font-display);
@@ -791,6 +963,20 @@
 		color: var(--fp-muted);
 		border: 1px solid color-mix(in srgb, var(--fp-ink) 25%, transparent);
 		border-radius: 999px;
+	}
+	.fp-beta-badge--btn {
+		background: transparent;
+		cursor: pointer;
+		padding: 3px 8px;
+		font-size: 11px;
+	}
+	.fp-beta-badge--btn:hover {
+		border-color: var(--fp-ink);
+		color: var(--fp-ink);
+	}
+	.fp-beta-badge--btn:focus-visible {
+		outline: 2px solid var(--fp-ink);
+		outline-offset: 2px;
 	}
 	.fp-voyage-city-node-v {
 		position: relative;
@@ -841,15 +1027,87 @@
 		border-radius: var(--fp-r-xl);
 		box-shadow: var(--fp-elevation-2);
 	}
+	.fp-voyage-leg-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		margin-bottom: 12px;
+	}
 	.fp-voyage-leg-label {
 		font-family: var(--fp-font-display);
 		font-weight: 500;
 		font-size: 18px;
 		color: var(--fp-ink);
-		margin: 0 0 12px;
+		margin: 0;
 		display: flex;
 		align-items: center;
 		gap: 8px;
+	}
+	.fp-leg-groups {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+	.fp-leg-group {
+		border: 1px solid var(--fp-border);
+		border-radius: var(--fp-r-md);
+		background: var(--fp-cream);
+		overflow: hidden;
+	}
+	.fp-leg-group-summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		min-height: 44px;
+		padding: 8px 12px;
+		cursor: pointer;
+		list-style: none;
+	}
+	.fp-leg-group-summary::-webkit-details-marker {
+		display: none;
+	}
+	.fp-leg-group-summary:focus-visible {
+		outline: 2px solid var(--fp-ink);
+		outline-offset: -2px;
+	}
+	.fp-leg-group-heading {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+	}
+	.fp-leg-group-title {
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--fp-ink);
+	}
+	.fp-leg-group-reason {
+		font-size: 12px;
+		color: var(--fp-muted);
+	}
+	.fp-leg-group-meta {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		flex-shrink: 0;
+		font-size: 12px;
+		color: var(--fp-muted);
+	}
+	.fp-leg-group-chevron {
+		display: inline-flex;
+		transition: transform 0.15s var(--fp-ease-out);
+	}
+	.fp-leg-group[open] .fp-leg-group-chevron {
+		transform: rotate(90deg);
+	}
+	:global(html.reduce-motion) .fp-leg-group-chevron {
+		transition: none;
+	}
+	.fp-leg-group-body {
+		padding: 0 10px 10px;
 	}
 	.fp-leg-glyph {
 		width: 22px;

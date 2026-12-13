@@ -9,7 +9,10 @@ import {
 	delfB2Unlocked,
 	dalfC1Unlocked,
 	buildLockReasonMap,
-	lockReasonForUnit
+	lockReasonForUnit,
+	gateLockReason,
+	isExamSlugUnlocked,
+	examRequiredLevel
 } from './gates';
 import type { UnitSummary } from '../content/schema';
 import type { ProgressRecord } from '../db/schema';
@@ -143,5 +146,52 @@ describe('checkpoint gates', () => {
 		expect(delfB2Unlocked(new Set(['milestone:B2']))).toBe(true);
 		expect(dalfC1Unlocked(new Set(['milestone:C1']))).toBe(true);
 		expect(dalfC1Unlocked(new Set(['milestone:B2']))).toBe(false);
+	});
+
+	it('gateLockReason blocks direct URL access when prerequisite units or prior gates are unmet', () => {
+		expect(gateLockReason('g1', summaries, {}, new Set())).toBe('Complete Unit 1 first.');
+		expect(gateLockReason('g1', summaries, completed('a1-unit-01', 'a1-unit-02'), new Set())).toBe(
+			'Complete Unit 3 first.'
+		);
+		expect(
+			gateLockReason(
+				'g1',
+				summaries,
+				completed('a1-unit-01', 'a1-unit-02', 'a1-unit-03'),
+				new Set()
+			)
+		).toBeNull();
+
+		// Completing units 4-6 without passing checkpoint g1 still locks g2.
+		const u1to6 = completed(
+			'a1-unit-01',
+			'a1-unit-02',
+			'a1-unit-03',
+			'a1-unit-04',
+			'a1-unit-05',
+			'a1-unit-06'
+		);
+		expect(gateLockReason('g2', summaries, u1to6, new Set())).toMatch(/Pass Checkpoint 1/);
+		expect(gateLockReason('g2', summaries, u1to6, new Set(['checkpoint:g1']))).toBeNull();
+
+		// Already-passed gates stay accessible for replay.
+		expect(gateLockReason('g1', summaries, {}, new Set(['checkpoint:g1']))).toBeNull();
+		// Unknown gate ids return null so the route renders its unknown-checkpoint error.
+		expect(gateLockReason('does-not-exist', summaries, {}, new Set())).toBeNull();
+	});
+
+	it('isExamSlugUnlocked and examRequiredLevel gate every mock exam slug', () => {
+		expect(isExamSlugUnlocked('delf-a2', new Set())).toBe(false);
+		expect(isExamSlugUnlocked('delf-a2', new Set(['milestone:A2']))).toBe(true);
+		expect(isExamSlugUnlocked('delf-b1', new Set(['milestone:A2']))).toBe(false);
+		expect(isExamSlugUnlocked('delf-b1', new Set(['milestone:B1']))).toBe(true);
+		expect(isExamSlugUnlocked('delf-b2', new Set(['milestone:B2']))).toBe(true);
+		expect(isExamSlugUnlocked('dalf-c1', new Set(['milestone:C1']))).toBe(true);
+		expect(isExamSlugUnlocked('unknown-exam', new Set(['milestone:C1']))).toBe(false);
+
+		expect(examRequiredLevel('delf-a2')).toBe('A2');
+		expect(examRequiredLevel('delf-b1')).toBe('B1');
+		expect(examRequiredLevel('delf-b2')).toBe('B2');
+		expect(examRequiredLevel('dalf-c1')).toBe('C1');
 	});
 });

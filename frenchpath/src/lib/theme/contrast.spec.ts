@@ -96,5 +96,8 @@ describe('token contrast (WCAG AA)', () => {
 		it(`${theme}: --fp-jaipur-text on --fp-jaipur-light (chips, active nav) >= ${AA}`, () => {
 			expect(contrast(t['--fp-jaipur-text'], t['--fp-jaipur-light'])).toBeGreaterThanOrEqual(AA);
 		});
+		it(`${theme}: --fp-ivory on --fp-navy (exam header & data-sovereignty card) >= ${AA}`, () => {
+			expect(contrast(themes.light['--fp-ivory'], t['--fp-navy'])).toBeGreaterThanOrEqual(AA);
+		});
 	}
 });

@@ -359,6 +359,58 @@ export function dalfC1Unlocked(passedAssessmentIds: Set<string>): boolean {
 	return passedAssessmentIds.has('milestone:C1');
 }
 
+/**
+ * Direct-URL access check for checkpoints and CEFR milestones.
+ * Returns a human-readable lock reason when prerequisites are unmet, or null when open.
+ */
+export function gateLockReason(
+	gateId: string,
+	summaries: readonly UnitSummary[],
+	progressById: Record<string, ProgressRecord>,
+	passedAssessmentIds: Set<string>
+): string | null {
+	const gateIndex = CHECKPOINT_GATES.findIndex((g) => g.id === gateId);
+	if (gateIndex < 0) return null;
+	const gate = CHECKPOINT_GATES[gateIndex]!;
+	if (gatePassed(gate.id, passedAssessmentIds)) return null;
+
+	const titleById = new Map(summaries.map((u) => [u.id, u.title] as const));
+	for (const unitId of gate.unitIds) {
+		if (!unitCompleted(unitId, progressById)) {
+			return `Complete ${titleById.get(unitId) ?? unitId} first.`;
+		}
+	}
+
+	for (let i = 0; i < gateIndex; i++) {
+		const prior = CHECKPOINT_GATES[i]!;
+		if (!gatePassed(prior.id, passedAssessmentIds)) {
+			return `Pass ${prior.label} to unlock.`;
+		}
+	}
+
+	return null;
+}
+
+/** Direct-URL access check for DELF/DALF mock exam slugs. */
+export function isExamSlugUnlocked(
+	assessmentSlug: string,
+	passedAssessmentIds: Set<string>
+): boolean {
+	if (assessmentSlug === 'delf-a2') return delfUnlocked(passedAssessmentIds);
+	if (assessmentSlug === 'delf-b1') return delfB1Unlocked(passedAssessmentIds);
+	if (assessmentSlug === 'delf-b2') return delfB2Unlocked(passedAssessmentIds);
+	if (assessmentSlug === 'dalf-c1') return dalfC1Unlocked(passedAssessmentIds);
+	return false;
+}
+
+/** CEFR milestone level required to unlock a given mock exam slug. */
+export function examRequiredLevel(assessmentSlug: string): CefrLevel {
+	if (assessmentSlug === 'delf-b1') return 'B1';
+	if (assessmentSlug === 'delf-b2') return 'B2';
+	if (assessmentSlug === 'dalf-c1') return 'C1';
+	return 'A2';
+}
+
 export function cefrLevelForUnit(unitId: string): CefrLevel {
 	if (unitId.startsWith('c1')) return 'C1';
 	if (unitId.startsWith('b2')) return 'B2';

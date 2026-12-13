@@ -406,6 +406,25 @@ npm run test:unit -- --run src/lib/lesson
 
 **New test IDs:** `checkpoint-node-{gateId}`, `checkpoint-start`, `celebration-overlay`, `celebration-skip`, `difficulty-tier-select`, `assessment-history`, `share-progress`
 
+---
+
+## 10. 18-Point integrity, security & UX regression coverage (Dec 2026)
+
+Authoritative counts live in [SPEC.md §5](./spec/SPEC.md#5-architecture-overview) (**735 unit across 71 files + 165 E2E**).
+
+| Category | Coverage |
+|---|---|
+| 1–2. IndexedDB CRUD & Persistence | `src/lib/db/db.spec.ts`, `src/lib/db/repositories.spec.ts` (all 8 stores, index bounds, 24h cooldowns), `src/lib/pwa/wipeLocalData.spec.ts`, `e2e/backup.e2e.ts`, `e2e/integrity-and-ux.e2e.ts` |
+| 3. Validation & Duplicate Keys | `src/lib/pwa/backupSchema.spec.ts` (non-negative bounds, `YYYY-MM-DD`, `grade` 1–4, duplicate primary-key rejection), `src/lib/content/content.spec.ts`, `src/lib/content/referentialIntegrity.spec.ts` |
+| 4–5. Endpoint Reliability & Error Handling | `src/lib/platform/updates.spec.ts`, `src/lib/speech/modelSource.spec.ts` (HTTP 404/500), `e2e/integrity-and-ux.e2e.ts` (`/version.json` 500 + pinned releases URL, mic-denied alert `record-mic-error`, non-sync file rejection) |
+| 6–7. Concurrency & Referential Integrity | `src/lib/content/referentialIntegrity.spec.ts` (concurrent `completeLesson` / `awardAssessmentXp` single-award serialization, gate→manifest & exam schema cross-checks), `src/lib/speech/modelSource.spec.ts` (concurrent download dedup), `src/lib/sync/mergeFile.spec.ts`, `src/lib/pwa/backup.spec.ts` |
+| 8–10. E2EE Auth, Direct-URL Gates & Session Cooldowns | `src/lib/sync/crypto.spec.ts`, `e2e/sync.e2e.ts` (`>=8`-char wrong passphrase AES-GCM rejection + idempotent re-import), `src/lib/lesson/gates.spec.ts` (`gateLockReason`, `isExamSlugUnlocked`), `e2e/integrity-and-ux.e2e.ts` (direct-URL lock checks on `/learn/*`, `/checkpoint/*`, `/exam/*`, 24h cooldown reload survival) |
+| 11–14. Input Security, CSP, Secret Hygiene & DoS Bounds | `src/lib/security/headers.spec.ts`, `src/lib/security/bundleHygiene.spec.ts` (zero runtime `@anthropic-ai/sdk`, zero hardcoded secrets, `VITE_E2E` scoped to `asr.ts`, zero raw `{@html}` sinks), `src/lib/speech/modelSource.spec.ts` (`MAX_MODEL_BYTES` stream cap), `e2e/integrity-and-ux.e2e.ts` (zero external-origin requests) |
+| 15–18. Capabilities, Notifications, Sync & File Handling | `src/lib/audio/tts.spec.ts`, `src/lib/pwa/revisionNotify.spec.ts`, `src/lib/pwa/merge.spec.ts`, `e2e/sync.e2e.ts`, `e2e/backup.e2e.ts`, `e2e/integrity-and-ux.e2e.ts` |
+| UX & Retention Loop | `src/lib/path/legGroups.spec.ts`, `src/lib/utils/accentInsert.spec.ts`, `src/lib/srs/practiceQueue.spec.ts`, `src/lib/gamification/stamps.spec.ts`, `e2e/integrity-and-ux.e2e.ts` |
+
+**Added test IDs:** `voyage-city-{level}`, `voyage-city-v-{level}`, `voyage-leg-group`, `voyage-return-active`, `voyage-city-locked-note`, `freeze-info-banner`, `beta-info-trigger`, `beta-info-banner`, `french-accent-bar`, `accent-key`, `accent-shift`, `confidence-skip`, `review-load-retry`, `review-practice-tricky`, `review-practice-banner`, `passport-stamps`, `passport-stamp`, `record-mic-error`
+
 See [Data sovereignty](./data-sovereignty.md) for learner data model.
 
 ---

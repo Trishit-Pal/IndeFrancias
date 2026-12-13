@@ -57,15 +57,7 @@ html:not(.reduce-motion) .fp-stagger-item {
 	animation-delay: calc(min(var(--fp-stagger, 0), 8) * 60ms);
 }
 
-html:not(.reduce-motion) .fp-mobile-nav {
-	backdrop-filter: blur(8px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.fp-mobile-nav {
-		backdrop-filter: none;
-	}
-}
+/* Bottom mobile bar uses opaque paper surface (no glassmorphism per DESIGN.md). */
 
 html:not(.reduce-motion) .fp-pressable:active {
 	transform: scale(0.98);
@@ -223,7 +215,8 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 	height: 64px;
 	flex-shrink: 0;
 	border-radius: 50%;
-	background: conic-gradient(var(--fp-jaipur) 0% var(--pct), var(--fp-cream) var(--pct) 100%);
+	/* Marigold tracks XP/progress; rose stays reserved for primary actions (DESIGN.md). */
+	background: conic-gradient(var(--fp-saffron) 0% var(--pct), var(--fp-cream) var(--pct) 100%);
 	border: 1px solid var(--fp-border);
 	box-shadow: var(--fp-elevation-1);
 }
@@ -248,6 +241,7 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
+	touch-action: manipulation;
 	padding: 5px 10px;
 	border-radius: var(--fp-r-pill);
 	font-size: 12px;
@@ -282,8 +276,9 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 
 /* ── Settings data-sovereignty card ── */
 .fp-data-card {
-	background: var(--fp-ink);
-	color: var(--fp-paper);
+	background: var(--fp-navy);
+	color: var(--fp-ivory);
+	border: 1px solid var(--fp-border);
 	border-radius: var(--fp-r-md);
 	padding: 14px 16px;
 }
@@ -333,6 +328,7 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 	border-radius: 14px;
 	box-shadow: var(--fp-elevation-1);
 	cursor: pointer;
+	touch-action: manipulation;
 	font-weight: 800;
 	font-size: 14px;
 	color: var(--fp-ink);
@@ -482,6 +478,7 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 		font-weight: 800;
 		font-size: 15px;
 		box-shadow: var(--fp-elevation-1);
+		touch-action: manipulation;
 		transition:
 			transform 0.1s ease,
 			box-shadow 0.1s ease,
@@ -516,6 +513,7 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 		background: var(--fp-paper);
 		color: var(--fp-ink);
 		font-weight: 600;
+		touch-action: manipulation;
 		transition: border-color 0.15s ease;
 		cursor: pointer;
 	}
@@ -532,15 +530,60 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 	}
 
 	.field-input {
-		@apply min-h-11 w-full px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+		@apply min-h-11 w-full px-3 py-2;
 		border: 1px solid var(--fp-border);
 		border-radius: var(--fp-r-md);
 		background: var(--fp-input);
 		color: var(--fp-ink);
 		transition: border-color 0.15s ease;
 	}
+	.field-input:focus-visible {
+		outline: 2px solid var(--fp-ink);
+		outline-offset: 2px;
+	}
 	.field-input:hover {
 		border-color: color-mix(in srgb, var(--fp-ink) 30%, var(--fp-paper));
+	}
+
+	/* Keyboard focus ring for <label> controls wrapping an sr-only radio or file input. */
+	.fp-focus-within:has(:focus-visible) {
+		outline: 2px solid var(--fp-ink);
+		outline-offset: 2px;
+	}
+
+	/* Quick-jump anchor bar (L'Atelier, Settings) + anchor scroll clearance. */
+	.fp-jump-pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.fp-jump-pill {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 14px;
+		border: 1px solid var(--fp-border);
+		border-radius: var(--fp-r-pill);
+		background: var(--fp-paper);
+		color: var(--fp-ink);
+		font-size: 0.875rem;
+		font-weight: 600;
+		touch-action: manipulation;
+		transition:
+			border-color 0.15s ease,
+			background-color 0.15s ease;
+	}
+	.fp-jump-pill:hover {
+		border-color: var(--fp-jaipur);
+		background: var(--fp-jaipur-light);
+		color: var(--fp-jaipur-text);
+	}
+	.fp-jump-pill:focus-visible {
+		outline: 2px solid var(--fp-ink);
+		outline-offset: 2px;
+	}
+	.fp-anchor-section {
+		scroll-margin-top: 1.25rem;
 	}
 
 	/* Correct/incorrect/selected treatments share one mechanism: a sage-,

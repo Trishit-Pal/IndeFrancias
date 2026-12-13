@@ -1,10 +1,11 @@
 <script lang="ts">
 	import type { Exercise } from '$lib/content/schema';
 	import { gradeExercise, type ExerciseResponse } from '$lib/lesson/engine';
-	import { speakFrench, ttsAvailable } from '$lib/audio/tts';
+	import { speakFrench, stopSpeaking, ttsAvailable } from '$lib/audio/tts';
 	import { answerInputClass } from './inputClass';
 	import type { Lexicon } from '$lib/content/lexicon';
 	import GlossText from '$lib/components/GlossText.svelte';
+	import FrenchAccentBar from '$lib/components/FrenchAccentBar.svelte';
 	import ShadowingPlayer from '$lib/lesson/ShadowingPlayer.svelte';
 	import IconButton from '$lib/components/IconButton.svelte';
 	import * as m from '$lib/paraglide/messages';
@@ -27,16 +28,21 @@
 	const canSpeak = ttsAvailable();
 	let playing = $state(false);
 	let showShadow = $state(false);
+	let inputEl = $state<HTMLInputElement | null>(null);
+
+	$effect(() => () => stopSpeaking());
+
+	function setText(text: string) {
+		response = text.trim() ? { type: 'dictation', text } : null;
+	}
 
 	function onInput(event: Event) {
-		const text = (event.currentTarget as HTMLInputElement).value;
-		response = text.trim() ? { type: 'dictation', text } : null;
+		setText((event.currentTarget as HTMLInputElement).value);
 	}
 
 	function play() {
 		playing = true;
-		speakFrench(exercise.audioText);
-		setTimeout(() => (playing = false), 1200);
+		speakFrench(exercise.audioText, { onEnd: () => (playing = false) });
 	}
 </script>
 
@@ -83,6 +89,7 @@
 	{/if}
 	{#if exercise.hint}<p class="text-sm text-muted">{m.cloze_hint({ hint: exercise.hint })}</p>{/if}
 	<input
+		bind:this={inputEl}
 		type="text"
 		class={answerInputClass(submitted, isCorrect)}
 		{value}
@@ -95,6 +102,9 @@
 		enterkeyhint="done"
 		oninput={onInput}
 	/>
+	{#if !submitted}
+		<FrenchAccentBar input={inputEl} {value} disabled={submitted} onValue={setText} />
+	{/if}
 	{#if submitted && !isCorrect}
 		<p class="text-sm">
 			{m.cloze_correct_answer()}

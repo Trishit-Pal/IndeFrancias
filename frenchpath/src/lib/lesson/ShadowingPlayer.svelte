@@ -90,7 +90,7 @@
 	<p class="text-sm text-muted">{m.shadow_hint()}</p>
 	<div class="flex items-center gap-2">
 		<IconButton
-			icon={playing ? 'pause' : 'play'}
+			icon={playing ? 'stop' : 'headphones'}
 			label={playing ? m.shadow_stop() : m.shadow_start()}
 			pressed={playing}
 			testid="shadow-play"

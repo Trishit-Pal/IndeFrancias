@@ -261,19 +261,19 @@ Icons are a hand-drawn registry (`icons.ts`, ~40 glyphs): 24×24 viewBox, `strok
 
 ### Cards / Containers
 - **Corner Style:** 24px (`.surface-card`); 16px for stat cards and lesson nodes.
-- **Background:** paper; `.fp-data-card` (settings sovereignty) inverts to ink fill with paper text.
+- **Background:** paper; `.fp-data-card` (settings sovereignty) stays dark slate (`--fp-navy` with `--fp-ivory` text and a 1px `--fp-border`) in both themes so it never inverts into a bright cream slab at night.
 - **Shadow Strategy:** elevation 2 at rest; unit cards lift 2px on hover.
 - **Border:** 1px `--fp-border`.
 - **Internal Padding:** 16px standard; 20px (`p-5`) in the modal panel.
 
 ### Inputs / Fields
 - **Style** (`.field-input`): paper fill, ink text, 1px border, 16px radius, 44px min height, 8px 12px padding.
-- **Focus:** `outline 2px` in `--fp-primary` (rose ink) offset 2px; hover border darkens to ink 30%. Note: fields and nav focus in rose, buttons focus in ink — two conventions in the build.
+- **Focus:** unified `outline: 2px solid var(--fp-ink)` offset 2px across buttons, fields, nav links, and `.fp-focus-within` wrappers (radio cards and `sr-only` file inputs), clearing ≥10:1 in both themes without colliding with rose button fills; hover border darkens to ink 30%.
 - **Option states:** default paper with border; selected = Rose Wash + rose border; correct = sage 16% + sage border; incorrect = error 14% + error border. Text stays ink in all states.
 
 ### Navigation
-- Bottom tab bar (< 1024px): four stacked icon-and-label tabs, Manrope 500/12px, muted at rest, rose ink when `aria-current="page"`, 21px icons, paper at 92% alpha with 8px backdrop blur (removed under reduced motion).
-- Sidebar (≥ 1024px): 256px, paper fill, right border; items 44px min, 8px radius, 19px icons, Manrope 500/14px; active = Rose Wash + rose ink; hover = cream fill + ink text.
+- Bottom tab bar (< 1024px): four stacked icon-and-label tabs, Manrope 500/12px, muted at rest, rose ink when `aria-current="page"`, 21px icons, opaque paper surface (`--fp-nav: var(--fp-paper)`, no blur/glassmorphism), plus a rose due-count pill (`--fp-primary` / `--fp-primary-foreground`) on Review when cards are due.
+- Sidebar (≥ 1024px): 256px, paper fill, right border; items 44px min, 8px radius, 19px icons, Manrope 500/14px; active = Rose Wash + rose ink; hover = cream fill + ink text; live due-count badge on Review.
 - Wordmark: Fraunces 560, 1.05rem, beside a 36px app icon.
 
 ### Dialogs and Banners
@@ -306,7 +306,8 @@ Tokens: `--fp-ease-out: cubic-bezier(0.16, 1, 0.3, 1)`, `--fp-ease-spring: cubic
 
 ### Don't:
 - **Don't** use `--fp-jaipur`, `--fp-saffron` or `--fp-sage` as text; the raw fills are 3.76:1, 2.4:1 and 3.2:1.
-- **Don't** add glass, neon, gradient fills or glows to chrome; the only blur is the mobile nav (dropped under reduced motion) and the dialog scrim.
+- **Don't** add glass, neon, gradient fills or glows to chrome; the only backdrop blur is the modal dialog scrim.
+- **Don't** use pictographic emoji in UI copy or labels (`localeCoverage.spec.ts` guards `en.json`); draw SVG paths in `icons.ts` instead.
 - **Don't** add hard offset shadows or shadows beyond the three elevation steps.
 - **Don't** load fonts or icons from a CDN; the CSP (`default-src 'self'`) silently drops them.
 - **Don't** make marigold mean "action" or rose mean "reward"; rose acts, marigold rewards.

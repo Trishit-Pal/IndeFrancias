@@ -308,20 +308,22 @@ describe('backup export/import', () => {
 		await db.add('reviewLog', { ...entry, elapsedDays: 0, scheduledDays: 1 });
 		await db.add('reviewLog', { ...entry, elapsedDays: 0, scheduledDays: 1 });
 		const file = JSON.parse(await exportBackup());
-		// Review-log ids are dropped on restore, so the colliding key is a duplicated stats day.
-		const day = { date: '2026-01-01', xp: 1, minutes: 1, lessonsCompleted: 0, reviewsDone: 0 };
-		file.payload.stats = [day, day]; // valid file, colliding key
+		// Valid file with two distinct days; the spy forces a mid-transaction key collision
+		// after all stores were cleared (simulating an async write/quota error inside the tx).
+		const day1 = { date: '2026-01-01', xp: 1, minutes: 1, lessonsCompleted: 0, reviewsDone: 0 };
+		const day2 = { date: '2026-01-02', xp: 1, minutes: 1, lessonsCompleted: 0, reviewsDone: 0 };
+		file.payload.stats = [day1, day2];
 		file.checksum = await sha256Hex(JSON.stringify(file.payload));
 
-		// Route stats writes through add(), so the colliding key fails the request
-		// asynchronously the way a quota error would, after the stores were cleared.
 		const realPut = IDBObjectStore.prototype.put;
 		const put = vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(function (
 			this: IDBObjectStore,
 			value: unknown,
 			key?: IDBValidKey
 		) {
-			if (this.name === 'stats') return this.add(value);
+			if (this.name === 'stats') {
+				return this.add({ ...(value as Record<string, unknown>), date: '2026-01-01' });
+			}
 			return realPut.call(this, value, key);
 		});
 		try {

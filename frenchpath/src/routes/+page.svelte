@@ -29,6 +29,7 @@
 		dalfC1Unlocked
 	} from '$lib/lesson/progression';
 	import VoyageMap from '$lib/path/VoyageMap.svelte';
+	import { shellChrome } from '$lib/shell/chrome.svelte';
 	import JourneySky from '$lib/path/JourneySky.svelte';
 	import DailyRitual from '$lib/components/DailyRitual.svelte';
 	import CharacterCoco from '$lib/components/CharacterCoco.svelte';
@@ -132,6 +133,15 @@
 	}
 
 	let loadError = $state(false);
+	let showFreezeInfo = $state(false);
+
+	// The wizard replaces the path. Hide the tab bar so leaving cannot throw the step away.
+	$effect(() => {
+		shellChrome.hideNav = loaded && !loadError && !onboarded;
+		return () => {
+			shellChrome.hideNav = false;
+		};
+	});
 
 	onMount(async () => {
 		try {
@@ -178,6 +188,7 @@
 		celebrationLevel = s.celebrationLevel;
 		progressById = Object.fromEntries(all.map((p) => [p.lessonId, p]));
 		due = dueCount;
+		shellChrome.dueCount = dueCount;
 		// Shown value is recomputed for today; the stored record is untouched.
 		const shownStreak = effectiveStreak(streakRecord, todayKey());
 		streak = shownStreak;
@@ -229,18 +240,28 @@
 		<span class="fp-flame" aria-hidden="true"><Icon name="flame" size={14} /></span>
 		<span class="fp-figure">{streak}</span>
 	</span>
-	<span
-		class="fp-stat-badge fp-stat-badge--ice"
+	<button
+		type="button"
+		class="fp-stat-badge fp-stat-badge--ice cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
 		title={m.home_streak_freezes()}
+		aria-expanded={showFreezeInfo}
 		data-testid="freezes-badge"
+		onclick={() => (showFreezeInfo = !showFreezeInfo)}
 	>
 		<span aria-hidden="true"><Icon name="snowflake" size={14} /></span>
-		{freezesAvailable}
+		<span class="fp-figure">{freezesAvailable}</span>
 		<span class="sr-only">{m.home_streak_freezes()}</span>
-	</span>
+	</button>
 	<span class="fp-figure text-xs text-muted" data-testid="daily-goal">
 		{goal.xp} / {goal.goal} XP {goal.met ? '✓' : ''}
 	</span>
+	{#if showFreezeInfo}
+		<div class="basis-full pt-1">
+			<InfoBanner variant="note" class="text-xs" data-testid="freeze-info-banner">
+				{m.home_freeze_explain()}
+			</InfoBanner>
+		</div>
+	{/if}
 {/snippet}
 
 {#if !loaded}
@@ -307,8 +328,12 @@
 					<!-- Time-of-day ritual greeting -->
 					<DailyRitual {ritual} />
 
-					<!-- Daily goal ring -->
-					<section class="surface-card p-4" aria-label={m.home_daily_goal()}>
+					<!-- Compact daily goal + Coco companion card -->
+					<section
+						class="surface-card space-y-4 p-4"
+						aria-label={m.home_daily_goal()}
+						data-testid="home-companion-card"
+					>
 						<div class="flex items-center gap-4">
 							<div
 								class="fp-goal-ring"
@@ -321,22 +346,36 @@
 							>
 								<span class="fp-goal-ring-value fp-serif">{goal.xp}</span>
 							</div>
-							<div>
-								<p class="fp-serif text-[17px] font-semibold">
+							<div class="min-w-0">
+								<p class="fp-serif text-[17px] font-semibold text-foreground">
 									{m.home_daily_goal()}
+								</p>
+								<p class="fp-figure mt-0.5 text-xs text-muted">
+									{goal.xp} / {goal.goal} XP
 								</p>
 							</div>
 						</div>
-					</section>
 
-					<!-- Coco companion -->
-					<div class="surface-card p-4 text-center">
-						<CharacterCoco size="md" animate={!reduceMotion} level={cocoLevel} />
-						<p class="fp-serif mt-1.5 text-sm">{m.home_coco_level({ level: String(cocoLevel) })}</p>
-						<div class="fp-progress-bar mt-2">
-							<div class="fp-progress-fill" style="width:{cocoXpPercent}%"></div>
+						<div class="flex items-center gap-3 border-t border-border pt-3">
+							<CharacterCoco size="sm" animate={!reduceMotion} level={cocoLevel} />
+							<div class="min-w-0 flex-1">
+								<p class="fp-serif text-sm text-foreground">
+									{m.home_coco_level({ level: String(cocoLevel) })}
+								</p>
+								<div class="fp-progress-bar mt-1.5">
+									<div
+										class="fp-progress-fill"
+										role="progressbar"
+										aria-label={m.home_coco_level({ level: String(cocoLevel) })}
+										aria-valuenow={Math.round(cocoXpPercent)}
+										aria-valuemin={0}
+										aria-valuemax={100}
+										style="width:{cocoXpPercent}%"
+									></div>
+								</div>
+							</div>
 						</div>
-					</div>
+					</section>
 
 					{#if nextReviewIn}
 						<p class="text-sm text-muted" data-testid="next-review">
@@ -354,20 +393,6 @@
 						<CoachTip tip={adaptiveTip} />
 					{/if}
 
-					{#each openGates as gate (gate.id)}
-						<a
-							href={resolve('/checkpoint/[groupId]', { groupId: gate.id })}
-							class="btn-primary flex items-center justify-between gap-2"
-							data-testid="checkpoint-node-{gate.id}"
-						>
-							<span class="flex items-center gap-2">
-								<Icon name="check" size={17} />
-								{gate.label}
-							</span>
-							<Icon name="chevron-right" size={18} />
-						</a>
-					{/each}
-
 					{#if a2Completed || b1Completed || b2Completed || c1ExamUnlocked}
 						<section class="surface-card p-4" aria-label={m.home_mock_exams()}>
 							<p class="fp-serif mb-2 text-sm font-semibold">{m.home_mock_exams()}</p>
@@ -375,40 +400,52 @@
 								{#if a2Completed}
 									<a
 										href={resolve('/exam/delf-a2')}
-										class="flex min-h-11 items-center justify-between rounded-lg border border-primary/30 px-3 py-2 text-sm font-semibold text-primary transition hover:border-primary"
+										class="flex min-h-11 items-center justify-between rounded-lg border border-primary/30 px-3 py-2 text-sm font-semibold text-primary transition hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
 										data-testid="delf-card"
 									>
-										<span>{m.delf_title()}</span>
+										<span class="inline-flex items-center gap-2">
+											<Icon name="award" size={16} class="shrink-0" />
+											{m.delf_title()}
+										</span>
 										<Icon name="chevron-right" size={16} />
 									</a>
 								{/if}
 								{#if b1Completed}
 									<a
 										href={resolve('/exam/delf-b1')}
-										class="flex min-h-11 items-center justify-between rounded-lg border border-primary/30 px-3 py-2 text-sm font-semibold text-primary transition hover:border-primary"
+										class="flex min-h-11 items-center justify-between rounded-lg border border-primary/30 px-3 py-2 text-sm font-semibold text-primary transition hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
 										data-testid="delf-b1-card"
 									>
-										<span>{m.home_mock_exam_label({ exam: 'DELF B1' })}</span>
+										<span class="inline-flex items-center gap-2">
+											<Icon name="award" size={16} class="shrink-0" />
+											{m.home_mock_exam_label({ exam: 'DELF B1' })}
+										</span>
 										<Icon name="chevron-right" size={16} />
 									</a>
 								{/if}
 								{#if b2Completed}
 									<a
 										href={resolve('/exam/delf-b2')}
-										class="flex min-h-11 items-center justify-between rounded-lg border border-primary/30 px-3 py-2 text-sm font-semibold text-primary transition hover:border-primary"
+										class="flex min-h-11 items-center justify-between rounded-lg border border-primary/30 px-3 py-2 text-sm font-semibold text-primary transition hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
 										data-testid="delf-b2-card"
 									>
-										<span>{m.home_mock_exam_label({ exam: 'DELF B2' })}</span>
+										<span class="inline-flex items-center gap-2">
+											<Icon name="award" size={16} class="shrink-0" />
+											{m.home_mock_exam_label({ exam: 'DELF B2' })}
+										</span>
 										<Icon name="chevron-right" size={16} />
 									</a>
 								{/if}
 								{#if c1ExamUnlocked}
 									<a
 										href={resolve('/exam/dalf-c1')}
-										class="flex min-h-11 items-center justify-between rounded-lg border border-primary/30 px-3 py-2 text-sm font-semibold text-primary transition hover:border-primary"
+										class="flex min-h-11 items-center justify-between rounded-lg border border-primary/30 px-3 py-2 text-sm font-semibold text-primary transition hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
 										data-testid="dalf-c1-card"
 									>
-										<span>{m.home_mock_exam_label({ exam: 'DALF C1' })}</span>
+										<span class="inline-flex items-center gap-2">
+											<Icon name="award" size={16} class="shrink-0" />
+											{m.home_mock_exam_label({ exam: 'DALF C1' })}
+										</span>
 										<Icon name="chevron-right" size={16} />
 									</a>
 								{/if}
@@ -424,6 +461,7 @@
 						{states}
 						{lockReasons}
 						{currentUnitId}
+						{pendingGate}
 						{reduceMotion}
 						dueCount={due}
 						stats={heroStats}

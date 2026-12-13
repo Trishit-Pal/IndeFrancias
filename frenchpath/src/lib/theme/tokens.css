@@ -86,7 +86,7 @@
 	--fp-primary: var(--fp-jaipur-text);
 	--fp-primary-hover: #ad3350;
 	--fp-primary-foreground: #ffffff;
-	--fp-nav: rgb(255 253 248 / 0.92);
+	--fp-nav: var(--fp-paper);
 	--fp-disabled: color-mix(in srgb, var(--fp-ink) 25%, var(--fp-canvas));
 	--fp-input: var(--fp-paper);
 	--fp-ring-offset: var(--fp-canvas);
@@ -128,7 +128,7 @@
 	--fp-border: color-mix(in srgb, var(--fp-ink) 18%, var(--fp-paper));
 	--fp-primary-hover: #f48ba0;
 	--fp-primary-foreground: #2b1020;
-	--fp-nav: rgb(33 30 61 / 0.92);
+	--fp-nav: var(--fp-paper);
 }
 
 /* ── Exam-mode overrides ──                                                  */

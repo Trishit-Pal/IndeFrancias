@@ -16,13 +16,25 @@ const dailyGoalPreset = z.enum(['casual', 'regular', 'intense']);
 const celebrationLevel = z.enum(['full', 'minimal']);
 const difficultyTier = z.enum(['easy', 'regular', 'hard']);
 
+const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function uniqueBy<T>(items: readonly T[], keyOf: (item: T) => string): boolean {
+	const seen = new Set<string>();
+	for (const item of items) {
+		const k = keyOf(item);
+		if (seen.has(k)) return false;
+		seen.add(k);
+	}
+	return true;
+}
+
 export const settingsSchema = z.object({
 	// A newer version may add languages; an unknown one must not make the whole file "corrupt".
 	uiLanguage: z.enum(UI_LANGUAGES).catch('en'),
 	targetRetention: z.number().min(0.7).max(0.99),
-	dailyGoalXp: z.number().min(0),
+	dailyGoalXp: z.number().finite().min(0),
 	ttsVoice: z.string().nullable(),
-	audioSpeed: z.number(),
+	audioSpeed: z.number().finite().min(0.5).max(2.5),
 	theme: z.enum(['light', 'dark', 'system']),
 	reduceMotion: z.boolean(),
 	persistGranted: z.boolean(),
@@ -36,19 +48,19 @@ export const settingsSchema = z.object({
 	syncEnabled: z.boolean().optional(),
 	revisionNotifications: z.boolean().optional(),
 	difficultyTier: difficultyTier.optional(),
-	celebratedMilestones: z.array(z.number()).optional(),
+	celebratedMilestones: z.array(z.number().int().min(0)).optional(),
 	confidenceSnapshots: z
 		.array(
 			z.object({
-				unitId: z.string(),
-				index: z.number(),
+				unitId: z.string().min(1),
+				index: z.number().int().min(0),
 				choice: z.enum(['low', 'ok', 'high'])
 			})
 		)
 		.optional(),
 	fsrsWeights: z.array(z.number().finite()).length(FSRS_WEIGHT_COUNT).nullable().optional(),
-	fsrsOptimizedAt: z.number().nullable().optional(),
-	fsrsOptimizedReviewCount: z.number().optional(),
+	fsrsOptimizedAt: z.number().finite().min(0).nullable().optional(),
+	fsrsOptimizedReviewCount: z.number().int().min(0).optional(),
 	updateCheckEnabled: z.boolean().optional(),
 	lastExportAt: z.string().nullable().optional()
 });
@@ -56,88 +68,104 @@ export const settingsSchema = z.object({
 export const progressSchema = z.object({
 	lessonId: z.string().min(1),
 	status: z.enum(['locked', 'available', 'completed']),
-	score: z.number().min(0).max(100),
-	attempts: z.number(),
-	lastVisited: z.number(),
+	score: z.number().finite().min(0).max(100),
+	attempts: z.number().int().min(0),
+	lastVisited: z.number().finite().min(0),
 	cefrLevel: cefr,
-	bestCorrect: z.number().optional()
+	bestCorrect: z.number().int().min(0).optional()
 });
 
 export const srsCardSchema = z.object({
 	cardId: z.string().min(1),
-	contentId: z.string(),
+	contentId: z.string().min(1),
 	cefrLevel: cefr,
 	skill,
 	due: z.iso.datetime(),
-	stability: z.number(),
-	difficulty: z.number(),
-	elapsed_days: z.number(),
-	scheduled_days: z.number(),
-	learning_steps: z.number(),
-	reps: z.number(),
-	lapses: z.number(),
-	state: z.number(),
+	stability: z.number().finite().min(0),
+	difficulty: z.number().finite().min(0).max(10),
+	elapsed_days: z.number().finite().min(0),
+	scheduled_days: z.number().finite().min(0),
+	learning_steps: z.number().int().min(0),
+	reps: z.number().int().min(0),
+	lapses: z.number().int().min(0),
+	state: z.number().int().min(0).max(3),
 	last_review: z.iso.datetime().optional(),
-	lastGrade: z.number().optional(),
-	schedulerVersion: z.string()
+	lastGrade: z.number().int().min(1).max(4).optional(),
+	schedulerVersion: z.string().min(1)
 });
 
 export const reviewLogSchema = z.object({
+	// Stored autoIncrement id is stripped on restore so IndexedDB assigns fresh keys;
+	// keep z.number() (not .int()) so crafted 2^53+ ids remain restorable via reassignment.
 	id: z.number().optional(),
-	cardId: z.string(),
-	ts: z.number(),
-	grade: z.number(),
-	state: z.number(),
-	stability: z.number(),
-	difficulty: z.number(),
-	elapsedDays: z.number(),
-	scheduledDays: z.number(),
-	reviewDurationMs: z.number().optional()
+	cardId: z.string().min(1),
+	ts: z.number().finite().min(0),
+	grade: z.number().int().min(1).max(4),
+	state: z.number().int().min(0).max(3),
+	stability: z.number().finite().min(0),
+	difficulty: z.number().finite().min(0).max(10),
+	elapsedDays: z.number().finite().min(0),
+	scheduledDays: z.number().finite().min(0),
+	reviewDurationMs: z.number().finite().min(0).optional()
 });
 
 export const streakSchema = z.object({
 	id: z.literal('streak'),
-	currentStreak: z.number(),
-	longestStreak: z.number(),
-	lastActiveDate: z.string(),
-	freezesAvailable: z.number(),
-	freezesUsed: z.number()
+	currentStreak: z.number().int().min(0),
+	longestStreak: z.number().int().min(0),
+	lastActiveDate: z.union([z.literal(''), z.string().regex(DATE_KEY_RE)]),
+	freezesAvailable: z.number().int().min(0),
+	freezesUsed: z.number().int().min(0)
 });
 
 export const statsSchema = z.object({
-	date: z.string(),
-	xp: z.number(),
-	minutes: z.number(),
-	lessonsCompleted: z.number(),
-	reviewsDone: z.number()
+	date: z.string().regex(DATE_KEY_RE),
+	xp: z.number().finite().min(0),
+	minutes: z.number().finite().min(0),
+	lessonsCompleted: z.number().int().min(0),
+	reviewsDone: z.number().int().min(0)
 });
 
 export const skillProfileSchema = z.object({
 	skill,
 	estimatedLevel: cefr,
-	updatedAt: z.number()
+	updatedAt: z.number().finite().min(0)
 });
 
 export const assessmentSchema = z.object({
 	assessmentId: z.string().min(1),
 	kind: z.enum(['unit_checkpoint', 'cefr_milestone', 'delf_mock']),
 	refId: z.string().min(1),
-	score: z.number().min(0).max(100),
-	xpAwarded: z.number().min(0),
-	completedAt: z.number(),
-	lastFailedAt: z.number().optional()
+	score: z.number().finite().min(0).max(100),
+	xpAwarded: z.number().finite().min(0),
+	completedAt: z.number().finite().min(0),
+	lastFailedAt: z.number().finite().min(0).optional()
 });
 
 // Key order here is the canonical order used to compute the checksum.
 export const backupPayloadSchema = z.object({
 	settings: settingsSchema.nullable(),
-	progress: z.array(progressSchema),
-	srsCards: z.array(srsCardSchema),
+	progress: z
+		.array(progressSchema)
+		.refine((rows) => uniqueBy(rows, (r) => r.lessonId), 'Duplicate lessonId in progress'),
+	srsCards: z
+		.array(srsCardSchema)
+		.refine((rows) => uniqueBy(rows, (r) => r.cardId), 'Duplicate cardId in srsCards'),
 	reviewLog: z.array(reviewLogSchema),
-	streak: z.array(streakSchema),
-	stats: z.array(statsSchema),
-	skillProfile: z.array(skillProfileSchema),
-	assessments: z.array(assessmentSchema).default([])
+	streak: z.array(streakSchema).max(1),
+	stats: z
+		.array(statsSchema)
+		.refine((rows) => uniqueBy(rows, (r) => r.date), 'Duplicate date in stats'),
+	skillProfile: z
+		.array(skillProfileSchema)
+		.refine((rows) => uniqueBy(rows, (r) => r.skill), 'Duplicate skill in skillProfile'),
+	assessments: z
+		.array(assessmentSchema)
+		.refine(
+			(rows) => uniqueBy(rows, (r) => r.assessmentId),
+			'Duplicate assessmentId in assessments'
+		)
+		.default([])
 });
 export type BackupPayload = z.infer<typeof backupPayloadSchema>;
 

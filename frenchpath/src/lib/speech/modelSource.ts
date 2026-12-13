@@ -6,6 +6,12 @@ import { MODEL_URL_PATH, MODEL_SHA256 } from './modelManifest';
 
 const CACHE_NAME = 'fp-asr-model';
 
+/** Hard stream ceiling so a runaway response cannot exhaust browser memory (model is ~39 MB). */
+export const MAX_MODEL_BYTES = 60 * 1024 * 1024;
+
+let activeDownload: Promise<void> | null = null;
+const progressListeners = new Set<(pct: number) => void>();
+
 /** True when the model ships inside the app bundle (no download needed). */
 function isModelBundled(): boolean {
 	return isNativePlatform() || isDesktopPlatform();
@@ -22,19 +28,30 @@ export async function getModelStatus(): Promise<'ready' | 'needs-download'> {
 	return (await cache.match(MODEL_URL_PATH)) ? 'ready' : 'needs-download';
 }
 
-export async function downloadModel(onProgress?: (pct: number) => void): Promise<void> {
+async function runDownload(): Promise<void> {
 	const res = await fetch(MODEL_URL_PATH);
 	if (!res.ok || !res.body) throw new Error(`Speaking pack download failed (HTTP ${res.status}).`);
 	const total = Number(res.headers.get('content-length')) || 0;
+	if (total > MAX_MODEL_BYTES) {
+		await res.body.cancel().catch(() => {});
+		throw new Error('Speaking pack exceeds the maximum allowed size — nothing was saved.');
+	}
 	const reader = res.body.getReader();
 	const chunks: Uint8Array[] = [];
 	let received = 0;
 	for (;;) {
 		const { done, value } = await reader.read();
 		if (done) break;
-		chunks.push(value);
 		received += value.byteLength;
-		if (total && onProgress) onProgress(Math.round((received / total) * 100));
+		if (received > MAX_MODEL_BYTES) {
+			await reader.cancel().catch(() => {});
+			throw new Error('Speaking pack exceeds the maximum allowed size — nothing was saved.');
+		}
+		chunks.push(value);
+		if (total > 0) {
+			const pct = Math.min(100, Math.round((received / total) * 100));
+			for (const listener of progressListeners) listener(pct);
+		}
 	}
 	const blob = new Blob(chunks as BlobPart[]);
 	const hash = await sha256HexOf(await blob.arrayBuffer());
@@ -43,6 +60,20 @@ export async function downloadModel(onProgress?: (pct: number) => void): Promise
 	}
 	const cache = await caches.open(CACHE_NAME);
 	await cache.put(MODEL_URL_PATH, new Response(blob));
+}
+
+export async function downloadModel(onProgress?: (pct: number) => void): Promise<void> {
+	if (onProgress) progressListeners.add(onProgress);
+	try {
+		if (!activeDownload) {
+			activeDownload = runDownload().finally(() => {
+				activeDownload = null;
+			});
+		}
+		await activeDownload;
+	} finally {
+		if (onProgress) progressListeners.delete(onProgress);
+	}
 }
 
 export async function getModelUrl(): Promise<string> {

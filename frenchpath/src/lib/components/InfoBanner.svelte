@@ -8,16 +8,18 @@
 		variant = 'note',
 		role = undefined,
 		class: cls = '',
+		'data-testid': testid = undefined,
 		children
 	}: {
 		variant?: 'note' | 'info' | 'error';
 		role?: string;
 		class?: string;
+		'data-testid'?: string;
 		children: Snippet;
 	} = $props();
 </script>
 
-<div class="fp-info-banner fp-info-banner--{variant} {cls}" {role}>
+<div class="fp-info-banner fp-info-banner--{variant} {cls}" {role} data-testid={testid}>
 	{@render children()}
 </div>
 

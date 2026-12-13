@@ -2,22 +2,24 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { loadUnit, buildLexiconForUnits } from '$lib/content/loader';
+	import { loadUnit, listUnitSummaries, buildLexiconForUnits } from '$lib/content/loader';
 	import type { Lexicon } from '$lib/content/lexicon';
-	import { assessmentsRepo, settingsRepo } from '$lib/db';
+	import { assessmentsRepo, progressRepo, settingsRepo } from '$lib/db';
 	import type { DifficultyTier } from '$lib/db/schema';
 	import type { Exercise } from '$lib/content/schema';
 	import {
 		buildCheckpointPool,
 		completeGateAssessment,
 		gateById,
+		passedAssessmentIds,
 		tierConfig
 	} from '$lib/assessment/checkpoint';
-	import { assessmentIdForGate } from '$lib/lesson/gates';
+	import { assessmentIdForGate, gateLockReason } from '$lib/lesson/gates';
 	import { getCheckpointCooldownMs } from '$lib/db/repositories/assessments';
 	import { gradeExercise, scorePercent, type ExerciseResponse } from '$lib/lesson/engine';
 	import ExerciseView from '$lib/lesson/exercises/Exercise.svelte';
 	import TierBadge from '$lib/components/TierBadge.svelte';
+	import Icon from '$lib/components/Icon.svelte';
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import ExitGuard from '$lib/components/ExitGuard.svelte';
 	import CelebrationOverlay from '$lib/celebration/CelebrationOverlay.svelte';
@@ -26,9 +28,11 @@
 	import * as m from '$lib/paraglide/messages';
 	import { createOnceGate } from '$lib/srs/onceGate';
 
-	type Phase = 'loading' | 'intro' | 'exam' | 'result' | 'error' | 'load-error' | 'cooldown';
+	type Phase =
+		'loading' | 'locked' | 'intro' | 'exam' | 'result' | 'error' | 'load-error' | 'cooldown';
 
 	let phase = $state<Phase>('loading');
+	let lockReason = $state<string | null>(null);
 	let gateId = $state('');
 	let tier = $state<DifficultyTier>('regular');
 	let exercises = $state<Exercise[]>([]);
@@ -78,10 +82,23 @@
 				phase = 'error';
 				return;
 			}
-			const settings = await settingsRepo.getSettings();
+			const [settings, allProgress, passed] = await Promise.all([
+				settingsRepo.getSettings(),
+				progressRepo.getAllProgress(),
+				passedAssessmentIds()
+			]);
 			tier = settings.difficultyTier;
 			reduceMotion = settings.reduceMotion;
 			celebrationLevel = settings.celebrationLevel;
+
+			const progressById = Object.fromEntries(allProgress.map((p) => [p.lessonId, p]));
+			const reason = gateLockReason(gateId, listUnitSummaries(), progressById, passed);
+			if (reason) {
+				lockReason = reason;
+				phase = 'locked';
+				return;
+			}
+			lockReason = null;
 
 			const assessmentId = assessmentIdForGate(gateId);
 			const cooldownMs = await getCheckpointCooldownMs(assessmentId);
@@ -197,6 +214,17 @@
 		<p class="mt-6 text-muted">{m.checkpoint_loading()}</p>
 	{:else if phase === 'error'}
 		<p class="mt-6 text-muted" role="alert">{m.checkpoint_unknown()}</p>
+	{:else if phase === 'locked'}
+		<div class="surface-card mt-4 p-6 text-center" data-testid="locked">
+			<span class="fp-medallion fp-medallion--quiet" aria-hidden="true">
+				<Icon name="lock" size={30} />
+			</span>
+			<p class="mt-2 font-semibold text-foreground">{m.checkpoint_locked_title()}</p>
+			{#if lockReason}
+				<p class="mt-1 text-sm text-muted">{lockReason}</p>
+			{/if}
+			<a class="btn-primary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
+		</div>
 	{:else if phase === 'load-error'}
 		<InfoBanner variant="error" role="alert" class="mt-6">
 			<p>{m.checkpoint_load_error()}</p>

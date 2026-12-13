@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import type { LessonStatus } from '$lib/db/schema';
+	import Icon from '$lib/components/Icon.svelte';
+	import * as m from '$lib/paraglide/messages';
 
 	let {
 		title,
@@ -31,7 +33,10 @@
 			<span class="rounded-full bg-border px-2 py-0.5 text-xs font-semibold text-muted">
 				{cefrLevel}
 			</span>
-			<span class="text-sm text-muted">🔒 Locked</span>
+			<span class="inline-flex items-center gap-1 text-sm text-muted">
+				<Icon name="lock" size={14} />
+				{m.home_locked()}
+			</span>
 		</div>
 		<h3 class="mt-2 font-semibold text-muted">{title}</h3>
 		{#if lockReason}

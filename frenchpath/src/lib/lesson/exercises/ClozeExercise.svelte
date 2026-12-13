@@ -3,6 +3,7 @@
 	import { gradeExercise, type ExerciseResponse } from '$lib/lesson/engine';
 	import type { Lexicon } from '$lib/content/lexicon';
 	import GlossText from '$lib/components/GlossText.svelte';
+	import FrenchAccentBar from '$lib/components/FrenchAccentBar.svelte';
 	import { answerInputClass } from '$lib/lesson/exercises/inputClass';
 	import * as m from '$lib/paraglide/messages';
 
@@ -25,9 +26,14 @@
 	const value = $derived(response?.type === 'cloze' ? response.text : '');
 	const isCorrect = $derived(submitted && response ? gradeExercise(exercise, response) : false);
 
-	function onInput(event: Event) {
-		const text = (event.currentTarget as HTMLInputElement).value;
+	let inputEl = $state<HTMLInputElement | null>(null);
+
+	function setText(text: string) {
 		response = text.trim() ? { type: 'cloze', text } : null;
+	}
+
+	function onInput(event: Event) {
+		setText((event.currentTarget as HTMLInputElement).value);
 	}
 </script>
 
@@ -38,6 +44,7 @@
 	<p>
 		<GlossText text={parts[0] ?? ''} {lexicon} />
 		<input
+			bind:this={inputEl}
 			type="text"
 			class={answerInputClass(submitted, isCorrect, CLOZE_BASE)}
 			{value}
@@ -54,6 +61,9 @@
 			<GlossText text={parts[1]} {lexicon} />
 		{/if}
 	</p>
+	{#if !submitted}
+		<FrenchAccentBar input={inputEl} {value} disabled={submitted} onValue={setText} />
+	{/if}
 	{#if submitted && !isCorrect}
 		<p class="text-sm font-medium text-foreground">
 			{m.cloze_correct_answer()}

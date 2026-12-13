@@ -170,4 +170,102 @@ describe('backupSchema', () => {
 		};
 		expect(backupFileSchema.safeParse(file).success).toBe(false);
 	});
+
+	it('rejects negative counters, invalid review grades/states, and malformed stats dates', () => {
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				stats: [{ date: 'not-a-date', xp: 10, minutes: 1, lessonsCompleted: 0, reviewsDone: 0 }]
+			}).success
+		).toBe(false);
+
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				stats: [{ date: '2026-06-01', xp: -5, minutes: 1, lessonsCompleted: 0, reviewsDone: 0 }]
+			}).success
+		).toBe(false);
+
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				progress: [
+					{
+						lessonId: 'a1-unit-01',
+						status: 'completed',
+						score: 80,
+						attempts: -1,
+						lastVisited: 1,
+						cefrLevel: 'A1'
+					}
+				]
+			}).success
+		).toBe(false);
+
+		for (const badGrade of [0, 5, 2.5]) {
+			expect(
+				backupPayloadSchema.safeParse({
+					...emptyPayload,
+					reviewLog: [
+						{
+							cardId: 'u1:c1',
+							ts: 1,
+							grade: badGrade,
+							state: 2,
+							stability: 1,
+							difficulty: 5,
+							elapsedDays: 0,
+							scheduledDays: 1
+						}
+					]
+				}).success
+			).toBe(false);
+		}
+	});
+
+	it('rejects duplicate primary keys within store arrays', () => {
+		const progRow = {
+			lessonId: 'a1-unit-01',
+			status: 'completed',
+			score: 80,
+			attempts: 1,
+			lastVisited: 1,
+			cefrLevel: 'A1'
+		};
+		expect(
+			backupPayloadSchema.safeParse({ ...emptyPayload, progress: [progRow, progRow] }).success
+		).toBe(false);
+
+		const statRow = {
+			date: '2026-06-01',
+			xp: 20,
+			minutes: 2,
+			lessonsCompleted: 1,
+			reviewsDone: 0
+		};
+		expect(
+			backupPayloadSchema.safeParse({ ...emptyPayload, stats: [statRow, statRow] }).success
+		).toBe(false);
+
+		const assessRow = {
+			assessmentId: 'checkpoint:g1',
+			kind: 'unit_checkpoint',
+			refId: 'g1',
+			score: 90,
+			xpAwarded: 60,
+			completedAt: 100
+		};
+		expect(
+			backupPayloadSchema.safeParse({ ...emptyPayload, assessments: [assessRow, assessRow] })
+				.success
+		).toBe(false);
+	});
+
+	it('rejects prototype-pollution keys on strict backup envelope', () => {
+		const crafted = JSON.parse(
+			`{"schemaVersion":3,"exportedAt":"now","checksum":"x","payload":${JSON.stringify(emptyPayload)},"__proto__":{"polluted":true}}`
+		);
+		expect(backupFileSchema.safeParse(crafted).success).toBe(false);
+		expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+	});
 });

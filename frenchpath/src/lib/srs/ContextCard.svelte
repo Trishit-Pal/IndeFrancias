@@ -3,8 +3,9 @@
 	import { onDestroy, onMount, tick } from 'svelte';
 	import IconButton from '$lib/components/IconButton.svelte';
 	import Icon from '$lib/components/Icon.svelte';
+	import FrenchAccentBar from '$lib/components/FrenchAccentBar.svelte';
 	import { startRecording, type Recording } from '$lib/speech/recordAndScore';
-	import { speakFrench } from '$lib/audio/tts';
+	import { speakFrench, stopSpeaking } from '$lib/audio/tts';
 	import type { ReviewGrade } from '$lib/srs/fsrs';
 	import type { ContextPrompt } from '$lib/srs/contextCard';
 	import type { ReviewMode } from '$lib/gamification/todayPlan';
@@ -97,6 +98,7 @@
 	onDestroy(() => {
 		abortCtl?.abort();
 		recorder?.cancel();
+		stopSpeaking();
 	});
 
 	async function toggleSpeak() {
@@ -231,7 +233,7 @@
 				disabled={checking}
 				onclick={toggleSpeak}
 			>
-				<Icon name="mic" size={18} />
+				<Icon name={recording ? 'stop' : 'mic'} size={18} />
 				{recording ? m.review_speak_stop() : m.review_speak_say()}
 			</button>
 			<button
@@ -277,6 +279,16 @@
 				{m.review_recall_check()}
 			</button>
 		</form>
+		{#if !submitted}
+			<div class="mt-3">
+				<FrenchAccentBar
+					input={inputEl ?? null}
+					value={typed}
+					disabled={submitted}
+					onValue={(next) => (typed = next)}
+				/>
+			</div>
+		{/if}
 	{:else}
 		<div
 			bind:this={choicesEl}
@@ -301,38 +313,42 @@
 		</div>
 	{/if}
 
-	<div aria-live="polite" data-testid="context-feedback" class="mt-4 text-center">
-		{#if answered}
-			<p class="text-foreground">
-				{prompt.before}<mark class="fp-answer-mark">{prompt.answer}</mark>{prompt.after}
-			</p>
-			{#if isListen}
-				<p class="mt-1 text-sm text-muted" style="font-family: var(--fp-font-hindi)">{gloss}</p>
-			{/if}
-			<p class="mt-1 text-sm text-muted">
-				{#if submitted && typedGrade === 'hard'}{m.review_context_close({ answer: prompt.answer })}
-				{:else if isCorrect}{m.review_context_correct()}
-				{:else}{m.review_context_answer({ answer: prompt.answer })}{/if}
-			</p>
-			{#if intervals && finalGrade}
-				<p class="mt-1 text-xs text-muted" data-testid="context-next-in">
-					{m.review_next_in({ interval: intervals[finalGrade] })}
+	<div class="mt-4 flex min-h-[6.5rem] flex-col justify-between gap-3">
+		<div aria-live="polite" data-testid="context-feedback" class="text-center">
+			{#if answered}
+				<p class="text-foreground">
+					{prompt.before}<mark class="fp-answer-mark">{prompt.answer}</mark>{prompt.after}
 				</p>
+				{#if isListen}
+					<p class="mt-1 text-sm text-muted" style="font-family: var(--fp-font-hindi)">{gloss}</p>
+				{/if}
+				<p class="mt-1 text-sm text-muted">
+					{#if submitted && typedGrade === 'hard'}{m.review_context_close({
+							answer: prompt.answer
+						})}
+					{:else if isCorrect}{m.review_context_correct()}
+					{:else}{m.review_context_answer({ answer: prompt.answer })}{/if}
+				</p>
+				{#if intervals && finalGrade}
+					<p class="mt-1 text-xs text-muted" data-testid="context-next-in">
+						{m.review_next_in({ interval: intervals[finalGrade] })}
+					</p>
+				{/if}
 			{/if}
+		</div>
+
+		{#if answered}
+			<button
+				type="button"
+				class="btn-primary w-full"
+				data-testid="continue"
+				bind:this={continueBtn}
+				onclick={next}
+			>
+				{m.review_context_continue()}
+			</button>
 		{/if}
 	</div>
-
-	{#if answered}
-		<button
-			type="button"
-			class="btn-primary mt-4 w-full"
-			data-testid="continue"
-			bind:this={continueBtn}
-			onclick={next}
-		>
-			{m.review_context_continue()}
-		</button>
-	{/if}
 </section>
 
 <style>

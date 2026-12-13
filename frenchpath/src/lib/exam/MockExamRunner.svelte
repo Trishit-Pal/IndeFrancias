@@ -11,7 +11,12 @@
 		type ExamResult
 	} from '$lib/exam/score';
 	import { recordDailyActivity } from '$lib/gamification/activity';
-	import { awardAssessmentXp, DELF_XP_BY_TIER } from '$lib/assessment/checkpoint';
+	import {
+		awardAssessmentXp,
+		DELF_XP_BY_TIER,
+		passedAssessmentIds
+	} from '$lib/assessment/checkpoint';
+	import { examRequiredLevel, isExamSlugUnlocked } from '$lib/lesson/gates';
 	import { settingsRepo } from '$lib/db';
 	import CelebrationOverlay from '$lib/celebration/CelebrationOverlay.svelte';
 	import type { CelebrationRequest } from '$lib/celebration/orchestrator';
@@ -39,7 +44,7 @@
 	const examLevel = $derived(assessmentSlug.replace(/^d[ae]lf-/, '').toUpperCase());
 	const EXAM_SECONDS = 45 * 60;
 
-	let phase = $state<'intro' | 'section' | 'result'>('intro');
+	let phase = $state<'loading' | 'locked' | 'intro' | 'section' | 'result'>('loading');
 	let sectionIndex = $state(0);
 	let perSkill = $state<Record<ExamSkill, number>>({
 		listening: 0,
@@ -67,10 +72,18 @@
 	const objItem = $derived(section && 'items' in section ? section.items[itemIndex] : null);
 
 	onMount(async () => {
-		document.body.classList.add('fp-exam-mode');
-		const settings = await settingsRepo.getSettings();
+		const [settings, passed] = await Promise.all([
+			settingsRepo.getSettings(),
+			passedAssessmentIds()
+		]);
 		reduceMotion = settings.reduceMotion;
 		celebrationLevel = settings.celebrationLevel;
+		if (!isExamSlugUnlocked(assessmentSlug, passed)) {
+			phase = 'locked';
+			return;
+		}
+		document.body.classList.add('fp-exam-mode');
+		phase = 'intro';
 	});
 	onDestroy(() => {
 		if (typeof document !== 'undefined') document.body.classList.remove('fp-exam-mode');
@@ -194,7 +207,20 @@
 		{/if}
 	</header>
 
-	{#if phase === 'intro'}
+	{#if phase === 'loading'}
+		<p class="mt-6 text-muted" role="status">{m.common_loading()}</p>
+	{:else if phase === 'locked'}
+		<div class="surface-card mt-4 p-6 text-center" data-testid="locked">
+			<span class="fp-medallion fp-medallion--quiet" aria-hidden="true">
+				<Icon name="lock" size={30} />
+			</span>
+			<p class="mt-2 font-semibold text-foreground">{m.exam_locked_title()}</p>
+			<p class="mt-1 text-sm text-muted">
+				{m.exam_locked_desc({ level: examRequiredLevel(assessmentSlug) })}
+			</p>
+			<a class="btn-primary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
+		</div>
+	{:else if phase === 'intro'}
 		<p class="mt-4 text-muted">{m.exam_intro_desc()}</p>
 		<ul class="mt-4 space-y-1 text-sm text-muted">
 			{#each sections as s (s.skill)}

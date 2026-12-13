@@ -133,12 +133,15 @@
 	animation: fp-pulse 1.8s ease-in-out infinite;
 }
 .fp-ember {
-	filter: drop-shadow(0 0 12px rgba(233, 79, 100, 0.55));
+	filter: drop-shadow(0 0 12px color-mix(in srgb, var(--fp-jaipur) 55%, transparent));
 }
 
 /* ── Paper grain texture overlay ── */
 .fp-paper-grain {
-	background-image: radial-gradient(rgba(43, 27, 23, 0.045) 1px, transparent 1px);
+	background-image: radial-gradient(
+		color-mix(in srgb, var(--fp-ink) 4.5%, transparent) 1px,
+		transparent 1px
+	);
 	background-size: 3px 3px;
 }
 
@@ -151,7 +154,11 @@
 }
 
 .fp-transition {
-	transition: all var(--fp-duration-normal) var(--fp-ease-out);
+	transition:
+		transform var(--fp-duration-normal) var(--fp-ease-out),
+		opacity var(--fp-duration-normal) var(--fp-ease-out),
+		border-color var(--fp-duration-normal) var(--fp-ease-out),
+		background-color var(--fp-duration-normal) var(--fp-ease-out);
 }
 
 /* ── Reduce-motion override ── */
@@ -173,6 +180,8 @@
 .reduce-motion .fp-bob,
 .reduce-motion .fp-flutter,
 .reduce-motion .fp-flame,
+.reduce-motion .fp-blink,
+.reduce-motion .fp-pulse,
 .reduce-motion .fp-badge-earned,
 .reduce-motion .fp-transition {
 	animation: none !important;

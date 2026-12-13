@@ -27,7 +27,6 @@
 	import LessonShell from '$lib/components/LessonShell.svelte';
 	import ExerciseChrome from '$lib/components/ExerciseChrome.svelte';
 	import LessonComplete from '$lib/components/LessonComplete.svelte';
-	import Modal from '$lib/components/Modal.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import CharacterLeo from '$lib/components/CharacterLeo.svelte';
@@ -35,7 +34,9 @@
 	import { fly, fade } from 'svelte/transition';
 	import * as m from '$lib/paraglide/messages';
 	import { createOnceGate } from '$lib/srs/onceGate';
+	import { refreshDueCount } from '$lib/shell/chrome.svelte';
 	import { shuffledIndices } from '$lib/utils/seededShuffle';
+	import { digitKey } from '$lib/utils/digitKey';
 
 	type Phase = 'loading' | 'intro' | 'bridge-quiz' | 'exercise' | 'finished' | 'error' | 'locked';
 
@@ -74,6 +75,17 @@
 	let hintText = $state<string | null>(null);
 	let rubricHints = $state<RubricHint[]>([]);
 	const MAX_LESSON_HINTS = 2;
+	const COMPACT_VOCAB_LIMIT = 8;
+	let vocabExpanded = $state(false);
+	let loadSeq = 0;
+
+	const visibleCards = $derived(
+		unit
+			? vocabExpanded || unit.cards.length <= COMPACT_VOCAB_LIMIT
+				? unit.cards
+				: unit.cards.slice(0, COMPACT_VOCAB_LIMIT)
+			: []
+	);
 
 	const bridgeCopy = $derived(unit?.bridge ? getBridgeCopy(unit.bridge, nativeLanguage) : null);
 
@@ -83,17 +95,24 @@
 	const progress = $derived(total === 0 ? 0 : Math.round((index / total) * 100));
 
 	async function loadLesson(unitId: string) {
+		const seq = ++loadSeq;
 		phase = 'loading';
 		saveError = false;
 		unit = null;
+		nextUnitId = null;
+		xpFloat = 0;
+		vocabExpanded = false;
+		advancing = false;
 		try {
 			const settings = await settingsRepo.getSettings();
+			if (seq !== loadSeq) return;
 			reducedMotion =
 				settings.reduceMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 			nativeLanguage = settings.nativeLanguage;
 			showFrenchTips = settings.showFrenchTips;
 			const passed = await passedAssessmentIds();
 			const all = await progressRepo.getAllProgress();
+			if (seq !== loadSeq) return;
 			const progressById = Object.fromEntries(all.map((p) => [p.lessonId, p]));
 			if (isUnitLocked(unitId, listUnitSummaries(), progressById, passed)) {
 				lockReason = lockReasonForUnit(unitId, listUnitSummaries(), progressById, passed);
@@ -101,8 +120,11 @@
 				return;
 			}
 			lockReason = null;
-			unit = await loadUnit(unitId);
-			lexicon = await buildLessonLexicon(unitId, nativeLanguage);
+			const loadedUnit = await loadUnit(unitId);
+			const loadedLexicon = await buildLessonLexicon(unitId, nativeLanguage);
+			if (seq !== loadSeq) return;
+			unit = loadedUnit;
+			lexicon = loadedLexicon;
 			index = 0;
 			hintsUsed = 0;
 			hintText = null;
@@ -119,6 +141,7 @@
 			pendingAdvance = false;
 			phase = 'intro';
 		} catch {
+			if (seq !== loadSeq) return;
 			phase = 'error';
 		}
 	}
@@ -135,6 +158,34 @@
 
 	/** After grading, focus the feedback so a reflex second Enter can't skip past it. */
 	let feedbackEl = $state<HTMLElement | null>(null);
+	let exerciseHostEl = $state<HTMLElement | null>(null);
+	let confidenceEl = $state<HTMLElement | null>(null);
+
+	function focusCurrentExercise() {
+		void tick().then(() => {
+			const input = exerciseHostEl?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+				'input:not([disabled]), textarea:not([disabled])'
+			);
+			if (input) input.focus({ preventScroll: true });
+			else exerciseHostEl?.focus({ preventScroll: true });
+		});
+	}
+
+	function onWindowKeydown(event: KeyboardEvent) {
+		if (phase === 'exercise' && showConfidencePulse && event.key === 'Escape') {
+			event.preventDefault();
+			void dismissConfidence();
+			return;
+		}
+		if (phase !== 'bridge-quiz' || !unit?.bridge?.quiz) return;
+		const key = digitKey(event);
+		if (key === null) return;
+		const target = bridgeQuizOrder[key - 1];
+		if (target === undefined) return;
+		event.preventDefault();
+		bridgeQuizIndex = target;
+		bridgeQuizSubmitted = true;
+	}
 
 	/** Enter inside the exercise form submits the answer, or continues once graded. */
 	function onAnswerSubmit(event: SubmitEvent) {
@@ -184,6 +235,7 @@
 		if (!confidenceAnswered && index + 1 >= midpoint && total > 1) {
 			showConfidencePulse = true;
 			pendingAdvance = true;
+			void tick().then(() => confidenceEl?.focus({ preventScroll: true }));
 			return;
 		}
 		await continueAdvance();
@@ -235,10 +287,12 @@
 			correct = false;
 			hintText = null;
 			rubricHints = [];
+			focusCurrentExercise();
 		} else {
 			outcome = await completeLesson(unit, { correct: correctCount, total, score });
 			// Best-effort: the lesson is already saved, so this must not fail the finish (or a retry re-awards).
 			await ensurePersistence().catch(() => false);
+			void refreshDueCount();
 			phase = 'finished';
 			xpFloat = outcome.goalXp;
 			// The summary card is the celebration for an ordinary lesson (no second
@@ -270,300 +324,360 @@
 </script>
 
 <svelte:head><title>{unit ? unit.title : 'Lesson'} · FrenchPath</title></svelte:head>
+<svelte:window onkeydown={onWindowKeydown} />
 
 <main class="page-shell">
-	{#if phase === 'loading'}
-		<p class="text-muted">{m.lesson_loading()}</p>
-	{:else if phase === 'error'}
-		<div class="rounded-xl border border-error bg-error/10 p-4 text-foreground">
-			<p class="font-semibold">{m.lesson_load_error_title()}</p>
-			<p class="text-sm">{m.lesson_load_error_body()}</p>
-			<a class="mt-3 inline-block text-primary underline" href={resolve('/')}>{m.error_home()}</a>
-		</div>
-	{:else if phase === 'locked'}
-		<div class="surface-card p-6 text-center" data-testid="locked">
-			<span class="fp-medallion fp-medallion--quiet" aria-hidden="true">
-				<Icon name="lock" size={30} />
-			</span>
-			<p class="mt-2 font-semibold text-foreground">{m.lesson_locked_title()}</p>
-			{#if lockReason}
-				<p class="text-sm text-muted">{lockReason}</p>
-			{:else}
-				<p class="text-sm text-muted">{m.lesson_locked_desc()}</p>
-			{/if}
-			<a class="btn-primary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
-		</div>
-	{:else if phase === 'intro' && unit}
-		<a
-			class="inline-flex min-h-11 items-center text-sm text-muted hover:underline"
-			href={resolve('/')}
-		>
-			{m.common_home()}
-		</a>
-		<span class="fp-skill-chip ml-2 rounded-full px-2 py-0.5 text-xs font-semibold uppercase">
-			{unit.cefrLevel}
-		</span>
-		<h1 class="mt-2 text-2xl font-bold text-foreground md:text-3xl">{unit.title}</h1>
-		<p class="mt-2 text-muted">{unit.objective}</p>
-
-		{#if showFrenchTips}
-			<div class="mt-4">
-				<CoachTip tip={tipForUnit(unit.order)} />
+	<div class="mx-auto w-full max-w-2xl">
+		{#if phase === 'loading'}
+			<div class="mt-5 space-y-6" aria-busy="true">
+				<p class="sr-only" role="status">{m.lesson_loading()}</p>
+				<div class="fp-skeleton h-8 w-44"></div>
+				<div class="fp-skeleton mt-6 h-40 w-full"></div>
+				<div class="fp-skeleton mt-4 h-24 w-full"></div>
 			</div>
-		{/if}
-
-		{#if unit.bridge && bridgeCopy}
-			<section
-				class="mt-5 rounded-xl border p-4 text-foreground"
-				style="border-color: color-mix(in srgb, var(--fp-saffron) 45%, var(--fp-paper)); background: color-mix(in srgb, var(--fp-saffron) 12%, var(--fp-paper));"
-			>
-				<h2 class="flex items-center gap-2 font-semibold">
-					<Icon name="bridge" size={18} />
-					{bridgeCopy.title}
-				</h2>
-				<p class="mt-1 text-sm">
-					<GlossMarkdown text={bridgeCopy.body} {lexicon} />
-				</p>
-			</section>
-		{/if}
-
-		{#if unit.cards.length}
-			<section class="mt-5">
-				<h2 class="mb-2 text-sm font-semibold tracking-wide text-muted uppercase">
-					{m.lesson_new_words()}
-				</h2>
-				<ul class="surface-card divide-y divide-border">
-					{#each unit.cards as card (card.id)}
-						{@const gloss = getGloss(card, nativeLanguage)}
-						<li class="fp-slide-in flex items-center justify-between gap-3 px-4 py-3">
-							<div>
-								<p class="font-medium text-foreground">
-									<GlossText text={card.french} {lexicon} class="inline" />
-									{#if card.gender !== 'none'}
-										<span class="text-xs text-muted">({card.gender})</span>
-									{/if}
-								</p>
-								<p class="text-sm text-muted">
-									{gloss.primary}{#if gloss.secondary}
-										· {gloss.secondary}{/if}
-								</p>
-							</div>
-							<RecordCompare text={card.french} label={card.french} />
-						</li>
-					{/each}
-				</ul>
-			</section>
-		{/if}
-
-		<button
-			type="button"
-			class="btn-primary mt-6 w-full"
-			data-testid="start-lesson"
-			onclick={() => {
-				if (unit?.bridge?.quiz) {
-					bridgeQuizIndex = null;
-					bridgeQuizSubmitted = false;
-					phase = 'bridge-quiz';
-				} else {
-					phase = 'exercise';
-				}
-			}}
-		>
-			{m.lesson_start({ count: total })}
-		</button>
-	{:else if phase === 'bridge-quiz' && unit?.bridge?.quiz}
-		{@const quiz = unit.bridge.quiz}
-		{@const bridgeCorrect = bridgeQuizIndex === quiz.answerIndex}
-		<h2 class="mt-4 text-lg font-semibold">{m.lesson_quick_check()}</h2>
-		<p class="mt-2 text-muted">{quiz.prompt}</p>
-		<ul class="mt-4 space-y-2">
-			{#each bridgeQuizOrder as i (i)}
-				<li>
+		{:else if phase === 'error'}
+			<InfoBanner variant="error" role="alert" class="mt-2">
+				<p class="font-semibold text-foreground">{m.lesson_load_error_title()}</p>
+				<p class="mt-1 text-sm">{m.lesson_load_error_body()}</p>
+				<div class="mt-3 flex flex-wrap gap-2">
 					<button
 						type="button"
-						class="surface-card fp-pressable w-full p-3 text-left {bridgeQuizSubmitted &&
-						bridgeQuizIndex === i
-							? i === quiz.answerIndex
-								? 'option-correct'
-								: 'option-incorrect'
-							: bridgeQuizIndex === i
-								? 'ring-2 ring-primary'
-								: ''}"
-						data-testid="bridge-quiz-option"
-						data-option-index={i}
+						class="btn-primary min-h-11 text-sm"
+						data-testid="lesson-load-retry"
 						onclick={() => {
-							bridgeQuizIndex = i;
-							bridgeQuizSubmitted = true;
+							const unitId = page.params.unitId;
+							if (unitId) void loadLesson(unitId);
 						}}
 					>
-						{quiz.options[i]}
+						{m.common_retry()}
 					</button>
-				</li>
-			{/each}
-		</ul>
-		{#if bridgeQuizSubmitted && !bridgeCorrect}
-			<p class="mt-3 text-sm text-error" role="alert">{m.lesson_try_again()}</p>
-		{/if}
-		<button
-			type="button"
-			class="btn-primary mt-4 w-full"
-			disabled={!bridgeCorrect}
-			data-testid="bridge-quiz-continue"
-			onclick={() => (phase = 'exercise')}
-		>
-			{m.lesson_continue_exercises()}
-		</button>
-	{:else if phase === 'exercise' && current && unit}
-		<LessonShell {progress} current={index + 1} {total} onExit={() => exitGuard?.requestExit()}>
-			<ExerciseChrome
-				{unit}
-				exercise={current}
-				hintsRemaining={MAX_LESSON_HINTS - hintsUsed}
-				onHint={applyHint}
-				hintDisabled={submitted || hintsUsed >= MAX_LESSON_HINTS}
-			/>
-
-			<!-- One form so Enter in any input submits (check) or continues once graded. -->
-			<form onsubmit={onAnswerSubmit}>
-				<div class="grid grid-cols-1 grid-rows-1">
-					{#key current.id}
-						<div
-							class="surface-card col-start-1 row-start-1 p-4"
-							in:fly={{ x: 20, duration: reducedMotion ? 0 : 300 }}
-						>
-							<Exercise
-								exercise={current}
-								bind:response
-								{submitted}
-								{hintText}
-								{lexicon}
-								coachNote={current.coachNote ?? null}
-							/>
-						</div>
-					{/key}
+					<a class="btn-secondary inline-flex min-h-11 items-center text-sm" href={resolve('/')}>
+						{m.error_home()}
+					</a>
 				</div>
+			</InfoBanner>
+		{:else if phase === 'locked'}
+			<div class="surface-card p-6 text-center" data-testid="locked">
+				<span class="fp-medallion fp-medallion--quiet" aria-hidden="true">
+					<Icon name="lock" size={30} />
+				</span>
+				<p class="mt-2 font-semibold text-foreground">{m.lesson_locked_title()}</p>
+				{#if lockReason}
+					<p class="text-sm text-muted">{lockReason}</p>
+				{:else}
+					<p class="text-sm text-muted">{m.lesson_locked_desc()}</p>
+				{/if}
+				<a class="btn-primary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
+			</div>
+		{:else if phase === 'intro' && unit}
+			<a
+				class="inline-flex min-h-11 items-center text-sm text-muted hover:underline"
+				href={resolve('/')}
+			>
+				{m.common_home()}
+			</a>
+			<span class="fp-skill-chip ml-2 rounded-full px-2 py-0.5 text-xs font-semibold uppercase">
+				{unit.cefrLevel}
+			</span>
+			<h1 class="mt-2 text-2xl font-bold text-foreground md:text-3xl">{unit.title}</h1>
+			<p class="mt-2 text-muted">{unit.objective}</p>
 
-				{#if submitted}
-					<div
-						transition:fade={{ duration: reducedMotion ? 0 : 200 }}
-						class="mt-5 flex items-start gap-3 rounded-2xl p-3 text-sm font-medium outline-none {correct
-							? 'feedback-correct animate-scale-in fp-feedback-pulse'
-							: 'feedback-incorrect animate-shake'}"
-						data-testid="feedback"
-						role="status"
-						aria-live="polite"
-						tabindex="-1"
-						bind:this={feedbackEl}
-					>
-						{#if correct}
-							<CharacterLeo size="sm" animate={!reducedMotion} />
-						{:else}
-							<CharacterMira size="sm" animate={!reducedMotion} />
-						{/if}
-						<div class="flex flex-col gap-2">
-							<span>{correct ? m.lesson_correct() : m.lesson_incorrect()}</span>
-							{#each rubricHints as h (h.ruleId)}
-								<p class="fp-rubric-hint" data-testid="rubric-hint" aria-live="polite">
-									<span class="fp-rubric-hint__label">{m.rubric_hint_label()}</span>
-									{h.hint}
-								</p>
-							{/each}
-						</div>
+			{#if showFrenchTips}
+				<div class="mt-4">
+					<CoachTip tip={tipForUnit(unit.order)} />
+				</div>
+			{/if}
+
+			{#if unit.bridge && bridgeCopy}
+				<section
+					class="mt-5 rounded-xl border p-4 text-foreground"
+					style="border-color: color-mix(in srgb, var(--fp-saffron) 45%, var(--fp-paper)); background: color-mix(in srgb, var(--fp-saffron) 12%, var(--fp-paper));"
+				>
+					<h2 class="flex items-center gap-2 font-semibold">
+						<Icon name="bridge" size={18} />
+						{bridgeCopy.title}
+					</h2>
+					<p class="mt-1 text-sm">
+						<GlossMarkdown text={bridgeCopy.body} {lexicon} />
+					</p>
+				</section>
+			{/if}
+
+			{#if unit.cards.length}
+				<section class="mt-5">
+					<div class="mb-2 flex items-baseline justify-between gap-2">
+						<h2 class="text-sm font-semibold tracking-wide text-muted uppercase">
+							{m.lesson_new_words()}
+						</h2>
+						<span class="fp-figure text-xs text-muted">{unit.cards.length}</span>
 					</div>
-					<button
-						type="submit"
-						class="btn-primary mt-4 w-full"
-						data-testid="continue"
-						disabled={advancing}
+					<ul class="grid gap-2 {unit.cards.length > 6 ? 'sm:grid-cols-2' : ''}">
+						{#each visibleCards as card (card.id)}
+							{@const gloss = getGloss(card, nativeLanguage)}
+							<li
+								class="surface-card fp-slide-in flex items-center justify-between gap-2 px-3.5 py-2.5"
+							>
+								<div class="min-w-0">
+									<p class="font-medium text-foreground">
+										<GlossText text={card.french} {lexicon} class="inline" />
+										{#if card.gender !== 'none'}
+											<span class="text-xs text-muted">({card.gender})</span>
+										{/if}
+									</p>
+									<p class="text-sm text-muted">
+										{gloss.primary}{#if gloss.secondary}
+											· {gloss.secondary}{/if}
+									</p>
+								</div>
+								<RecordCompare text={card.french} label={card.french} />
+							</li>
+						{/each}
+					</ul>
+					{#if unit.cards.length > COMPACT_VOCAB_LIMIT}
+						<button
+							type="button"
+							class="btn-secondary mt-3 w-full text-sm"
+							data-testid="vocab-toggle"
+							aria-expanded={vocabExpanded}
+							onclick={() => (vocabExpanded = !vocabExpanded)}
+						>
+							{vocabExpanded
+								? m.lesson_show_fewer_words()
+								: m.lesson_show_all_words({ count: unit.cards.length })}
+						</button>
+					{/if}
+				</section>
+			{/if}
+
+			<div class="sticky bottom-4 z-10 mt-6">
+				<button
+					type="button"
+					class="btn-primary w-full shadow-md"
+					data-testid="start-lesson"
+					onclick={() => {
+						if (unit?.bridge?.quiz) {
+							bridgeQuizIndex = null;
+							bridgeQuizSubmitted = false;
+							phase = 'bridge-quiz';
+						} else {
+							phase = 'exercise';
+							focusCurrentExercise();
+						}
+					}}
+				>
+					{m.lesson_start({ count: total })}
+				</button>
+			</div>
+		{:else if phase === 'bridge-quiz' && unit?.bridge?.quiz}
+			{@const quiz = unit.bridge.quiz}
+			{@const bridgeCorrect = bridgeQuizIndex === quiz.answerIndex}
+			<h2 class="mt-4 text-lg font-semibold">{m.lesson_quick_check()}</h2>
+			<p class="mt-2 text-muted">{quiz.prompt}</p>
+			<ul class="mt-4 space-y-2">
+				{#each bridgeQuizOrder as i, pos (i)}
+					<li>
+						<button
+							type="button"
+							class="surface-card fp-pressable min-h-11 w-full p-3 text-left {bridgeQuizSubmitted &&
+							bridgeQuizIndex === i
+								? i === quiz.answerIndex
+									? 'option-correct'
+									: 'option-incorrect'
+								: bridgeQuizIndex === i
+									? 'ring-2 ring-primary'
+									: ''}"
+							aria-keyshortcuts={String(pos + 1)}
+							data-testid="bridge-quiz-option"
+							data-option-index={i}
+							onclick={() => {
+								bridgeQuizIndex = i;
+								bridgeQuizSubmitted = true;
+							}}
+						>
+							<kbd class="fp-key-hint" aria-hidden="true">{pos + 1}</kbd>{quiz.options[i]}
+						</button>
+					</li>
+				{/each}
+			</ul>
+			{#if bridgeQuizSubmitted && !bridgeCorrect}
+				<p class="mt-3 text-sm text-error" role="alert">{m.lesson_try_again()}</p>
+			{/if}
+			<button
+				type="button"
+				class="btn-primary mt-4 w-full"
+				disabled={!bridgeCorrect}
+				data-testid="bridge-quiz-continue"
+				onclick={() => {
+					phase = 'exercise';
+					focusCurrentExercise();
+				}}
+			>
+				{m.lesson_continue_exercises()}
+			</button>
+		{:else if phase === 'exercise' && current && unit}
+			<LessonShell {progress} current={index + 1} {total} onExit={() => exitGuard?.requestExit()}>
+				{#if showConfidencePulse}
+					<section
+						class="surface-card space-y-4 p-5 text-center outline-none"
+						data-testid="confidence-pulse"
+						aria-labelledby="confidence-title"
+						tabindex="-1"
+						bind:this={confidenceEl}
 					>
-						{index + 1 < total ? m.lesson_continue() : m.lesson_finish()}
-					</button>
-					{#if saveError}
-						<InfoBanner variant="error" role="alert" class="mt-4">
-							<p>{m.lesson_save_error()}</p>
+						<h2 id="confidence-title" class="text-lg font-semibold text-foreground">
+							{m.confidence_pulse_title()}
+						</h2>
+						<p class="text-sm text-muted">{m.confidence_pulse_desc()}</p>
+						<!-- Wraps to a second row when a one-word label (ml, kn, ta) outgrows a third of the card. -->
+						<div class="flex flex-wrap gap-2">
 							<button
 								type="button"
-								class="btn-secondary mt-3 text-sm"
-								disabled={advancing}
-								onclick={() => void continueAdvance()}
+								class="btn-secondary min-h-11 flex-1 text-sm"
+								data-testid="confidence-low"
+								onclick={() => answerConfidence('low')}
 							>
-								{m.common_retry()}
+								{m.confidence_low()}
 							</button>
-						</InfoBanner>
-					{/if}
+							<button
+								type="button"
+								class="btn-primary min-h-11 flex-1 text-sm"
+								data-testid="confidence-ok"
+								onclick={() => answerConfidence('ok')}
+							>
+								{m.confidence_ok()}
+							</button>
+							<button
+								type="button"
+								class="btn-secondary min-h-11 flex-1 text-sm"
+								data-testid="confidence-high"
+								onclick={() => answerConfidence('high')}
+							>
+								{m.confidence_high()}
+							</button>
+						</div>
+						<div>
+							<button
+								type="button"
+								class="btn-secondary min-h-11 px-4 text-sm"
+								data-testid="confidence-skip"
+								onclick={() => void dismissConfidence()}
+							>
+								{m.confidence_skip()}
+							</button>
+						</div>
+					</section>
 				{:else}
-					<button
-						type="submit"
-						class="btn-primary mt-6 w-full"
-						data-testid="check"
-						disabled={response === null}
-					>
-						{m.lesson_check()}
-					</button>
+					<ExerciseChrome
+						{unit}
+						exercise={current}
+						hintsRemaining={MAX_LESSON_HINTS - hintsUsed}
+						onHint={applyHint}
+						hintDisabled={submitted || hintsUsed >= MAX_LESSON_HINTS}
+					/>
+
+					<!-- One form so Enter in any input submits (check) or continues once graded. -->
+					<form onsubmit={onAnswerSubmit}>
+						<div class="grid grid-cols-1 grid-rows-1">
+							{#key current.id}
+								<div
+									bind:this={exerciseHostEl}
+									tabindex="-1"
+									class="surface-card col-start-1 row-start-1 p-4 outline-none"
+									in:fly={{ x: 20, duration: reducedMotion ? 0 : 300 }}
+								>
+									<Exercise
+										exercise={current}
+										bind:response
+										{submitted}
+										{hintText}
+										{lexicon}
+										coachNote={current.coachNote ?? null}
+									/>
+								</div>
+							{/key}
+						</div>
+
+						{#if submitted}
+							<div
+								transition:fade={{ duration: reducedMotion ? 0 : 200 }}
+								class="mt-5 flex items-start gap-3 rounded-2xl p-3 text-sm font-medium outline-none {correct
+									? 'feedback-correct animate-scale-in fp-feedback-pulse'
+									: 'feedback-incorrect animate-shake'}"
+								data-testid="feedback"
+								role="status"
+								aria-live="polite"
+								tabindex="-1"
+								bind:this={feedbackEl}
+							>
+								{#if correct}
+									<CharacterLeo size="sm" animate={!reducedMotion} />
+								{:else}
+									<CharacterMira size="sm" animate={!reducedMotion} />
+								{/if}
+								<div class="flex flex-col gap-2">
+									<span>{correct ? m.lesson_correct() : m.lesson_incorrect()}</span>
+									{#each rubricHints as h (h.ruleId)}
+										<p class="fp-rubric-hint" data-testid="rubric-hint" aria-live="polite">
+											<span class="fp-rubric-hint__label">{m.rubric_hint_label()}</span>
+											{h.hint}
+										</p>
+									{/each}
+								</div>
+							</div>
+							<button
+								type="submit"
+								class="btn-primary mt-4 w-full"
+								data-testid="continue"
+								disabled={advancing}
+							>
+								{index + 1 < total ? m.lesson_continue() : m.lesson_finish()}
+							</button>
+							{#if saveError}
+								<InfoBanner variant="error" role="alert" class="mt-4">
+									<p>{m.lesson_save_error()}</p>
+									<button
+										type="button"
+										class="btn-secondary mt-3 text-sm"
+										disabled={advancing}
+										onclick={() => void continueAdvance()}
+									>
+										{m.common_retry()}
+									</button>
+								</InfoBanner>
+							{/if}
+						{:else}
+							<button
+								type="submit"
+								class="btn-primary mt-6 w-full"
+								data-testid="check"
+								disabled={response === null}
+							>
+								{m.lesson_check()}
+							</button>
+						{/if}
+					</form>
 				{/if}
-			</form>
-		</LessonShell>
+			</LessonShell>
 
-		<ExitGuard bind:this={exitGuard} active={() => phase === 'exercise' && hasProgress()} />
-	{:else if phase === 'finished'}
-		<LessonComplete
-			{score}
-			{correctCount}
-			{total}
-			{outcome}
-			{nextUnitId}
-			{reducedMotion}
-			onShare={() =>
-				shareProgress({
-					title: 'FrenchPath lesson',
-					subtitle: `${unit?.title ?? 'Lesson'} · ${score}%`,
-					xp: outcome?.goalXp
-				})}
-		/>
-	{/if}
-</main>
-
-<!-- Mid-lesson confidence pulse on the shared native <dialog>: focus is trapped,
-     Escape and backdrop clicks skip the question (no snapshot recorded). -->
-<Modal
-	open={showConfidencePulse}
-	labelledby="confidence-title"
-	testid="confidence-pulse"
-	onClose={() => void dismissConfidence()}
->
-	<div class="text-center">
-		<h2 id="confidence-title" class="text-lg font-semibold text-foreground">
-			{m.confidence_pulse_title()}
-		</h2>
-		<!-- Wraps to a second row when a one-word label (ml, kn, ta) outgrows a third of the dialog. -->
-		<div class="mt-4 flex flex-wrap gap-2">
-			<button
-				type="button"
-				class="btn-secondary flex-1 text-sm"
-				data-testid="confidence-low"
-				onclick={() => answerConfidence('low')}
-			>
-				{m.confidence_low()}
-			</button>
-			<button
-				type="button"
-				class="btn-primary flex-1 text-sm"
-				data-testid="confidence-ok"
-				onclick={() => answerConfidence('ok')}
-			>
-				{m.confidence_ok()}
-			</button>
-			<button
-				type="button"
-				class="btn-secondary flex-1 text-sm"
-				data-testid="confidence-high"
-				onclick={() => answerConfidence('high')}
-			>
-				{m.confidence_high()}
-			</button>
-		</div>
+			<ExitGuard bind:this={exitGuard} active={() => phase === 'exercise' && hasProgress()} />
+		{:else if phase === 'finished'}
+			<LessonComplete
+				{score}
+				{correctCount}
+				{total}
+				{outcome}
+				{nextUnitId}
+				{reducedMotion}
+				onShare={() =>
+					shareProgress({
+						title: 'FrenchPath lesson',
+						subtitle: `${unit?.title ?? 'Lesson'} · ${score}%`,
+						xp: outcome?.goalXp
+					})}
+			/>
+		{/if}
 	</div>
-</Modal>
+</main>
 
 {#if xpFloat > 0}
 	<XpFloat amount={xpFloat} />

@@ -109,7 +109,7 @@
 		color: var(--fp-muted);
 	}
 	.fp-ritual-hi--light {
-		color: rgba(247, 239, 227, 0.75);
+		color: color-mix(in srgb, var(--fp-ivory) 82%, transparent);
 	}
 	.fp-ritual-greeting {
 		font-family: var(--fp-font-ui);
@@ -118,6 +118,6 @@
 		margin: 6px 0 0;
 	}
 	.fp-ritual-greeting--light {
-		color: rgba(247, 239, 227, 0.8);
+		color: color-mix(in srgb, var(--fp-ivory) 86%, transparent);
 	}
 </style>

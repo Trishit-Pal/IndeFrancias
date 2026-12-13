@@ -3,6 +3,8 @@
 	import type { ExerciseResponse } from '$lib/lesson/engine';
 	import type { Lexicon } from '$lib/content/lexicon';
 	import GlossText from '$lib/components/GlossText.svelte';
+	import { digitKey } from '$lib/utils/digitKey';
+	import * as m from '$lib/paraglide/messages';
 
 	type Gender = 'masculine' | 'feminine';
 
@@ -36,6 +38,16 @@
 		response = { type: 'gender', choice: value };
 	}
 
+	function onKeydown(event: KeyboardEvent) {
+		if (submitted) return;
+		const key = digitKey(event);
+		if (key === null) return;
+		const opt = options[key - 1];
+		if (!opt) return;
+		event.preventDefault();
+		pick(opt.value);
+	}
+
 	function optionClass(value: Gender): string {
 		const base =
 			'rounded-xl border px-4 py-3 text-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary';
@@ -46,20 +58,23 @@
 	}
 </script>
 
+<svelte:window onkeydown={onKeydown} />
+
 <fieldset class="space-y-3" disabled={submitted}>
 	<legend class="mb-1 text-lg font-semibold text-foreground">
-		Choose the correct article for « <GlossText text={exercise.noun} {lexicon} class="inline" /> »
+		{m.gender_prompt()}: « <GlossText text={exercise.noun} {lexicon} class="inline" /> »
 	</legend>
 	<div class="grid grid-cols-2 gap-3">
-		{#each options as opt (opt.value)}
+		{#each options as opt, idx (opt.value)}
 			<button
 				type="button"
 				class={optionClass(opt.value)}
 				aria-pressed={choice === opt.value}
+				aria-keyshortcuts={String(idx + 1)}
 				data-testid="gender-option"
 				onclick={() => pick(opt.value)}
 			>
-				{`${opt.label} ${exercise.noun}`}
+				<kbd class="fp-key-hint" aria-hidden="true">{idx + 1}</kbd>{`${opt.label} ${exercise.noun}`}
 			</button>
 		{/each}
 	</div>

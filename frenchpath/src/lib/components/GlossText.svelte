@@ -25,6 +25,7 @@
 
 	let activeWord = $state<string | null>(null);
 	let anchorRect = $state<DOMRect | null>(null);
+	let triggerEl = $state<HTMLElement | null>(null);
 
 	const tokens = $derived(tokenizeFrench(text));
 
@@ -35,18 +36,37 @@
 	function isGlossable(word: string): boolean {
 		if (!frenchOnly) return false;
 		const norm = normalizeFrenchToken(word);
-		return forced.has(norm) || lookupLexicon(lexicon, word) !== null || /[\p{L}]/u.test(word);
+		return (
+			forced.has(norm) || lookupLexicon(lexicon, word) !== null || /\p{Script=Latin}/u.test(word)
+		);
 	}
 
 	function openWord(word: string, el: HTMLElement) {
 		activeWord = word;
 		anchorRect = el.getBoundingClientRect();
+		triggerEl = el;
 	}
 
 	function closePopover() {
+		const prev = triggerEl;
 		activeWord = null;
 		anchorRect = null;
+		triggerEl = null;
+		prev?.focus({ preventScroll: true });
 	}
+
+	const popoverStyle = $derived.by(() => {
+		if (!anchorRect || typeof window === 'undefined') return '';
+		const pad = 12;
+		const estWidth = 288;
+		const estHeight = 220;
+		const left = Math.max(pad, Math.min(anchorRect.left, window.innerWidth - estWidth - pad));
+		const flipUp =
+			anchorRect.bottom + estHeight + pad > window.innerHeight && anchorRect.top > estHeight;
+		return flipUp
+			? `left:${left}px;bottom:${window.innerHeight - anchorRect.top + 8}px`
+			: `left:${left}px;top:${anchorRect.bottom + 8}px`;
+	});
 
 	const activeEntry = $derived(activeWord ? lookupLexicon(lexicon, activeWord) : null);
 
@@ -89,14 +109,7 @@
 		onclick={closePopover}
 		onkeydown={(e) => e.key === 'Escape' && closePopover()}
 	></div>
-	<div
-		class="fixed z-50"
-		style:left="{Math.min(
-			anchorRect.left,
-			typeof window !== 'undefined' ? window.innerWidth - 280 : anchorRect.left
-		)}px"
-		style:top="{anchorRect.bottom + 8}px"
-	>
+	<div class="fixed z-50" style={popoverStyle}>
 		<GlossPopover entry={activeEntry} unknownWord={activeWord} onclose={closePopover} />
 	</div>
 {/if}
