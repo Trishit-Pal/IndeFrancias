@@ -23,8 +23,14 @@
 	import { passedAssessmentIds } from '$lib/assessment/checkpoint';
 	import { computeUnitStates } from '$lib/lesson/progression';
 	import { dailyGoalProgress, type DailyGoal } from '$lib/gamification/activity';
-	import { buildTodayPlan, weakestSkill as pickWeakestSkill } from '$lib/gamification/todayPlan';
+	import {
+		buildTodayPlan,
+		focusMode,
+		weakestSkill as pickWeakestSkill
+	} from '$lib/gamification/todayPlan';
 	import type { Caps } from '$lib/gamification/todayPlan';
+	import { ttsAvailable } from '$lib/audio/tts';
+	import { cocoProgress, formatSkillName } from '$lib/i18n/formatters';
 	import TodayCard from '$lib/gamification/TodayCard.svelte';
 	import WeeklyPostcard from '$lib/gamification/WeeklyPostcard.svelte';
 	import PassportStamps from '$lib/gamification/PassportStamps.svelte';
@@ -56,6 +62,8 @@
 	let targetExamDate = $state<string | null>(null);
 	let fsrsWeights = $state<number[] | null>(null);
 	let fsrsOptimizedReviewCount = $state(0);
+	let resettingFsrs = $state(false);
+	let reduceMotion = $state(false);
 	let weekReviewed = $state(0);
 	let totalXp = $state(0);
 	let heatmap = $state<{ date: string; xp: number }[]>([]);
@@ -76,7 +84,7 @@
 		reading: 'var(--fp-sage)',
 		spokenInteraction: 'var(--fp-jaipur)',
 		spokenProduction: 'var(--fp-terracotta)',
-		writing: 'var(--fp-saffron)'
+		writing: 'var(--fp-ochre)'
 	};
 
 	// 12-week practice heatmap: a sage-growth ramp built from tokens with
@@ -95,9 +103,10 @@
 		return 3;
 	}
 
-	// Coco companion grows with cumulative XP (chef hat at Niveau 5).
-	const cocoLevel = $derived(Math.min(10, Math.floor(totalXp / 250) + 1));
-	const cocoXpPercent = $derived(((totalXp % 250) / 250) * 100);
+	// Coco companion grows with cumulative XP (laurel crown at Level 5, caps at 100% on Level 10).
+	const coco = $derived(cocoProgress(totalXp));
+	const cocoLevel = $derived(coco.level);
+	const cocoXpPercent = $derived(coco.percent);
 	const xpToNextLevel = $derived(cocoLevel >= 10 ? 0 : 250 - (totalXp % 250));
 	const heatmapTotalXp = $derived(heatmap.reduce((sum, cell) => sum + cell.xp, 0));
 	const selectedHeatCell = $derived(
@@ -139,42 +148,37 @@
 
 	let recap = $state<WeeklyRecap | null>(null);
 
-	async function loadRecap(allStats: DailyStats[], streakNow: number): Promise<void> {
-		const units = listUnitSummaries();
-		const unitIds = new Set(units.map((u) => u.id));
-		const [logs, progress] = await Promise.all([
-			getLogsSince(weekStartMs()),
-			progressRepo.getAllProgress()
-		]);
+	async function loadRecap(
+		allStats: DailyStats[],
+		progress: ProgressRecord[],
+		streakNow: number
+	): Promise<void> {
+		const unitIds = new Set(unitSummaries.map((u) => u.id));
+		const logs = await getLogsSince(weekStartMs());
 		const weekKeys = new Set(lastNDayKeys(7));
 		recap = buildWeeklyRecap({
 			logs,
 			stats: allStats.filter((s) => weekKeys.has(s.date)),
 			streak: streakNow,
 			unitsDone: progress.filter((p) => p.status === 'completed' && unitIds.has(p.lessonId)).length,
-			unitsTotal: units.length
+			unitsTotal: unitSummaries.length
 		});
 	}
 
-	async function loadTodayInputs(): Promise<void> {
-		const units = listUnitSummaries();
-		const [goal, progress, passed] = await Promise.all([
-			dailyGoalProgress(),
-			progressRepo.getAllProgress(),
-			passedAssessmentIds()
-		]);
+	async function loadTodayInputs(progress: ProgressRecord[]): Promise<void> {
+		const [goal, passed] = await Promise.all([dailyGoalProgress(), passedAssessmentIds()]);
 		const states = computeUnitStates(
-			units,
+			unitSummaries,
 			Object.fromEntries(progress.map((p) => [p.lessonId, p])),
 			passed
 		);
 		todayInputs = {
 			goal,
-			nextUnitId: units.find((u) => states.get(u.id) === 'available')?.id ?? null
+			nextUnitId: unitSummaries.find((u) => states.get(u.id) === 'available')?.id ?? null
 		};
 	}
 
-	const examCountdown = $derived(() => {
+	const examCountdown = $derived.by(() => {
 		if (!targetExamDate) return null;
 		const days = Math.ceil(
 			(new Date(targetExamDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24)
@@ -182,26 +186,48 @@
 		return days > 0 ? days : 0;
 	});
 
+	const weakestReviewMode = $derived.by(
+		() => focusMode(weakestSkill?.skill ?? null, caps ?? { tts: ttsAvailable(), asr: false }).mode
+	);
+
 	onMount(async () => {
 		try {
-			const settings = await settingsRepo.getSettings();
+			const [
+				settings,
+				streakRecord,
+				todayStat,
+				progress,
+				cardsCount,
+				dueNow,
+				rawAssessments,
+				allStats,
+				profiles
+			] = await Promise.all([
+				settingsRepo.getSettings(),
+				streakRepo.getStreak(),
+				statsRepo.getStats(todayKey()),
+				progressRepo.getAllProgress(),
+				srsRepo.countCards(),
+				countDue(),
+				assessmentsRepo.listAssessments(),
+				statsRepo.getAllStats(),
+				skillProfileRepo.getAllSkillProfiles()
+			]);
+
 			targetExamDate = settings.targetExamDate;
 			fsrsWeights = settings.fsrsWeights;
 			fsrsOptimizedReviewCount = settings.fsrsOptimizedReviewCount;
-			const streakRecord = await streakRepo.getStreak();
+			reduceMotion = settings.reduceMotion;
 			streak = effectiveStreak(streakRecord, todayKey());
 			longestStreak = streakRecord.longestStreak;
-			todayXp = (await statsRepo.getStats(todayKey())).xp;
-			progressRecords = await progressRepo.getAllProgress();
-			completed = progressRecords.filter((p) => p.status === 'completed').length;
-			totalCards = await srsRepo.countCards();
-			due = await countDue();
-			shellChrome.dueCount = due;
-			assessments = (await assessmentsRepo.listAssessments()).sort(
-				(a, b) => b.completedAt - a.completedAt
-			);
+			todayXp = todayStat.xp;
+			progressRecords = progress;
+			completed = progress.filter((p) => p.status === 'completed').length;
+			totalCards = cardsCount;
+			due = dueNow;
+			shellChrome.dueCount = dueNow;
+			assessments = [...rawAssessments].sort((a, b) => b.completedAt - a.completedAt);
 
-			const allStats = await statsRepo.getAllStats();
 			const statsByDate = new Map(allStats.map((s) => [s.date, s] as const));
 			const keys = lastNDayKeys(7);
 			weekXp = keys.map((date) => ({
@@ -213,14 +239,14 @@
 			totalXp = allStats.reduce((sum, s) => sum + (s.xp ?? 0), 0);
 			heatmap = lastNDayKeys(84).map((date) => ({ date, xp: statsByDate.get(date)?.xp ?? 0 }));
 			focusedHeatIndex = Math.max(0, heatmap.length - 1);
-			skillProfiles = await skillProfileRepo.getAllSkillProfiles();
+			skillProfiles = profiles;
 			try {
-				await loadTodayInputs();
+				await loadTodayInputs(progress);
 			} catch (err) {
 				console.error('Today card unavailable', err); // card stays hidden
 			}
 			try {
-				await loadRecap(allStats, streak);
+				await loadRecap(allStats, progress, streak);
 			} catch (err) {
 				console.error('Weekly postcard unavailable', err); // postcard stays hidden
 			}
@@ -253,42 +279,52 @@
 	function assessmentLabel(a: AssessmentRecord): string {
 		if (a.kind === 'delf_mock') {
 			if (a.refId === 'delf-b1' || a.refId === 'b1' || a.assessmentId === 'delf_mock:b1') {
-				return 'DELF B1 mock';
+				return m.exam_mock_label({ exam: 'DELF', level: 'B1' });
 			}
 			if (a.refId === 'delf-b2' || a.refId === 'b2' || a.assessmentId === 'delf_mock:b2') {
-				return 'DELF B2 mock';
+				return m.exam_mock_label({ exam: 'DELF', level: 'B2' });
 			}
 			if (a.refId === 'dalf-c1' || a.refId === 'c1' || a.assessmentId === 'dalf_mock:c1') {
-				return 'DALF C1 mock';
+				return m.exam_mock_label({ exam: 'DALF', level: 'C1' });
 			}
-			return 'DELF A2 mock';
+			return m.exam_mock_label({ exam: 'DELF', level: 'A2' });
 		}
 		if (a.kind === 'cefr_milestone') return m.progress_assessment_milestone({ id: a.refId });
 		return m.progress_assessment_checkpoint({ id: a.refId });
 	}
 
 	async function resetFsrsWeights(): Promise<void> {
-		await settingsRepo.saveSettings({
-			fsrsWeights: null,
-			fsrsOptimizedAt: null,
-			fsrsOptimizedReviewCount: 0
-		});
-		fsrsWeights = null;
-		fsrsOptimizedReviewCount = 0;
+		if (resettingFsrs) return;
+		resettingFsrs = true;
+		try {
+			await settingsRepo.saveSettings({
+				fsrsWeights: null,
+				fsrsOptimizedAt: null,
+				fsrsOptimizedReviewCount: 0
+			});
+			fsrsWeights = null;
+			fsrsOptimizedReviewCount = 0;
+		} catch {
+			loadError = true;
+		} finally {
+			resettingFsrs = false;
+		}
 	}
 </script>
 
-<svelte:head><title>L'Atelier · FrenchPath</title></svelte:head>
+<svelte:head><title>{m.progress_title()} · FrenchPath</title></svelte:head>
 
 <main class="page-shell">
 	<header class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
 		<div>
-			<h1 class="fp-display-lg text-balance text-foreground">L'Atelier</h1>
+			<p class="fp-eyebrow text-primary" lang="fr">L'Atelier</p>
+			<h1 class="fp-display-lg text-balance text-foreground">{m.progress_title()}</h1>
 			<p class="mt-0.5 text-sm text-muted">{m.progress_subtitle()}</p>
-			{#if examCountdown() !== null}
-				{@const days = examCountdown() ?? 0}
+			{#if examCountdown !== null}
 				<p class="mt-1.5 text-sm font-medium text-primary" data-testid="exam-countdown">
-					{days === 1 ? m.progress_exam_one_day() : m.progress_exam_many_days({ days })}
+					{examCountdown === 1
+						? m.progress_exam_one_day()
+						: m.progress_exam_many_days({ days: examCountdown })}
 				</p>
 			{/if}
 		</div>
@@ -297,9 +333,12 @@
 			class="btn-secondary shrink-0 self-start text-sm sm:self-auto"
 			data-testid="share-progress"
 			onclick={() =>
-				shareProgress({
-					title: 'FrenchPath progress',
-					subtitle: `${completed} lessons · ${streak}-day streak`,
+				void shareProgress({
+					title: m.share_progress_title(),
+					subtitle: m.share_progress_summary({
+						lessons: String(completed),
+						streak: String(streak)
+					}),
 					streak,
 					xp: todayXp
 				})}
@@ -454,7 +493,7 @@
 			</section>
 
 			<div class="surface-card flex flex-col items-center justify-center p-4 text-center">
-				<CharacterCoco size="lg" level={cocoLevel} animate={true} />
+				<CharacterCoco size="lg" level={cocoLevel} animate={!reduceMotion} />
 				<p class="fp-serif mt-2 text-lg text-foreground">
 					{m.home_coco_level({ level: String(cocoLevel) })}
 				</p>
@@ -482,13 +521,13 @@
 	<section id="skills" class="fp-anchor-section mt-5 grid gap-4 lg:grid-cols-3">
 		{#if skillProfiles.length > 0}
 			<div class="surface-card p-4 lg:col-span-2" data-testid="skill-profile">
-				<h2 class="text-sm font-semibold text-balance text-foreground">{m.progress_skills()}</h2>
+				<h2 class="fp-serif text-lg text-balance text-foreground">{m.progress_skills()}</h2>
 				{#if weakestSkill}
 					<p class="mt-1 text-xs text-muted" data-testid="weak-skill">
-						{m.progress_focus_area()}: {skillLabel(weakestSkill.skill)} ({weakestSkill.estimatedLevel})
+						{m.progress_focus_area()}: {formatSkillName(weakestSkill.skill)} ({weakestSkill.estimatedLevel})
 						<a
 							class="ml-1 inline-flex min-h-11 items-center text-primary underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
-							href={resolve('/review')}
+							href="{resolve('/review')}?mode={weakestReviewMode}"
 						>
 							{m.nav_review()} →
 						</a>
@@ -525,7 +564,7 @@
 
 		<div class="space-y-4 {skillProfiles.length > 0 ? 'lg:col-span-1' : 'lg:col-span-3'}">
 			<div class="surface-card p-4" data-testid="fsrs-status" aria-live="polite">
-				<h2 class="text-sm font-semibold text-balance text-foreground">
+				<h2 class="fp-serif text-lg text-balance text-foreground">
 					{m.fsrs_personalized_title()}
 				</h2>
 				{#if fsrsWeights}
@@ -536,7 +575,8 @@
 						type="button"
 						class="btn-secondary mt-3 text-sm"
 						data-testid="fsrs-reset"
-						onclick={resetFsrsWeights}
+						disabled={resettingFsrs}
+						onclick={() => void resetFsrsWeights()}
 					>
 						{m.fsrs_reset_defaults()}
 					</button>
@@ -547,7 +587,7 @@
 
 			{#if assessments.length > 0}
 				<div class="surface-card p-4" data-testid="assessment-history">
-					<h2 class="text-sm font-semibold text-balance text-foreground">
+					<h2 class="fp-serif text-lg text-balance text-foreground">
 						{m.progress_assessment_history()}
 					</h2>
 					<ul class="mt-3 divide-y divide-border text-sm">

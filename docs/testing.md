@@ -8,8 +8,8 @@ when adding features, reviewing PRs, or preparing a release.
 
 ```bash
 npm run check && npm run lint
-npm run test:unit -- --run    # 380 unit tests (53 files)
-npm run test:e2e              # 73 Playwright scenarios: `desktop` project (all) + curated `mobile` project (a11y + mobile specs) (build + preview first); set PORT=4174 if 4173 is taken
+npm run test:unit -- --run    # see docs/spec/SPEC.md §5 for authoritative count
+npm run test:e2e              # desktop + mobile Playwright projects (build + preview first); set PORT=4174 if 4173 is taken
 npm run content:proofread:launch  # A1/A2 launch gate only
 ```
 
@@ -23,12 +23,12 @@ selectors and accessibility checks.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  Playwright E2E (42) — production preview on :4173           │
+│  Playwright E2E — production preview on :4173               │
 │  app · backup · sync · speak · progression · checkpoint · …  │
 └───────────────────────────┬─────────────────────────────────┘
                             │
 ┌───────────────────────────▼─────────────────────────────────┐
-│  Vitest unit (256) — Node env + fake-indexeddb             │
+│  Vitest unit — Node env + fake-indexeddb                    │
 │  db · pwa/backup+merge · srs+optimizer · sync · speech · lesson │
 └───────────────────────────┬─────────────────────────────────┘
                             │
@@ -40,8 +40,8 @@ selectors and accessibility checks.
 
 | Layer | Tool | Config | Count |
 |-------|------|--------|-------|
-| Unit | Vitest 4 | `vite.config.ts` → `test.projects[server]` | **256** tests (M2.6 added `*.spec.ts` files under `srs/`, `speech/`, `sync/`, `pwa/merge*`) |
-| E2E | Playwright | `playwright.config.ts` → `**/*.e2e.ts` | **42** scenarios (M2.6 added `sync.e2e.ts`, `speak.e2e.ts`, `fsrs-status.e2e.ts`, `rubric.e2e.ts`) + `helpers.ts`. Per-file breakdown below predates M2.6 — see §11 of the mother book for the current count. |
+| Unit | Vitest 5 | `vite.config.ts` → `test.projects[server]` | Authoritative count in [SPEC.md §5](./spec/SPEC.md#5-architecture-overview) |
+| E2E | Playwright | `playwright.config.ts` → `**/*.e2e.ts` | Authoritative count in [SPEC.md §5](./spec/SPEC.md#5-architecture-overview) |
 | Setup | `fake-indexeddb` | `src/tests/setup.ts` | Polyfills IndexedDB in Node |
 
 E2E always runs against a **production build** (`npm run build && npm run preview` on port 4173),
@@ -51,9 +51,9 @@ matching real PWA/service-worker behaviour.
 
 | Command | Scope | Blocks merge? |
 |---------|-------|-----------------|
-| `content:validate` | All 52 units | Yes |
-| `content:proofread:launch` | A1/A2 only | Yes |
-| `content:proofread` | All 52 units | No — informational report for B1–C1 template flags |
+| `content:validate` | All 58 units | Yes |
+| `content:proofread:launch` | A1/A2 (24 units) | Yes |
+| `content:proofread` | All 58 units | No — informational report for B1–C1 template flags |
 
 See [content-curation.md](./content-curation.md) for launch vs full proofread and the B1–C1 curation workflow.
 
@@ -383,21 +383,21 @@ npm run test:unit -- --run src/lib/lesson
 | Svelte component unit tests | Deferred | Domain logic tested in Node; UI via E2E |
 | RecordCompare / microphone | Manual QA | Permissions-Policy tested; E2E mic flaky in CI |
 | Progress page metrics E2E | Partial | CSP visit only |
-| Service worker update UX | Not tested | No update prompt in product yet |
-| Visual regression | Not in scope | Consider Playwright screenshots later |
+| Service worker update UX | Covered | `e2e/update-prompt.e2e.ts` + `src/lib/pwa/updatePrompt.spec.ts` |
+| Visual regression | Manual + browser audit | Light/dark desktop + mobile verification |
 | v1 backup preview counts | Low risk | Preview shows 0 for legacy flat layout; import still migrates |
-| Invalid SRS ISO dates | Low risk | Pass Zod as string; may revive to `Invalid Date` — consider `z.iso.datetime()` |
+| Invalid SRS ISO dates | Hardened | `z.iso.datetime()`, calendar `YYYY-MM-DD`, FSRS memory-state refine, and `MAX_EPOCH_MS` bounds enforced in `backupSchema.ts` |
 
 ---
 
-## 9. v2+ UX additions (June 2026)
+## 9. v2+ UX additions
 
 | Area | Coverage |
 |------|----------|
 | Checkpoint gates | `gates.spec.ts`, `progression.spec.ts`, `e2e/checkpoint.e2e.ts` |
 | Difficulty tiers | `tiers.spec.ts`, `checkpoint.spec.ts`, settings `difficulty-tier-select` |
-| Celebrations | `orchestrator.spec.ts`, `e2e/celebration.e2e.ts`, `CelebrationOverlay` testids |
-| Onboarding wizard | `e2e/onboarding.e2e.ts`, 7-step flow in `helpers.completeOnboarding()` |
+| Celebrations | `orchestrator.spec.ts`, `e2e/celebration.e2e.ts`, `CelebrationOverlay` (`<Modal>`) testids |
+| Onboarding wizard | `e2e/onboarding.e2e.ts`, 3-step flow in `helpers.completeOnboarding()` |
 | Share cards | `shareCard.spec.ts`, progress `share-progress` button |
 | Glosses on packs | `content.spec.ts` enforces `glosses{}` on all cards |
 | Locales | Paraglide `bn`, `ta`, `te`, `kn`, `mr`, `gu`, `pa`, `ml`, `or`, `as` message files; `localeCoverage.spec.ts`; `e2e/i18n-locales.e2e.ts` (13-language phone walk), `e2e/i18n-first-visit.e2e.ts` |
@@ -410,7 +410,7 @@ npm run test:unit -- --run src/lib/lesson
 
 ## 10. 18-Point integrity, security & UX regression coverage (Dec 2026)
 
-Authoritative counts live in [SPEC.md §5](./spec/SPEC.md#5-architecture-overview) (**735 unit across 71 files + 165 E2E**).
+Authoritative counts live in [SPEC.md §5](./spec/SPEC.md#5-architecture-overview).
 
 | Category | Coverage |
 |---|---|

@@ -89,7 +89,7 @@
 		{:else if isGlossable(token.value)}
 			<button
 				type="button"
-				class="fp-gloss-word font-inherit inline rounded px-0.5 text-inherit underline decoration-primary/50 decoration-dotted underline-offset-2 hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+				class="fp-gloss-word font-inherit inline rounded px-0.5 text-inherit underline decoration-primary/50 decoration-dotted underline-offset-2 hover:bg-primary/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
 				aria-haspopup="dialog"
 				data-testid="gloss-word"
 				onclick={(e) => openWord(token.value, e.currentTarget)}

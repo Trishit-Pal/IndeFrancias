@@ -98,7 +98,7 @@ describe('checkpoint gates', () => {
 			{ id: 'b1-unit-01', cefrLevel: 'B1' as const, order: 1, title: 'B1 Unit 1', objective: 'o' }
 		];
 		const progress = completed(...a2Summaries.slice(0, 12).map((u) => u.id));
-		const passed = new Set(['checkpoint:g16']);
+		const passed = new Set(['checkpoint:g4', 'checkpoint:g5', 'checkpoint:g6', 'checkpoint:g16']);
 		const reason = lockReasonForUnit('b1-unit-01', a2Summaries, progress, passed);
 		expect(reason).toMatch(/A2 Milestone/);
 	});
@@ -116,16 +116,17 @@ describe('checkpoint gates', () => {
 			{ id: 'a2-unit-01', cefrLevel: 'A2' as const, order: 1, title: 'A2 Unit 1', objective: 'o' }
 		];
 		const progress = completed(...a1Summaries.slice(0, 12).map((u) => u.id));
-		// Nothing passed yet: the first pending gate after unit-12 is g15.
-		expect(lockReasonForUnit('a2-unit-01', a1Summaries, progress, new Set())).toMatch(
-			/Checkpoint 15/
+		const priorA1 = ['checkpoint:g1', 'checkpoint:g2', 'checkpoint:g3'];
+		// Earlier A1 checkpoints passed: the first pending gate after unit-12 is g15 (A1 Checkpoint 4).
+		expect(lockReasonForUnit('a2-unit-01', a1Summaries, progress, new Set(priorA1))).toMatch(
+			/A1 Checkpoint 4/
 		);
 		// g15 passed but not the milestone: now the A1 milestone is the blocker.
 		const reason = lockReasonForUnit(
 			'a2-unit-01',
 			a1Summaries,
 			progress,
-			new Set(['checkpoint:g15'])
+			new Set([...priorA1, 'checkpoint:g15'])
 		);
 		expect(reason).toMatch(/A1 Milestone/);
 	});
@@ -171,7 +172,7 @@ describe('checkpoint gates', () => {
 			'a1-unit-05',
 			'a1-unit-06'
 		);
-		expect(gateLockReason('g2', summaries, u1to6, new Set())).toMatch(/Pass Checkpoint 1/);
+		expect(gateLockReason('g2', summaries, u1to6, new Set())).toMatch(/Pass A1 Checkpoint 1/);
 		expect(gateLockReason('g2', summaries, u1to6, new Set(['checkpoint:g1']))).toBeNull();
 
 		// Already-passed gates stay accessible for replay.
@@ -193,5 +194,30 @@ describe('checkpoint gates', () => {
 		expect(examRequiredLevel('delf-b1')).toBe('B1');
 		expect(examRequiredLevel('delf-b2')).toBe('B2');
 		expect(examRequiredLevel('dalf-c1')).toBe('C1');
+	});
+
+	it('blocks later units when gapped progress skips an earlier unit or leaves an earlier gate unpassed', () => {
+		// Gapped backup: unit 3 marked completed without unit 1, and g1 unpassed.
+		const gapped = completed('a1-unit-03');
+		const states = computeUnitStatesWithGates(summaries, gapped, new Set());
+		expect(states.get('a1-unit-04')).toBe('locked');
+		expect(lockReasonForUnit('a1-unit-04', summaries, gapped, new Set())).toBe(
+			'Complete Unit 1 first.'
+		);
+
+		// Units 1..6 completed while g1 (after unit 3) is still unpassed (>2 units earlier for unit 7).
+		const u1to6 = completed(
+			'a1-unit-01',
+			'a1-unit-02',
+			'a1-unit-03',
+			'a1-unit-04',
+			'a1-unit-05',
+			'a1-unit-06'
+		);
+		const statesWithG1Unpassed = computeUnitStatesWithGates(summaries, u1to6, new Set());
+		expect(statesWithG1Unpassed.get('a1-unit-07')).toBe('locked');
+		expect(lockReasonForUnit('a1-unit-07', summaries, u1to6, new Set())).toMatch(
+			/Pass A1 Checkpoint 1/
+		);
 	});
 });

@@ -3,10 +3,10 @@
 	import type { ExerciseResponse } from '$lib/lesson/engine';
 	import type { Lexicon } from '$lib/content/lexicon';
 	import GlossText from '$lib/components/GlossText.svelte';
+	import * as m from '$lib/paraglide/messages';
 
 	let {
 		exercise,
-		// eslint-disable-next-line no-useless-assignment -- Svelte bindable prop
 		response = $bindable(null),
 		submitted,
 		lexicon
@@ -18,9 +18,11 @@
 	} = $props();
 
 	let checked = $state<boolean[]>([]);
+	let lastExerciseId = '';
 
 	$effect(() => {
-		if (checked.length !== exercise.rubric.length) {
+		if (lastExerciseId !== exercise.id || checked.length !== exercise.rubric.length) {
+			lastExerciseId = exercise.id;
 			checked = exercise.rubric.map(() => false);
 		}
 	});
@@ -44,15 +46,15 @@
 	</p>
 	<textarea
 		class="field-input min-h-32"
-		placeholder="Write or plan your answer here…"
+		placeholder={m.productive_placeholder()}
 		disabled={submitted}
-		aria-label="Your written response"></textarea>
-	<p class="text-sm font-medium text-muted">Self-assess against the rubric:</p>
+		aria-label={m.productive_response_label()}></textarea>
+	<p class="text-sm font-medium text-muted">{m.productive_rubric_legend()}</p>
 	<ul class="space-y-2">
 		{#each exercise.rubric as item, i (i)}
 			<li>
 				<label
-					class="flex min-h-11 cursor-pointer items-start gap-2 rounded-lg border border-border p-3"
+					class="flex min-h-11 cursor-pointer items-start gap-2 rounded-[12px] border border-border p-3"
 				>
 					<input
 						type="checkbox"
@@ -68,7 +70,7 @@
 	</ul>
 	{#if submitted}
 		<details class="text-sm">
-			<summary class="cursor-pointer text-primary">Model answer</summary>
+			<summary class="cursor-pointer text-primary">{m.productive_model_answer()}</summary>
 			<p class="mt-2 text-foreground">
 				<GlossText text={exercise.modelAnswer} {lexicon} />
 			</p>

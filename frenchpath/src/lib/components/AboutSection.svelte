@@ -6,18 +6,28 @@
 	// The one place the feedback destination is defined.
 	const FEEDBACK_URL = 'https://github.com/Trishit-Pal/IndeFrancias/issues';
 
-	// Licences read from each package's LICENSE / package.json (Nov 2026). Proper names, not translated.
+	// Licences read from each package's LICENSE / package.json (Dec 2026). Proper names, not translated.
 	// ponytail: hand-maintained list of the notable components; generate from the lockfile if it grows.
 	const credits: { name: string; licence: string; notice?: string }[] = [
 		{
-			name: 'Fraunces (font)',
+			name: 'Newsreader (font)',
 			licence: 'SIL OFL 1.1',
-			notice: 'Copyright 2020 The Fraunces Project Authors'
+			notice: 'Copyright 2020 The Newsreader Project Authors'
 		},
 		{
-			name: 'Manrope (font)',
+			name: 'Plus Jakarta Sans (font)',
 			licence: 'SIL OFL 1.1',
-			notice: 'Copyright 2019 The Manrope Project Authors'
+			notice: 'Copyright 2020 The Plus Jakarta Project Authors'
+		},
+		{
+			name: 'DM Mono (font)',
+			licence: 'SIL OFL 1.1',
+			notice: 'Copyright 2020 The DM Mono Project Authors'
+		},
+		{
+			name: 'Tiro Devanagari Hindi (font)',
+			licence: 'SIL OFL 1.1',
+			notice: 'Copyright 2020 The Tiro Devanagari Hindi Project Authors'
 		},
 		{ name: 'Vosk French small model 0.22 (vosk-model-small-fr-0.22)', licence: 'Apache 2.0' },
 		{ name: 'vosk-browser', licence: 'Apache 2.0' },

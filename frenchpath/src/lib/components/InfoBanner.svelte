@@ -46,6 +46,6 @@
 	.fp-info-banner--info {
 		background: color-mix(in srgb, var(--fp-seine) 12%, var(--fp-paper));
 		border-color: color-mix(in srgb, var(--fp-seine) 40%, transparent);
-		color: color-mix(in srgb, var(--fp-seine) 72%, var(--fp-ink));
+		color: var(--fp-seine-text);
 	}
 </style>

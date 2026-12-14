@@ -16,18 +16,25 @@
 		srsRepo,
 		statsRepo
 	} from '$lib/db';
-	import type { ProgressRecord } from '$lib/db/schema';
+	import type { LearningGoal, ProgressRecord, Settings, SkillProfileRecord } from '$lib/db/schema';
 	import { countDue } from '$lib/srs/queue';
 	import { passedAssessmentIds } from '$lib/assessment/checkpoint';
 	import {
 		availableGates,
-		buildLockReasonMap,
 		computeUnitStates,
 		delfUnlocked,
 		delfB1Unlocked,
 		delfB2Unlocked,
 		dalfC1Unlocked
 	} from '$lib/lesson/progression';
+	import { buildLockReasonDescriptorMap } from '$lib/lesson/gates';
+	import {
+		cocoProgress,
+		formatGateLabel,
+		formatLockReasonMap,
+		formatNextDueLabel,
+		formatSkillName
+	} from '$lib/i18n/formatters';
 	import VoyageMap from '$lib/path/VoyageMap.svelte';
 	import { shellChrome } from '$lib/shell/chrome.svelte';
 	import JourneySky from '$lib/path/JourneySky.svelte';
@@ -52,7 +59,6 @@
 	import CoachTip from '$lib/components/CoachTip.svelte';
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import { suggestUnitForWeakSkill } from '$lib/gamification/adaptiveSuggestions';
-	import type { SkillProfileRecord } from '$lib/db/schema';
 	import { homeSubtitleForGoal } from '$lib/profile/goalCopy';
 	import * as m from '$lib/paraglide/messages';
 
@@ -65,7 +71,9 @@
 	let loaded = $state(false);
 	let showBackupNudge = $state(false);
 	let onboarded = $state(false);
-	let learningGoal = $state<import('$lib/db/schema').LearningGoal>('general');
+	let loadedSettings = $state<Settings | null>(null);
+	let hasExistingProgress = $state(false);
+	let learningGoal = $state<LearningGoal>('general');
 	let targetExamDate = $state<string | null>(null);
 	let reduceMotion = $state(false);
 	let passedIds = $state<Set<string>>(new Set());
@@ -76,7 +84,9 @@
 	let OnboardingWizard = $state<typeof OnboardingWizardComponent | null>(null);
 
 	const states = $derived(computeUnitStates(units, progressById, passedIds));
-	const lockReasons = $derived(buildLockReasonMap(units, progressById, passedIds));
+	const lockReasons = $derived(
+		formatLockReasonMap(buildLockReasonDescriptorMap(units, progressById, passedIds))
+	);
 	const openGates = $derived(availableGates(progressById, passedIds));
 	const goalPercent = $derived(
 		goal.goal === 0 ? 0 : Math.min(100, Math.round((goal.xp / goal.goal) * 100))
@@ -89,12 +99,22 @@
 	const currentUnitId = $derived(
 		units.find((u) => (states.get(u.id) ?? 'locked') === 'available')?.id
 	);
-	const pendingGate = $derived(openGates[0] ?? null);
-	const adaptiveTip = $derived(
-		suggestUnitForWeakSkill(units, skillProfiles, states)?.reason ?? null
+	const pendingGate = $derived(
+		openGates[0] ? { id: openGates[0].id, label: formatGateLabel(openGates[0]) } : null
 	);
+	const adaptiveTip = $derived.by(() => {
+		const suggestion = suggestUnitForWeakSkill(units, skillProfiles, states);
+		if (!suggestion) return null;
+		const profile = skillProfiles.find((p) => p.skill === suggestion.skill);
+		if (!profile) return suggestion.reason;
+		return m.home_adaptive_suggestion({
+			skill: formatSkillName(suggestion.skill),
+			level: profile.estimatedLevel,
+			unit: suggestion.unit.title
+		});
+	});
 
-	// ── Le Grand Voyage presentation state ──
+	// ── Riviera & Terracotta presentation state ──
 	type Ritual = 'morning' | 'afternoon' | 'evening';
 	function getRitual(): Ritual {
 		const h = new Date().getHours();
@@ -105,10 +125,11 @@
 	// Time-of-day greeting is fixed for the session; no reactivity needed.
 	const ritual = getRitual();
 
-	// Coco companion grows with lifetime XP, same as the Progress page (chef hat at Lvl 5).
+	// Coco companion grows with lifetime XP (laurel crown at Level 5, caps at 100% on Level 10).
 	let totalXp = $state(0);
-	const cocoLevel = $derived(Math.min(10, Math.floor(totalXp / 250) + 1));
-	const cocoXpPercent = $derived(((totalXp % 250) / 250) * 100);
+	const coco = $derived(cocoProgress(totalXp));
+	const cocoLevel = $derived(coco.level);
+	const cocoXpPercent = $derived(coco.percent);
 
 	async function checkStreakMilestones(
 		currentStreak: number,
@@ -181,6 +202,8 @@
 		]);
 		totalXp = allStats.reduce((sum, day) => sum + (day.xp ?? 0), 0);
 
+		loadedSettings = s;
+		hasExistingProgress = cardCount > 0 || all.some((p) => p.status === 'completed');
 		onboarded = s.onboarded;
 		learningGoal = s.learningGoal;
 		targetExamDate = s.targetExamDate;
@@ -196,14 +219,14 @@
 		goal = goalProgress;
 		passedIds = passed;
 		skillProfiles = profiles;
-		nextReviewIn = nextDue;
+		nextReviewIn = formatNextDueLabel(nextDue);
 		await checkStreakMilestones(shownStreak, s.celebratedMilestones ?? []);
 		showBackupNudge =
 			!backupNudgeDismissed &&
 			shouldShowBackupNudge({
 				persisted: await isPersisted(),
 				lastExportAt: s.lastExportAt,
-				hasProgress: cardCount > 0 || all.some((p) => p.status === 'completed'),
+				hasProgress: hasExistingProgress,
 				now: Date.now()
 			});
 		if (!s.onboarded) {
@@ -212,24 +235,24 @@
 		}
 	}
 
-	async function finishOnboarding(profile: Partial<import('$lib/db/schema').Settings>) {
+	async function finishOnboarding(profile: Partial<Settings>) {
 		onboarded = true;
 		if (profile.learningGoal) learningGoal = profile.learningGoal;
 		if (profile.targetExamDate !== undefined) targetExamDate = profile.targetExamDate;
-		await settingsRepo.saveSettings(profile);
+		loadedSettings = await settingsRepo.saveSettings(profile);
 		goal = await dailyGoalProgress();
 		void ensurePersistence();
-		// Hand off straight into the first lesson: the wizard's "start" means start.
-		// Awaited: the wizard calls setLocale() (a reload) right after this resolves,
-		// so the URL must already be the lesson's.
-		const first = currentUnitId ?? units[0]?.id;
-		if (first) await goto(resolve('/learn/[unitId]', { unitId: first }));
+		// First-time learners launch straight into Unit 1; returning learners who re-ran setup stay on Home.
+		if (!hasExistingProgress) {
+			const first = currentUnitId ?? units[0]?.id;
+			if (first) await goto(resolve('/learn/[unitId]', { unitId: first }));
+		}
 	}
 </script>
 
-<svelte:head><title>FrenchPath — Learn French</title></svelte:head>
+<svelte:head><title>FrenchPath — {m.nav_learn()}</title></svelte:head>
 
-<!-- Today's figures, rendered inside the voyage hero so a phone shows them without scrolling. -->
+<!-- Today's streak figures rendered inside the voyage hero so a phone shows them without scrolling. -->
 {#snippet heroStats()}
 	<span
 		class="fp-stat-badge fp-stat-badge--fire"
@@ -242,7 +265,7 @@
 	</span>
 	<button
 		type="button"
-		class="fp-stat-badge fp-stat-badge--ice cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
+		class="fp-stat-badge fp-stat-badge--ice min-h-11 min-w-11 cursor-pointer justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
 		title={m.home_streak_freezes()}
 		aria-expanded={showFreezeInfo}
 		data-testid="freezes-badge"
@@ -252,9 +275,6 @@
 		<span class="fp-figure">{freezesAvailable}</span>
 		<span class="sr-only">{m.home_streak_freezes()}</span>
 	</button>
-	<span class="fp-figure text-xs text-muted" data-testid="daily-goal">
-		{goal.xp} / {goal.goal} XP {goal.met ? '✓' : ''}
-	</span>
 	{#if showFreezeInfo}
 		<div class="basis-full pt-1">
 			<InfoBanner variant="note" class="text-xs" data-testid="freeze-info-banner">
@@ -266,6 +286,7 @@
 
 {#if !loaded}
 	<main class="page-shell" aria-busy="true">
+		<h1 class="sr-only">FrenchPath</h1>
 		<p class="sr-only" role="status">{m.common_loading()}</p>
 		<div class="fp-skeleton h-8 w-44"></div>
 		<div class="fp-skeleton mt-6 h-40 w-full"></div>
@@ -273,6 +294,7 @@
 	</main>
 {:else if loadError}
 	<main class="page-shell">
+		<h1 class="fp-display-md text-foreground">FrenchPath</h1>
 		<InfoBanner variant="error" role="alert" class="mt-2">
 			<p>{m.home_load_error()}</p>
 			<button type="button" class="btn-secondary mt-3 text-sm" onclick={() => location.reload()}>
@@ -284,18 +306,22 @@
 	<!-- relative + isolate: the sky sits at z-index -1 inside this box, above the body paint. -->
 	<div class="relative isolate">
 		<JourneySky />
-		<OnboardingWizard onComplete={finishOnboarding} {reduceMotion} />
+		<OnboardingWizard
+			onComplete={finishOnboarding}
+			{reduceMotion}
+			initialSettings={loadedSettings}
+		/>
 	</div>
 {:else}
 	<div class="relative isolate">
 		<JourneySky />
 		<main class="page-shell">
-			<header class="flex flex-wrap items-center justify-between gap-4">
+			<header class="flex flex-wrap items-center justify-between gap-4 lg:sr-only">
 				<div class="flex items-center gap-3">
-					<img src="/icon.svg" alt="" class="h-10 w-10 rounded-lg shadow-sm lg:hidden" />
+					<img src="/icon.svg" alt="" class="h-10 w-10 rounded-[10px] lg:hidden" />
 					<div>
-						<h1 class="fp-display-lg text-balance text-foreground lg:sr-only">FrenchPath</h1>
-						<p class="text-sm text-muted lg:sr-only">{homeSubtitle}</p>
+						<h1 class="fp-display-lg text-balance text-foreground">FrenchPath</h1>
+						<p class="text-sm text-muted">{homeSubtitle}</p>
 					</div>
 				</div>
 			</header>
@@ -321,8 +347,14 @@
 				</InfoBanner>
 			{/if}
 
+			{#if pendingGate}
+				<div class="mt-4">
+					<GateBanner reason={m.gate_banner_reason({ label: pendingGate.label })} />
+				</div>
+			{/if}
+
 			<div
-				class="mt-5 flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-6"
+				class="mt-5 flex flex-col gap-6 lg:mt-2 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.15fr)] lg:gap-7"
 			>
 				<div class="order-2 space-y-4 lg:order-1">
 					<!-- Time-of-day ritual greeting -->
@@ -347,11 +379,11 @@
 								<span class="fp-goal-ring-value fp-serif">{goal.xp}</span>
 							</div>
 							<div class="min-w-0">
-								<p class="fp-serif text-[17px] font-semibold text-foreground">
+								<h2 class="fp-serif text-[17px] font-semibold text-foreground">
 									{m.home_daily_goal()}
-								</p>
-								<p class="fp-figure mt-0.5 text-xs text-muted">
-									{goal.xp} / {goal.goal} XP
+								</h2>
+								<p class="fp-figure mt-0.5 text-xs text-muted" data-testid="daily-goal">
+									{goal.xp} / {goal.goal} XP {goal.met ? '✓' : ''}
 								</p>
 							</div>
 						</div>
@@ -383,11 +415,7 @@
 						</p>
 					{/if}
 
-					{#if pendingGate}
-						<GateBanner reason={m.gate_banner_reason({ label: pendingGate.label })} />
-					{/if}
-
-					<WeakSkillChips />
+					<WeakSkillChips initialProfiles={skillProfiles} />
 
 					{#if adaptiveTip}
 						<CoachTip tip={adaptiveTip} />
@@ -395,7 +423,7 @@
 
 					{#if a2Completed || b1Completed || b2Completed || c1ExamUnlocked}
 						<section class="surface-card p-4" aria-label={m.home_mock_exams()}>
-							<p class="fp-serif mb-2 text-sm font-semibold">{m.home_mock_exams()}</p>
+							<h2 class="fp-serif mb-2 text-sm font-semibold">{m.home_mock_exams()}</h2>
 							<div class="space-y-2">
 								{#if a2Completed}
 									<a
@@ -455,7 +483,13 @@
 				</div>
 
 				<section class="order-1 lg:order-2">
-					<h2 class="fp-serif mb-2 text-2xl text-balance">Le Voyage</h2>
+					<div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+						<div>
+							<p class="fp-eyebrow text-primary" lang="fr">Le Voyage</p>
+							<h2 class="fp-serif text-2xl text-balance text-foreground">{m.home_your_path()}</h2>
+						</div>
+						<p class="hidden text-xs text-muted lg:block">{homeSubtitle}</p>
+					</div>
 					<VoyageMap
 						{units}
 						{states}

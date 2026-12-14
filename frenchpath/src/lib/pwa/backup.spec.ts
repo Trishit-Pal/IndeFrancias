@@ -98,7 +98,25 @@ describe('backup export/import', () => {
 	});
 
 	it('rejects an unsupported backup version', async () => {
-		await expect(importBackup(JSON.stringify({ version: 999 }))).rejects.toThrow(/version/);
+		await expect(importBackup(JSON.stringify({ version: 999 }))).rejects.toMatchObject({
+			name: 'DataFileError',
+			code: 'backup_version_unsupported'
+		});
+		await expect(importBackup(JSON.stringify({ schemaVersion: 1.5 }))).rejects.toMatchObject({
+			name: 'DataFileError',
+			code: 'backup_version_unsupported'
+		});
+	});
+
+	it('rejects non-object JSON literals with typed backup_invalid error', async () => {
+		await expect(importBackup('null')).rejects.toMatchObject({
+			name: 'DataFileError',
+			code: 'backup_invalid'
+		});
+		await expect(importBackup('[]')).rejects.toMatchObject({
+			name: 'DataFileError',
+			code: 'backup_invalid'
+		});
 	});
 
 	it('rejects a tampered checksum and leaves existing data intact', async () => {

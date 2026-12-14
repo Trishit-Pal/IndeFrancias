@@ -10,25 +10,6 @@
 		transform: translateY(-5px) rotate(1deg);
 	}
 }
-@keyframes fp-flutter {
-	0%,
-	100% {
-		transform: translateY(0) rotate(2deg);
-	}
-	50% {
-		transform: translateY(-7px) rotate(-3deg);
-	}
-}
-@keyframes fp-blink {
-	0%,
-	92%,
-	100% {
-		transform: scaleY(1);
-	}
-	96% {
-		transform: scaleY(0.05);
-	}
-}
 @keyframes fp-flame {
 	0%,
 	100% {
@@ -54,43 +35,6 @@
 		opacity: 1;
 	}
 }
-@keyframes fp-sparkle {
-	0% {
-		opacity: 0;
-		transform: scale(0.3);
-	}
-	50% {
-		opacity: 1;
-		transform: scale(1);
-	}
-	100% {
-		opacity: 0;
-		transform: scale(0.5) translateY(-8px);
-	}
-}
-@keyframes fp-rise {
-	0% {
-		opacity: 0;
-		transform: translateY(8px);
-	}
-	100% {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-@keyframes fp-steam {
-	0% {
-		opacity: 0;
-		transform: translateY(0) scaleX(0.8);
-	}
-	40% {
-		opacity: 0.7;
-	}
-	100% {
-		opacity: 0;
-		transform: translateY(-18px) scaleX(1.4);
-	}
-}
 @keyframes fp-confetti {
 	0% {
 		transform: translateY(-20px) rotate(0);
@@ -104,86 +48,35 @@
 		opacity: 0;
 	}
 }
-@keyframes fp-tail {
+@keyframes fp-pulse {
 	0%,
 	100% {
-		transform: rotate(-6deg);
+		transform: scale(1);
 	}
 	50% {
-		transform: rotate(8deg);
+		transform: scale(1.08);
 	}
 }
 
 /* ── Utility animation classes ── */
-.fp-bob {
-	animation: fp-bob 4s ease-in-out infinite;
-}
-.fp-flutter {
-	animation: fp-flutter 2.6s ease-in-out infinite;
-}
 .fp-flame {
 	animation: fp-flame 1.4s ease-in-out infinite;
 	transform-origin: 50% 90%;
 }
-.fp-blink {
-	animation: fp-blink 5s infinite;
-	transform-origin: 50% 50%;
-}
 .fp-pulse {
 	animation: fp-pulse 1.8s ease-in-out infinite;
-}
-.fp-ember {
-	filter: drop-shadow(0 0 12px color-mix(in srgb, var(--fp-jaipur) 55%, transparent));
-}
-
-/* ── Paper grain texture overlay ── */
-.fp-paper-grain {
-	background-image: radial-gradient(
-		color-mix(in srgb, var(--fp-ink) 4.5%, transparent) 1px,
-		transparent 1px
-	);
-	background-size: 3px 3px;
-}
-
-/* ── Postcard hover ── */
-.fp-postcard {
-	transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1.3);
-}
-.fp-postcard:hover {
-	transform: translateY(-6px) rotate(-2deg) scale(1.03);
-}
-
-.fp-transition {
-	transition:
-		transform var(--fp-duration-normal) var(--fp-ease-out),
-		opacity var(--fp-duration-normal) var(--fp-ease-out),
-		border-color var(--fp-duration-normal) var(--fp-ease-out),
-		background-color var(--fp-duration-normal) var(--fp-ease-out);
 }
 
 /* ── Reduce-motion override ── */
 @media (prefers-reduced-motion: reduce) {
-	.fp-bob,
-	.fp-flutter,
 	.fp-flame,
-	.fp-blink,
-	.fp-pulse,
-	.fp-badge-earned,
-	.fp-transition {
+	.fp-pulse {
 		animation: none !important;
 		transition: none !important;
 	}
-	.fp-postcard:hover {
-		transform: none;
-	}
 }
-.reduce-motion .fp-bob,
-.reduce-motion .fp-flutter,
 .reduce-motion .fp-flame,
-.reduce-motion .fp-blink,
-.reduce-motion .fp-pulse,
-.reduce-motion .fp-badge-earned,
-.reduce-motion .fp-transition {
+.reduce-motion .fp-pulse {
 	animation: none !important;
 	transition: none !important;
 }

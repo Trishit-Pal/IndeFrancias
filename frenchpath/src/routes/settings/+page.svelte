@@ -15,15 +15,9 @@
 		type CelebrationLevel,
 		type DifficultyTier
 	} from '$lib/db';
-	import {
-		NATIVE_LANGUAGES,
-		NATIVE_LANGUAGE_LABELS,
-		uiLanguageLabel,
-		xpFromPreset,
-		type DailyGoalPreset as Preset
-	} from '$lib/profile/types';
-	import { UI_LANGUAGES } from '$lib/i18n/languages';
-	import { LEARNING_GOAL_LABELS } from '$lib/profile/goalCopy';
+	import { NATIVE_LANGUAGES, NATIVE_LANGUAGE_LABELS, uiLanguageLabel } from '$lib/profile/types';
+	import { LANGUAGES, UI_LANGUAGES } from '$lib/i18n/languages';
+	import { goalLabel } from '$lib/profile/goalCopy';
 	import {
 		exportBackup,
 		importBackup,
@@ -43,7 +37,8 @@
 	import { ensurePersistence, isPersisted, migrateLegacyLastExport } from '$lib/pwa/persist';
 	import { isNativePlatform } from '$lib/platform';
 	import { exportBackupNative } from '$lib/platform/backup';
-	import { applyTheme } from '$lib/theme/apply';
+	import { applyTheme, isDarkTheme } from '$lib/theme/apply';
+	import { syncNativeStatusBar } from '$lib/platform/shell';
 	import {
 		configureTts,
 		listFrenchVoices,
@@ -56,6 +51,7 @@
 	import { checkForUpdate, type UpdateInfo } from '$lib/platform/updates';
 	import pkg from '../../../package.json';
 	import Modal from '$lib/components/Modal.svelte';
+	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import AboutSection from '$lib/components/AboutSection.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import * as m from '$lib/paraglide/messages';
@@ -65,6 +61,8 @@
 	const MIN_SYNC_PASSPHRASE_LENGTH = 8;
 
 	let settings = $state<Settings | null>(null);
+	let loadError = $state(false);
+	let audioSpeedDraft = $state(1);
 	let persisted = $state(false);
 	let message = $state('');
 	let confirmingReset = $state(false);
@@ -88,11 +86,20 @@
 	const languages = UI_LANGUAGES;
 	const canSpeak = ttsAvailable();
 
-	const presetOptions: { value: Preset; label: () => string }[] = [
-		{ value: 'casual', label: () => m.settings_preset_casual({ xp: xpFromPreset('casual') }) },
-		{ value: 'regular', label: () => m.settings_preset_regular({ xp: xpFromPreset('regular') }) },
-		{ value: 'intense', label: () => m.settings_preset_intense({ xp: xpFromPreset('intense') }) }
+	const learningGoals: LearningGoal[] = [
+		'general',
+		'travel',
+		'delf_a2',
+		'work',
+		'heritage',
+		'delf_b2'
 	];
+
+	function presetForGoalXp(xp: number): DailyGoalPreset {
+		if (xp <= 20) return 'casual';
+		if (xp <= 50) return 'regular';
+		return 'intense';
+	}
 
 	const tierOptions: { value: DifficultyTier; label: () => string }[] = [
 		{ value: 'easy', label: m.settings_tier_easy },
@@ -109,29 +116,52 @@
 	];
 
 	const currentLocale = getLocale() as UiLanguage;
+	const localeTag = LANGUAGES[currentLocale].htmlLang;
 
 	async function changeLanguage(event: Event) {
 		const value = (event.currentTarget as HTMLSelectElement).value as UiLanguage;
-		await settingsRepo.saveSettings({ uiLanguage: value });
-		setLocale(value);
+		try {
+			await settingsRepo.saveSettings({ uiLanguage: value });
+			setLocale(value);
+		} catch {
+			message = m.save_failed_banner();
+		}
 	}
 
-	onMount(async () => {
-		settings = await migrateLegacyLastExport(await settingsRepo.getSettings());
-		persisted = await isPersisted();
-		const voices = await voicesReady();
-		frenchVoices = listFrenchVoices(voices).map((v) => ({
-			uri: v.voiceURI,
-			label: `${v.name} (${v.lang})`
-		}));
+	async function loadSettingsPage() {
+		loadError = false;
+		try {
+			settings = await migrateLegacyLastExport(await settingsRepo.getSettings());
+			audioSpeedDraft = settings.audioSpeed;
+			persisted = await isPersisted();
+			const voices = await voicesReady();
+			frenchVoices = listFrenchVoices(voices).map((v) => ({
+				uri: v.voiceURI,
+				label: `${v.name} (${v.lang})`
+			}));
+		} catch {
+			loadError = true;
+		}
+	}
+
+	onMount(() => {
+		void loadSettingsPage();
 	});
 
 	async function update(patch: Partial<Settings>) {
-		settings = await settingsRepo.saveSettings(patch);
-		document.documentElement.classList.toggle('reduce-motion', settings.reduceMotion);
-		if (patch.theme !== undefined) applyTheme(settings.theme);
-		if (patch.ttsVoice !== undefined || patch.audioSpeed !== undefined) {
-			configureTts(settings.ttsVoice, settings.audioSpeed);
+		try {
+			settings = await settingsRepo.saveSettings(patch);
+			audioSpeedDraft = settings.audioSpeed;
+			document.documentElement.classList.toggle('reduce-motion', settings.reduceMotion);
+			if (patch.theme !== undefined) {
+				applyTheme(settings.theme);
+				if (isNativePlatform()) void syncNativeStatusBar(isDarkTheme(settings.theme));
+			}
+			if (patch.ttsVoice !== undefined || patch.audioSpeed !== undefined) {
+				configureTts(settings.ttsVoice, settings.audioSpeed);
+			}
+		} catch {
+			message = m.save_failed_banner();
 		}
 	}
 
@@ -386,8 +416,12 @@
 	const goalOptions = [10, 20, 30, 50, 100];
 
 	async function rerunSetupTour() {
-		await settingsRepo.saveSettings({ onboarded: false });
-		await goto(resolve('/'));
+		try {
+			await settingsRepo.saveSettings({ onboarded: false });
+			await goto(resolve('/'));
+		} catch {
+			message = m.save_failed_banner();
+		}
 	}
 
 	async function runUpdateCheck() {
@@ -456,8 +490,8 @@
 							onchange={(e) => update({ learningGoal: e.currentTarget.value as LearningGoal })}
 							data-testid="learning-goal-select"
 						>
-							{#each Object.entries(LEARNING_GOAL_LABELS) as [value, label] (value)}
-								<option {value}>{label}</option>
+							{#each learningGoals as value (value)}
+								<option {value}>{goalLabel(value)}</option>
 							{/each}
 						</select>
 					</div>
@@ -477,26 +511,6 @@
 					</div>
 
 					<div>
-						<label class="block text-sm text-muted" for="daily-preset">
-							{m.settings_daily_preset()}
-						</label>
-						<select
-							id="daily-preset"
-							class="field-input mt-1"
-							value={settings.dailyGoalPreset}
-							onchange={(e) => {
-								const preset = e.currentTarget.value as DailyGoalPreset;
-								update({ dailyGoalPreset: preset, dailyGoalXp: xpFromPreset(preset) });
-							}}
-							data-testid="daily-preset-select"
-						>
-							{#each presetOptions as opt (opt.value)}
-								<option value={opt.value}>{opt.label()}</option>
-							{/each}
-						</select>
-					</div>
-
-					<div>
 						<label class="block text-sm text-muted" for="goal">
 							{m.settings_daily_goal_label()}
 						</label>
@@ -504,7 +518,10 @@
 							id="goal"
 							class="field-input mt-1"
 							value={settings.dailyGoalXp}
-							onchange={(e) => update({ dailyGoalXp: Number(e.currentTarget.value) })}
+							onchange={(e) => {
+								const xp = Number(e.currentTarget.value);
+								void update({ dailyGoalXp: xp, dailyGoalPreset: presetForGoalXp(xp) });
+							}}
 							data-testid="goal-select"
 						>
 							{#each goalOptions as goal (goal)}
@@ -528,9 +545,10 @@
 								<option value={opt.value}>{opt.label()}</option>
 							{/each}
 						</select>
+						<p class="mt-1 text-xs text-muted">{m.settings_difficulty_hint()}</p>
 					</div>
 
-					<div class="sm:col-span-2">
+					<div>
 						<label class="block text-sm text-muted" for="retention">
 							{m.settings_retention_label()}
 						</label>
@@ -545,6 +563,20 @@
 								<option value={opt.value}>{opt.label()}</option>
 							{/each}
 						</select>
+						{#if settings.fsrsWeights}
+							<button
+								type="button"
+								class="btn-secondary mt-2 text-xs"
+								onclick={() =>
+									void update({
+										fsrsWeights: null,
+										fsrsOptimizedAt: null,
+										fsrsOptimizedReviewCount: 0
+									})}
+							>
+								{m.fsrs_reset_defaults()}
+							</button>
+						{/if}
 					</div>
 				</div>
 
@@ -689,7 +721,7 @@
 						<div>
 							<label class="block text-sm text-muted" for="tts-speed">
 								{m.settings_tts_speed()} (<span class="fp-figure">
-									{settings.audioSpeed.toFixed(2)}×
+									{audioSpeedDraft.toFixed(2)}×
 								</span>)
 							</label>
 							<input
@@ -699,8 +731,9 @@
 								max="1.25"
 								step="0.05"
 								class="mt-3 w-full accent-primary"
-								value={settings.audioSpeed}
-								oninput={(e) => update({ audioSpeed: Number(e.currentTarget.value) })}
+								value={audioSpeedDraft}
+								oninput={(e) => (audioSpeedDraft = Number(e.currentTarget.value))}
+								onchange={(e) => void update({ audioSpeed: Number(e.currentTarget.value) })}
 								data-testid="tts-speed-slider"
 							/>
 						</div>
@@ -731,7 +764,14 @@
 						<li>{m.settings_sovereignty_item_export()}</li>
 						<li>{m.settings_sovereignty_item_sync()}</li>
 					</ul>
-					<p class="mt-2 text-xs text-muted">{m.settings_sovereignty_doc()}</p>
+					<p class="mt-2 text-xs text-muted">
+						<a
+							href={resolve('/privacy')}
+							class="inline-flex min-h-11 items-center text-primary underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
+						>
+							{m.settings_sovereignty_doc()}
+						</a>
+					</p>
 				</div>
 
 				<div id="backup" class="fp-anchor-section border-t border-border pt-5">
@@ -749,7 +789,9 @@
 					</p>
 					{#if settings.lastExportAt}
 						<p class="mt-1 text-sm text-muted" data-testid="last-export">
-							{m.settings_last_export({ date: new Date(settings.lastExportAt).toLocaleString() })}
+							{m.settings_last_export({
+								date: new Date(settings.lastExportAt).toLocaleString(localeTag)
+							})}
 						</p>
 					{/if}
 					{#if !persisted}
@@ -936,7 +978,7 @@
 						<div class="mt-2 flex gap-2">
 							<button
 								type="button"
-								class="fp-danger-btn min-h-11 rounded-lg px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+								class="fp-danger-btn min-h-11 rounded-[12px] px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
 								onclick={reset}
 								disabled={resetPending}
 								data-testid="reset-confirm"
@@ -951,10 +993,21 @@
 								{m.common_cancel()}
 							</button>
 						</div>
+					{:else if loadError}
+						<InfoBanner variant="error" role="alert" class="mt-5">
+							<p>{m.home_load_error()}</p>
+							<button
+								type="button"
+								class="btn-secondary mt-3 text-sm"
+								onclick={() => void loadSettingsPage()}
+							>
+								{m.common_retry()}
+							</button>
+						</InfoBanner>
 					{:else}
 						<button
 							type="button"
-							class="fp-danger-btn-outline mt-2 min-h-11 rounded-lg px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+							class="fp-danger-btn-outline mt-2 min-h-11 rounded-[12px] px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
 							onclick={() => (confirmingReset = true)}
 							data-testid="reset-progress"
 						>
@@ -978,7 +1031,7 @@
 					</h2>
 					<p class="mt-2 text-sm text-muted">
 						{m.settings_import_preview_summary({
-							date: new Date(importPreview.exportedAt).toLocaleString(),
+							date: new Date(importPreview.exportedAt).toLocaleString(localeTag),
 							lessons: importPreview.lessonCount,
 							cards: importPreview.cardCount
 						})}
@@ -1118,6 +1171,17 @@
 				</div>
 			{/if}
 		</div>
+	{:else if loadError}
+		<InfoBanner variant="error" role="alert" class="mt-5">
+			<p>{m.home_load_error()}</p>
+			<button
+				type="button"
+				class="btn-secondary mt-3 text-sm"
+				onclick={() => void loadSettingsPage()}
+			>
+				{m.common_retry()}
+			</button>
+		</InfoBanner>
 	{:else}
 		<div class="mt-5 space-y-6" aria-busy="true">
 			<p class="sr-only" role="status">{m.common_loading()}</p>
@@ -1148,7 +1212,7 @@
 	.fp-danger-zone {
 		border: 1px solid color-mix(in srgb, var(--fp-error) 40%, transparent);
 		background: color-mix(in srgb, var(--fp-error) 8%, var(--fp-paper));
-		border-radius: var(--fp-r-lg);
+		border-radius: var(--fp-r-xl);
 		padding: 1rem;
 	}
 	.fp-danger-title {

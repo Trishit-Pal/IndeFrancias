@@ -240,7 +240,7 @@
 			"id": "a2-u1-ex1",
 			"cardId": "a2-pc-manger",
 			"hint": "Past participle of manger (-er → -é).",
-			"coachNote": "Recount recent past events using the passé composé with avoir (A2: can describe past activities and personal experiences",
+			"coachNote": "Recount recent past events using the passé composé with avoir (present avoir + past participle).",
 			"text": "Yesterday I ate a biryani: « Hier, j'ai {{}} un biryani. »",
 			"answer": "mangé",
 			"accept": ["mange", "mangé"]
@@ -249,7 +249,7 @@
 			"type": "mcq",
 			"id": "a2-u1-ex2",
 			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Recount recent past events using the passé composé with avoir (A2: can describe past activities and personal experiences",
+			"coachNote": "Recount recent past events using the passé composé with avoir (present avoir + past participle).",
 			"prompt": "The passé composé is formed with…",
 			"options": [
 				"avoir/être (present) + past participle",
@@ -264,7 +264,7 @@
 			"type": "conjugation",
 			"id": "a2-u1-ex3",
 			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Recount recent past events using the passé composé with avoir (A2: can describe past activities and personal experiences",
+			"coachNote": "Recount recent past events using the passé composé with avoir (present avoir + past participle).",
 			"verb": "avoir",
 			"pronoun": "tu",
 			"prompt": "Auxiliary « avoir »: Tu ___ acheté un sari.",
@@ -276,7 +276,7 @@
 			"id": "a2-u1-ex4",
 			"cardId": "a2-pc-visiter",
 			"hint": "Past participle of visiter.",
-			"coachNote": "Recount recent past events using the passé composé with avoir (A2: can describe past activities and personal experiences",
+			"coachNote": "Recount recent past events using the passé composé with avoir (present avoir + past participle).",
 			"text": "We visited the Taj Mahal: « Nous avons {{}} le Taj Mahal. »",
 			"answer": "visité",
 			"accept": ["visite", "visité"]
@@ -285,7 +285,7 @@
 			"type": "reorder",
 			"id": "a2-u1-ex5",
 			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Recount recent past events using the passé composé with avoir (A2: can describe past activities and personal experiences",
+			"coachNote": "Recount recent past events using the passé composé with avoir (present avoir + past participle).",
 			"prompt": "Build: “I ate a thali.”",
 			"words": ["J'", "ai", "mangé", "un", "thali"]
 		},
@@ -294,7 +294,7 @@
 			"id": "a2-u1-ex6",
 			"cardId": "a2-pc-semaine",
 			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Recount recent past events using the passé composé with avoir (A2: can describe past activities and personal experiences",
+			"coachNote": "Recount recent past events using the passé composé with avoir (present avoir + past participle).",
 			"prompt": "last week",
 			"direction": "en-fr",
 			"answer": "la semaine dernière",

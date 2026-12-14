@@ -1,10 +1,9 @@
-<!-- VoyageMap.svelte — L'Indigo Express journey map (India → Paris) -->
-<!-- The app's signature: an SVG vintage-airline route threading five CEFR   -->
-<!-- cities, its marigold progress line "drawing in" to the learner's        -->
-<!-- current stop, custom line-art landmark medallions, Coco stationed at    -->
-<!-- the current city, and a faint jali lattice behind it all. Horizontal    -->
-<!-- route panorama on desktop, vertical winding route on mobile. City       -->
-<!-- labels stay HTML (reliable a11y/e2e text), the route is an SVG layer.   -->
+<!-- VoyageMap.svelte — Riviera & Terracotta journey atlas (India → Paris) -->
+<!-- Five CEFR cities linked by a terracotta progress line drawing in to the  -->
+<!-- learner's current stop, line-art landmark medallions, Coco stationed at  -->
+<!-- the current city, and a faint architectural meridian grid behind it all. -->
+<!-- Horizontal panorama on desktop, vertical winding route on mobile. City   -->
+<!-- labels stay HTML (reliable a11y/e2e text), the route is an SVG layer.    -->
 <script lang="ts">
 	import { onMount, type Snippet } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -43,7 +42,7 @@
 	const CITIES = [
 		{ level: 'A1', city: 'Marseille', glyph: 'marseille', color: 'var(--fp-sage)' },
 		{ level: 'A2', city: 'Lyon', glyph: 'lyon', color: 'var(--fp-jaipur)' },
-		{ level: 'B1', city: 'Bordeaux', glyph: 'bordeaux', color: 'var(--fp-saffron)' },
+		{ level: 'B1', city: 'Bordeaux', glyph: 'bordeaux', color: 'var(--fp-ochre)' },
 		{ level: 'B2', city: 'Strasbourg', glyph: 'strasbourg', color: 'var(--fp-seine)' },
 		{ level: 'C1', city: 'Paris', glyph: 'paris', color: 'var(--fp-terracotta)' }
 	] as const;
@@ -368,24 +367,18 @@
 
 	<!-- Desktop: horizontal route panorama -->
 	<div class="fp-voyage-h-rail" bind:this={hRail}>
-		<!-- Jali lattice backdrop (one of two places the texture appears app-wide) -->
-		<svg class="fp-jali" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+		<!-- Subtle Riviera cartographic meridian grid -->
+		<svg class="fp-meridian-grid" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
 			<defs>
-				<pattern
-					id="fp-jali-tile"
-					width="30"
-					height="30"
-					patternUnits="userSpaceOnUse"
-					patternTransform="rotate(45)"
-				>
-					<circle cx="15" cy="15" r="6.5" fill="none" stroke="currentColor" stroke-width="1" />
-					<path d="M15 0 V30 M0 15 H30" stroke="currentColor" stroke-width="0.6" />
+				<pattern id="fp-meridian-tile" width="36" height="36" patternUnits="userSpaceOnUse">
+					<path d="M36 0 H0 V36" fill="none" stroke="currentColor" stroke-width="0.6" />
+					<circle cx="0" cy="0" r="1.2" fill="currentColor" />
 				</pattern>
 			</defs>
-			<rect width="100%" height="100%" fill="url(#fp-jali-tile)" />
+			<rect width="100%" height="100%" fill="url(#fp-meridian-tile)" />
 		</svg>
 
-		<!-- Route: dotted base + marigold progress ink + the arriving train dot -->
+		<!-- Route: dotted base + terracotta progress ink + current destination marker -->
 		{#if hBox.w > 0}
 			<svg class="fp-route-svg" viewBox="0 0 {hBox.w} {hBox.h}" aria-hidden="true">
 				<path class="fp-route-base" d={routeD} pathLength="1" />
@@ -466,20 +459,14 @@
 
 	<!-- Mobile: vertical winding route -->
 	<div class="fp-voyage-v-rail" bind:this={vRail}>
-		<svg class="fp-jali fp-jali--v" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+		<svg class="fp-meridian-grid" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
 			<defs>
-				<pattern
-					id="fp-jali-tile-v"
-					width="30"
-					height="30"
-					patternUnits="userSpaceOnUse"
-					patternTransform="rotate(45)"
-				>
-					<circle cx="15" cy="15" r="6.5" fill="none" stroke="currentColor" stroke-width="1" />
-					<path d="M15 0 V30 M0 15 H30" stroke="currentColor" stroke-width="0.6" />
+				<pattern id="fp-meridian-tile-v" width="36" height="36" patternUnits="userSpaceOnUse">
+					<path d="M36 0 H0 V36" fill="none" stroke="currentColor" stroke-width="0.6" />
+					<circle cx="0" cy="0" r="1.2" fill="currentColor" />
 				</pattern>
 			</defs>
-			<rect width="100%" height="100%" fill="url(#fp-jali-tile-v)" />
+			<rect width="100%" height="100%" fill="url(#fp-meridian-tile-v)" />
 		</svg>
 		{#if vBox.w > 0}
 			<svg class="fp-route-v-svg" viewBox="0 0 {vBox.w} {vBox.h}" aria-hidden="true">
@@ -615,10 +602,12 @@
 									: `${unit.title} – ${st === 'completed' ? m.voyage_done() : m.voyage_available()}`}
 							>
 								<span class="fp-lesson-node-icon" aria-hidden="true">
-									{#if st === 'completed'}✓{:else if isCur}<Icon
-											name="play"
+									{#if st === 'completed'}<Icon name="check" size={14} /><span class="sr-only">
+											✓
+										</span>{:else if isCur}<Icon name="play" size={14} />{:else}<Icon
+											name="lock"
 											size={14}
-										/>{:else}<Icon name="lock" size={14} />{/if}
+										/>{/if}
 								</span>
 								<span class="fp-lesson-node-text">
 									<span class="fp-lesson-node-title">{unit.title}</span>
@@ -685,12 +674,12 @@
 		grid-auto-columns: 1fr;
 		align-items: end;
 		gap: 10px;
-		min-height: 148px;
-		padding: 40px 16px 18px;
+		min-height: 152px;
+		padding: 40px 18px 18px;
 		background: var(--fp-paper);
 		border: 1px solid var(--fp-border);
 		border-radius: var(--fp-r-xl);
-		box-shadow: var(--fp-elevation-2);
+		box-shadow: var(--fp-shadow-card);
 		overflow: hidden;
 	}
 	.fp-voyage-v-rail {
@@ -707,17 +696,17 @@
 		}
 	}
 
-	.fp-jali {
+	.fp-meridian-grid {
 		position: absolute;
 		inset: 0;
 		width: 100%;
 		height: 100%;
 		color: var(--fp-ink);
-		opacity: 0.08;
+		opacity: 0.055;
 		pointer-events: none;
 	}
-	:global(.dark) .fp-jali {
-		opacity: 0.1;
+	:global(.dark) .fp-meridian-grid {
+		opacity: 0.075;
 	}
 
 	.fp-route-svg {
@@ -965,9 +954,14 @@
 		border-radius: 999px;
 	}
 	.fp-beta-badge--btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		min-width: 44px;
 		background: transparent;
 		cursor: pointer;
-		padding: 3px 8px;
+		padding: 0 10px;
 		font-size: 11px;
 	}
 	.fp-beta-badge--btn:hover {
@@ -1025,7 +1019,7 @@
 		background: var(--fp-paper);
 		border: 1px solid var(--fp-border);
 		border-radius: var(--fp-r-xl);
-		box-shadow: var(--fp-elevation-2);
+		box-shadow: var(--fp-shadow-card);
 	}
 	.fp-voyage-leg-head {
 		display: flex;
@@ -1197,9 +1191,9 @@
 		border-color: color-mix(in srgb, var(--fp-sage) 45%, var(--fp-border));
 	}
 	.fp-lesson-node--done .fp-lesson-node-icon {
-		background: var(--fp-sage);
-		border-color: var(--fp-sage);
-		color: #fff;
+		background: var(--fp-sage-text);
+		border-color: var(--fp-sage-text);
+		color: var(--fp-paper);
 	}
 	.fp-lesson-node--current {
 		border-color: var(--fp-jaipur);
@@ -1208,9 +1202,9 @@
 			0 0 0 2px color-mix(in srgb, var(--fp-jaipur) 30%, transparent);
 	}
 	.fp-lesson-node--current .fp-lesson-node-icon {
-		background: var(--fp-saffron);
-		border-color: var(--fp-saffron);
-		color: var(--fp-ink);
+		background: var(--fp-saffron-text);
+		border-color: var(--fp-saffron-text);
+		color: var(--fp-paper);
 	}
 	/* Locked stubs dim the icon, not the text: text stays --fp-muted (AA). */
 	.fp-lesson-node--locked {
@@ -1336,12 +1330,6 @@
 		outline: 2px solid var(--fp-ink);
 		outline-offset: 2px;
 		border-radius: var(--fp-r-sm);
-	}
-	.fp-jali--v {
-		opacity: 0.06;
-	}
-	:global(.dark) .fp-jali--v {
-		opacity: 0.09;
 	}
 	.fp-voyage-city--origin .fp-voyage-city-node {
 		width: 48px;

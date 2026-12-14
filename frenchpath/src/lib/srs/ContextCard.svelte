@@ -71,10 +71,6 @@
 	const finalGrade = $derived<ReviewGrade | null>(
 		!answered ? null : submitted ? typedGrade : gradeChoice(isCorrect, durationMs)
 	);
-	// the page saves this answer if the learner ends the session without pressing Continue
-	$effect(() => {
-		if (finalGrade) onPending?.(finalGrade, durationMs);
-	});
 
 	function replay() {
 		try {
@@ -131,6 +127,7 @@
 			durationMs = Math.round(performance.now() - startedAt);
 			typedGrade = gradeSpoken(score.overall);
 			submitted = true;
+			onPending?.(typedGrade, durationMs);
 			void tick().then(() => continueBtn?.focus());
 		} catch {
 			// never grade on error; the learner can retry or type instead
@@ -158,6 +155,7 @@
 		durationMs = Math.round(performance.now() - startedAt);
 		typedGrade = gradeTyped(typed, prompt.accepted);
 		submitted = true;
+		onPending?.(typedGrade, durationMs);
 		void tick().then(() => continueBtn?.focus());
 	}
 
@@ -165,6 +163,7 @@
 		if (picked !== null) return;
 		durationMs = Math.round(performance.now() - startedAt);
 		picked = choice;
+		onPending?.(gradeChoice(choice === prompt.answer, durationMs), durationMs);
 		// the chosen button becomes disabled; keep keyboard focus alive
 		void tick().then(() => continueBtn?.focus());
 	}
@@ -369,7 +368,7 @@
 		color: inherit;
 	}
 	.fp-context-choice:focus-visible {
-		outline: 2px solid var(--fp-saffron-text);
+		outline: 2px solid var(--fp-ink);
 		outline-offset: 2px;
 	}
 	.fp-recall-input {
@@ -383,7 +382,7 @@
 		color: inherit;
 	}
 	.fp-recall-input:focus-visible {
-		outline: 2px solid var(--fp-saffron-text);
+		outline: 2px solid var(--fp-ink);
 		outline-offset: 2px;
 	}
 	.fp-context-right {

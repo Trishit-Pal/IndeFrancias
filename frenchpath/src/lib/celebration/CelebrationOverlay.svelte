@@ -4,6 +4,7 @@
 	import { clipForEvent, shouldUseFullCelebration } from './orchestrator';
 	import CelebrationScene from './CelebrationScene.svelte';
 	import Icon from '$lib/components/Icon.svelte';
+	import Modal from '$lib/components/Modal.svelte';
 
 	let {
 		request,
@@ -18,39 +19,16 @@
 	} = $props();
 
 	const useScene = $derived(request && shouldUseFullCelebration(celebrationLevel, reduceMotion));
-	let dialogEl = $state<HTMLDivElement | undefined>(undefined);
-
-	// Move keyboard focus into the dialog so Escape/Tab work without a prior click.
-	$effect(() => {
-		if (request) dialogEl?.focus();
-	});
-
-	function dismiss() {
-		onDismiss();
-	}
-
-	function onBackdropClick(e: MouseEvent) {
-		if (e.target === e.currentTarget) dismiss();
-	}
-
-	function onBackdropKeydown(e: KeyboardEvent) {
-		if (e.key === 'Escape') dismiss();
-	}
 </script>
 
-{#if request}
-	<div
-		bind:this={dialogEl}
-		class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 focus:outline-none"
-		role="dialog"
-		aria-modal="true"
-		aria-labelledby="celebration-title"
-		tabindex="-1"
-		onclick={onBackdropClick}
-		onkeydown={onBackdropKeydown}
-		data-testid="celebration-overlay"
-	>
-		<div class="surface-card w-full max-w-md p-6 text-center shadow-xl">
+<Modal
+	open={Boolean(request)}
+	labelledby="celebration-title"
+	testid="celebration-overlay"
+	onClose={onDismiss}
+>
+	{#if request}
+		<div class="text-center">
 			{#if useScene}
 				<CelebrationScene clip={clipForEvent(request.event)} />
 			{:else}
@@ -67,11 +45,11 @@
 			<button
 				type="button"
 				class="btn-primary mt-6 w-full"
-				onclick={dismiss}
+				onclick={onDismiss}
 				data-testid="celebration-skip"
 			>
 				{m.lesson_continue()}
 			</button>
 		</div>
-	</div>
-{/if}
+	{/if}
+</Modal>

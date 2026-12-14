@@ -100,16 +100,25 @@
 
 	const intervalLocale = LANGUAGES[getLocale() as UiLanguage].htmlLang;
 
+	let startingPractice = $state(false);
+
 	/** How long until the card comes back for each grade, e.g. { good: '4 days' }. */
-	function intervalsFor(srs: SrsCard): Record<ReviewGrade, string> {
-		const now = new Date();
-		const due = previewDue(srs, { now, targetRetention, weights: fsrsWeights });
-		const text = (g: ReviewGrade) =>
-			formatInterval(due[g].getTime() - now.getTime(), intervalLocale);
-		return { again: text('again'), hard: text('hard'), good: text('good'), easy: text('easy') };
+	function intervalsFor(srs: SrsCard): Record<ReviewGrade, string> | undefined {
+		try {
+			const now = new Date();
+			const due = previewDue(srs, { now, targetRetention, weights: fsrsWeights });
+			const text = (g: ReviewGrade) =>
+				formatInterval(due[g].getTime() - now.getTime(), intervalLocale);
+			return { again: text('again'), hard: text('hard'), good: text('good'), easy: text('easy') };
+		} catch {
+			return undefined;
+		}
 	}
 	const flipIntervals = $derived(
-		currentItem && revealed && !practiceMode ? intervalsFor(currentItem.srs) : null
+		currentItem && revealed && !practiceMode ? (intervalsFor(currentItem.srs) ?? null) : null
+	);
+	const contextIntervals = $derived(
+		currentItem && !practiceMode ? intervalsFor(currentItem.srs) : undefined
 	);
 
 	function formatDuration(ms: number): string {
@@ -155,20 +164,27 @@
 	}
 
 	async function startPracticeRound() {
-		if (trickyCards.length === 0) return;
-		const items = await resolveContent(trickyCards, loadedCaps);
-		if (items.length === 0) return;
-		practiceMode = true;
-		queue = items;
-		index = 0;
-		revealed = false;
-		reviewedCount = 0;
-		goodCount = 0;
-		pendingAnswer = null;
-		gradeError = false;
-		sessionStartedAt = Date.now();
-		cardStartedAt = Date.now();
-		phase = 'reviewing';
+		if (startingPractice || trickyCards.length === 0) return;
+		startingPractice = true;
+		try {
+			const items = await resolveContent(trickyCards, loadedCaps);
+			if (items.length === 0) return;
+			practiceMode = true;
+			queue = items;
+			index = 0;
+			revealed = false;
+			reviewedCount = 0;
+			goodCount = 0;
+			pendingAnswer = null;
+			gradeError = false;
+			sessionStartedAt = Date.now();
+			cardStartedAt = Date.now();
+			phase = 'reviewing';
+		} catch {
+			phase = 'error';
+		} finally {
+			startingPractice = false;
+		}
 	}
 
 	onMount(() => {
@@ -341,9 +357,11 @@
 	</div>
 
 	{#if phase === 'loading'}
+		<h1 class="sr-only">{m.nav_review()}</h1>
 		<p class="mt-6 text-muted" role="status">{m.review_loading()}</p>
 	{:else if phase === 'error'}
-		<InfoBanner variant="error" role="alert" class="mt-6">
+		<h1 class="fp-display-md mt-4 text-foreground">{m.nav_review()}</h1>
+		<InfoBanner variant="error" role="alert" class="mt-4">
 			<p>{m.review_load_error()}</p>
 			<button
 				type="button"
@@ -355,6 +373,9 @@
 			</button>
 		</InfoBanner>
 	{:else if phase === 'reviewing' && currentItem}
+		{#if !showRescue}
+			<h1 class="sr-only">{m.nav_review()}</h1>
+		{/if}
 		<p class="mt-2 text-sm text-muted">
 			{m.review_queue_progress({ current: index + 1, total: queue.length })}
 		</p>
@@ -393,7 +414,7 @@
 							mode={currentItem.presentation as ReviewMode}
 							gloss={getGloss(currentItem.content, nativeLanguage).primary}
 							asr={asrReady}
-							intervals={practiceMode ? undefined : intervalsFor(currentItem.srs)}
+							intervals={contextIntervals}
 							onPending={(grade, durationMs) => (pendingAnswer = { grade, durationMs })}
 							onAnswered={grade}
 						/>
@@ -410,9 +431,9 @@
 								</p>
 							{:else}
 								<div class="flex items-center justify-center gap-2">
-									<h1 class="fp-display-lg text-balance text-foreground">
+									<h2 class="fp-display-lg text-balance text-foreground">
 										<GlossText text={currentItem.content.french} lexicon={reviewLexicon} />
-									</h1>
+									</h2>
 									{#if canSpeak}
 										<IconButton
 											icon="speaker"
@@ -465,7 +486,7 @@
 								<div class="mt-4 border-t border-border pt-4 text-left">
 									<p
 										class="text-foreground"
-										style="font-family: var(--fp-font-hindi); color: var(--fp-terracotta)"
+										style="font-family: var(--fp-font-hindi); color: var(--fp-saffron-text)"
 									>
 										{gloss.primary}
 									</p>
@@ -542,6 +563,7 @@
 						type="button"
 						class="btn-secondary min-h-11"
 						data-testid="review-practice-tricky"
+						disabled={startingPractice}
 						onclick={() => void startPracticeRound()}
 					>
 						{m.review_practice_cta({ count: String(trickyCards.length) })}
@@ -577,9 +599,9 @@
 				class="btn-secondary mt-4"
 				data-testid="share-review"
 				onclick={() =>
-					shareProgress({
-						title: 'FrenchPath review',
-						subtitle: `${reviewedCount} cards · ${accuracyPercent}% accuracy`
+					void shareProgress({
+						title: m.share_review_done(),
+						subtitle: `${m.review_session_cards({ count: reviewedCount })} · ${m.review_session_accuracy({ percent: accuracyPercent })}`
 					})}
 			>
 				{m.share_progress()}
@@ -591,5 +613,8 @@
 		active={() =>
 			!practiceMode && phase === 'reviewing' && (reviewedCount > 0 || pendingAnswer !== null)}
 		beforeLeave={endSession}
+		title={m.review_exit_title()}
+		body={m.review_exit_body()}
+		confirmLabel={m.review_exit_confirm()}
 	/>
 </main>

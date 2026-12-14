@@ -108,7 +108,7 @@ test('a lesson hides the tab bar and confirms before the exit control discards p
 }) => {
 	await startFirstLesson(page);
 	await expect(page.locator('nav.fp-mobile-nav')).toHaveCount(0);
-	await expect(page.locator('aside')).toHaveCount(0);
+	await expect(page.getByTestId('desktop-header')).toHaveCount(0);
 	const mcq = page.getByTestId('mcq-option');
 	if (await mcq.count()) await mcq.first().click();
 	else await page.getByTestId('text-answer').or(page.getByTestId('cloze-input')).first().fill('x');

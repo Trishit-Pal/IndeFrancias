@@ -18,6 +18,7 @@ test('onboarding moves focus to the next step and hides the tab bar', async ({ p
 	await expect(page.getByTestId('onboarding-wizard')).toBeVisible();
 	await expect(page.locator('nav.fp-mobile-nav')).toHaveCount(0);
 	await expect(page.locator('aside')).toHaveCount(0);
+	await expect(page.getByTestId('desktop-header')).toHaveCount(0);
 	await page.getByTestId('onboarding-next').click();
 	await expect(page.getByTestId('onboarding-heading')).toBeFocused();
 });

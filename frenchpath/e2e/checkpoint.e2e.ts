@@ -17,7 +17,7 @@ test('checkpoint appears after 3 units and blocks unit 4 until passed', async ({
 	await expect(hero).toHaveAttribute('href', /\/checkpoint\/g1$/);
 	await expect(page.locator('a.btn-primary[href*="/checkpoint/"]')).toHaveCount(1);
 	await expect(page.locator('a[href*="a1-unit-04"]')).toHaveCount(0);
-	await expect(page.getByTestId('gate-banner')).toContainText(/Checkpoint 1 \(A1 Units 1–3\)/);
+	await expect(page.getByTestId('gate-banner')).toContainText(/A1 Checkpoint 1 \(Units 1–3\)/);
 });
 
 test('passing checkpoint g1 unlocks unit 4', async ({ page }) => {

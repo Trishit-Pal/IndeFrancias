@@ -268,4 +268,92 @@ describe('backupSchema', () => {
 		expect(backupFileSchema.safeParse(crafted).success).toBe(false);
 		expect(({} as Record<string, unknown>).polluted).toBeUndefined();
 	});
+
+	it('rejects invalid FSRS memory states that would crash ts-fsrs', () => {
+		const baseCard = {
+			cardId: 'a1-unit-01:c1',
+			contentId: 'c1',
+			cefrLevel: 'A1' as const,
+			skill: 'reading' as const,
+			due: '2026-06-01T00:00:00.000Z',
+			stability: 1,
+			difficulty: 0.5,
+			elapsed_days: 0,
+			scheduled_days: 1,
+			learning_steps: 0,
+			reps: 1,
+			lapses: 0,
+			state: 2,
+			schedulerVersion: 'fsrs-5'
+		};
+		expect(backupPayloadSchema.safeParse({ ...emptyPayload, srsCards: [baseCard] }).success).toBe(
+			false
+		);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				srsCards: [{ ...baseCard, difficulty: 5, stability: 0 }]
+			}).success
+		).toBe(false);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				srsCards: [{ ...baseCard, difficulty: 0, stability: 0 }]
+			}).success
+		).toBe(true);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				srsCards: [{ ...baseCard, difficulty: 5, stability: 2 }]
+			}).success
+		).toBe(true);
+	});
+
+	it('rejects non-calendar YYYY-MM-DD keys and out-of-range epoch timestamps', () => {
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				stats: [
+					{
+						date: '2025-99-99',
+						xp: 10,
+						minutes: 5,
+						lessonsCompleted: 1,
+						reviewsDone: 0
+					}
+				]
+			}).success
+		).toBe(false);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				stats: [
+					{
+						date: '2025-02-31',
+						xp: 10,
+						minutes: 5,
+						lessonsCompleted: 1,
+						reviewsDone: 0
+					}
+				]
+			}).success
+		).toBe(false);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				reviewLog: [
+					{
+						cardId: 'a1-unit-01:c1',
+						ts: 1e20,
+						grade: 3,
+						state: 2,
+						stability: 2,
+						difficulty: 5,
+						elapsedDays: 1,
+						scheduledDays: 4
+					}
+				]
+			}).success
+		).toBe(false);
+	});
 });

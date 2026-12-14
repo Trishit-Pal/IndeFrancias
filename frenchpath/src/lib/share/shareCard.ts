@@ -1,4 +1,5 @@
 import type { WeeklyRecap } from '$lib/gamification/weeklyRecap';
+import * as m from '$lib/paraglide/messages';
 
 export interface ShareCardData {
 	title: string;
@@ -10,22 +11,24 @@ export interface ShareCardData {
 
 export function buildShareText(data: ShareCardData): string {
 	const parts = [data.title, data.subtitle];
-	if (data.streak) parts.push(`🔥 ${data.streak}-day streak`);
+	if (data.streak) parts.push(`${data.streak}-day streak`);
 	if (data.xp) parts.push(`+${data.xp} XP`);
 	if (data.milestone) parts.push(data.milestone);
-	parts.push('FrenchPath — learn French offline');
+	parts.push(m.share_footer());
 	return parts.join(' · ');
 }
 
-/** L'Indigo Express brand gradient with a marigold accent bar; keeps white text readable. */
+/** Riviera & Terracotta brand gradient (espresso slate with terracotta & verdigris bars). */
 function paintCardBackground(ctx: CanvasRenderingContext2D, width: number, height: number): void {
 	const grad = ctx.createLinearGradient(0, 0, width, height);
-	grad.addColorStop(0, '#232044');
-	grad.addColorStop(1, '#3d2b5e');
+	grad.addColorStop(0, '#1f1916');
+	grad.addColorStop(1, '#2a231e');
 	ctx.fillStyle = grad;
 	ctx.fillRect(0, 0, width, height);
-	ctx.fillStyle = '#e2a13b';
-	ctx.fillRect(0, 0, 8, height);
+	ctx.fillStyle = '#c86432';
+	ctx.fillRect(0, 0, 8, height / 2);
+	ctx.fillStyle = '#42c2b5';
+	ctx.fillRect(0, height / 2, 8, height / 2);
 }
 
 export async function renderShareCardPng(
@@ -51,11 +54,11 @@ export async function renderShareCardPng(
 	let y = 160;
 	if (data.streak) {
 		ctx.font = '18px system-ui, sans-serif';
-		ctx.fillText(`Streak: ${data.streak} days`, 32, y);
+		ctx.fillText(m.share_streak_line({ days: String(data.streak) }), 32, y);
 		y += 36;
 	}
 	if (data.xp) {
-		ctx.fillText(`XP earned: ${data.xp}`, 32, y);
+		ctx.fillText(m.share_xp_line({ xp: String(data.xp) }), 32, y);
 		y += 36;
 	}
 	if (data.milestone) {
@@ -64,7 +67,7 @@ export async function renderShareCardPng(
 
 	ctx.font = '14px system-ui, sans-serif';
 	ctx.fillStyle = 'rgba(255,255,255,0.8)';
-	ctx.fillText('FrenchPath · Offline French for Indian learners', 32, height - 32);
+	ctx.fillText(m.share_footer(), 32, height - 32);
 
 	return new Promise((resolve) => {
 		canvas.toBlob((b) => resolve(b), 'image/png');
@@ -100,13 +103,18 @@ export async function shareBlob(
 		a.href = url;
 		a.download = downloadName;
 		a.click();
-		URL.revokeObjectURL(url);
+		// Delay revocation so Safari finishes reading the blob before the URL expires.
+		setTimeout(() => URL.revokeObjectURL(url), 10_000);
 		return true;
 	}
 
 	if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-		await navigator.clipboard.writeText(text);
-		return true;
+		try {
+			await navigator.clipboard.writeText(text);
+			return true;
+		} catch {
+			return false;
+		}
 	}
 	return false;
 }

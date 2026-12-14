@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import * as m from '$lib/paraglide/messages';
 	import {
@@ -11,7 +11,7 @@
 		xpFromPreset,
 		NATIVE_TO_UI
 	} from '$lib/profile/types';
-	import { LEARNING_GOAL_LABELS } from '$lib/profile/goalCopy';
+	import { goalLabel } from '$lib/profile/goalCopy';
 	import type { Settings, DifficultyTier } from '$lib/db/schema';
 	import { getLocale, setLocale } from '$lib/paraglide/runtime';
 	import { defaultNativeLanguage } from '$lib/i18n/languages';
@@ -21,10 +21,12 @@
 
 	let {
 		onComplete,
-		reduceMotion = false
+		reduceMotion = false,
+		initialSettings = null
 	}: {
 		onComplete: (profile: Partial<Settings>) => void | Promise<void>;
 		reduceMotion?: boolean;
+		initialSettings?: Settings | null;
 	} = $props();
 
 	const STEPS = ['welcome', 'plan', 'ready'] as const;
@@ -32,19 +34,23 @@
 
 	let step = $state<Step>('welcome');
 	let headingEl = $state<HTMLElement | null>(null);
+	let finishing = $state(false);
+	let saveError = $state(false);
+	let languageTouched = $state(false);
 
 	async function focusStepHeading() {
 		await tick();
 		headingEl?.focus();
 	}
 
-	let nativeLanguage = $state<NativeLanguage>(defaultNativeLanguage(getLocale()));
-	let learningGoal = $state<LearningGoal>('general');
-	let targetExamDate = $state('');
-	let dailyGoalPreset = $state<DailyGoalPreset>('regular');
-	let showFrenchTips = $state(true);
-	let celebrationLevel = $state<'full' | 'minimal'>('full');
-	let difficultyTier = $state<DifficultyTier>('regular');
+	const seed = untrack(() => initialSettings);
+	let nativeLanguage = $state<NativeLanguage>(
+		seed?.nativeLanguage ?? defaultNativeLanguage(getLocale())
+	);
+	let learningGoal = $state<LearningGoal>(seed?.learningGoal ?? 'general');
+	let targetExamDate = $state(seed?.targetExamDate ?? '');
+	let dailyGoalPreset = $state<DailyGoalPreset>(seed?.dailyGoalPreset ?? 'regular');
+	let difficultyTier = $state<DifficultyTier>(seed?.difficultyTier ?? 'regular');
 
 	const tiers: { value: DifficultyTier; label: () => string; desc: () => string }[] = [
 		{ value: 'easy', label: m.onb_difficulty_easy_label, desc: m.onb_difficulty_easy_desc },
@@ -90,20 +96,36 @@
 	}
 
 	async function finish() {
-		const uiLanguage = NATIVE_TO_UI[nativeLanguage] ?? 'en';
-		await onComplete({
-			nativeLanguage,
-			learningGoal,
-			targetExamDate: targetExamDate || null,
-			dailyGoalPreset,
-			dailyGoalXp: xpFromPreset(dailyGoalPreset),
-			showFrenchTips,
-			celebrationLevel,
-			difficultyTier,
-			uiLanguage,
-			onboarded: true
-		});
-		setLocale(uiLanguage);
+		if (finishing) return;
+		finishing = true;
+		saveError = false;
+		// Keep the active UI locale unless the learner explicitly picked a language in Step 1.
+		// This prevents "Skip — use defaults" on an English browser from switching to Hindi UI.
+		const currentLocale = getLocale();
+		const uiLanguage = languageTouched
+			? (NATIVE_TO_UI[nativeLanguage] ?? currentLocale)
+			: currentLocale;
+		try {
+			await onComplete({
+				nativeLanguage,
+				learningGoal,
+				targetExamDate: targetExamDate || null,
+				dailyGoalPreset,
+				dailyGoalXp: xpFromPreset(dailyGoalPreset),
+				showFrenchTips: initialSettings?.showFrenchTips ?? true,
+				celebrationLevel: initialSettings?.celebrationLevel ?? 'full',
+				difficultyTier,
+				uiLanguage,
+				onboarded: true
+			});
+			if (uiLanguage !== currentLocale) {
+				setLocale(uiLanguage);
+			}
+		} catch {
+			saveError = true;
+		} finally {
+			finishing = false;
+		}
 	}
 </script>
 
@@ -184,6 +206,7 @@
 										name="native-language"
 										value={lang}
 										bind:group={nativeLanguage}
+										onchange={() => (languageTouched = true)}
 										class="sr-only"
 									/>
 									<!-- The native language also picks the UI locale (NATIVE_TO_UI), so flag beta locales. -->
@@ -205,20 +228,21 @@
 						type="button"
 						class="btn-secondary mt-2 w-full text-sm"
 						data-testid="onboarding-skip"
+						disabled={finishing}
 						onclick={finish}
 					>
 						{m.onb_skip_defaults()}
 					</button>
 				</div>
 			{:else if step === 'plan'}
-				<h2
+				<h1
 					bind:this={headingEl}
 					tabindex="-1"
 					data-testid="onboarding-heading"
 					class="fp-display-md text-foreground outline-none focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-[var(--fp-ink)]"
 				>
 					{m.onb_goal_title()}
-				</h2>
+				</h1>
 				<p class="mt-1 text-sm text-muted">{m.onb_goal_desc()}</p>
 
 				<div
@@ -241,7 +265,7 @@
 								bind:group={learningGoal}
 								class="sr-only"
 							/>
-							<span class="font-semibold text-foreground">{LEARNING_GOAL_LABELS[goal]}</span>
+							<span class="font-semibold text-foreground">{goalLabel(goal)}</span>
 						</label>
 					{/each}
 				</div>
@@ -260,9 +284,9 @@
 				{/if}
 
 				<section class="mt-5" aria-labelledby="onb-rhythm-heading">
-					<h3 id="onb-rhythm-heading" class="text-sm font-semibold text-foreground">
+					<h2 id="onb-rhythm-heading" class="text-sm font-semibold text-foreground">
 						{m.onb_rhythm_title()}
-					</h3>
+					</h2>
 					<p class="mt-0.5 text-xs text-muted">{m.onb_rhythm_desc()}</p>
 					<div
 						class="mt-2.5 grid grid-cols-3 gap-2"
@@ -295,9 +319,9 @@
 				</section>
 
 				<section class="mt-5" aria-labelledby="onb-tier-heading">
-					<h3 id="onb-tier-heading" class="text-sm font-semibold text-foreground">
+					<h2 id="onb-tier-heading" class="text-sm font-semibold text-foreground">
 						{m.onb_difficulty_title()}
-					</h3>
+					</h2>
 					<div
 						class="mt-2 grid grid-cols-3 gap-2"
 						role="radiogroup"
@@ -341,20 +365,20 @@
 					<div class="flex justify-center {reduceMotion ? '' : 'fp-confetti-lite'}">
 						<CharacterCoco size="lg" animate={!reduceMotion} level={1} />
 					</div>
-					<h2
+					<h1
 						bind:this={headingEl}
 						tabindex="-1"
 						data-testid="onboarding-heading"
 						class="fp-display-md mt-3 text-foreground outline-none focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-[var(--fp-ink)]"
 					>
 						{m.onb_ready_title()}
-					</h2>
+					</h1>
 					<p class="mt-1 text-sm text-muted">{m.onb_ready_desc()}</p>
 
 					<section class="surface-card mt-5 p-4 text-left" aria-labelledby="onb-privacy-heading">
-						<h3 id="onb-privacy-heading" class="text-sm font-semibold text-foreground">
+						<h2 id="onb-privacy-heading" class="text-sm font-semibold text-foreground">
 							{m.onb_sovereignty_title()}
-						</h3>
+						</h2>
 						<ul class="mt-3 space-y-2.5 text-sm text-foreground">
 							<li class="flex items-start gap-2.5">
 								<Icon name="lock" size={17} class="mt-0.5 shrink-0 text-muted" />
@@ -374,7 +398,7 @@
 						<a
 							href="/privacy"
 							target="_blank"
-							rel="noopener"
+							rel="noopener noreferrer"
 							class="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-primary underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
 							data-testid="onboarding-privacy-link"
 						>
@@ -382,6 +406,12 @@
 						</a>
 						<!-- eslint-enable svelte/no-navigation-without-resolve -->
 					</section>
+
+					{#if saveError}
+						<InfoBanner variant="error" role="alert" class="mt-4 text-left">
+							{m.save_failed_banner()}
+						</InfoBanner>
+					{/if}
 
 					<div class="mt-6 flex gap-2">
 						<button type="button" class="btn-secondary flex-1" onclick={back}>
@@ -391,6 +421,7 @@
 							type="button"
 							class="btn-primary flex-[2] text-base"
 							data-testid="onboarding-start"
+							disabled={finishing}
 							onclick={finish}
 						>
 							{m.onb_cta()}
@@ -401,7 +432,7 @@
 		</div>
 	{/key}
 
-	<InfoBanner variant="note" role="note" class="fp-onb-beta mx-auto mt-5 max-w-xl text-center">
+	<InfoBanner variant="note" role="note" class="mx-auto mt-5 max-w-xl text-center">
 		{m.onb_beta()}
 	</InfoBanner>
 </main>

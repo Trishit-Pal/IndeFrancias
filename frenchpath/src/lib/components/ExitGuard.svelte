@@ -10,8 +10,21 @@
 	import Modal from '$lib/components/Modal.svelte';
 	import * as m from '$lib/paraglide/messages';
 
-	let { active, beforeLeave }: { active: () => boolean; beforeLeave?: () => Promise<boolean> } =
-		$props();
+	let {
+		active,
+		beforeLeave,
+		title = m.lesson_exit_title(),
+		body = m.lesson_exit_body(),
+		confirmLabel = m.lesson_exit_confirm(),
+		stayLabel = m.lesson_exit_stay()
+	}: {
+		active: () => boolean;
+		beforeLeave?: () => Promise<boolean>;
+		title?: string;
+		body?: string;
+		confirmLabel?: string;
+		stayLabel?: string;
+	} = $props();
 
 	let open = $state(false);
 	let saving = $state(false);
@@ -59,9 +72,9 @@
 	onClose={() => (open = false)}
 >
 	<h2 id="lesson-exit-title" class="text-lg font-semibold text-foreground">
-		{m.lesson_exit_title()}
+		{title}
 	</h2>
-	<p class="mt-2 text-sm text-muted">{m.lesson_exit_body()}</p>
+	<p class="mt-2 text-sm text-muted">{body}</p>
 	<div class="mt-5 flex flex-wrap justify-end gap-2">
 		<button
 			type="button"
@@ -70,7 +83,7 @@
 			disabled={saving}
 			onclick={() => (open = false)}
 		>
-			{m.lesson_exit_stay()}
+			{stayLabel}
 		</button>
 		<button
 			type="button"
@@ -79,7 +92,7 @@
 			disabled={saving}
 			onclick={confirmExit}
 		>
-			{m.lesson_exit_confirm()}
+			{confirmLabel}
 		</button>
 	</div>
 </Modal>

@@ -4,6 +4,8 @@
 	import * as m from '$lib/paraglide/messages';
 	import Icon from '$lib/components/Icon.svelte';
 	import type { CompleteOutcome } from '$lib/lesson/complete';
+	import type { GateDefinition } from '$lib/lesson/gates';
+	import { formatGateLabel } from '$lib/i18n/formatters';
 
 	let {
 		score,
@@ -11,6 +13,7 @@
 		total,
 		outcome,
 		nextUnitId = null,
+		nextGate = null,
 		reducedMotion = false,
 		onShare
 	}: {
@@ -20,12 +23,14 @@
 		outcome: CompleteOutcome | null;
 		/** The next unlocked lesson, if any: continuing is the primary action. */
 		nextUnitId?: string | null;
+		/** Newly unlocked checkpoint gate when finishing a leg boundary unit. */
+		nextGate?: GateDefinition | null;
 		reducedMotion?: boolean;
 		onShare: () => void;
 	} = $props();
 </script>
 
-<div class="surface-card rounded-2xl p-6 text-center lg:mx-auto lg:max-w-lg" data-testid="summary">
+<div class="surface-card p-6 text-center lg:mx-auto lg:max-w-lg" data-testid="summary">
 	<span class="fp-medallion {score >= 80 ? '' : 'fp-medallion--quiet'}" aria-hidden="true">
 		<Icon name={score >= 80 ? 'spark' : 'flame'} size={34} />
 	</span>
@@ -42,7 +47,6 @@
 	{:else}
 		<p class="mt-1 text-sm text-muted" data-testid="practice-note">
 			{m.lesson_practice_note({ best: outcome?.bestScore ?? score })}
-			<a class="text-primary underline" href={resolve('/review')}>{m.lesson_review_cards()}</a>
 		</p>
 	{/if}
 	<p class="mt-1 text-sm text-muted">{m.lesson_srs_note()}</p>
@@ -63,8 +67,19 @@
 			>
 				{m.voyage_next()}
 			</a>
+		{:else if nextGate}
+			<a
+				class="btn-primary block"
+				href={resolve('/checkpoint/[groupId]', { groupId: nextGate.id })}
+				data-testid="next-checkpoint"
+			>
+				{m.lesson_start_checkpoint({ label: formatGateLabel(nextGate) })}
+			</a>
 		{/if}
-		<a class="{nextUnitId ? 'btn-secondary' : 'btn-primary'} block" href={resolve('/review')}>
+		<a
+			class="{nextUnitId || nextGate ? 'btn-secondary' : 'btn-primary'} block"
+			href={resolve('/review')}
+		>
 			{m.lesson_review_now()}
 		</a>
 		<a class="btn-secondary block" href={resolve('/')}>{m.common_back_to_path()}</a>

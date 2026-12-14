@@ -78,22 +78,18 @@ speech input → Web Speech API (V1) → Whisper WASM (V2, optional)
 
 ## Deferred UI (post-launch)
 
-### PathScene3D / Threlte path ribbon
+### PathScene3D / WebGL path ribbon
 
-**Status:** deferred. Launch uses CSS 2.5D perspective only in [`PathScene.svelte`](../frenchpath/src/lib/path/PathScene.svelte) (`fp-path-scene--3d` is CSS transforms, not WebGL).
-
-**Current stack:** Threlte is already used for celebration particles in [`CelebrationScene.svelte`](../frenchpath/src/lib/celebration/CelebrationScene.svelte). A full path ribbon in WebGL is a separate, heavier surface.
+**Status:** deferred. Launch uses the responsive SVG Riviera Atlas in [`VoyageMap.svelte`](../frenchpath/src/lib/path/VoyageMap.svelte) (replacing the earlier `PathScene.svelte` under ADR-8 and ADR-11) and CSS/SVG celebrations in [`CelebrationScene.svelte`](../frenchpath/src/lib/celebration/CelebrationScene.svelte). A full path ribbon in WebGL is a separate, heavier surface.
 
 **Rationale:**
 
-- 58-unit path scales acceptably with CSS perspective on mobile
+- 58-unit path scales cleanly as a lightweight cartographic SVG atlas on low-end Android devices
 - WebGL ribbon adds bundle weight and GPU variance on low-end devices
-- Celebration 3D is optional and short-lived; the path is always visible
+- Celebrations stay CSS/SVG-only (zero Three.js/WebGL bundle cost)
 
 **Future criteria to implement:**
 
 1. Lazy-loaded `PathScene3D.svelte` (code-split; not on critical path)
-2. `prefers-reduced-motion` and low-end GPU fallback to CSS `PathScene`
+2. `prefers-reduced-motion` and low-end GPU fallback to `VoyageMap.svelte`
 3. Lighthouse performance budget check before enabling by default
-
-**Explicit non-goal at launch:** no `canUseWebGL()` probe or misleading “3D path” flag — removed from `PathScene` for honesty.

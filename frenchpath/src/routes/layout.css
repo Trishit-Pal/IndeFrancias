@@ -6,9 +6,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* All design tokens (both themes) live in src/lib/theme/tokens.css — the
-   single "L'Indigo Express" contract. The @theme bridge below maps them onto
-   Tailwind utility names (bg-background, text-muted, …); the utility names
-   are permanent API, the values come from tokens.css. */
+   single "Riviera & Terracotta" contract (ADR-11). The @theme bridge below
+   maps them onto Tailwind utility names (bg-background, text-muted, …); the
+   utility names are permanent API, the values come from tokens.css. */
 
 @theme inline {
 	--color-background: var(--fp-background);
@@ -40,16 +40,12 @@ html {
 	color: var(--fp-foreground);
 }
 
-/* L'Indigo Express page surface (warm paper / indigo night). */
+/* Riviera & Terracotta page surface (sun-baked linen / charcoal-espresso night). */
 body {
 	background: var(--fp-canvas);
 	color: var(--fp-ink);
 	font-family: var(--fp-font-ui);
 	-webkit-font-smoothing: antialiased;
-}
-
-html:not(.reduce-motion) .fp-motion-safe-bounce-in {
-	animation: fp-bounce-in var(--fp-duration-normal) var(--fp-ease-spring) both;
 }
 
 html:not(.reduce-motion) .fp-stagger-item {
@@ -100,21 +96,8 @@ html.reduce-motion .fp-flipped .fp-flip-back {
 	transform: none;
 }
 
-.fp-path-glow {
-	box-shadow:
-		0 0 0 2px var(--fp-primary),
-		var(--fp-elevation-2);
-}
-
 html:not(.reduce-motion) .fp-progress-fill {
 	transition: width var(--fp-duration-normal) ease;
-}
-
-html:not(.reduce-motion) .fp-unit-card:hover {
-	transform: translateY(-2px);
-	transition:
-		transform var(--fp-duration-fast) ease,
-		box-shadow var(--fp-duration-fast) ease;
 }
 
 html:not(.reduce-motion) .fp-confetti-lite {
@@ -129,17 +112,6 @@ html:not(.reduce-motion) .fp-feedback-pulse {
 	animation: fp-pulse 400ms ease 1;
 }
 
-@keyframes fp-bounce-in {
-	from {
-		opacity: 0;
-		transform: scale(0.92);
-	}
-	to {
-		opacity: 1;
-		transform: scale(1);
-	}
-}
-
 @keyframes fp-fade-up {
 	from {
 		opacity: 0;
@@ -148,16 +120,6 @@ html:not(.reduce-motion) .fp-feedback-pulse {
 	to {
 		opacity: 1;
 		transform: translateY(0);
-	}
-}
-
-@keyframes fp-pulse {
-	0%,
-	100% {
-		transform: scale(1);
-	}
-	50% {
-		transform: scale(1.08);
 	}
 }
 
@@ -208,14 +170,14 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 	}
 }
 
-/* ── Le Grand Voyage — home stat widgets ── */
+/* ── Riviera & Terracotta — home stat widgets ── */
 .fp-goal-ring {
 	position: relative;
 	width: 64px;
 	height: 64px;
 	flex-shrink: 0;
 	border-radius: 50%;
-	/* Marigold tracks XP/progress; rose stays reserved for primary actions (DESIGN.md). */
+	/* Terracotta tracks XP/progress; verdigris stays reserved for primary actions (DESIGN.md). */
 	background: conic-gradient(var(--fp-saffron) 0% var(--pct), var(--fp-cream) var(--pct) 100%);
 	border: 1px solid var(--fp-border);
 	box-shadow: var(--fp-elevation-1);
@@ -290,7 +252,7 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 	gap: 4px;
 	background: var(--fp-paper);
 	border: 1px solid var(--fp-border);
-	border-radius: 16px;
+	border-radius: var(--fp-r-xl);
 	padding: 16px;
 	box-shadow: var(--fp-shadow-card);
 }
@@ -325,16 +287,17 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 	padding: 12px 6px;
 	text-align: center;
 	border: 1px solid var(--fp-border);
-	border-radius: 14px;
+	border-radius: var(--fp-r-md);
 	box-shadow: var(--fp-elevation-1);
 	cursor: pointer;
 	touch-action: manipulation;
-	font-weight: 800;
+	font-weight: 700;
 	font-size: 14px;
 	color: var(--fp-ink);
 	transition:
 		transform 0.1s ease,
-		box-shadow 0.1s ease;
+		box-shadow 0.1s ease,
+		border-color 0.15s ease;
 }
 .fp-grade-btn:focus-visible {
 	outline: 2px solid var(--fp-ink);
@@ -472,16 +435,17 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 		min-height: 44px;
 		background: var(--fp-primary);
 		color: var(--fp-primary-foreground);
-		border: none;
-		border-radius: var(--fp-r-pill);
-		padding: 14px 24px;
-		font-weight: 800;
+		border: 1px solid transparent;
+		border-radius: var(--fp-r-md);
+		padding: 12px 22px;
+		font-weight: 700;
 		font-size: 15px;
+		letter-spacing: -0.005em;
 		box-shadow: var(--fp-elevation-1);
 		touch-action: manipulation;
 		transition:
 			transform 0.1s ease,
-			box-shadow 0.1s ease,
+			box-shadow 0.15s ease,
 			background-color 0.15s ease;
 		cursor: pointer;
 	}
@@ -507,18 +471,21 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 		align-items: center;
 		justify-content: center;
 		min-height: 44px;
-		padding: 12px 20px;
+		padding: 11px 18px;
 		border: 1px solid var(--fp-border);
-		border-radius: var(--fp-r-pill);
+		border-radius: var(--fp-r-md);
 		background: var(--fp-paper);
 		color: var(--fp-ink);
 		font-weight: 600;
 		touch-action: manipulation;
-		transition: border-color 0.15s ease;
+		transition:
+			border-color 0.15s ease,
+			background-color 0.15s ease;
 		cursor: pointer;
 	}
 	.btn-secondary:hover:not(:disabled) {
 		border-color: var(--fp-jaipur);
+		background: var(--fp-cream);
 	}
 	.btn-secondary:focus-visible {
 		outline: 2px solid var(--fp-ink);
@@ -635,11 +602,14 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 /* regardless of specificity, so plain `main` reliably overrides it here.     */
 @media (min-width: 1024px) {
 	main {
-		/* Deliberate single source of truth for the >=1024px column width — don't
-		   re-add a competing lg:/xl: max-w-* utility to .page-shell, it would be
-		   silently unreachable (unlayered always beats @layer components). */
-		max-width: 960px;
+		/* Single source of truth for the >=1024px editorial canvas under the
+		   sticky 64px top bar (unlayered beats @layer components). */
+		max-width: 1040px;
 		margin-inline: auto;
+	}
+	.fp-anchor-section {
+		/* Clear the sticky 64px desktop editorial header on anchor jumps. */
+		scroll-margin-top: 5.5rem;
 	}
 }
 

@@ -39,9 +39,9 @@
 	// Self-hosted fonts — served from origin to satisfy the strict
 	// `default-src 'self'` CSP and keep the app fully offline-capable.
 	// (Loading them from Google's CDN is blocked by CSP and breaks offline.)
-	import '@fontsource-variable/fraunces/standard.css';
-	import '@fontsource-variable/fraunces/standard-italic.css';
-	import '@fontsource-variable/manrope/wght.css';
+	import '@fontsource-variable/newsreader/standard.css';
+	import '@fontsource-variable/newsreader/standard-italic.css';
+	import '@fontsource-variable/plus-jakarta-sans/wght.css';
 	import '@fontsource/dm-mono/400.css';
 	import '@fontsource/dm-mono/500.css';
 	import '@fontsource/tiro-devanagari-hindi/400.css';
@@ -66,8 +66,8 @@
 	// Onboarding sets shellChrome.hideNav from the home page.
 	const hideNav = $derived(
 		shellChrome.hideNav ||
-			page.route.id === '/review' ||
-			(page.route.id?.startsWith('/learn/') ?? false)
+			(page.route.id?.startsWith('/learn/') ?? false) ||
+			page.route.id === '/review'
 	);
 	const reviewBadge = $derived(formatNavBadgeCount(shellChrome.dueCount));
 
@@ -96,8 +96,8 @@
 		routeAnnouncement = document.title;
 	});
 
-	async function syncTheme() {
-		const settings = await settingsRepo.getSettings();
+	async function syncTheme(cachedSettings?: import('$lib/db/schema').Settings) {
+		const settings = cachedSettings ?? (await settingsRepo.getSettings());
 		applyTheme(settings.theme);
 		if (isNativePlatform()) void syncNativeStatusBar(isDarkTheme(settings.theme));
 	}
@@ -184,7 +184,7 @@
 			// renders the browser's preferred language while the saved setting is still `en`.
 			document.documentElement.lang = LANGUAGES[getLocale()].htmlLang;
 			configureTts(settings.ttsVoice, settings.audioSpeed);
-			await syncTheme();
+			await syncTheme(settings);
 			void refreshDueCount();
 			cleanup = watchSystemTheme(() => void syncTheme());
 		})();
@@ -212,7 +212,13 @@
 	});
 
 	function tabActive(href: string): boolean {
-		return href === '/' ? path === '/' : path.startsWith(href);
+		if (href === '/') {
+			return path === '/' || path.startsWith('/checkpoint/') || path.startsWith('/exam/');
+		}
+		if (href === '/settings') {
+			return path.startsWith('/settings') || path.startsWith('/privacy');
+		}
+		return path.startsWith(href);
 	}
 </script>
 
@@ -229,12 +235,12 @@
 		content="Offline-first French PWA with Hindi/English bridges. Your progress stays on your device."
 	/>
 	<meta property="og:type" content="website" />
-	<meta name="theme-color" content="#faf7f0" />
+	<meta name="theme-color" content="#f7f3ec" />
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted build-time string -->
 	{@html webManifestLink}
 </svelte:head>
 
-<div class="min-h-dvh bg-background text-foreground lg:flex">
+<div class="flex min-h-dvh flex-col bg-background text-foreground">
 	<a
 		href="#main"
 		class="btn-secondary sr-only bg-card focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
@@ -242,54 +248,61 @@
 		{m.skip_to_content()}
 	</a>
 	<div role="status" aria-live="polite" class="sr-only">{routeAnnouncement}</div>
-	<!-- Desktop sidebar (lg+). Hidden during a lesson, a review, and onboarding. -->
+
+	<!-- Desktop editorial top bar (lg+). Hidden during a lesson, a review, and onboarding. -->
 	{#if !hideNav}
-		<aside
-			class="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card"
-			aria-label="Primary"
+		<header
+			class="sticky top-0 z-20 hidden border-b border-border bg-nav lg:block"
+			data-testid="desktop-header"
 		>
-			<div class="flex items-center gap-3 border-b border-border px-5 py-5">
-				<img src="/icon.svg" alt="" class="h-9 w-9 rounded-lg shadow-sm" />
-				<div>
-					<p class="fp-wordmark text-foreground">FrenchPath</p>
-					<p class="text-xs text-muted">{m.home_subtitle()}</p>
-				</div>
+			<div class="mx-auto flex h-16 max-w-[1040px] items-center justify-between gap-6 px-8">
+				<a
+					href={resolve('/')}
+					class="flex items-center gap-3 rounded-lg py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fp-ink)]"
+				>
+					<img src="/icon.svg" alt="" class="h-9 w-9 rounded-[10px]" />
+					<div class="flex items-baseline gap-2.5">
+						<span class="fp-wordmark text-foreground">FrenchPath</span>
+						<span class="hidden text-xs text-muted xl:inline">{m.home_subtitle()}</span>
+					</div>
+				</a>
+
+				<nav aria-label={m.nav_primary_label()}>
+					<ul class="flex items-center gap-1">
+						{#each tabs as tab (tab.href)}
+							{@const active = tabActive(tab.href)}
+							<li>
+								<a
+									href={resolve(tab.href)}
+									class="fp-top-tab relative flex min-h-11 items-center gap-2 rounded-[10px] px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {active
+										? 'fp-top-tab--active bg-jaipur-light text-primary'
+										: 'text-muted hover:bg-subtle hover:text-foreground'}"
+									aria-current={active ? 'page' : undefined}
+								>
+									<Icon name={tab.icon} size={17} />
+									<span>{tab.label()}</span>
+									{#if tab.href === '/review' && reviewBadge}
+										<span
+											class="fp-nav-badge fp-figure"
+											data-testid="nav-review-badge"
+											aria-hidden="true"
+										>
+											{reviewBadge}
+										</span>
+										<span class="sr-only">
+											({m.nav_review_due({ count: String(shellChrome.dueCount) })})
+										</span>
+									{/if}
+								</a>
+							</li>
+						{/each}
+					</ul>
+				</nav>
 			</div>
-			<nav class="flex-1 px-3 py-4">
-				<ul class="space-y-1">
-					{#each tabs as tab (tab.href)}
-						{@const active = tabActive(tab.href)}
-						<li>
-							<a
-								href={resolve(tab.href)}
-								class="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {active
-									? 'bg-jaipur-light text-primary'
-									: 'text-muted hover:bg-subtle hover:text-foreground'}"
-								aria-current={active ? 'page' : undefined}
-							>
-								<Icon name={tab.icon} size={19} />
-								<span>{tab.label()}</span>
-								{#if tab.href === '/review' && reviewBadge}
-									<span
-										class="fp-nav-badge fp-figure ml-auto"
-										data-testid="nav-review-badge"
-										aria-hidden="true"
-									>
-										{reviewBadge}
-									</span>
-									<span class="sr-only">
-										({m.nav_review_due({ count: String(shellChrome.dueCount) })})
-									</span>
-								{/if}
-							</a>
-						</li>
-					{/each}
-				</ul>
-			</nav>
-		</aside>
+		</header>
 	{/if}
 
-	<div class="flex min-h-dvh flex-1 flex-col {hideNav ? '' : 'lg:ml-64'}">
+	<div class="flex flex-1 flex-col">
 		{#if !network.online}
 			<div
 				class="border-b border-saffron/40 bg-saffron/15 px-4 py-1.5 text-center text-xs font-medium text-saffron-text"
@@ -364,11 +377,11 @@
 			<UpdateToast onupdate={applyUpdate} onlater={() => (updateReady = false)} />
 		{/if}
 
-		<!-- Mobile bottom nav (< lg). Same hide rule as the sidebar. -->
+		<!-- Mobile bottom nav (< lg). Shares hideNav with the desktop editorial header. -->
 		{#if !hideNav}
 			<nav
 				class="fp-mobile-nav fixed inset-x-0 bottom-0 z-10 border-t border-border bg-nav pb-[env(safe-area-inset-bottom)] lg:hidden"
-				aria-label="Primary"
+				aria-label={m.nav_primary_label()}
 			>
 				<ul class="mx-auto flex max-w-xl">
 					{#each tabs as tab (tab.href)}
@@ -411,9 +424,23 @@
 <style>
 	.fp-wordmark {
 		font-family: var(--fp-font-display);
-		font-weight: 560;
-		font-size: 1.05rem;
+		font-weight: 550;
+		font-size: 1.2rem;
+		letter-spacing: -0.015em;
 		line-height: 1.1;
+	}
+	.fp-top-tab {
+		touch-action: manipulation;
+	}
+	.fp-top-tab--active::after {
+		content: '';
+		position: absolute;
+		left: 0.875rem;
+		right: 0.875rem;
+		bottom: 4px;
+		height: 2px;
+		border-radius: 999px;
+		background: var(--fp-primary);
 	}
 	.fp-nav-badge {
 		display: inline-flex;

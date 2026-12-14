@@ -17,6 +17,17 @@ const celebrationLevel = z.enum(['full', 'minimal']);
 const difficultyTier = z.enum(['easy', 'regular', 'hard']);
 
 const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const MAX_EPOCH_MS = 8_640_000_000_000_000;
+
+function isValidDateKey(value: string): boolean {
+	if (!DATE_KEY_RE.test(value)) return false;
+	const [y, m, d] = value.split('-').map(Number);
+	const dt = new Date(Date.UTC(y!, m! - 1, d!));
+	return dt.getUTCFullYear() === y && dt.getUTCMonth() + 1 === m && dt.getUTCDate() === d;
+}
+
+const dateKeySchema = z.string().refine(isValidDateKey, 'Invalid calendar date key');
+const epochMsSchema = z.number().finite().min(0).max(MAX_EPOCH_MS);
 
 function uniqueBy<T>(items: readonly T[], keyOf: (item: T) => string): boolean {
 	const seen = new Set<string>();
@@ -59,7 +70,7 @@ export const settingsSchema = z.object({
 		)
 		.optional(),
 	fsrsWeights: z.array(z.number().finite()).length(FSRS_WEIGHT_COUNT).nullable().optional(),
-	fsrsOptimizedAt: z.number().finite().min(0).nullable().optional(),
+	fsrsOptimizedAt: epochMsSchema.nullable().optional(),
 	fsrsOptimizedReviewCount: z.number().int().min(0).optional(),
 	updateCheckEnabled: z.boolean().optional(),
 	lastExportAt: z.string().nullable().optional()
@@ -70,36 +81,41 @@ export const progressSchema = z.object({
 	status: z.enum(['locked', 'available', 'completed']),
 	score: z.number().finite().min(0).max(100),
 	attempts: z.number().int().min(0),
-	lastVisited: z.number().finite().min(0),
+	lastVisited: epochMsSchema,
 	cefrLevel: cefr,
 	bestCorrect: z.number().int().min(0).optional()
 });
 
-export const srsCardSchema = z.object({
-	cardId: z.string().min(1),
-	contentId: z.string().min(1),
-	cefrLevel: cefr,
-	skill,
-	due: z.iso.datetime(),
-	stability: z.number().finite().min(0),
-	difficulty: z.number().finite().min(0).max(10),
-	elapsed_days: z.number().finite().min(0),
-	scheduled_days: z.number().finite().min(0),
-	learning_steps: z.number().int().min(0),
-	reps: z.number().int().min(0),
-	lapses: z.number().int().min(0),
-	state: z.number().int().min(0).max(3),
-	last_review: z.iso.datetime().optional(),
-	lastGrade: z.number().int().min(1).max(4).optional(),
-	schedulerVersion: z.string().min(1)
-});
+export const srsCardSchema = z
+	.object({
+		cardId: z.string().min(1),
+		contentId: z.string().min(1),
+		cefrLevel: cefr,
+		skill,
+		due: z.iso.datetime(),
+		stability: z.number().finite().min(0),
+		difficulty: z.number().finite().min(0).max(10),
+		elapsed_days: z.number().finite().min(0),
+		scheduled_days: z.number().finite().min(0),
+		learning_steps: z.number().int().min(0),
+		reps: z.number().int().min(0),
+		lapses: z.number().int().min(0),
+		state: z.number().int().min(0).max(3),
+		last_review: z.iso.datetime().optional(),
+		lastGrade: z.number().int().min(1).max(4).optional(),
+		schedulerVersion: z.string().min(1)
+	})
+	.refine(
+		(c) => (c.difficulty === 0 && c.stability === 0) || (c.difficulty >= 1 && c.stability >= 0.001),
+		'Invalid FSRS memory state: non-zero difficulty/stability must be at least 1 / 0.001'
+	);
 
 export const reviewLogSchema = z.object({
 	// Stored autoIncrement id is stripped on restore so IndexedDB assigns fresh keys;
 	// keep z.number() (not .int()) so crafted 2^53+ ids remain restorable via reassignment.
 	id: z.number().optional(),
 	cardId: z.string().min(1),
-	ts: z.number().finite().min(0),
+	ts: epochMsSchema,
 	grade: z.number().int().min(1).max(4),
 	state: z.number().int().min(0).max(3),
 	stability: z.number().finite().min(0),
@@ -113,13 +129,13 @@ export const streakSchema = z.object({
 	id: z.literal('streak'),
 	currentStreak: z.number().int().min(0),
 	longestStreak: z.number().int().min(0),
-	lastActiveDate: z.union([z.literal(''), z.string().regex(DATE_KEY_RE)]),
+	lastActiveDate: z.union([z.literal(''), dateKeySchema]),
 	freezesAvailable: z.number().int().min(0),
 	freezesUsed: z.number().int().min(0)
 });
 
 export const statsSchema = z.object({
-	date: z.string().regex(DATE_KEY_RE),
+	date: dateKeySchema,
 	xp: z.number().finite().min(0),
 	minutes: z.number().finite().min(0),
 	lessonsCompleted: z.number().int().min(0),
@@ -129,7 +145,7 @@ export const statsSchema = z.object({
 export const skillProfileSchema = z.object({
 	skill,
 	estimatedLevel: cefr,
-	updatedAt: z.number().finite().min(0)
+	updatedAt: epochMsSchema
 });
 
 export const assessmentSchema = z.object({
@@ -138,8 +154,8 @@ export const assessmentSchema = z.object({
 	refId: z.string().min(1),
 	score: z.number().finite().min(0).max(100),
 	xpAwarded: z.number().finite().min(0),
-	completedAt: z.number().finite().min(0),
-	lastFailedAt: z.number().finite().min(0).optional()
+	completedAt: epochMsSchema,
+	lastFailedAt: epochMsSchema.optional()
 });
 
 // Key order here is the canonical order used to compute the checksum.

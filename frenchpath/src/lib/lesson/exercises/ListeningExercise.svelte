@@ -51,9 +51,7 @@
 		<div class="flex items-center gap-3">
 			<button
 				type="button"
-				class="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 py-2 hover:border-primary {playing
-					? 'fp-tts-pulse'
-					: ''}"
+				class="btn-secondary inline-flex items-center gap-2 {playing ? 'fp-tts-pulse' : ''}"
 				onclick={playPassage}
 			>
 				<Icon name="speaker" size={16} />

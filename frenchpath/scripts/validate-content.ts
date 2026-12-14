@@ -35,11 +35,19 @@ function main() {
 		}
 		const unit = result.data;
 
-		// Cross-reference: every exercise.cardId must point at a real card.
+		// Cross-reference: every exercise.cardId must point at a real card, and coachNote must not be mid-word truncated.
 		const cardIds = new Set(unit.cards.map((c) => c.id));
 		for (const ex of unit.exercises) {
 			if (ex.cardId && !cardIds.has(ex.cardId)) {
 				errors.push(`${file}\n  exercise ${ex.id}: cardId "${ex.cardId}" not found in cards`);
+			}
+			if (
+				'coachNote' in ex &&
+				typeof ex.coachNote === 'string' &&
+				ex.coachNote.length === 120 &&
+				!/[.!?)]$/.test(ex.coachNote)
+			) {
+				errors.push(`${file}\n  exercise ${ex.id}: coachNote appears truncated at 120 chars`);
 			}
 		}
 

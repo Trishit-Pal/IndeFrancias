@@ -11,7 +11,13 @@
 	import { gradeExercise, scorePercent, type ExerciseResponse } from '$lib/lesson/engine';
 	import { evaluateRubric, type RubricHint } from '$lib/lesson/rubric';
 	import { completeLesson, type CompleteOutcome } from '$lib/lesson/complete';
-	import { computeUnitStates, isUnitLocked, lockReasonForUnit } from '$lib/lesson/progression';
+	import { computeUnitStates, isUnitLocked } from '$lib/lesson/progression';
+	import {
+		availableGates,
+		lockReasonDescriptorForUnit,
+		type GateDefinition
+	} from '$lib/lesson/gates';
+	import { formatLockReason } from '$lib/i18n/formatters';
 	import { passedAssessmentIds } from '$lib/assessment/checkpoint';
 	import CoachTip from '$lib/components/CoachTip.svelte';
 	import XpFloat from '$lib/components/XpFloat.svelte';
@@ -54,6 +60,7 @@
 	let outcome = $state<CompleteOutcome | null>(null);
 	let showFrenchTips = $state(true);
 	let nextUnitId = $state<string | null>(null);
+	let nextGate = $state<GateDefinition | null>(null);
 	let xpFloat = $state(0);
 	let bridgeQuizIndex = $state<number | null>(null);
 	let bridgeQuizSubmitted = $state(false);
@@ -100,6 +107,7 @@
 		saveError = false;
 		unit = null;
 		nextUnitId = null;
+		nextGate = null;
 		xpFloat = 0;
 		vocabExpanded = false;
 		advancing = false;
@@ -115,7 +123,9 @@
 			if (seq !== loadSeq) return;
 			const progressById = Object.fromEntries(all.map((p) => [p.lessonId, p]));
 			if (isUnitLocked(unitId, listUnitSummaries(), progressById, passed)) {
-				lockReason = lockReasonForUnit(unitId, listUnitSummaries(), progressById, passed);
+				lockReason = formatLockReason(
+					lockReasonDescriptorForUnit(unitId, listUnitSummaries(), progressById, passed)
+				);
 				phase = 'locked';
 				return;
 			}
@@ -150,6 +160,9 @@
 		const unitId = page.params.unitId;
 		if (!unitId) return;
 		void loadLesson(unitId);
+		return () => {
+			loadSeq++;
+		};
 	});
 
 	const hasProgress = () => index > 0 || response !== null || submitted;
@@ -264,18 +277,18 @@
 		}
 	}
 
-	/** First unlocked lesson other than the one just finished (null behind a checkpoint gate). */
-	async function findNextUnitId(finishedId: string): Promise<string | null> {
+	/** Next unlocked lesson or newly unlocked checkpoint gate after finishing `finishedId`. */
+	async function findNextStep(
+		finishedId: string
+	): Promise<{ nextUnitId: string | null; nextGate: GateDefinition | null }> {
 		const [all, passed] = await Promise.all([progressRepo.getAllProgress(), passedAssessmentIds()]);
 		const summaries = listUnitSummaries();
-		const states = computeUnitStates(
-			summaries,
-			Object.fromEntries(all.map((p) => [p.lessonId, p])),
-			passed
-		);
-		return (
-			summaries.find((u) => u.id !== finishedId && states.get(u.id) === 'available')?.id ?? null
-		);
+		const progressById = Object.fromEntries(all.map((p) => [p.lessonId, p]));
+		const states = computeUnitStates(summaries, progressById, passed);
+		const unitId =
+			summaries.find((u) => u.id !== finishedId && states.get(u.id) === 'available')?.id ?? null;
+		const gate = unitId ? null : (availableGates(progressById, passed)[0] ?? null);
+		return { nextUnitId: unitId, nextGate: gate };
 	}
 
 	async function advanceOrFinish() {
@@ -297,22 +310,35 @@
 			xpFloat = outcome.goalXp;
 			// The summary card is the celebration for an ordinary lesson (no second
 			// "Lesson complete" overlay to tap through); milestones keep theirs elsewhere.
-			nextUnitId = await findNextUnitId(unit.id).catch(() => null);
+			const step = await findNextStep(unit.id).catch(() => ({
+				nextUnitId: null,
+				nextGate: null
+			}));
+			nextUnitId = step.nextUnitId;
+			nextGate = step.nextGate;
 		}
 	}
 
 	async function answerConfidence(choice: ConfidenceSnapshot['choice']) {
+		const unitId = unit?.id;
 		showConfidencePulse = false;
 		confidenceAnswered = true;
-		const snapshots = [
-			...((await settingsRepo.getSettings()).confidenceSnapshots ?? []),
-			{ unitId: unit!.id, index, choice }
-		].slice(-20);
-		await settingsRepo.saveSettings({ confidenceSnapshots: snapshots });
-		await dismissConfidence();
+		try {
+			if (unitId) {
+				const snapshots = [
+					...((await settingsRepo.getSettings()).confidenceSnapshots ?? []),
+					{ unitId, index, choice }
+				].slice(-20);
+				await settingsRepo.saveSettings({ confidenceSnapshots: snapshots });
+			}
+		} catch {
+			// Best-effort reflection pulse: never trap the learner mid-lesson if storage rejects.
+		} finally {
+			await dismissConfidence();
+		}
 	}
 
-	/** Escape / backdrop: skip the question without recording a snapshot. */
+	/** Escape: skip the midpoint reflection without recording a snapshot. */
 	async function dismissConfidence() {
 		showConfidencePulse = false;
 		confidenceAnswered = true;
@@ -323,22 +349,23 @@
 	}
 </script>
 
-<svelte:head><title>{unit ? unit.title : 'Lesson'} · FrenchPath</title></svelte:head>
+<svelte:head><title>{unit ? unit.title : m.nav_learn()} · FrenchPath</title></svelte:head>
 <svelte:window onkeydown={onWindowKeydown} />
 
 <main class="page-shell">
 	<div class="mx-auto w-full max-w-2xl">
 		{#if phase === 'loading'}
 			<div class="mt-5 space-y-6" aria-busy="true">
+				<h1 class="sr-only">{m.lesson_loading()}</h1>
 				<p class="sr-only" role="status">{m.lesson_loading()}</p>
 				<div class="fp-skeleton h-8 w-44"></div>
 				<div class="fp-skeleton mt-6 h-40 w-full"></div>
 				<div class="fp-skeleton mt-4 h-24 w-full"></div>
 			</div>
 		{:else if phase === 'error'}
-			<InfoBanner variant="error" role="alert" class="mt-2">
-				<p class="font-semibold text-foreground">{m.lesson_load_error_title()}</p>
-				<p class="mt-1 text-sm">{m.lesson_load_error_body()}</p>
+			<h1 class="fp-display-md text-foreground">{m.lesson_load_error_title()}</h1>
+			<InfoBanner variant="error" role="alert" class="mt-3">
+				<p class="text-sm">{m.lesson_load_error_body()}</p>
 				<div class="mt-3 flex flex-wrap gap-2">
 					<button
 						type="button"
@@ -361,7 +388,7 @@
 				<span class="fp-medallion fp-medallion--quiet" aria-hidden="true">
 					<Icon name="lock" size={30} />
 				</span>
-				<p class="mt-2 font-semibold text-foreground">{m.lesson_locked_title()}</p>
+				<h1 class="mt-2 text-lg font-semibold text-foreground">{m.lesson_locked_title()}</h1>
 				{#if lockReason}
 					<p class="text-sm text-muted">{lockReason}</p>
 				{:else}
@@ -406,7 +433,7 @@
 			{#if unit.cards.length}
 				<section class="mt-5">
 					<div class="mb-2 flex items-baseline justify-between gap-2">
-						<h2 class="text-sm font-semibold tracking-wide text-muted uppercase">
+						<h2 class="fp-eyebrow text-muted">
 							{m.lesson_new_words()}
 						</h2>
 						<span class="fp-figure text-xs text-muted">{unit.cards.length}</span>
@@ -421,7 +448,11 @@
 									<p class="font-medium text-foreground">
 										<GlossText text={card.french} {lexicon} class="inline" />
 										{#if card.gender !== 'none'}
-											<span class="text-xs text-muted">({card.gender})</span>
+											<span class="text-xs text-muted">
+												({card.gender === 'masculine'
+													? m.review_gender_masculine()
+													: m.review_gender_feminine()})
+											</span>
 										{/if}
 									</p>
 									<p class="text-sm text-muted">
@@ -471,7 +502,7 @@
 		{:else if phase === 'bridge-quiz' && unit?.bridge?.quiz}
 			{@const quiz = unit.bridge.quiz}
 			{@const bridgeCorrect = bridgeQuizIndex === quiz.answerIndex}
-			<h2 class="mt-4 text-lg font-semibold">{m.lesson_quick_check()}</h2>
+			<h1 class="fp-display-md mt-4 text-foreground">{m.lesson_quick_check()}</h1>
 			<p class="mt-2 text-muted">{quiz.prompt}</p>
 			<ul class="mt-4 space-y-2">
 				{#each bridgeQuizOrder as i, pos (i)}
@@ -515,6 +546,7 @@
 				{m.lesson_continue_exercises()}
 			</button>
 		{:else if phase === 'exercise' && current && unit}
+			<h1 class="sr-only">{unit.title}</h1>
 			<LessonShell {progress} current={index + 1} {total} onExit={() => exitGuard?.requestExit()}>
 				{#if showConfidencePulse}
 					<section
@@ -667,11 +699,12 @@
 				{total}
 				{outcome}
 				{nextUnitId}
+				{nextGate}
 				{reducedMotion}
 				onShare={() =>
-					shareProgress({
-						title: 'FrenchPath lesson',
-						subtitle: `${unit?.title ?? 'Lesson'} · ${score}%`,
+					void shareProgress({
+						title: m.share_lesson_done(),
+						subtitle: `${unit?.title ?? m.nav_learn()} · ${score}%`,
 						xp: outcome?.goalXp
 					})}
 			/>

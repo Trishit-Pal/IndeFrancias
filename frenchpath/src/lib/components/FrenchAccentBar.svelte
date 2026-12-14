@@ -44,23 +44,24 @@
 >
 	<button
 		type="button"
-		class="min-h-11 min-w-11 rounded-lg border px-2.5 text-xs font-semibold whitespace-nowrap transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary {upper
+		class="min-h-11 min-w-11 rounded-[12px] border px-2.5 text-xs font-semibold whitespace-nowrap transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {upper
 			? 'border-primary bg-primary text-primary-foreground'
 			: 'border-border bg-subtle text-muted hover:border-primary hover:text-foreground'}"
 		{disabled}
 		aria-pressed={upper}
 		aria-label={m.accent_bar_capitals()}
+		title={m.accent_bar_capitals()}
 		data-testid="accent-shift"
 		onpointerdown={(e) => e.preventDefault()}
 		onclick={() => (upper = !upper)}
 	>
-		Maj
+		⇧
 	</button>
 	{#each ACCENT_CHARS as ch (ch)}
 		{@const shown = accentCase(ch, upper)}
 		<button
 			type="button"
-			class="min-h-11 min-w-10 rounded-lg border border-border bg-card px-2.5 text-base font-medium whitespace-nowrap text-foreground transition hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+			class="min-h-11 min-w-11 rounded-[12px] border border-border bg-card px-2.5 text-base font-medium whitespace-nowrap text-foreground transition hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
 			{disabled}
 			data-testid="accent-key"
 			onpointerdown={(e) => e.preventDefault()}

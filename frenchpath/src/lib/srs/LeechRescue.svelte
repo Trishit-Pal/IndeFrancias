@@ -46,7 +46,9 @@
 		{/if}
 	</div>
 	{#if content.gender !== 'none'}
-		<p class="mt-1 text-sm text-muted">{content.gender}</p>
+		<p class="mt-1 text-sm text-muted">
+			{content.gender === 'masculine' ? m.review_gender_masculine() : m.review_gender_feminine()}
+		</p>
 	{/if}
 	{#if forms.length > 0}
 		<ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-foreground" lang="fr">
