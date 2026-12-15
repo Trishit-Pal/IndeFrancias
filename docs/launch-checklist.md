@@ -4,8 +4,8 @@ Use before promoting a production deploy on Vercel (root directory: `frenchpath/
 
 ## Automated (CI)
 
-Ticked rows here and under Security & privacy were verified on 2026-12-15 for `v1.0.0-beta.1`
-(all automated gates, security headers, 0 duplicate precache warnings, and local Lighthouse). Run
+Ticked rows here and under Security & privacy were verified on 2026-12-15 for `v1.0.0-beta.2`
+(all automated gates, security headers, 0 duplicate precache warnings, and local/live Lighthouse). Run
 them again if `main` moves before a public announcement.
 
 - [x] `npm run check` — types clean
@@ -25,7 +25,7 @@ Key automated regressions (detail in [testing.md](./testing.md)):
 
 ## Manual — PWA & offline
 
-- [x] Lighthouse audit run locally on production preview (`v1.0.0-beta.1`): Desktop **98 / 100 / 100 / 100** (Perf / A11y / Best Practices / SEO); Mobile **80 / 100 / 100 / 100** on uncompressed local preview (re-verify on Vercel Brotli CDN after deploy)
+- [x] Lighthouse audit run locally on production preview (`v1.0.0-beta.2`): Desktop **100 / 100 / 100 / 100** (Perf / A11y / Best Practices / SEO); Mobile **81 / 100 / 100 / 100** on uncompressed local preview (LCP `3.7s`, `-255 KiB` precache)
 - [ ] Install on Chrome Android — add to home screen works
 - [ ] Airplane mode: complete a lesson + SRS review after prior online visit
 - [ ] Backup export → import round-trip on a real device (corrupt file rejected; preview modal shown before replace)

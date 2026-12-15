@@ -110,7 +110,9 @@ export async function loadLearnedLexicon(
 		...new Set(srsCards.map((c) => unitIdFromSrsCardId(c.cardId)).filter(Boolean))
 	] as string[];
 	if (unitIds.length === 0) return [];
-	const loaded = await Promise.all(unitIds.map((id) => contentLoader.loadUnit(id).catch(() => null)));
+	const loaded = await Promise.all(
+		unitIds.map((id) => contentLoader.loadUnit(id).catch(() => null))
+	);
 	const units = loaded.filter((u): u is Unit => u !== null);
 	return buildLexiconEntries(units, nativeLanguage, srsCards, true);
 }

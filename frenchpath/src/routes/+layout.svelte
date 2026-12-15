@@ -42,8 +42,8 @@
 	// Self-hosted fonts — served from origin to satisfy the strict
 	// `default-src 'self'` CSP and keep the app fully offline-capable.
 	// (Loading them from Google's CDN is blocked by CSP and breaks offline.)
-	import '@fontsource-variable/newsreader/standard.css';
-	import '@fontsource-variable/newsreader/standard-italic.css';
+	import '@fontsource-variable/newsreader/wght.css';
+	import '@fontsource-variable/newsreader/wght-italic.css';
 	import '@fontsource-variable/plus-jakarta-sans/wght.css';
 	import '@fontsource/dm-mono/400.css';
 	import '@fontsource/dm-mono/500.css';
@@ -164,14 +164,14 @@
 			}
 		}
 
-		void (async () => {
-			if (isNativePlatform()) void initNativeShell();
-			// Neither the Capacitor native shell nor the Tauri desktop shell benefit
-			// from the PWA service worker — both already serve the bundle locally
-			// (WebView bundle / WebView2 local files ARE the offline cache), and the
-			// SW's navigateFallback fights local serving. (mobile-architecture.md R3)
-			if (!isNativePlatform() && !isDesktopPlatform()) {
-				const { registerSW } = await import('virtual:pwa-register');
+		let disposed = false;
+		let swIdleHandle: number | ReturnType<typeof setTimeout> | null = null;
+		const usedIdleCallback = typeof window.requestIdleCallback === 'function';
+
+		const startServiceWorker = () => {
+			if (disposed || isNativePlatform() || isDesktopPlatform()) return;
+			void import('virtual:pwa-register').then(({ registerSW }) => {
+				if (disposed) return;
 				updateSW = registerSW({
 					immediate: true,
 					onNeedRefresh: () => (updateReady = true),
@@ -182,16 +182,29 @@
 						if (updateRequested) location.reload();
 					}
 				});
+			});
+		};
+
+		void (async () => {
+			if (isNativePlatform()) void initNativeShell();
+			// Defer SW registration off the hydration/LCP frame so mobile 4G first paint stays fast.
+			if (!isNativePlatform() && !isDesktopPlatform()) {
+				if (usedIdleCallback) {
+					swIdleHandle = window.requestIdleCallback(startServiceWorker, { timeout: 1500 });
+				} else {
+					swIdleHandle = setTimeout(startServiceWorker, 400);
+				}
 			}
 
 			const settings = await settingsRepo.getSettings();
+			if (disposed) return;
 			document.documentElement.classList.toggle('reduce-motion', settings.reduceMotion);
 			// The language actually rendered, not the saved setting: on a first visit Paraglide
 			// renders the browser's preferred language while the saved setting is still `en`.
 			document.documentElement.lang = LANGUAGES[getLocale()].htmlLang;
 			configureTts(settings.ttsVoice, settings.audioSpeed);
 			await syncTheme(settings);
-			void refreshDueCount();
+			if (settings.onboarded) void refreshDueCount();
 			cleanup = watchSystemTheme(() => void syncTheme());
 		})();
 
@@ -218,6 +231,11 @@
 		});
 
 		return () => {
+			disposed = true;
+			if (swIdleHandle !== null) {
+				if (usedIdleCallback) window.cancelIdleCallback(swIdleHandle as number);
+				else clearTimeout(swIdleHandle);
+			}
 			stopViewport();
 			stopInstall();
 			cleanup?.();

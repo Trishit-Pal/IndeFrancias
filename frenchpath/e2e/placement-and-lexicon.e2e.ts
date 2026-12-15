@@ -242,5 +242,6 @@ test('release metadata, OG/Twitter tags, sitemap.xml, og-card.png, and version.j
 	const versionRes = await request.get('/version.json');
 	expect(versionRes.status()).toBe(200);
 	const versionBody = (await versionRes.json()) as { version: string };
-	expect(versionBody.version).toBe('1.0.0-beta.1');
+	const pkg = JSON.parse(readFileSync(resolve('package.json'), 'utf8')) as { version: string };
+	expect(versionBody.version).toBe(pkg.version);
 });

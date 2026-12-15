@@ -8,6 +8,7 @@
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { listUnitSummaries } from '$lib/content/loader';
+	import type { UnitSummary } from '$lib/content/schema';
 	import { settingsRepo } from '$lib/db';
 	import type {
 		CefrLevel,
@@ -62,7 +63,7 @@
 	import { logDevError } from '$lib/platform/logger';
 	import * as m from '$lib/paraglide/messages';
 
-	const units = listUnitSummaries();
+	let units = $state<UnitSummary[]>([]);
 	let progressById = $state<Record<string, ProgressRecord>>({});
 	let due = $state(0);
 	let streak = $state(0);
@@ -182,8 +183,22 @@
 		} catch {
 			// Ignore restricted storage.
 		}
-		// Start loading the onboarding chunk in parallel with IndexedDB on first visit.
-		const onbPreload = onbHintDone ? null : import('$lib/components/OnboardingWizard.svelte');
+		// On first visit, load settings + OnboardingWizard in parallel and paint immediately
+		// without waiting on 7 empty IndexedDB stores or navigator.storage.persisted().
+		if (!onbHintDone) {
+			const [s, mod] = await Promise.all([
+				settingsRepo.getSettings(),
+				import('$lib/components/OnboardingWizard.svelte')
+			]);
+			if (!s.onboarded) {
+				loadedSettings = s;
+				onboarded = false;
+				reduceMotion = s.reduceMotion;
+				OnboardingWizard = mod.default;
+				return;
+			}
+		}
+
 		const snap = await loadHomeSnapshot();
 		const s = await migrateLegacyLastExport(snap.settings);
 		totalXp = snap.totalXp;
@@ -192,11 +207,17 @@
 		hasExistingProgress = snap.cardCount > 0 || snap.progress.some((p) => p.status === 'completed');
 		onboarded = s.onboarded;
 		if (s.onboarded) {
+			units = listUnitSummaries();
 			try {
 				localStorage.setItem('fp-onb-done', '1');
 			} catch {
 				// Ignore restricted storage.
 			}
+		} else {
+			const mod = await import('$lib/components/OnboardingWizard.svelte');
+			OnboardingWizard = mod.default;
+			reduceMotion = s.reduceMotion;
+			return;
 		}
 		placedLevel = s.placedLevel;
 		learningGoal = s.learningGoal;
@@ -214,19 +235,22 @@
 		passedIds = snap.passedIds;
 		skillProfiles = snap.skillProfiles;
 		nextReviewIn = formatNextDueLabel(snap.nextDue);
-		await checkStreakMilestones(shownStreak, s.celebratedMilestones ?? []);
-		showBackupNudge =
-			!backupNudgeDismissed &&
-			shouldShowBackupNudge({
-				persisted: await isPersisted(),
-				lastExportAt: s.lastExportAt,
-				hasProgress: hasExistingProgress,
-				now: Date.now()
-			});
-		if (!s.onboarded) {
-			const mod = await (onbPreload ?? import('$lib/components/OnboardingWizard.svelte'));
-			OnboardingWizard = mod.default;
-		}
+		loaded = true;
+
+		// Non-blocking post-paint checks so persistence/celebration probes never delay first paint.
+		void checkStreakMilestones(shownStreak, s.celebratedMilestones ?? []);
+		void isPersisted()
+			.then((persisted) => {
+				showBackupNudge =
+					!backupNudgeDismissed &&
+					shouldShowBackupNudge({
+						persisted,
+						lastExportAt: s.lastExportAt,
+						hasProgress: hasExistingProgress,
+						now: Date.now()
+					});
+			})
+			.catch((error) => logDevError('home', 'persistence check failed', error));
 	}
 
 	async function finishOnboarding(
@@ -246,6 +270,7 @@
 		}
 		// First-time learners launch straight into Unit 1; returning learners who re-ran setup stay on Home.
 		if (!hasExistingProgress) {
+			if (units.length === 0) units = listUnitSummaries();
 			const first = currentUnitId ?? units[0]?.id;
 			if (first) await goto(resolve('/learn/[unitId]', { unitId: first }));
 		}
@@ -288,9 +313,20 @@
 
 {#if !loaded}
 	<main class="page-shell" aria-busy="true">
-		<h1 class="sr-only">FrenchPath</h1>
+		<header class="flex items-center gap-3">
+			<img
+				src="/icon.svg"
+				alt=""
+				width="40"
+				height="40"
+				class="h-10 w-10 shrink-0 rounded-[10px]"
+			/>
+			<div class="min-w-0">
+				<h1 class="fp-display-lg text-balance text-foreground">FrenchPath</h1>
+				<p class="text-sm text-muted">{m.home_subtitle()}</p>
+			</div>
+		</header>
 		<p class="sr-only" role="status">{m.common_loading()}</p>
-		<div class="fp-skeleton h-8 w-44"></div>
 		<div class="fp-skeleton mt-6 h-40 w-full"></div>
 		<div class="fp-skeleton mt-4 h-24 w-full"></div>
 	</main>

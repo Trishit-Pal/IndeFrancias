@@ -78,6 +78,7 @@ export function initViewportObserver(): () => void {
 	const coarseQuery = window.matchMedia?.('(pointer: coarse)');
 	const landscapeQuery = window.matchMedia?.('(orientation: landscape)');
 	let rafId: number | null = null;
+	let insetRafId: number | null = null;
 	let settleTimer: ReturnType<typeof setTimeout> | null = null;
 
 	function sync(bumpRevision = true) {
@@ -121,7 +122,17 @@ export function initViewportObserver(): () => void {
 		viewport.visualHeight = visualHeight;
 		viewport.visualOffsetTop = visualOffsetTop;
 		viewport.visualOffsetLeft = visualOffsetLeft;
-		if (geometryChanged) viewport.safeInsets = readSafeAreaInsets();
+		if (geometryChanged) {
+			if (bumpRevision) {
+				viewport.safeInsets = readSafeAreaInsets();
+			} else if (insetRafId === null) {
+				// Defer initial safe-area probe off the synchronous hydration frame to avoid forced layout.
+				insetRafId = window.requestAnimationFrame(() => {
+					insetRafId = null;
+					viewport.safeInsets = readSafeAreaInsets();
+				});
+			}
+		}
 		viewport.orientation = next.orientation;
 		viewport.compactLandscape = next.compactLandscape;
 		viewport.keyboardOpen = next.keyboardOpen;
@@ -179,6 +190,7 @@ export function initViewportObserver(): () => void {
 
 	return () => {
 		if (rafId !== null) window.cancelAnimationFrame(rafId);
+		if (insetRafId !== null) window.cancelAnimationFrame(insetRafId);
 		if (settleTimer) clearTimeout(settleTimer);
 		window.removeEventListener('resize', scheduleSync);
 		window.removeEventListener('orientationchange', onOrientationChange);
