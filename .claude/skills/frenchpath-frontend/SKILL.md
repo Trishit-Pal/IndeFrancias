@@ -19,8 +19,8 @@ Offline-first French-learning PWA for Indian learners. All UI lives under `frenc
 
 ## Conventions
 
-- **Responsive:** mobile-first; bottom nav below `lg`; sidebar nav at `lg+` (≥1024px). Main content uses responsive max-width (`max-w-xl md:max-w-2xl lg:max-w-4xl` patterns). Home unit cards: 2-col grid at `md+`.
-- **Theme:** semantic tokens in `layout.css` (`bg-background`, `bg-card`, `text-foreground`, etc.). Apply via `src/lib/theme/apply.ts` — settings `theme`: `system` | `light` | `dark`. Dark mode is **high-contrast OLED** (near-black bg). Never hardcode `bg-white`/`text-slate-900` without a `dark:` pair or token.
+- **Responsive:** mobile-first; opaque docked bottom nav below `lg`; sticky 64px editorial top header at `lg+` (≥1024px). Main content uses a centered `1040px` editorial column (`page-shell`) with `max-w-2xl` study stages.
+- **Theme:** Riviera & Terracotta semantic tokens in `src/lib/theme/tokens.css` (`bg-background`, `bg-card`, `text-foreground`, `text-primary`, etc.) and `layout.css` (16px stoneware cards, 12px buttons, unified `2px solid var(--fp-ink)` focus rings). Apply via `src/lib/theme/apply.ts` — settings `theme`: `system` | `light` | `dark`. Dark mode is **warm Charcoal-Espresso** (`#14110f` canvas / `#1d1916` surface). Never hardcode `bg-white`/`text-slate-900` or use raw fills (`--fp-terracotta`, `--fp-sage`) as body text.
 - Imports: `$lib/...`, `$app/paths` `resolve()` for internal links
 - Add `data-testid` on interactive elements targeted by Playwright — see `docs/testing.md` §3.1
 - Exercise components live in `src/lib/lesson/exercises/`; orchestrated by `Exercise.svelte`

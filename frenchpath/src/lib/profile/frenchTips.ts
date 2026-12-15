@@ -1,11 +1,14 @@
-export const FRENCH_TIPS = [
-	'French nouns have gender (le/la) — learn them with the article, not alone.',
-	'Silent letters are common: "bonjour" sounds like bon-zhoor.',
-	'Indian learners: French "r" is uvular — softer than Hindi र.',
-	'Use spaced repetition daily — short sessions beat long cramming.',
-	'Listen before you read — TTS helps train your ear offline.'
+import * as m from '$lib/paraglide/messages';
+
+const TIP_GETTERS = [
+	m.french_tip_1,
+	m.french_tip_2,
+	m.french_tip_3,
+	m.french_tip_4,
+	m.french_tip_5
 ] as const;
 
 export function tipForUnit(unitOrder: number): string {
-	return FRENCH_TIPS[unitOrder % FRENCH_TIPS.length]!;
+	const getter = TIP_GETTERS[Math.abs(unitOrder) % TIP_GETTERS.length]!;
+	return getter();
 }

@@ -1,6 +1,8 @@
 // Reactive online/offline status, usable from any component via `network.online`.
 function createNetworkStatus() {
-	let online = $state(typeof navigator === 'undefined' ? true : navigator.onLine);
+	let online = $state(
+		typeof window === 'undefined' || typeof navigator.onLine !== 'boolean' ? true : navigator.onLine
+	);
 
 	if (typeof window !== 'undefined') {
 		window.addEventListener('online', () => (online = true));

@@ -1,4 +1,4 @@
-/* FrenchPath Design Tokens — "L'Indigo Express" (premium revamp)             */
+/* FrenchPath Design Tokens — "Riviera & Terracotta" (ADR-11)                 */
 /* THE single token contract: every color/type/elevation/motion value for     */
 /* BOTH themes lives here. Imported via src/routes/layout.css.                */
 /* NOTE: Fonts are self-hosted via @fontsource imports in src/routes/         */
@@ -6,166 +6,163 @@
 /* (default-src 'self') blocks fonts.googleapis.com/gstatic.com, so any CDN   */
 /* font reference here would silently fail and fall back to the system stack. */
 
-/* Light: indigo ink on warm paper. Dark: indigo night lit by marigold.       */
+/* Light: sun-baked linen, warm espresso ink, verdigris actions, terracotta   */
+/* progress. Dark: warm charcoal-espresso night lit by sunlit terracotta.     */
 :root,
 .light {
-	/* ── Palette ── */
-	--fp-canvas: #faf7f0; /* app background (warm gallery white) */
-	--fp-paper: #fffdf8; /* card / raised surface               */
-	--fp-cream: #f4f0e5; /* subtle inset background             */
-	--fp-paper-warm: #efe9da; /* deeper inset / stripe               */
-	--fp-ink: #232044; /* deep indigo — text / hairlines      */
-	--fp-ink-soft: #3d3963; /* body text                           */
-	--fp-muted: #615c84; /* secondary labels (single source)    */
+	/* ── Palette (Warm Mediterranean Studio) ── */
+	--fp-canvas: #f7f3ec; /* sun-baked linen app background      */
+	--fp-paper: #fdfbf7; /* crisp stoneware card surface        */
+	--fp-cream: #efe9de; /* subtle travertine inset             */
+	--fp-paper-warm: #e7dfd1; /* deeper warm stone inset / track     */
+	--fp-ink: #1f1916; /* deep espresso — headings & outlines */
+	--fp-ink-soft: #3d3530; /* warm body text                      */
+	--fp-muted: #5e544d; /* secondary labels (6.66:1 on canvas) */
 
-	--fp-jaipur: #dd5471; /* jaipur rose — accent fills, strokes, tints */
-	--fp-jaipur-light: #fcedf0; /* rose tint surface (holds jaipur-text at AA) */
-	/* Rose as TEXT or as a FILL under white text: #dd5471 is only 3.76:1 against
-	   white, so buttons and rose labels use this deeper cut (5.2:1 vs white,
-	   4.85:1 on canvas). contrast.spec.ts enforces all three pairs. */
-	--fp-jaipur-text: #c23a58;
-	/* Supported legacy aliases (70+ live users; ADR-8): --fp-terracotta,  */
-	/* --fp-navy and the --fp-primary* bridge below. Keep, don't extend.     */
-	--fp-terracotta: #bf5f45; /* Mira / warm supporting accent       */
-	--fp-saffron: #d99a2b; /* marigold — progress / XP / streaks  */
-	--fp-sage: #6f9a60; /* success / complete                  */
-	--fp-seine: #3a63d4; /* Léo / French blue — links / info    */
-	--fp-seine-light: #dde6f8; /* light blue tint surface             */
-	--fp-seine-text: #2b4fae; /* Seine as text on tints/canvas (AA)  */
-	--fp-navy: #2e2b52; /* exam mode / formal panels           */
-	--fp-error: #c23d3d; /* incorrect / danger                  */
-	--fp-on-error: #ffffff; /* text on --fp-error fills            */
-	--fp-error-text: #b03030; /* error as text on its own tint (AA)  */
-	--fp-ivory: #f2eee4; /* theme-fixed: text on the exam slate */
+	/* Primary action (Verdigris Teal) — kept on legacy token names so every
+	   Tailwind bridge utility and component stays compatible without drift. */
+	--fp-jaipur: #0f766e; /* verdigris teal — strokes & tints    */
+	--fp-jaipur-light: #e3f3f0; /* soft sea-glass tint (AA with text)  */
+	--fp-jaipur-text: #0d635c; /* verdigris text & primary fill (AA+) */
 
-	/* Journey sky (home backdrop): Mumbai marigold haze → Paris blue. Text sits
-	   directly on these, so they stay pale; contrast.spec.ts guards ink, muted
-	   and jaipur-text on every stop. The middle stop is --fp-canvas. */
-	--fp-sky-mumbai: #fcefd6;
-	--fp-sky-paris: #ebf0fa;
+	/* Progress / XP / Streaks (Terracotta & Ochre) */
+	--fp-terracotta: #c86432; /* sunlit terracotta accent            */
+	--fp-ochre: #9a6715; /* warm ochre (distinct from terracotta) */
+	--fp-saffron: #c86432; /* terracotta progress / XP fill       */
+	--fp-saffron-text: #93431c; /* burnt terracotta text (6.20:1 AA)   */
 
-	/* Text-safe accents: saffron/sage are FILL colors (2.4:1 / 3.2:1 as text). */
-	/* Use these for any text; contrast.spec.ts enforces >= 4.5:1.            */
-	--fp-saffron-text: #8f5e0e;
-	--fp-sage-text: #4a7340;
+	/* Semantic confirmations, info & formal panels */
+	--fp-sage: #5b8552; /* Mediterranean olive — success fill  */
+	--fp-sage-text: #3d6336; /* deep olive text (6.25:1 AA)         */
+	--fp-seine: #2b608e; /* coastal blue — info fill & strokes  */
+	--fp-seine-light: #e4edf5; /* soft coastal wash                   */
+	--fp-seine-text: #214e75; /* deep coastal blue text (7.87:1 AA)  */
+	--fp-navy: #2a231e; /* formal espresso slate (exam/data)   */
+	--fp-error: #bf3b32; /* clay crimson — incorrect / danger   */
+	--fp-on-error: #ffffff; /* text on --fp-error fills (5.40:1)   */
+	--fp-error-text: #a22c24; /* clay crimson text on tint (5.85:1)  */
+	--fp-ivory: #f5efe4; /* theme-fixed warm linen on dark card */
 
-	/* ── Typography ── */
-	--fp-font-display: 'Fraunces Variable', Georgia, serif;
+	/* Sunlit wash backdrop: warm terracotta-apricot glow → soft sea-mist.
+	   Text sits directly on these; contrast.spec.ts enforces >= 4.5:1. */
+	--fp-sky-mumbai: #f5e7d6;
+	--fp-sky-paris: #e6efed;
+
+	/* ── Typography (Newsreader + Plus Jakarta Sans + DM Mono) ── */
+	--fp-font-display: 'Newsreader Variable', Georgia, serif;
 	--fp-font-hindi: 'Tiro Devanagari Hindi', serif;
-	--fp-font-ui: 'Manrope Variable', system-ui, sans-serif;
+	--fp-font-ui: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
 	--fp-font-mono: 'DM Mono', 'Courier New', monospace;
 
-	/* ── Radii ── */
-	--fp-r-sm: 12px;
-	--fp-r-md: 16px;
-	--fp-r-lg: 20px;
-	--fp-r-xl: 24px;
-	--fp-r-2xl: 32px;
+	/* ── Radii (Architectural stoneware geometry) ── */
+	--fp-r-sm: 8px;
+	--fp-r-md: 12px;
+	--fp-r-lg: 14px;
+	--fp-r-xl: 16px;
 	--fp-r-pill: 999px;
 
-	/* ── Elevation (soft, indigo-tinted; replaces the old hard offsets) ── */
-	--fp-elevation-1: 0 1px 2px rgb(35 32 68 / 0.05), 0 1px 3px rgb(35 32 68 / 0.07);
-	--fp-elevation-2: 0 2px 4px rgb(35 32 68 / 0.05), 0 6px 16px rgb(35 32 68 / 0.09);
-	--fp-elevation-3: 0 4px 8px rgb(35 32 68 / 0.06), 0 16px 32px rgb(35 32 68 / 0.14);
-	--fp-shadow-card: var(--fp-elevation-2);
-	--fp-shadow-float: var(--fp-elevation-3);
-	--fp-hairline-color: color-mix(in srgb, var(--fp-ink) 15%, transparent);
+	/* ── Elevation (Hairline-first with soft warm espresso ambient depth) ── */
+	--fp-elevation-1: 0 1px 2px rgb(31 25 22 / 0.04), 0 1px 3px rgb(31 25 22 / 0.05);
+	--fp-elevation-2: 0 2px 4px rgb(31 25 22 / 0.04), 0 8px 20px rgb(31 25 22 / 0.06);
+	--fp-elevation-3: 0 6px 14px rgb(31 25 22 / 0.06), 0 20px 36px rgb(31 25 22 / 0.12);
+	--fp-shadow-card: var(--fp-elevation-1);
+	--fp-hairline-color: color-mix(in srgb, var(--fp-ink) 13%, transparent);
 
 	/* ── Motion ── */
 	--fp-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 	--fp-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 	--fp-duration-fast: 150ms;
-	--fp-duration-normal: 280ms;
+	--fp-duration-normal: 260ms;
 
 	/* ── Semantic aliases (Tailwind bridge targets — names are permanent) ── */
 	--fp-background: var(--fp-canvas);
 	--fp-foreground: var(--fp-ink);
 	--fp-card: var(--fp-paper);
-	--fp-border: color-mix(in srgb, var(--fp-ink) 15%, var(--fp-paper));
+	--fp-border: color-mix(in srgb, var(--fp-ink) 14%, var(--fp-paper));
 	--fp-subtle: var(--fp-cream);
 	--fp-primary: var(--fp-jaipur-text);
-	--fp-primary-hover: #ad3350;
-	--fp-primary-foreground: #ffffff;
-	--fp-nav: rgb(255 253 248 / 0.92);
+	--fp-primary-hover: #0a504a;
+	--fp-primary-foreground: #fdfbf7;
+	--fp-nav: var(--fp-paper);
 	--fp-disabled: color-mix(in srgb, var(--fp-ink) 25%, var(--fp-canvas));
 	--fp-input: var(--fp-paper);
 	--fp-ring-offset: var(--fp-canvas);
 }
 
-/* Indigo night: a designed second scene, not inverted grays. */
+/* Charcoal-Espresso night: a warm tactile studio after dusk, never cold gray. */
 .dark {
-	--fp-canvas: #16142b;
-	--fp-paper: #211e3d;
-	--fp-cream: #1c1936;
-	--fp-paper-warm: #2a2650;
-	--fp-ink: #f2eee4; /* warm ivory */
-	--fp-ink-soft: #d8d3c6;
-	--fp-muted: #a59fc8;
+	--fp-canvas: #14110f;
+	--fp-paper: #1d1916;
+	--fp-cream: #181412;
+	--fp-paper-warm: #27221d;
+	--fp-ink: #f4efe6; /* warm bone linen */
+	--fp-ink-soft: #d6cec2;
+	--fp-muted: #aba093;
 
-	--fp-jaipur: #ef7189;
-	--fp-jaipur-light: #3d2438;
-	--fp-jaipur-text: #ef7189; /* bright rose already clears AA on indigo night */
-	--fp-terracotta: #d98a6a;
-	--fp-saffron: #f0b452; /* marigold brightens after dark */
-	--fp-sage: #93bf83;
-	--fp-seine: #7d9bf0;
-	--fp-seine-light: #28315a;
-	--fp-seine-text: #a8bff2;
-	--fp-navy: #353160;
-	--fp-error: #e57373;
-	--fp-on-error: #16142b;
-	--fp-error-text: #ef8a8a;
-	--fp-saffron-text: #f0b452; /* brightened fills already pass on night */
-	--fp-sage-text: #93bf83;
-	--fp-sky-mumbai: #2a1a3a; /* warm plum dusk */
-	--fp-sky-paris: #121a3c; /* deep blue night */
+	--fp-jaipur: #42c2b5; /* luminous sea-glass verdigris */
+	--fp-jaipur-light: #183330;
+	--fp-jaipur-text: #42c2b5; /* 8.61:1 on canvas */
+	--fp-terracotta: #e58e58;
+	--fp-ochre: #dfb356;
+	--fp-saffron: #e58e58; /* warm lantern terracotta */
+	--fp-saffron-text: #e58e58; /* 7.47:1 on canvas */
+	--fp-sage: #8ab87e;
+	--fp-sage-text: #8ab87e; /* 8.27:1 on canvas */
+	--fp-seine: #72a8d8;
+	--fp-seine-light: #1b2c3b;
+	--fp-seine-text: #8ec0eb; /* 9.75:1 on canvas */
+	--fp-navy: #2e2722;
+	--fp-error: #e2746c;
+	--fp-on-error: #14110f;
+	--fp-error-text: #ee8b84;
+	--fp-sky-mumbai: #271c15; /* warm hearth glow */
+	--fp-sky-paris: #132321; /* deep coastal twilight */
 
-	--fp-elevation-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.25);
-	--fp-elevation-2: 0 2px 4px rgb(0 0 0 / 0.3), 0 6px 16px rgb(0 0 0 / 0.35);
-	--fp-elevation-3: 0 4px 8px rgb(0 0 0 / 0.35), 0 16px 32px rgb(0 0 0 / 0.45);
-	--fp-hairline-color: color-mix(in srgb, var(--fp-ink) 18%, transparent);
+	--fp-elevation-1: 0 1px 2px rgb(0 0 0 / 0.28), 0 1px 3px rgb(0 0 0 / 0.22);
+	--fp-elevation-2: 0 2px 6px rgb(0 0 0 / 0.32), 0 8px 22px rgb(0 0 0 / 0.36);
+	--fp-elevation-3: 0 6px 16px rgb(0 0 0 / 0.4), 0 20px 38px rgb(0 0 0 / 0.48);
+	--fp-hairline-color: color-mix(in srgb, var(--fp-ink) 16%, transparent);
 
-	--fp-border: color-mix(in srgb, var(--fp-ink) 18%, var(--fp-paper));
-	--fp-primary-hover: #f48ba0;
-	--fp-primary-foreground: #2b1020;
-	--fp-nav: rgb(33 30 61 / 0.92);
+	--fp-border: color-mix(in srgb, var(--fp-ink) 16%, var(--fp-paper));
+	--fp-primary-hover: #63d1c6;
+	--fp-primary-foreground: #0f1a18;
+	--fp-nav: var(--fp-paper);
 }
 
 /* ── Exam-mode overrides ──                                                  */
-/* MockExamRunner toggles `.fp-exam-mode` on <body>; defining the vars on a   */
-/* standalone class (not :root&) lets them cascade from <body> to the         */
-/* exam subtree. Formal slate-indigo replaces the playful rose.               */
+/* MockExamRunner toggles `.fp-exam-mode` on <body>; formal espresso slate    */
+/* replaces verdigris during timed DELF/DALF mock exams.                      */
 .fp-exam-mode {
-	--fp-jaipur: #2e2b52;
-	--fp-primary: #2e2b52;
-	--fp-primary-hover: #232044;
-	--fp-paper: #fbf8f1;
-	--fp-font-display: 'Fraunces Variable', Georgia, serif;
+	--fp-jaipur: #2a231e;
+	--fp-primary: #2a231e;
+	--fp-primary-hover: #1f1916;
+	--fp-paper: #faf7f1;
+	--fp-font-display: 'Newsreader Variable', Georgia, serif;
 }
 .dark .fp-exam-mode {
-	--fp-jaipur: #9aa8e0;
-	--fp-primary: #9aa8e0;
-	--fp-primary-hover: #b3bfe9;
-	--fp-primary-foreground: #16142b;
-	--fp-paper: #211e3d;
+	--fp-jaipur: #b8c6c4;
+	--fp-primary: #b8c6c4;
+	--fp-primary-hover: #cdd8d6;
+	--fp-primary-foreground: #14110f;
+	--fp-paper: #1d1916;
 }
 
 /* ── Editorial type utilities ── */
 .fp-display-lg {
 	font-family: var(--fp-font-display);
-	font-weight: 460;
+	font-weight: 450;
 	font-optical-sizing: auto;
-	font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
-	line-height: 1.05;
-	letter-spacing: -0.01em;
+	font-size: clamp(2rem, 1.5rem + 2vw, 3.1rem);
+	line-height: 1.06;
+	letter-spacing: -0.02em;
 }
 .fp-display-md {
 	font-family: var(--fp-font-display);
 	font-weight: 460;
 	font-optical-sizing: auto;
-	font-size: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
-	line-height: 1.1;
-	letter-spacing: -0.01em;
+	font-size: clamp(1.5rem, 1.25rem + 1vw, 2.15rem);
+	line-height: 1.12;
+	letter-spacing: -0.015em;
 }
 .fp-serif {
 	font-family: var(--fp-font-display);
@@ -177,7 +174,7 @@
 .fp-figure {
 	font-family: var(--fp-font-mono);
 	font-variant-numeric: tabular-nums;
-	letter-spacing: 0.02em;
+	letter-spacing: 0.015em;
 }
 .fp-eyebrow {
 	font-family: var(--fp-font-mono);
@@ -194,55 +191,53 @@
 
 /* ── Indic UI scripts ──                                                     */
 /* body reads --fp-font-ui, so the override has to be on the token, not on a  */
-/* competing html[lang] font-family rule. Latin stays Manrope; the script's   */
-/* glyphs come from the system Noto family (Android / Windows 11 ship them).  */
-/* ponytail: no bundled Indic fonts; add @fontsource lazily if phone QA shows */
-/* tofu. Glossed native text (--fp-font-hindi) follows the same script.      */
+/* competing html[lang] font-family rule. Latin stays Plus Jakarta Sans; the  */
+/* script's glyphs come from the system Noto family (Android / Windows 11).   */
 html[lang='bn'] {
-	--fp-font-ui: 'Manrope Variable', 'Noto Sans Bengali', system-ui, sans-serif;
+	--fp-font-ui: 'Plus Jakarta Sans Variable', 'Noto Sans Bengali', system-ui, sans-serif;
 	--fp-font-hindi: 'Noto Serif Bengali', 'Noto Sans Bengali', serif;
 }
 html[lang='ta'] {
-	--fp-font-ui: 'Manrope Variable', 'Noto Sans Tamil', system-ui, sans-serif;
+	--fp-font-ui: 'Plus Jakarta Sans Variable', 'Noto Sans Tamil', system-ui, sans-serif;
 	--fp-font-hindi: 'Noto Serif Tamil', 'Noto Sans Tamil', serif;
 }
 html[lang='te'] {
-	--fp-font-ui: 'Manrope Variable', 'Noto Sans Telugu', system-ui, sans-serif;
+	--fp-font-ui: 'Plus Jakarta Sans Variable', 'Noto Sans Telugu', system-ui, sans-serif;
 	--fp-font-hindi: 'Noto Serif Telugu', 'Noto Sans Telugu', serif;
 }
 html[lang='kn'] {
-	--fp-font-ui: 'Manrope Variable', 'Noto Sans Kannada', system-ui, sans-serif;
+	--fp-font-ui: 'Plus Jakarta Sans Variable', 'Noto Sans Kannada', system-ui, sans-serif;
 	--fp-font-hindi: 'Noto Serif Kannada', 'Noto Sans Kannada', serif;
 }
 html[lang='gu'] {
-	--fp-font-ui: 'Manrope Variable', 'Noto Sans Gujarati', system-ui, sans-serif;
+	--fp-font-ui: 'Plus Jakarta Sans Variable', 'Noto Sans Gujarati', system-ui, sans-serif;
 	--fp-font-hindi: 'Noto Serif Gujarati', 'Noto Sans Gujarati', serif;
 }
 html[lang='pa'] {
-	--fp-font-ui: 'Manrope Variable', 'Noto Sans Gurmukhi', system-ui, sans-serif;
+	--fp-font-ui: 'Plus Jakarta Sans Variable', 'Noto Sans Gurmukhi', system-ui, sans-serif;
 	--fp-font-hindi: 'Noto Serif Gurmukhi', 'Noto Sans Gurmukhi', serif;
 }
 html[lang='ml'] {
-	--fp-font-ui: 'Manrope Variable', 'Noto Sans Malayalam', system-ui, sans-serif;
+	--fp-font-ui: 'Plus Jakarta Sans Variable', 'Noto Sans Malayalam', system-ui, sans-serif;
 	--fp-font-hindi: 'Noto Serif Malayalam', 'Noto Sans Malayalam', serif;
 }
 html[lang='or'] {
-	--fp-font-ui: 'Manrope Variable', 'Noto Sans Oriya', system-ui, sans-serif;
+	--fp-font-ui: 'Plus Jakarta Sans Variable', 'Noto Sans Oriya', system-ui, sans-serif;
 	--fp-font-hindi: 'Noto Serif Oriya', 'Noto Sans Oriya', serif;
 }
 html[lang='as'] {
-	--fp-font-ui: 'Manrope Variable', 'Noto Sans Bengali', system-ui, sans-serif;
+	--fp-font-ui: 'Plus Jakarta Sans Variable', 'Noto Sans Bengali', system-ui, sans-serif;
 	--fp-font-hindi: 'Noto Serif Bengali', 'Noto Sans Bengali', serif;
 }
 /* Devanagari (hi, mr): the bundled Tiro face serves glossed text; UI labels
-   fall back to the system Devanagari sans inside the Manrope stack. */
+   fall back to the system Devanagari sans inside the Plus Jakarta stack. */
 html[lang='hi'],
 html[lang='mr'] {
-	--fp-font-ui: 'Manrope Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
+	--fp-font-ui: 'Plus Jakarta Sans Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
 }
 /* Indic scripts carry taller ascenders/descenders than Latin, have no
    capitals, and break apart when letter-spaced. One block so the locale list
-   exists once. (html + :is([lang]) + class outranks a component-scoped class.) */
+   exists once. */
 html:is(
 	[lang='bn'],
 	[lang='ta'],
@@ -259,11 +254,9 @@ html:is(
 	body {
 		line-height: 1.65;
 	}
-	/* Display and map labels set a Latin-tight 1.0–1.15 that clips matras. */
 	:is(.fp-display-lg, .fp-display-md, .fp-voyage-hero-city, .fp-voyage-city-label, .fp-city-name) {
 		line-height: 1.3;
 	}
-	/* Small tracked-caps labels: no tracking, no caps, 12px floor. */
 	:is(.fp-eyebrow, .fp-stat-lbl, .fp-exam-eyebrow, .fp-voyage-city-sublabel, .fp-city-cefr) {
 		font-size: 0.75rem;
 		letter-spacing: normal;

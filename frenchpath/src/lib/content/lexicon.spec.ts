@@ -45,4 +45,14 @@ describe('lexicon', () => {
 			'va'
 		]);
 	});
+
+	it('keeps Indic combining marks attached to their base words', () => {
+		const tokens = tokenizeFrench('किताब (kitaab) और घर');
+		expect(tokens.filter((t) => t.type === 'word').map((t) => t.value)).toEqual([
+			'किताब',
+			'kitaab',
+			'और',
+			'घर'
+		]);
+	});
 });

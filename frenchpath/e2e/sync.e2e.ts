@@ -248,4 +248,61 @@ test('wrong passphrase on sync import shows a friendly error, not a raw exceptio
 	});
 	await expect(page.getByTestId('settings-message')).toContainText(/passphrase/i);
 	await expect(page.getByTestId('sync-preview')).not.toBeVisible();
+
+	// Also exercise real PBKDF2 + AES-GCM auth tag failure (>=8-char wrong passphrase).
+	await page.getByTestId('sync-passphrase').fill('wrong-passphrase-999');
+	await page.getByTestId('sync-import').setInputFiles({
+		name: 'device-a-retry.fpsync',
+		mimeType: 'application/json',
+		buffer: Buffer.from(syncJson)
+	});
+	await expect(page.getByTestId('settings-message')).toContainText(/doesn't match/i);
+	await expect(page.getByTestId('sync-preview')).not.toBeVisible();
+});
+
+test('importing the same sync file twice is idempotent with zero XP or review drift', async ({
+	page
+}) => {
+	test.setTimeout(60_000);
+	await gotoHome(page);
+	await page.getByTestId('unit-card').first().click();
+	await page.getByTestId('start-lesson').click();
+	await completeLesson(page);
+	await page.getByRole('link', { name: 'Back to path' }).click();
+	const syncJson = await exportSyncJson(page);
+
+	const snapshot = () =>
+		page.evaluate(async () => {
+			const db = await new Promise<IDBDatabase>((resolve, reject) => {
+				const req = indexedDB.open('frenchpath', 2);
+				req.onerror = () => reject(req.error);
+				req.onsuccess = () => resolve(req.result);
+			});
+			const readAll = (store: string) =>
+				new Promise<unknown[]>((resolve, reject) => {
+					const req = db.transaction(store, 'readonly').objectStore(store).getAll();
+					req.onsuccess = () => resolve(req.result);
+					req.onerror = () => reject(req.error);
+				});
+			const stats = (await readAll('stats')) as { xp: number }[];
+			const logs = await readAll('reviewLog');
+			const progress = await readAll('progress');
+			db.close();
+			return {
+				totalXp: stats.reduce((s, d) => s + d.xp, 0),
+				logCount: logs.length,
+				progressCount: progress.length
+			};
+		});
+
+	const before = await snapshot();
+
+	for (let round = 0; round < 2; round++) {
+		await chooseSyncFile(page, syncJson);
+		await page.getByTestId('sync-confirm').click();
+		await expect(page.getByTestId('sync-complete')).toBeVisible({ timeout: 15_000 });
+	}
+
+	const after = await snapshot();
+	expect(after).toEqual(before);
 });

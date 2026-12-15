@@ -5,17 +5,15 @@
 	import * as m from '$lib/paraglide/messages';
 	type Ritual = 'morning' | 'afternoon' | 'evening';
 
-	let { ritual = 'morning', learnerName = '' }: { ritual?: Ritual; learnerName?: string } =
-		$props();
+	let { ritual, learnerName = '' }: { ritual?: Ritual; learnerName?: string } = $props();
 
-	// Auto-detect from local time if no override
-	const autoRitual = $derived((): Ritual => {
+	const activeRitual = $derived.by<Ritual>(() => {
+		if (ritual) return ritual;
 		const h = new Date().getHours();
 		if (h < 12) return 'morning';
 		if (h < 18) return 'afternoon';
 		return 'evening';
 	});
-	const activeRitual = $derived(ritual ?? autoRitual());
 
 	// Backgrounds live in the scoped CSS below (keyed by data-ritual) so each
 	// gets a designed dark-theme variant instead of one hardcoded gradient.
@@ -48,7 +46,7 @@
 
 <div class="fp-daily-ritual" data-ritual={activeRitual}>
 	<div class="fp-ritual-label" style="color:{r.color}">
-		<span class="fp-ritual-cefr" aria-hidden="true"><Icon name={r.icon} size={20} /></span>
+		<span class="fp-ritual-icon" aria-hidden="true"><Icon name={r.icon} size={20} /></span>
 		<span class="fp-ritual-fr" class:fp-ritual-fr--light={isEvening}>{r.labelFr}</span>
 		<span class="fp-ritual-hi" class:fp-ritual-hi--light={isEvening}>{r.label()}</span>
 	</div>
@@ -61,29 +59,30 @@
 
 <style>
 	.fp-daily-ritual {
+		border: 1px solid var(--fp-border);
 		border-radius: var(--fp-r-xl);
-		padding: 20px 22px;
-		transition: background 0.8s ease;
+		padding: 18px 20px;
+		box-shadow: var(--fp-shadow-card);
+		transition: background 0.6s ease;
 	}
-	/* Light: soft daylight pastels. Dark: the same hours after sunset —
-	   dawn-warmed, dusk-sage, and deep-night indigo. */
+	/* Light: sunlit Mediterranean stoneware washes. Dark: warm espresso dusk tones. */
 	.fp-daily-ritual[data-ritual='morning'] {
-		background: linear-gradient(180deg, #fce3c4 0%, #f7e0ce 45%, #efe9da 100%);
+		background: linear-gradient(180deg, #f7e6cf 0%, #f3e4d0 50%, #efe9de 100%);
 	}
 	:global(.dark) .fp-daily-ritual[data-ritual='morning'] {
-		background: linear-gradient(180deg, #43304b 0%, #382a49 45%, #211e3d 100%);
+		background: linear-gradient(180deg, #2e221b 0%, #261d18 50%, #1d1916 100%);
 	}
 	.fp-daily-ritual[data-ritual='afternoon'] {
-		background: linear-gradient(180deg, #d9e8c8 0%, #e8ead2 50%, #efe9da 100%);
+		background: linear-gradient(180deg, #e4eedf 0%, #eaece0 50%, #efe9de 100%);
 	}
 	:global(.dark) .fp-daily-ritual[data-ritual='afternoon'] {
-		background: linear-gradient(180deg, #2b3d38 0%, #283349 50%, #211e3d 100%);
+		background: linear-gradient(180deg, #1e2820 0%, #1f241f 50%, #1d1916 100%);
 	}
 	.fp-daily-ritual[data-ritual='evening'] {
-		background: linear-gradient(180deg, #3a3258 0%, #5a4a63 55%, #7a5a55 100%);
+		background: linear-gradient(180deg, #382822 0%, #4f3529 55%, #634031 100%);
 	}
 	:global(.dark) .fp-daily-ritual[data-ritual='evening'] {
-		background: linear-gradient(180deg, #1d1a38 0%, #33294f 55%, #4a3549 100%);
+		background: linear-gradient(180deg, #221915 0%, #33241d 55%, #422d23 100%);
 	}
 	.fp-ritual-label {
 		display: flex;
@@ -98,7 +97,7 @@
 		line-height: 1.05;
 		color: var(--fp-ink);
 	}
-	/* The evening gradient is dark in BOTH themes, so light-theme ink (indigo)
+	/* The evening gradient is dark in BOTH themes, so light-theme espresso ink
 	   is unreadable on it. --fp-ivory is theme-fixed; contrast.spec.ts guards it. */
 	.fp-ritual-fr--light {
 		color: var(--fp-ivory);
@@ -109,7 +108,7 @@
 		color: var(--fp-muted);
 	}
 	.fp-ritual-hi--light {
-		color: rgba(247, 239, 227, 0.75);
+		color: color-mix(in srgb, var(--fp-ivory) 82%, transparent);
 	}
 	.fp-ritual-greeting {
 		font-family: var(--fp-font-ui);
@@ -118,6 +117,6 @@
 		margin: 6px 0 0;
 	}
 	.fp-ritual-greeting--light {
-		color: rgba(247, 239, 227, 0.8);
+		color: color-mix(in srgb, var(--fp-ivory) 86%, transparent);
 	}
 </style>

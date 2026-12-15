@@ -42,40 +42,43 @@ test('MCQ exercise is keyboard operable', async ({ page }) => {
 
 	const mcq = page.getByTestId('mcq-option');
 	const check = page.getByTestId('check');
-	if (await mcq.count()) {
-		await mcq.first().focus();
-		await page.keyboard.press('Enter');
-		await expect(check).toBeEnabled();
-		await check.focus();
-		await page.keyboard.press('Enter');
-		await expect(page.getByTestId('feedback')).toBeVisible();
-		await expect(page.getByTestId('feedback')).toHaveAttribute('aria-live', 'polite');
-	}
+	await expect(mcq.first()).toBeVisible();
+	await mcq.first().focus();
+	await page.keyboard.press('Enter');
+	await expect(check).toBeEnabled();
+	await check.focus();
+	await page.keyboard.press('Enter');
+	await expect(page.getByTestId('feedback')).toBeVisible();
+	await expect(page.getByTestId('feedback')).toHaveAttribute('aria-live', 'polite');
 });
 
-test('review grade buttons are focusable after reveal', async ({ page }) => {
+test('review grade buttons are focusable after reveal and pass axe WCAG 2.1 AA', async ({
+	page
+}) => {
 	await gotoHome(page);
 	await page.getByTestId('unit-card').first().click();
 	await page.getByTestId('start-lesson').click();
 	await completeLesson(page);
 
-	if (await page.getByRole('link', { name: 'Review now' }).count()) {
-		await page.getByRole('link', { name: 'Review now' }).click();
-		const ctx = page.getByTestId('context-card');
-		await expect(ctx.or(page.getByTestId('reveal')).first()).toBeVisible();
-		if (await ctx.isVisible().catch(() => false)) {
-			await page.getByTestId('context-choice').first().focus();
-			await page.keyboard.press('Enter');
-			await expect(page.getByTestId('context-feedback')).toHaveAttribute('aria-live', 'polite');
-			await expect(page.getByTestId('context-feedback')).not.toBeEmpty();
-			return;
-		}
-		await page.getByTestId('reveal').click();
-		const gradeBtn = page.locator('[data-grade="good"]');
-		await expect(gradeBtn).toBeVisible();
-		await gradeBtn.focus();
-		await expect(gradeBtn).toBeFocused();
+	const reviewLink = page.getByRole('link', { name: 'Review now' });
+	await expect(reviewLink).toBeVisible();
+	await reviewLink.click();
+	const ctx = page.getByTestId('context-card');
+	await expect(ctx.or(page.getByTestId('reveal')).first()).toBeVisible();
+	if (await ctx.isVisible().catch(() => false)) {
+		await page.getByTestId('context-choice').first().focus();
+		await page.keyboard.press('Enter');
+		await expect(page.getByTestId('context-feedback')).toHaveAttribute('aria-live', 'polite');
+		await expect(page.getByTestId('context-feedback')).not.toBeEmpty();
+		await expectNoBlockingA11yViolations(page, '/review active context card');
+		return;
 	}
+	await page.getByTestId('reveal').click();
+	const gradeBtn = page.locator('[data-grade="good"]');
+	await expect(gradeBtn).toBeVisible();
+	await gradeBtn.focus();
+	await expect(gradeBtn).toBeFocused();
+	await expectNoBlockingA11yViolations(page, '/review revealed flip card');
 });
 
 test('modal traps Tab focus and restores focus to the opener on Escape', async ({ page }) => {

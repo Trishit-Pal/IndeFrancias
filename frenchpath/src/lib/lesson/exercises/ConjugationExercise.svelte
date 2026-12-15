@@ -4,6 +4,8 @@
 	import { answerInputClass } from './inputClass';
 	import type { Lexicon } from '$lib/content/lexicon';
 	import GlossText from '$lib/components/GlossText.svelte';
+	import FrenchAccentBar from '$lib/components/FrenchAccentBar.svelte';
+	import * as m from '$lib/paraglide/messages';
 
 	let {
 		exercise,
@@ -19,11 +21,15 @@
 
 	const value = $derived(response?.type === 'conjugation' ? response.text : '');
 	const isCorrect = $derived(submitted && response ? gradeExercise(exercise, response) : false);
-	const promptText = $derived(exercise.prompt ?? `Conjugate « ${exercise.verb} »`);
+	const promptText = $derived(exercise.prompt ?? m.conjugation_prompt({ verb: exercise.verb }));
+	let inputEl = $state<HTMLInputElement | null>(null);
+
+	function setText(text: string) {
+		response = text.trim() ? { type: 'conjugation', text } : null;
+	}
 
 	function onInput(event: Event) {
-		const text = (event.currentTarget as HTMLInputElement).value;
-		response = text.trim() ? { type: 'conjugation', text } : null;
+		setText((event.currentTarget as HTMLInputElement).value);
 	}
 </script>
 
@@ -34,11 +40,12 @@
 	<p class="text-xl text-foreground">
 		<span class="text-muted"><GlossText text={exercise.pronoun} {lexicon} /></span>
 		<input
+			bind:this={inputEl}
 			type="text"
 			class="ml-2 inline-block w-40 {answerInputClass(submitted, isCorrect)}"
 			{value}
 			disabled={submitted}
-			aria-label={`Conjugated form of ${exercise.verb}`}
+			aria-label={m.conjugation_input_label({ verb: exercise.verb })}
 			data-testid="text-answer"
 			autocomplete="off"
 			autocapitalize="off"
@@ -47,9 +54,12 @@
 			oninput={onInput}
 		/>
 	</p>
+	{#if !submitted}
+		<FrenchAccentBar input={inputEl} {value} disabled={submitted} onValue={setText} />
+	{/if}
 	{#if submitted && !isCorrect}
 		<p class="text-sm">
-			Correct form: <span class="text-sage-text">{exercise.answer}</span>
+			{m.conjugation_correct()} <span class="text-sage-text">{exercise.answer}</span>
 		</p>
 	{/if}
 </div>

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buildCheckpointPool, gateById } from '../src/lib/assessment/checkpoint.js';
+import { assessmentIdForGate, CHECKPOINT_GATES } from '../src/lib/lesson/gates.js';
 import { unitSchema, type Unit } from '../src/lib/content/schema.js';
 import type { DifficultyTier } from '../src/lib/db/schema.js';
 import type { Exercise } from '../src/lib/content/schema.js';
@@ -118,25 +119,108 @@ export async function skipOnboardingViaIdb(page: Page, overrides: Record<string,
 	});
 }
 
+/** Seeds the prerequisite CEFR milestone so a mock exam route opens its intro directly. */
+export async function seedUnlockedExam(page: Page, level: 'A2' | 'B1' | 'B2' | 'C1' = 'A2') {
+	if (!page.url().startsWith('http')) {
+		await gotoHome(page);
+	}
+	await page.evaluate(async (lvl) => {
+		const db = await new Promise<IDBDatabase>((resolve, reject) => {
+			const req = indexedDB.open('frenchpath', 2);
+			req.onerror = () => reject(req.error);
+			req.onsuccess = () => resolve(req.result);
+		});
+		await new Promise<void>((resolve, reject) => {
+			const tx = db.transaction('assessments', 'readwrite');
+			tx.objectStore('assessments').put({
+				assessmentId: `milestone:${lvl}`,
+				kind: 'cefr_milestone',
+				refId: lvl,
+				score: 100,
+				xpAwarded: 100,
+				completedAt: Date.now()
+			});
+			tx.oncomplete = () => {
+				db.close();
+				resolve();
+			};
+			tx.onerror = () => reject(tx.error);
+		});
+	}, level);
+}
+
+/** Seeds completed prerequisite units and earlier gates so a checkpoint route opens directly. */
+export async function seedUnlockedCheckpoint(page: Page, gateId = 'g1') {
+	const gateIndex = CHECKPOINT_GATES.findIndex((g) => g.id === gateId);
+	if (gateIndex < 0) throw new Error(`Unknown gate: ${gateId}`);
+	const gate = CHECKPOINT_GATES[gateIndex]!;
+	const priorGates = CHECKPOINT_GATES.slice(0, gateIndex).map((g) => ({
+		assessmentId: assessmentIdForGate(g.id),
+		kind: g.kind === 'milestone' ? 'cefr_milestone' : 'unit_checkpoint',
+		refId: g.id
+	}));
+	if (!page.url().startsWith('http')) {
+		await gotoHome(page);
+	}
+	await page.evaluate(
+		async ({ unitIds, prior }) => {
+			const db = await new Promise<IDBDatabase>((resolve, reject) => {
+				const req = indexedDB.open('frenchpath', 2);
+				req.onerror = () => reject(req.error);
+				req.onsuccess = () => resolve(req.result);
+			});
+			const now = Date.now();
+			await new Promise<void>((resolve, reject) => {
+				const tx = db.transaction(['progress', 'assessments'], 'readwrite');
+				const prog = tx.objectStore('progress');
+				for (const id of unitIds) {
+					const cefrLevel = id.slice(0, 2).toUpperCase();
+					prog.put({
+						lessonId: id,
+						status: 'completed',
+						score: 100,
+						attempts: 1,
+						lastVisited: now,
+						cefrLevel
+					});
+				}
+				const assess = tx.objectStore('assessments');
+				for (const g of prior) {
+					assess.put({
+						assessmentId: g.assessmentId,
+						kind: g.kind,
+						refId: g.refId,
+						score: 100,
+						xpAwarded: 60,
+						completedAt: now
+					});
+				}
+				tx.oncomplete = () => {
+					db.close();
+					resolve();
+				};
+				tx.onerror = () => reject(tx.error);
+			});
+		},
+		{ unitIds: gate.unitIds, prior: priorGates }
+	);
+}
+
 /** Drive the v2+ onboarding wizard through all steps, optionally picking a native language. */
 export async function completeOnboarding(page: Page, nativeLanguage?: string) {
 	const wizard = page.getByTestId('onboarding-wizard');
-	const cont = () => wizard.getByRole('button', { name: /^Continue$|^आगे$/ });
+	const cont = () => wizard.getByTestId('onboarding-next');
 
-	await cont().click();
 	await expect(wizard.getByTestId('native-lang-hi')).toBeVisible();
 	if (nativeLanguage) await wizard.getByTestId(`native-lang-${nativeLanguage}`).click();
 	await cont().click();
 	await expect(wizard.getByTestId('goal-general')).toBeVisible();
-	await cont().click();
+	await expect(wizard.getByTestId('preset-regular')).toBeVisible();
+	await wizard.getByTestId('preset-regular').click();
 	await expect(wizard.getByTestId('tier-regular')).toBeVisible();
 	await wizard.getByTestId('tier-regular').click();
 	await cont().click();
-	await expect(wizard.getByTestId('preset-regular')).toBeVisible();
-	await wizard.getByTestId('preset-regular').click();
-	await cont().click();
 	await expect(wizard.getByText(/Your data stays yours|आपका डेटा/i)).toBeVisible();
-	await cont().click();
 	await expect(wizard.getByTestId('onboarding-start')).toBeVisible();
 	await wizard.getByTestId('onboarding-start').click();
 	await expect(page.getByTestId('onboarding-wizard')).not.toBeVisible({ timeout: 15_000 });
@@ -310,7 +394,7 @@ async function applyExerciseAnswer(page: Page, ex: Exercise) {
 						: 'un';
 			await page
 				.locator('[data-testid="gender-option"]')
-				.filter({ hasText: new RegExp(`^${art} `) })
+				.filter({ hasText: new RegExp(`^\\d*\\s*${art} `) })
 				.first()
 				.click({ force: true });
 			break;

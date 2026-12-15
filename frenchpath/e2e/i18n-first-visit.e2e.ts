@@ -56,3 +56,12 @@ test('onboarding in Malayalam ends in a Malayalam lesson with Malayalam glosses'
 	// The intro lists the unit's new words with their gloss in the learner's language.
 	await expect(page.locator('#main')).toContainText(firstCardMlGloss);
 });
+
+test('skipping onboarding on an English browser keeps English, not Hindi', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.getByTestId('onboarding-wizard')).toBeVisible({ timeout: 15_000 });
+	await page.getByTestId('onboarding-skip').click();
+	await expect(page).toHaveURL(/\/learn\/a1-unit-01/);
+	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+	await expect(page.getByTestId('start-lesson')).toContainText(/Start/i);
+});

@@ -71,7 +71,12 @@ export async function validateAndParseBackup(json: string): Promise<ValidatedBac
 	assertBackupSize(json);
 	const raw = parseBackupJson(json);
 	const version = raw.schemaVersion ?? raw.version;
-	if (typeof version !== 'number' || version < 1 || version > CURRENT_BACKUP_VERSION) {
+	if (
+		typeof version !== 'number' ||
+		!Number.isInteger(version) ||
+		version < 1 ||
+		version > CURRENT_BACKUP_VERSION
+	) {
 		throw new DataFileError(
 			'backup_version_unsupported',
 			`Unsupported backup version: ${String(version)}`
@@ -121,17 +126,22 @@ export function parseBackupJson(json: string): {
 	if (!json.trim()) {
 		throw new DataFileError('backup_empty', 'Backup file is empty.');
 	}
+	let parsed: unknown;
 	try {
-		return JSON.parse(json) as {
-			version?: number;
-			schemaVersion?: number;
-			checksum?: string;
-			exportedAt?: string;
-			payload?: unknown;
-		};
+		parsed = JSON.parse(json);
 	} catch {
 		throw new DataFileError('backup_not_json', 'Backup file is not valid JSON.');
 	}
+	if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+		throw new DataFileError('backup_invalid', 'Backup file must be a JSON object.');
+	}
+	return parsed as {
+		version?: number;
+		schemaVersion?: number;
+		checksum?: string;
+		exportedAt?: string;
+		payload?: unknown;
+	};
 }
 
 /** True when a restore would overwrite learner progress (cheap per-store counts). */
@@ -147,17 +157,7 @@ export async function hasDataToLose(): Promise<boolean> {
 
 /** Serialises the whole database to a JSON string with an integrity checksum. */
 export async function exportBackup(): Promise<string> {
-	const db = await getDB();
-	const payload = {
-		settings: (await db.get('settings', SETTINGS_KEY)) ?? null,
-		progress: await db.getAll('progress'),
-		srsCards: await db.getAll('srsCards'),
-		reviewLog: await db.getAll('reviewLog'),
-		streak: await db.getAll('streak'),
-		stats: await db.getAll('stats'),
-		skillProfile: await db.getAll('skillProfile'),
-		assessments: await db.getAll('assessments')
-	};
+	const payload = await readLocalPayload();
 	const file = {
 		schemaVersion: CURRENT_BACKUP_VERSION,
 		exportedAt: new Date().toISOString(),

@@ -2,20 +2,22 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { skillProfileRepo } from '$lib/db';
-	import type { Skill, SkillProfileRecord } from '$lib/db/schema';
+	import type { SkillProfileRecord } from '$lib/db/schema';
+	import { focusMode } from '$lib/gamification/todayPlan';
+	import { ttsAvailable } from '$lib/audio/tts';
+	import { formatSkillName } from '$lib/i18n/formatters';
 	import * as m from '$lib/paraglide/messages';
 
 	const LEVEL_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
 
-	const SKILL_LABELS: Record<Skill, () => string> = {
-		listening: m.weak_skill_listening,
-		reading: m.weak_skill_reading,
-		spokenInteraction: m.weak_skill_speaking_interaction,
-		spokenProduction: m.weak_skill_speaking_production,
-		writing: m.weak_skill_writing
-	};
+	let {
+		initialProfiles
+	}: {
+		initialProfiles?: SkillProfileRecord[];
+	} = $props();
 
-	let profiles = $state<SkillProfileRecord[]>([]);
+	let loadedProfiles = $state<SkillProfileRecord[]>([]);
+	const profiles = $derived(initialProfiles ?? loadedProfiles);
 
 	const weakest = $derived(
 		[...profiles]
@@ -23,22 +25,31 @@
 			.slice(0, 2)
 	);
 
+	function reviewModeFor(skill: SkillProfileRecord['skill']): string {
+		return focusMode(skill, { tts: ttsAvailable(), asr: false }).mode;
+	}
+
 	onMount(async () => {
-		profiles = await skillProfileRepo.getAllSkillProfiles();
+		if (initialProfiles !== undefined) return;
+		try {
+			loadedProfiles = await skillProfileRepo.getAllSkillProfiles();
+		} catch {
+			loadedProfiles = [];
+		}
 	});
 </script>
 
 {#if weakest.length > 0}
 	<section class="surface-card p-3" data-testid="weak-skill-chips">
-		<p class="text-xs font-semibold tracking-wide text-muted uppercase">{m.weak_skills_title()}</p>
+		<p class="fp-eyebrow text-muted">{m.weak_skills_title()}</p>
 		<div class="mt-2 flex flex-wrap gap-2">
 			{#each weakest as profile (profile.skill)}
 				<a
-					href={resolve('/review')}
+					href="{resolve('/review')}?mode={reviewModeFor(profile.skill)}"
 					class="inline-flex min-h-11 items-center rounded-full border border-primary/40 bg-jaipur-light px-3 py-1.5 text-sm font-medium text-primary hover:border-primary"
 					data-testid="weak-skill-{profile.skill}"
 				>
-					{SKILL_LABELS[profile.skill]()} · {profile.estimatedLevel}
+					{formatSkillName(profile.skill)} · {profile.estimatedLevel}
 				</a>
 			{/each}
 		</div>

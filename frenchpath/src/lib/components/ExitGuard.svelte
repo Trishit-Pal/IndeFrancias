@@ -10,9 +10,24 @@
 	import Modal from '$lib/components/Modal.svelte';
 	import * as m from '$lib/paraglide/messages';
 
-	let { active }: { active: () => boolean } = $props();
+	let {
+		active,
+		beforeLeave,
+		title = m.lesson_exit_title(),
+		body = m.lesson_exit_body(),
+		confirmLabel = m.lesson_exit_confirm(),
+		stayLabel = m.lesson_exit_stay()
+	}: {
+		active: () => boolean;
+		beforeLeave?: () => Promise<boolean>;
+		title?: string;
+		body?: string;
+		confirmLabel?: string;
+		stayLabel?: string;
+	} = $props();
 
 	let open = $state(false);
+	let saving = $state(false);
 	/** Where a confirmed exit goes: the tab the learner tapped, or home from a close control. */
 	let target = $state<string | null>(null);
 	let leaving = false;
@@ -24,7 +39,17 @@
 		else void goto(resolve('/'));
 	}
 
-	function confirmExit() {
+	async function confirmExit() {
+		if (saving) return;
+		if (beforeLeave) {
+			saving = true;
+			try {
+				const ok = await beforeLeave();
+				if (!ok) return;
+			} finally {
+				saving = false;
+			}
+		}
 		leaving = true;
 		// target is the pathname SvelteKit handed us in beforeNavigate (already app-resolved).
 		// eslint-disable-next-line svelte/no-navigation-without-resolve
@@ -47,25 +72,27 @@
 	onClose={() => (open = false)}
 >
 	<h2 id="lesson-exit-title" class="text-lg font-semibold text-foreground">
-		{m.lesson_exit_title()}
+		{title}
 	</h2>
-	<p class="mt-2 text-sm text-muted">{m.lesson_exit_body()}</p>
+	<p class="mt-2 text-sm text-muted">{body}</p>
 	<div class="mt-5 flex flex-wrap justify-end gap-2">
 		<button
 			type="button"
-			class="btn-secondary text-sm"
+			class="btn-primary min-h-11 text-sm"
 			data-testid="lesson-exit-stay"
+			disabled={saving}
 			onclick={() => (open = false)}
 		>
-			{m.lesson_exit_stay()}
+			{stayLabel}
 		</button>
 		<button
 			type="button"
-			class="btn-primary text-sm"
+			class="btn-secondary min-h-11 text-sm"
 			data-testid="lesson-exit-leave"
+			disabled={saving}
 			onclick={confirmExit}
 		>
-			{m.lesson_exit_confirm()}
+			{confirmLabel}
 		</button>
 	</div>
 </Modal>

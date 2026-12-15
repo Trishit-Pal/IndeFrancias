@@ -4,10 +4,10 @@
 	import type { ExerciseResponse } from '$lib/lesson/engine';
 	import type { Lexicon } from '$lib/content/lexicon';
 	import GlossText from '$lib/components/GlossText.svelte';
+	import { shuffle } from '$lib/utils/seededShuffle';
 
 	let {
 		exercise,
-		// eslint-disable-next-line no-useless-assignment -- write-only $bindable prop
 		response = $bindable(),
 		submitted,
 		lexicon
@@ -18,16 +18,12 @@
 		lexicon: Lexicon;
 	} = $props();
 
-	function shuffle<T>(arr: readonly T[]): T[] {
-		const a = [...arr];
-		for (let i = a.length - 1; i > 0; i--) {
-			const j = Math.floor(Math.random() * (i + 1));
-			[a[i], a[j]] = [a[j], a[i]];
-		}
-		return a;
-	}
-
-	const rights = $derived(shuffle(exercise.pairs.map((p) => p.right)));
+	const rights = $derived(
+		shuffle(
+			exercise.pairs.map((p) => p.right),
+			exercise.id
+		)
+	);
 	let choices = $state<Record<string, string>>({});
 
 	function update() {

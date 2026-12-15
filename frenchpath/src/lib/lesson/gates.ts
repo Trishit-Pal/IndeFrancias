@@ -16,6 +16,11 @@ export type GateKind = 'checkpoint' | 'milestone';
 export interface GateDefinition {
 	id: string;
 	kind: GateKind;
+	cefrLevel: CefrLevel;
+	/** 1-based checkpoint number within its CEFR level (undefined for milestones). */
+	bandOrder?: number;
+	/** Human-readable unit span within its CEFR level, e.g. '1–3'. */
+	unitRange?: string;
 	/** Unit id after which this gate appears (blocks units after this until passed). */
 	afterUnitId: string;
 	/** Unit ids whose exercises feed the checkpoint pool. */
@@ -23,36 +28,12 @@ export interface GateDefinition {
 	label: string;
 }
 
-const A1_UNITS = [
-	'a1-unit-01',
-	'a1-unit-02',
-	'a1-unit-03',
-	'a1-unit-04',
-	'a1-unit-05',
-	'a1-unit-06',
-	'a1-unit-07',
-	'a1-unit-08',
-	'a1-unit-09',
-	'a1-unit-10',
-	'a1-unit-11',
-	'a1-unit-12'
-];
+export type LockReasonDescriptor =
+	| { kind: 'complete_unit'; unitId: string; unitTitle: string }
+	| { kind: 'pass_gate'; gate: GateDefinition };
 
-const A2_UNITS = [
-	'a2-unit-01',
-	'a2-unit-02',
-	'a2-unit-03',
-	'a2-unit-04',
-	'a2-unit-05',
-	'a2-unit-06',
-	'a2-unit-07',
-	'a2-unit-08',
-	'a2-unit-09',
-	'a2-unit-10',
-	'a2-unit-11',
-	'a2-unit-12'
-];
-
+const A1_UNITS = Array.from({ length: 12 }, (_, i) => `a1-unit-${String(i + 1).padStart(2, '0')}`);
+const A2_UNITS = Array.from({ length: 12 }, (_, i) => `a2-unit-${String(i + 1).padStart(2, '0')}`);
 const B1_UNITS = Array.from({ length: 12 }, (_, i) => `b1-unit-${String(i + 1).padStart(2, '0')}`);
 const B2_UNITS = Array.from({ length: 12 }, (_, i) => `b2-unit-${String(i + 1).padStart(2, '0')}`);
 const C1_UNITS = Array.from({ length: 10 }, (_, i) => `c1-unit-${String(i + 1).padStart(2, '0')}`);
@@ -61,34 +42,47 @@ export const CHECKPOINT_GATES: GateDefinition[] = [
 	{
 		id: 'g1',
 		kind: 'checkpoint',
+		cefrLevel: 'A1',
+		bandOrder: 1,
+		unitRange: '1–3',
 		afterUnitId: 'a1-unit-03',
 		unitIds: ['a1-unit-01', 'a1-unit-02', 'a1-unit-03'],
-		label: 'Checkpoint 1 (A1 Units 1–3)'
+		label: 'A1 Checkpoint 1 (Units 1–3)'
 	},
 	{
 		id: 'g2',
 		kind: 'checkpoint',
+		cefrLevel: 'A1',
+		bandOrder: 2,
+		unitRange: '4–6',
 		afterUnitId: 'a1-unit-06',
 		unitIds: ['a1-unit-04', 'a1-unit-05', 'a1-unit-06'],
-		label: 'Checkpoint 2 (A1 Units 4–6)'
+		label: 'A1 Checkpoint 2 (Units 4–6)'
 	},
 	{
 		id: 'g3',
 		kind: 'checkpoint',
+		cefrLevel: 'A1',
+		bandOrder: 3,
+		unitRange: '7–9',
 		afterUnitId: 'a1-unit-09',
 		unitIds: ['a1-unit-07', 'a1-unit-08', 'a1-unit-09'],
-		label: 'Checkpoint 3 (A1 Units 7–9)'
+		label: 'A1 Checkpoint 3 (Units 7–9)'
 	},
 	{
 		id: 'g15',
 		kind: 'checkpoint',
+		cefrLevel: 'A1',
+		bandOrder: 4,
+		unitRange: '10–12',
 		afterUnitId: 'a1-unit-12',
 		unitIds: ['a1-unit-10', 'a1-unit-11', 'a1-unit-12'],
-		label: 'Checkpoint 15 (A1 Units 10–12)'
+		label: 'A1 Checkpoint 4 (Units 10–12)'
 	},
 	{
 		id: 'mA1',
 		kind: 'milestone',
+		cefrLevel: 'A1',
 		afterUnitId: 'a1-unit-12',
 		unitIds: [...A1_UNITS],
 		label: 'A1 Milestone'
@@ -96,34 +90,47 @@ export const CHECKPOINT_GATES: GateDefinition[] = [
 	{
 		id: 'g4',
 		kind: 'checkpoint',
+		cefrLevel: 'A2',
+		bandOrder: 1,
+		unitRange: '1–3',
 		afterUnitId: 'a2-unit-03',
 		unitIds: ['a2-unit-01', 'a2-unit-02', 'a2-unit-03'],
-		label: 'Checkpoint 4 (A2 Units 1–3)'
+		label: 'A2 Checkpoint 1 (Units 1–3)'
 	},
 	{
 		id: 'g5',
 		kind: 'checkpoint',
+		cefrLevel: 'A2',
+		bandOrder: 2,
+		unitRange: '4–6',
 		afterUnitId: 'a2-unit-06',
 		unitIds: ['a2-unit-04', 'a2-unit-05', 'a2-unit-06'],
-		label: 'Checkpoint 5 (A2 Units 4–6)'
+		label: 'A2 Checkpoint 2 (Units 4–6)'
 	},
 	{
 		id: 'g6',
 		kind: 'checkpoint',
+		cefrLevel: 'A2',
+		bandOrder: 3,
+		unitRange: '7–9',
 		afterUnitId: 'a2-unit-09',
 		unitIds: ['a2-unit-07', 'a2-unit-08', 'a2-unit-09'],
-		label: 'Checkpoint 6 (A2 Units 7–9)'
+		label: 'A2 Checkpoint 3 (Units 7–9)'
 	},
 	{
 		id: 'g16',
 		kind: 'checkpoint',
+		cefrLevel: 'A2',
+		bandOrder: 4,
+		unitRange: '10–12',
 		afterUnitId: 'a2-unit-12',
 		unitIds: ['a2-unit-10', 'a2-unit-11', 'a2-unit-12'],
-		label: 'Checkpoint 16 (A2 Units 10–12)'
+		label: 'A2 Checkpoint 4 (Units 10–12)'
 	},
 	{
 		id: 'mA2',
 		kind: 'milestone',
+		cefrLevel: 'A2',
 		afterUnitId: 'a2-unit-12',
 		unitIds: [...A2_UNITS],
 		label: 'A2 Milestone'
@@ -131,27 +138,37 @@ export const CHECKPOINT_GATES: GateDefinition[] = [
 	{
 		id: 'g7',
 		kind: 'checkpoint',
+		cefrLevel: 'B1',
+		bandOrder: 1,
+		unitRange: '1–3',
 		afterUnitId: 'b1-unit-03',
 		unitIds: ['b1-unit-01', 'b1-unit-02', 'b1-unit-03'],
-		label: 'Checkpoint 7 (B1 Units 1–3)'
+		label: 'B1 Checkpoint 1 (Units 1–3)'
 	},
 	{
 		id: 'g8',
 		kind: 'checkpoint',
+		cefrLevel: 'B1',
+		bandOrder: 2,
+		unitRange: '4–6',
 		afterUnitId: 'b1-unit-06',
 		unitIds: ['b1-unit-04', 'b1-unit-05', 'b1-unit-06'],
-		label: 'Checkpoint 8 (B1 Units 4–6)'
+		label: 'B1 Checkpoint 2 (Units 4–6)'
 	},
 	{
 		id: 'g9',
 		kind: 'checkpoint',
+		cefrLevel: 'B1',
+		bandOrder: 3,
+		unitRange: '7–9',
 		afterUnitId: 'b1-unit-09',
 		unitIds: ['b1-unit-07', 'b1-unit-08', 'b1-unit-09'],
-		label: 'Checkpoint 9 (B1 Units 7–9)'
+		label: 'B1 Checkpoint 3 (Units 7–9)'
 	},
 	{
 		id: 'mB1',
 		kind: 'milestone',
+		cefrLevel: 'B1',
 		afterUnitId: 'b1-unit-12',
 		unitIds: [...B1_UNITS],
 		label: 'B1 Milestone'
@@ -159,27 +176,37 @@ export const CHECKPOINT_GATES: GateDefinition[] = [
 	{
 		id: 'g10',
 		kind: 'checkpoint',
+		cefrLevel: 'B2',
+		bandOrder: 1,
+		unitRange: '1–3',
 		afterUnitId: 'b2-unit-03',
 		unitIds: ['b2-unit-01', 'b2-unit-02', 'b2-unit-03'],
-		label: 'Checkpoint 10 (B2 Units 1–3)'
+		label: 'B2 Checkpoint 1 (Units 1–3)'
 	},
 	{
 		id: 'g11',
 		kind: 'checkpoint',
+		cefrLevel: 'B2',
+		bandOrder: 2,
+		unitRange: '4–6',
 		afterUnitId: 'b2-unit-06',
 		unitIds: ['b2-unit-04', 'b2-unit-05', 'b2-unit-06'],
-		label: 'Checkpoint 11 (B2 Units 4–6)'
+		label: 'B2 Checkpoint 2 (Units 4–6)'
 	},
 	{
 		id: 'g12',
 		kind: 'checkpoint',
+		cefrLevel: 'B2',
+		bandOrder: 3,
+		unitRange: '7–9',
 		afterUnitId: 'b2-unit-09',
 		unitIds: ['b2-unit-07', 'b2-unit-08', 'b2-unit-09'],
-		label: 'Checkpoint 12 (B2 Units 7–9)'
+		label: 'B2 Checkpoint 3 (Units 7–9)'
 	},
 	{
 		id: 'mB2',
 		kind: 'milestone',
+		cefrLevel: 'B2',
 		afterUnitId: 'b2-unit-12',
 		unitIds: [...B2_UNITS],
 		label: 'B2 Milestone'
@@ -187,20 +214,27 @@ export const CHECKPOINT_GATES: GateDefinition[] = [
 	{
 		id: 'g13',
 		kind: 'checkpoint',
+		cefrLevel: 'C1',
+		bandOrder: 1,
+		unitRange: '1–3',
 		afterUnitId: 'c1-unit-03',
 		unitIds: ['c1-unit-01', 'c1-unit-02', 'c1-unit-03'],
-		label: 'Checkpoint 13 (C1 Units 1–3)'
+		label: 'C1 Checkpoint 1 (Units 1–3)'
 	},
 	{
 		id: 'g14',
 		kind: 'checkpoint',
+		cefrLevel: 'C1',
+		bandOrder: 2,
+		unitRange: '4–6',
 		afterUnitId: 'c1-unit-06',
 		unitIds: ['c1-unit-04', 'c1-unit-05', 'c1-unit-06'],
-		label: 'Checkpoint 14 (C1 Units 4–6)'
+		label: 'C1 Checkpoint 2 (Units 4–6)'
 	},
 	{
 		id: 'mC1',
 		kind: 'milestone',
+		cefrLevel: 'C1',
 		afterUnitId: 'c1-unit-10',
 		unitIds: [...C1_UNITS],
 		label: 'C1 Milestone'
@@ -261,6 +295,8 @@ export function computeUnitStatesWithGates(
 ): Map<string, LessonStatus> {
 	const states = new Map<string, LessonStatus>();
 	const sorted = sortUnits(summaries);
+	const indexById = new Map(sorted.map((u, idx) => [u.id, idx] as const));
+	let allPriorCompleted = true;
 
 	for (let i = 0; i < sorted.length; i++) {
 		const unit = sorted[i]!;
@@ -269,27 +305,89 @@ export function computeUnitStatesWithGates(
 			continue;
 		}
 
-		const prev = i > 0 ? sorted[i - 1] : null;
-		if (prev && !unitCompleted(prev.id, progressById)) {
+		if (!allPriorCompleted) {
 			states.set(unit.id, 'locked');
 			continue;
 		}
 
-		const blockingGate = CHECKPOINT_GATES.find(
-			(g) =>
-				!gatePassed(g.id, passedAssessmentIds) &&
-				g.unitIds.every((id) => unitCompleted(id, progressById)) &&
-				sorted.findIndex((u) => u.id === g.afterUnitId) < i
-		);
+		// Any unpassed gate whose afterUnitId precedes unit `i` blocks progression,
+		// regardless of whether gapped backup data omitted an earlier prerequisite unit.
+		const blockingGate = CHECKPOINT_GATES.find((g) => {
+			if (gatePassed(g.id, passedAssessmentIds)) return false;
+			const afterIdx = indexById.get(g.afterUnitId);
+			return afterIdx !== undefined && afterIdx < i;
+		});
 		if (blockingGate) {
 			states.set(unit.id, 'locked');
-			continue;
+		} else {
+			states.set(unit.id, 'available');
 		}
-
-		states.set(unit.id, 'available');
+		allPriorCompleted = false;
 	}
 
 	return states;
+}
+
+export function buildLockReasonDescriptorMap(
+	summaries: readonly UnitSummary[],
+	progressById: Record<string, ProgressRecord>,
+	passedAssessmentIds: Set<string>
+): Map<string, LockReasonDescriptor | null> {
+	const map = new Map<string, LockReasonDescriptor | null>();
+	const sorted = sortUnits(summaries);
+	const indexById = new Map(sorted.map((u, idx) => [u.id, idx] as const));
+	let firstIncomplete: UnitSummary | null = null;
+
+	for (let idx = 0; idx < sorted.length; idx++) {
+		const unit = sorted[idx]!;
+		if (idx <= 0) {
+			map.set(unit.id, null);
+			if (!unitCompleted(unit.id, progressById)) firstIncomplete = unit;
+			continue;
+		}
+
+		const prev = sorted[idx - 1]!;
+		if (!unitCompleted(prev.id, progressById)) {
+			map.set(unit.id, { kind: 'complete_unit', unitId: prev.id, unitTitle: prev.title });
+			if (!firstIncomplete) firstIncomplete = prev;
+			continue;
+		}
+
+		if (firstIncomplete) {
+			map.set(unit.id, {
+				kind: 'complete_unit',
+				unitId: firstIncomplete.id,
+				unitTitle: firstIncomplete.title
+			});
+			continue;
+		}
+
+		// Scan every gate preceding `idx` in definition order (so shared afterUnitId
+		// collisions like g15 + mA1 after a1-unit-12 or g16 + mA2 after a2-unit-12
+		// always surface the first unpassed gate at any distance).
+		const blockingGate = CHECKPOINT_GATES.find((g) => {
+			if (gatePassed(g.id, passedAssessmentIds)) return false;
+			const afterIdx = indexById.get(g.afterUnitId);
+			return afterIdx !== undefined && afterIdx < idx;
+		});
+		if (blockingGate) {
+			map.set(unit.id, { kind: 'pass_gate', gate: blockingGate });
+			if (!unitCompleted(unit.id, progressById) && !firstIncomplete) firstIncomplete = unit;
+			continue;
+		}
+
+		map.set(unit.id, null);
+		if (!unitCompleted(unit.id, progressById)) firstIncomplete = unit;
+	}
+
+	return map;
+}
+
+function formatDescriptorEnglish(desc: LockReasonDescriptor | null): string | null {
+	if (!desc) return null;
+	return desc.kind === 'complete_unit'
+		? `Complete ${desc.unitTitle} first.`
+		: `Pass ${desc.gate.label} to unlock.`;
 }
 
 export function buildLockReasonMap(
@@ -297,41 +395,23 @@ export function buildLockReasonMap(
 	progressById: Record<string, ProgressRecord>,
 	passedAssessmentIds: Set<string>
 ): Map<string, string | null> {
+	const descriptors = buildLockReasonDescriptorMap(summaries, progressById, passedAssessmentIds);
 	const map = new Map<string, string | null>();
-	const sorted = sortUnits(summaries);
-
-	for (let idx = 0; idx < sorted.length; idx++) {
-		const unit = sorted[idx]!;
-		if (idx <= 0) {
-			map.set(unit.id, null);
-			continue;
-		}
-
-		const prev = sorted[idx - 1]!;
-		if (!unitCompleted(prev.id, progressById)) {
-			map.set(unit.id, `Complete ${prev.title} first.`);
-			continue;
-		}
-
-		// Use the collision-aware helper: when several gates share an afterUnitId
-		// (e.g. checkpoint g6 + milestone mA2 both after a2-unit-08), surface the
-		// first *unpassed* one, not just the first defined one.
-		const gate = pendingGateAfterUnit(prev.id, passedAssessmentIds);
-		if (gate) {
-			map.set(unit.id, `Pass ${gate.label} to unlock.`);
-			continue;
-		}
-
-		const prevGate = CHECKPOINT_GATES.find((g) => g.afterUnitId === sorted[idx - 2]?.id);
-		if (prevGate && !gatePassed(prevGate.id, passedAssessmentIds)) {
-			map.set(unit.id, `Pass ${prevGate.label} to unlock.`);
-			continue;
-		}
-
-		map.set(unit.id, null);
+	for (const [id, desc] of descriptors) {
+		map.set(id, formatDescriptorEnglish(desc));
 	}
-
 	return map;
+}
+
+export function lockReasonDescriptorForUnit(
+	unitId: string,
+	summaries: readonly UnitSummary[],
+	progressById: Record<string, ProgressRecord>,
+	passedAssessmentIds: Set<string>
+): LockReasonDescriptor | null {
+	return (
+		buildLockReasonDescriptorMap(summaries, progressById, passedAssessmentIds).get(unitId) ?? null
+	);
 }
 
 export function lockReasonForUnit(
@@ -357,6 +437,69 @@ export function delfB2Unlocked(passedAssessmentIds: Set<string>): boolean {
 
 export function dalfC1Unlocked(passedAssessmentIds: Set<string>): boolean {
 	return passedAssessmentIds.has('milestone:C1');
+}
+
+export function gateLockReasonDescriptor(
+	gateId: string,
+	summaries: readonly UnitSummary[],
+	progressById: Record<string, ProgressRecord>,
+	passedAssessmentIds: Set<string>
+): LockReasonDescriptor | null {
+	const gateIndex = CHECKPOINT_GATES.findIndex((g) => g.id === gateId);
+	if (gateIndex < 0) return null;
+	const gate = CHECKPOINT_GATES[gateIndex]!;
+	if (gatePassed(gate.id, passedAssessmentIds)) return null;
+
+	const titleById = new Map(summaries.map((u) => [u.id, u.title] as const));
+	for (const unitId of gate.unitIds) {
+		if (!unitCompleted(unitId, progressById)) {
+			return { kind: 'complete_unit', unitId, unitTitle: titleById.get(unitId) ?? unitId };
+		}
+	}
+
+	for (let i = 0; i < gateIndex; i++) {
+		const prior = CHECKPOINT_GATES[i]!;
+		if (!gatePassed(prior.id, passedAssessmentIds)) {
+			return { kind: 'pass_gate', gate: prior };
+		}
+	}
+
+	return null;
+}
+
+/**
+ * Direct-URL access check for checkpoints and CEFR milestones.
+ * Returns a human-readable lock reason when prerequisites are unmet, or null when open.
+ */
+export function gateLockReason(
+	gateId: string,
+	summaries: readonly UnitSummary[],
+	progressById: Record<string, ProgressRecord>,
+	passedAssessmentIds: Set<string>
+): string | null {
+	return formatDescriptorEnglish(
+		gateLockReasonDescriptor(gateId, summaries, progressById, passedAssessmentIds)
+	);
+}
+
+/** Direct-URL access check for DELF/DALF mock exam slugs. */
+export function isExamSlugUnlocked(
+	assessmentSlug: string,
+	passedAssessmentIds: Set<string>
+): boolean {
+	if (assessmentSlug === 'delf-a2') return delfUnlocked(passedAssessmentIds);
+	if (assessmentSlug === 'delf-b1') return delfB1Unlocked(passedAssessmentIds);
+	if (assessmentSlug === 'delf-b2') return delfB2Unlocked(passedAssessmentIds);
+	if (assessmentSlug === 'dalf-c1') return dalfC1Unlocked(passedAssessmentIds);
+	return false;
+}
+
+/** CEFR milestone level required to unlock a given mock exam slug. */
+export function examRequiredLevel(assessmentSlug: string): CefrLevel {
+	if (assessmentSlug === 'delf-b1') return 'B1';
+	if (assessmentSlug === 'delf-b2') return 'B2';
+	if (assessmentSlug === 'dalf-c1') return 'C1';
+	return 'A2';
 }
 
 export function cefrLevelForUnit(unitId: string): CefrLevel {

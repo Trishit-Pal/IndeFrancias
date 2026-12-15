@@ -76,7 +76,7 @@
 				"mr": "हाय (अनौपचारिक)",
 				"gu": "હાય (અનૌપચારિક)",
 				"pa": "ਹਾਯ (ਅਨੌਪਚਾਰਿਕ)",
-				"ta": "ஹாய் (அநாகரிகமான)",
+				"ta": "ஹாய் (நட்புரீதியான)",
 				"te": "హాయ్ (అనధికారిక)",
 				"kn": "ಹಾಯ್ (ಅನೌಪಚಾರಿಕ)",
 				"ml": "ഹായ് / ബൈ (അനൗപചാരികം)",
@@ -87,7 +87,7 @@
 				"french": "Salut Arjun, ça va ?",
 				"englishGloss": "Hi Arjun, how's it going?",
 				"glosses": {
-					"hi": "हाय (अनौपचारिक)",
+					"hi": "हाय अर्जुन, कैसे हो?",
 					"en": "Hi Arjun, how's it going?",
 					"bn": "হায (অনৌপচারিক)",
 					"mr": "हाय (अनौपचारिक)",
@@ -130,7 +130,7 @@
 				"french": "Merci beaucoup, Priya !",
 				"englishGloss": "Thank you very much, Priya!",
 				"glosses": {
-					"hi": "धन्यवाद / शुक्रिया",
+					"hi": "बहुत-बहुत धन्यवाद, प्रिया!",
 					"en": "Thank you very much, Priya!",
 					"bn": "ধন্য঵াদ / শুক্রিযা",
 					"mr": "धन्यवाद / शुक्रिया",
@@ -173,7 +173,7 @@
 				"french": "Au revoir ! À demain à Jaipur.",
 				"englishGloss": "Goodbye! See you tomorrow in Jaipur.",
 				"glosses": {
-					"hi": "अलविदा / फिर मिलेंगे",
+					"hi": "अलविदा! कल जयपुर में मिलते हैं।",
 					"en": "Goodbye! See you tomorrow in Jaipur.",
 					"bn": "অল঵িদা / ফির মিলেংগে",
 					"mr": "अलविदा / फिर मिलेंगे",
@@ -260,7 +260,7 @@
 				"french": "Arjun est un ami de Bangalore.",
 				"englishGloss": "Arjun is a friend from Bangalore.",
 				"glosses": {
-					"hi": "एक (पुरुष) दोस्त",
+					"hi": "अर्जुन बैंगलोर से एक दोस्त है।",
 					"en": "Arjun is a friend from Bangalore.",
 					"bn": "এক (পুরুষ) দোস্ত",
 					"mr": "एक (पुरुष) दोस्त",
@@ -303,7 +303,7 @@
 				"french": "Priya est une amie de Delhi.",
 				"englishGloss": "Priya is a friend from Delhi.",
 				"glosses": {
-					"hi": "एक (महिला) दोस्त",
+					"hi": "प्रिया दिल्ली से एक दोस्त है।",
 					"en": "Priya is a friend from Delhi.",
 					"bn": "এক (মহিলা) দোস্ত",
 					"mr": "एक (महिला) दोस्त",
@@ -673,7 +673,7 @@
 			"id": "a1-u1-ex1",
 			"cardId": "a1-greet-bonjour",
 			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Greet people, say your name, and use basic courtesy words (A1: can use familiar everyday expressions and introduce onese",
+			"coachNote": "Choose the polite daytime greeting you use with teachers, elders, and new acquaintances.",
 			"prompt": "Priya meets her teacher in the morning. Which word does she use to greet him politely?",
 			"options": ["Bonjour", "Merci", "Au revoir", "Salut"],
 			"answerIndex": 0,
@@ -684,7 +684,7 @@
 			"id": "a1-u1-ex2",
 			"cardId": "a1-intro-jemappelle",
 			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Greet people, say your name, and use basic courtesy words (A1: can use familiar everyday expressions and introduce onese",
+			"coachNote": "« Je m'appelle … » is the standard way to introduce yourself in French.",
 			"prompt": "What does « Je m'appelle Arjun » mean?",
 			"options": ["My name is Arjun", "I am from Arjun", "Thank you, Arjun", "Goodbye, Arjun"],
 			"answerIndex": 0,
@@ -695,7 +695,7 @@
 			"id": "a1-u1-ex3",
 			"cardId": "a1-greet-aurevoir",
 			"hint": "It means 'goodbye'.",
-			"coachNote": "Greet people, say your name, and use basic courtesy words (A1: can use familiar everyday expressions and introduce onese",
+			"coachNote": "Use the standard polite farewell when ending a conversation or call.",
 			"text": "At the end of the call, Priya says: « {{}} ! À demain. »",
 			"answer": "Au revoir",
 			"accept": ["au revoir", "au-revoir"],
@@ -714,7 +714,7 @@
 			"id": "a1-u1-ex4",
 			"cardId": "a1-noun-amie",
 			"hint": "Feminine indefinite article (like the gender of किताब).",
-			"coachNote": "Greet people, say your name, and use basic courtesy words (A1: can use familiar everyday expressions and introduce onese",
+			"coachNote": "Match the indefinite article (« un » vs « une ») to the grammatical gender of the noun.",
 			"text": "Priya is a female friend, so in French: Priya est {{}} amie.",
 			"answer": "une",
 			"accept": ["une"]
@@ -723,7 +723,7 @@
 			"type": "matching",
 			"id": "a1-u1-ex5",
 			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Greet people, say your name, and use basic courtesy words (A1: can use familiar everyday expressions and introduce onese",
+			"coachNote": "Pair each everyday French courtesy expression with its meaning.",
 			"prompt": "Match each French word to its English meaning.",
 			"pairs": [
 				{
@@ -749,7 +749,7 @@
 			"id": "a1-u1-ex6",
 			"cardId": "a1-noun-ami",
 			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Greet people, say your name, and use basic courtesy words (A1: can use familiar everyday expressions and introduce onese",
+			"coachNote": "Notice the spelling: « ami » (masculine) takes « un », while « amie » (feminine) adds -e and takes « une ».",
 			"noun": "ami",
 			"answer": "masculine",
 			"articleStyle": "indefinite"
@@ -758,7 +758,7 @@
 			"type": "reorder",
 			"id": "a1-u1-ex7",
 			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Greet people, say your name, and use basic courtesy words (A1: can use familiar everyday expressions and introduce onese",
+			"coachNote": "Arrange the subject, reflexive verb, and name in natural French order.",
 			"prompt": "Build the sentence: “My name is Priya.”",
 			"words": ["Je", "m'appelle", "Priya"]
 		},
@@ -767,7 +767,7 @@
 			"id": "a1-u1-ex8",
 			"cardId": "a1-greet-bonjour",
 			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Greet people, say your name, and use basic courtesy words (A1: can use familiar everyday expressions and introduce onese",
+			"coachNote": "Translate the standard French daytime greeting into English.",
 			"prompt": "Bonjour",
 			"direction": "fr-en",
 			"answer": "hello",
@@ -776,10 +776,10 @@
 		{
 			"type": "speak",
 			"id": "a1u1-speak-1",
-			"cardId": "a1-greet-bonjour",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Greet people, say your name, and use basic courtesy words (A1: can use familiar everyday expressions and introduce onese",
-			"phrase": "je voudrais un café"
+			"cardId": "a1-intro-jemappelle",
+			"hint": "Greet politely and say the name clearly.",
+			"coachNote": "Practise saying the polite greeting and self-introduction aloud at a steady pace.",
+			"phrase": "Bonjour, je m'appelle Priya"
 		},
 		{
 			"type": "mcq",

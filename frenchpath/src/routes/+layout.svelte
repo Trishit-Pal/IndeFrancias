@@ -9,6 +9,8 @@
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import UpdateToast from '$lib/components/UpdateToast.svelte';
 	import { isSessionRoute } from '$lib/pwa/updatePrompt';
+	import { shellChrome, refreshDueCount } from '$lib/shell/chrome.svelte';
+	import { formatNavBadgeCount } from '$lib/shell/dueBadge';
 	import type { IconName } from '$lib/components/icons';
 	import { LANGUAGES } from '$lib/i18n/languages';
 	import * as m from '$lib/paraglide/messages';
@@ -37,9 +39,9 @@
 	// Self-hosted fonts — served from origin to satisfy the strict
 	// `default-src 'self'` CSP and keep the app fully offline-capable.
 	// (Loading them from Google's CDN is blocked by CSP and breaks offline.)
-	import '@fontsource-variable/fraunces/standard.css';
-	import '@fontsource-variable/fraunces/standard-italic.css';
-	import '@fontsource-variable/manrope/wght.css';
+	import '@fontsource-variable/newsreader/standard.css';
+	import '@fontsource-variable/newsreader/standard-italic.css';
+	import '@fontsource-variable/plus-jakarta-sans/wght.css';
 	import '@fontsource/dm-mono/400.css';
 	import '@fontsource/dm-mono/500.css';
 	import '@fontsource/tiro-devanagari-hindi/400.css';
@@ -60,6 +62,14 @@
 		{ href: '/settings', label: m.nav_settings, icon: 'settings' as IconName }
 	] as const;
 	const path = $derived(page.url.pathname);
+	// Lesson and review keep an in-screen Home control. Checkpoint and exam keep the tabs.
+	// Onboarding sets shellChrome.hideNav from the home page.
+	const hideNav = $derived(
+		shellChrome.hideNav ||
+			(page.route.id?.startsWith('/learn/') ?? false) ||
+			page.route.id === '/review'
+	);
+	const reviewBadge = $derived(formatNavBadgeCount(shellChrome.dueCount));
 
 	// Cross-fade between routes. Skipped under reduced motion (in-app setting OR
 	// OS preference), and a no-op when the browser lacks View Transitions
@@ -80,13 +90,14 @@
 	// title, so keyboard and screen-reader users don't land on a stale spot.
 	let routeAnnouncement = $state('');
 	afterNavigate((navigation) => {
+		void refreshDueCount();
 		if (!navigation.from) return; // initial load: leave the browser's focus alone
 		document.getElementById('main')?.focus({ preventScroll: true });
 		routeAnnouncement = document.title;
 	});
 
-	async function syncTheme() {
-		const settings = await settingsRepo.getSettings();
+	async function syncTheme(cachedSettings?: import('$lib/db/schema').Settings) {
+		const settings = cachedSettings ?? (await settingsRepo.getSettings());
 		applyTheme(settings.theme);
 		if (isNativePlatform()) void syncNativeStatusBar(isDarkTheme(settings.theme));
 	}
@@ -126,6 +137,7 @@
 			try {
 				const settings = await settingsRepo.getSettings();
 				const due = await countDue();
+				shellChrome.dueCount = due;
 				const today = todayKey();
 				if (!shouldNotify(due, settings, readLastNotifiedDay(), today)) return;
 				let shown = false; // nothing shown (no permission): do not use up today's reminder
@@ -172,7 +184,8 @@
 			// renders the browser's preferred language while the saved setting is still `en`.
 			document.documentElement.lang = LANGUAGES[getLocale()].htmlLang;
 			configureTts(settings.ttsVoice, settings.audioSpeed);
-			await syncTheme();
+			await syncTheme(settings);
+			void refreshDueCount();
 			cleanup = watchSystemTheme(() => void syncTheme());
 		})();
 
@@ -199,7 +212,13 @@
 	});
 
 	function tabActive(href: string): boolean {
-		return href === '/' ? path === '/' : path.startsWith(href);
+		if (href === '/') {
+			return path === '/' || path.startsWith('/checkpoint/') || path.startsWith('/exam/');
+		}
+		if (href === '/settings') {
+			return path.startsWith('/settings') || path.startsWith('/privacy');
+		}
+		return path.startsWith(href);
 	}
 </script>
 
@@ -216,12 +235,12 @@
 		content="Offline-first French PWA with Hindi/English bridges. Your progress stays on your device."
 	/>
 	<meta property="og:type" content="website" />
-	<meta name="theme-color" content="#faf7f0" />
+	<meta name="theme-color" content="#f7f3ec" />
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted build-time string -->
 	{@html webManifestLink}
 </svelte:head>
 
-<div class="min-h-dvh bg-background text-foreground lg:flex">
+<div class="flex min-h-dvh flex-col bg-background text-foreground">
 	<a
 		href="#main"
 		class="btn-secondary sr-only bg-card focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
@@ -229,40 +248,61 @@
 		{m.skip_to_content()}
 	</a>
 	<div role="status" aria-live="polite" class="sr-only">{routeAnnouncement}</div>
-	<!-- Desktop sidebar (lg+) -->
-	<aside
-		class="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-border lg:bg-card"
-		aria-label="Primary"
-	>
-		<div class="flex items-center gap-3 border-b border-border px-5 py-5">
-			<img src="/icon.svg" alt="" class="h-9 w-9 rounded-lg shadow-sm" />
-			<div>
-				<p class="fp-wordmark text-foreground">FrenchPath</p>
-				<p class="text-xs text-muted">{m.home_subtitle()}</p>
-			</div>
-		</div>
-		<nav class="flex-1 px-3 py-4">
-			<ul class="space-y-1">
-				{#each tabs as tab (tab.href)}
-					{@const active = tabActive(tab.href)}
-					<li>
-						<a
-							href={resolve(tab.href)}
-							class="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary {active
-								? 'bg-jaipur-light text-primary'
-								: 'text-muted hover:bg-subtle hover:text-foreground'}"
-							aria-current={active ? 'page' : undefined}
-						>
-							<Icon name={tab.icon} size={19} />
-							{tab.label()}
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</nav>
-	</aside>
 
-	<div class="flex min-h-dvh flex-1 flex-col lg:ml-64">
+	<!-- Desktop editorial top bar (lg+). Hidden during a lesson, a review, and onboarding. -->
+	{#if !hideNav}
+		<header
+			class="sticky top-0 z-20 hidden border-b border-border bg-nav lg:block"
+			data-testid="desktop-header"
+		>
+			<div class="mx-auto flex h-16 max-w-[1040px] items-center justify-between gap-6 px-8">
+				<a
+					href={resolve('/')}
+					class="flex items-center gap-3 rounded-lg py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fp-ink)]"
+				>
+					<img src="/icon.svg" alt="" class="h-9 w-9 rounded-[10px]" />
+					<div class="flex items-baseline gap-2.5">
+						<span class="fp-wordmark text-foreground">FrenchPath</span>
+						<span class="hidden text-xs text-muted xl:inline">{m.home_subtitle()}</span>
+					</div>
+				</a>
+
+				<nav aria-label={m.nav_primary_label()}>
+					<ul class="flex items-center gap-1">
+						{#each tabs as tab (tab.href)}
+							{@const active = tabActive(tab.href)}
+							<li>
+								<a
+									href={resolve(tab.href)}
+									class="fp-top-tab relative flex min-h-11 items-center gap-2 rounded-[10px] px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {active
+										? 'fp-top-tab--active bg-jaipur-light text-primary'
+										: 'text-muted hover:bg-subtle hover:text-foreground'}"
+									aria-current={active ? 'page' : undefined}
+								>
+									<Icon name={tab.icon} size={17} />
+									<span>{tab.label()}</span>
+									{#if tab.href === '/review' && reviewBadge}
+										<span
+											class="fp-nav-badge fp-figure"
+											data-testid="nav-review-badge"
+											aria-hidden="true"
+										>
+											{reviewBadge}
+										</span>
+										<span class="sr-only">
+											({m.nav_review_due({ count: String(shellChrome.dueCount) })})
+										</span>
+									{/if}
+								</a>
+							</li>
+						{/each}
+					</ul>
+				</nav>
+			</div>
+		</header>
+	{/if}
+
+	<div class="flex flex-1 flex-col">
 		{#if !network.online}
 			<div
 				class="border-b border-saffron/40 bg-saffron/15 px-4 py-1.5 text-center text-xs font-medium text-saffron-text"
@@ -321,7 +361,9 @@
 		<div
 			id="main"
 			tabindex="-1"
-			class="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] outline-none lg:pb-6"
+			class="flex-1 outline-none {hideNav
+				? 'pb-6'
+				: 'pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-6'}"
 			style="padding-top: env(safe-area-inset-top)"
 		>
 			{@render children()}
@@ -335,37 +377,92 @@
 			<UpdateToast onupdate={applyUpdate} onlater={() => (updateReady = false)} />
 		{/if}
 
-		<!-- Mobile bottom nav (< lg) -->
-		<nav
-			class="fp-mobile-nav fixed inset-x-0 bottom-0 z-10 border-t border-border bg-nav pb-[env(safe-area-inset-bottom)] lg:hidden"
-			aria-label="Primary"
-		>
-			<ul class="mx-auto flex max-w-xl">
-				{#each tabs as tab (tab.href)}
-					{@const active = tabActive(tab.href)}
-					<li class="flex-1">
-						<a
-							href={resolve(tab.href)}
-							class="flex min-h-11 flex-col items-center justify-center gap-0.5 py-2 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary {active
-								? 'text-primary'
-								: 'text-muted'}"
-							aria-current={active ? 'page' : undefined}
-						>
-							<Icon name={tab.icon} size={21} />
-							{tab.label()}
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</nav>
+		<!-- Mobile bottom nav (< lg). Shares hideNav with the desktop editorial header. -->
+		{#if !hideNav}
+			<nav
+				class="fp-mobile-nav fixed inset-x-0 bottom-0 z-10 border-t border-border bg-nav pb-[env(safe-area-inset-bottom)] lg:hidden"
+				aria-label={m.nav_primary_label()}
+			>
+				<ul class="mx-auto flex max-w-xl">
+					{#each tabs as tab (tab.href)}
+						{@const active = tabActive(tab.href)}
+						<li class="flex-1">
+							<a
+								href={resolve(tab.href)}
+								class="flex min-h-11 flex-col items-center justify-center gap-0.5 py-2 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {active
+									? 'text-primary'
+									: 'text-muted'}"
+								aria-current={active ? 'page' : undefined}
+							>
+								<span class="relative inline-flex">
+									<Icon name={tab.icon} size={21} />
+									{#if tab.href === '/review' && reviewBadge}
+										<span
+											class="fp-nav-badge fp-nav-badge--mobile fp-figure"
+											data-testid="nav-review-badge-mobile"
+											aria-hidden="true"
+										>
+											{reviewBadge}
+										</span>
+									{/if}
+								</span>
+								<span>{tab.label()}</span>
+								{#if tab.href === '/review' && reviewBadge}
+									<span class="sr-only">
+										({m.nav_review_due({ count: String(shellChrome.dueCount) })})
+									</span>
+								{/if}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</nav>
+		{/if}
 	</div>
 </div>
 
 <style>
 	.fp-wordmark {
 		font-family: var(--fp-font-display);
-		font-weight: 560;
-		font-size: 1.05rem;
+		font-weight: 550;
+		font-size: 1.2rem;
+		letter-spacing: -0.015em;
 		line-height: 1.1;
+	}
+	.fp-top-tab {
+		touch-action: manipulation;
+	}
+	.fp-top-tab--active::after {
+		content: '';
+		position: absolute;
+		left: 0.875rem;
+		right: 0.875rem;
+		bottom: 4px;
+		height: 2px;
+		border-radius: 999px;
+		background: var(--fp-primary);
+	}
+	.fp-nav-badge {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 1.35rem;
+		height: 1.25rem;
+		padding: 0 0.35rem;
+		border-radius: var(--fp-r-pill);
+		background: var(--fp-primary);
+		color: var(--fp-primary-foreground);
+		font-size: 0.7rem;
+		font-weight: 700;
+		line-height: 1;
+	}
+	.fp-nav-badge--mobile {
+		position: absolute;
+		top: -0.35rem;
+		right: -0.65rem;
+		min-width: 1.15rem;
+		height: 1.05rem;
+		padding: 0 0.25rem;
+		font-size: 0.65rem;
 	}
 </style>

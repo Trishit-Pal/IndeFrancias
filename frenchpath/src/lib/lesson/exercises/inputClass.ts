@@ -1,5 +1,5 @@
 const DEFAULT_BASE =
-	'w-full rounded-lg border-2 bg-input px-3 py-2 text-base text-foreground focus:outline-none';
+	'w-full rounded-[12px] border-2 bg-input px-3 py-2 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]';
 
 /** Shared styling for free-text answer inputs (sage/error border after submit).
  *  Reuses .option-correct/.option-incorrect (layout.css) so text inputs and

@@ -8,8 +8,8 @@ when adding features, reviewing PRs, or preparing a release.
 
 ```bash
 npm run check && npm run lint
-npm run test:unit -- --run    # 380 unit tests (53 files)
-npm run test:e2e              # 73 Playwright scenarios: `desktop` project (all) + curated `mobile` project (a11y + mobile specs) (build + preview first); set PORT=4174 if 4173 is taken
+npm run test:unit -- --run    # see docs/spec/SPEC.md §5 for authoritative count
+npm run test:e2e              # desktop + mobile Playwright projects (build + preview first); set PORT=4174 if 4173 is taken
 npm run content:proofread:launch  # A1/A2 launch gate only
 ```
 
@@ -23,12 +23,12 @@ selectors and accessibility checks.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  Playwright E2E (42) — production preview on :4173           │
+│  Playwright E2E — production preview on :4173               │
 │  app · backup · sync · speak · progression · checkpoint · …  │
 └───────────────────────────┬─────────────────────────────────┘
                             │
 ┌───────────────────────────▼─────────────────────────────────┐
-│  Vitest unit (256) — Node env + fake-indexeddb             │
+│  Vitest unit — Node env + fake-indexeddb                    │
 │  db · pwa/backup+merge · srs+optimizer · sync · speech · lesson │
 └───────────────────────────┬─────────────────────────────────┘
                             │
@@ -40,8 +40,8 @@ selectors and accessibility checks.
 
 | Layer | Tool | Config | Count |
 |-------|------|--------|-------|
-| Unit | Vitest 4 | `vite.config.ts` → `test.projects[server]` | **256** tests (M2.6 added `*.spec.ts` files under `srs/`, `speech/`, `sync/`, `pwa/merge*`) |
-| E2E | Playwright | `playwright.config.ts` → `**/*.e2e.ts` | **42** scenarios (M2.6 added `sync.e2e.ts`, `speak.e2e.ts`, `fsrs-status.e2e.ts`, `rubric.e2e.ts`) + `helpers.ts`. Per-file breakdown below predates M2.6 — see §11 of the mother book for the current count. |
+| Unit | Vitest 5 | `vite.config.ts` → `test.projects[server]` | Authoritative count in [SPEC.md §5](./spec/SPEC.md#5-architecture-overview) |
+| E2E | Playwright | `playwright.config.ts` → `**/*.e2e.ts` | Authoritative count in [SPEC.md §5](./spec/SPEC.md#5-architecture-overview) |
 | Setup | `fake-indexeddb` | `src/tests/setup.ts` | Polyfills IndexedDB in Node |
 
 E2E always runs against a **production build** (`npm run build && npm run preview` on port 4173),
@@ -51,9 +51,9 @@ matching real PWA/service-worker behaviour.
 
 | Command | Scope | Blocks merge? |
 |---------|-------|-----------------|
-| `content:validate` | All 52 units | Yes |
-| `content:proofread:launch` | A1/A2 only | Yes |
-| `content:proofread` | All 52 units | No — informational report for B1–C1 template flags |
+| `content:validate` | All 58 units | Yes |
+| `content:proofread:launch` | A1/A2 (24 units) | Yes |
+| `content:proofread` | All 58 units | No — informational report for B1–C1 template flags |
 
 See [content-curation.md](./content-curation.md) for launch vs full proofread and the B1–C1 curation workflow.
 
@@ -383,21 +383,21 @@ npm run test:unit -- --run src/lib/lesson
 | Svelte component unit tests | Deferred | Domain logic tested in Node; UI via E2E |
 | RecordCompare / microphone | Manual QA | Permissions-Policy tested; E2E mic flaky in CI |
 | Progress page metrics E2E | Partial | CSP visit only |
-| Service worker update UX | Not tested | No update prompt in product yet |
-| Visual regression | Not in scope | Consider Playwright screenshots later |
+| Service worker update UX | Covered | `e2e/update-prompt.e2e.ts` + `src/lib/pwa/updatePrompt.spec.ts` |
+| Visual regression | Manual + browser audit | Light/dark desktop + mobile verification |
 | v1 backup preview counts | Low risk | Preview shows 0 for legacy flat layout; import still migrates |
-| Invalid SRS ISO dates | Low risk | Pass Zod as string; may revive to `Invalid Date` — consider `z.iso.datetime()` |
+| Invalid SRS ISO dates | Hardened | `z.iso.datetime()`, calendar `YYYY-MM-DD`, FSRS memory-state refine, and `MAX_EPOCH_MS` bounds enforced in `backupSchema.ts` |
 
 ---
 
-## 9. v2+ UX additions (June 2026)
+## 9. v2+ UX additions
 
 | Area | Coverage |
 |------|----------|
 | Checkpoint gates | `gates.spec.ts`, `progression.spec.ts`, `e2e/checkpoint.e2e.ts` |
 | Difficulty tiers | `tiers.spec.ts`, `checkpoint.spec.ts`, settings `difficulty-tier-select` |
-| Celebrations | `orchestrator.spec.ts`, `e2e/celebration.e2e.ts`, `CelebrationOverlay` testids |
-| Onboarding wizard | `e2e/onboarding.e2e.ts`, 7-step flow in `helpers.completeOnboarding()` |
+| Celebrations | `orchestrator.spec.ts`, `e2e/celebration.e2e.ts`, `CelebrationOverlay` (`<Modal>`) testids |
+| Onboarding wizard | `e2e/onboarding.e2e.ts`, 3-step flow in `helpers.completeOnboarding()` |
 | Share cards | `shareCard.spec.ts`, progress `share-progress` button |
 | Glosses on packs | `content.spec.ts` enforces `glosses{}` on all cards |
 | Locales | Paraglide `bn`, `ta`, `te`, `kn`, `mr`, `gu`, `pa`, `ml`, `or`, `as` message files; `localeCoverage.spec.ts`; `e2e/i18n-locales.e2e.ts` (13-language phone walk), `e2e/i18n-first-visit.e2e.ts` |
@@ -405,6 +405,25 @@ npm run test:unit -- --run src/lib/lesson
 **New E2E files:** `onboarding.e2e.ts`, `checkpoint.e2e.ts`, `celebration.e2e.ts`
 
 **New test IDs:** `checkpoint-node-{gateId}`, `checkpoint-start`, `celebration-overlay`, `celebration-skip`, `difficulty-tier-select`, `assessment-history`, `share-progress`
+
+---
+
+## 10. 18-Point integrity, security & UX regression coverage (Dec 2026)
+
+Authoritative counts live in [SPEC.md §5](./spec/SPEC.md#5-architecture-overview).
+
+| Category | Coverage |
+|---|---|
+| 1–2. IndexedDB CRUD & Persistence | `src/lib/db/db.spec.ts`, `src/lib/db/repositories.spec.ts` (all 8 stores, index bounds, 24h cooldowns), `src/lib/pwa/wipeLocalData.spec.ts`, `e2e/backup.e2e.ts`, `e2e/integrity-and-ux.e2e.ts` |
+| 3. Validation & Duplicate Keys | `src/lib/pwa/backupSchema.spec.ts` (non-negative bounds, `YYYY-MM-DD`, `grade` 1–4, duplicate primary-key rejection), `src/lib/content/content.spec.ts`, `src/lib/content/referentialIntegrity.spec.ts` |
+| 4–5. Endpoint Reliability & Error Handling | `src/lib/platform/updates.spec.ts`, `src/lib/speech/modelSource.spec.ts` (HTTP 404/500), `e2e/integrity-and-ux.e2e.ts` (`/version.json` 500 + pinned releases URL, mic-denied alert `record-mic-error`, non-sync file rejection) |
+| 6–7. Concurrency & Referential Integrity | `src/lib/content/referentialIntegrity.spec.ts` (concurrent `completeLesson` / `awardAssessmentXp` single-award serialization, gate→manifest & exam schema cross-checks), `src/lib/speech/modelSource.spec.ts` (concurrent download dedup), `src/lib/sync/mergeFile.spec.ts`, `src/lib/pwa/backup.spec.ts` |
+| 8–10. E2EE Auth, Direct-URL Gates & Session Cooldowns | `src/lib/sync/crypto.spec.ts`, `e2e/sync.e2e.ts` (`>=8`-char wrong passphrase AES-GCM rejection + idempotent re-import), `src/lib/lesson/gates.spec.ts` (`gateLockReason`, `isExamSlugUnlocked`), `e2e/integrity-and-ux.e2e.ts` (direct-URL lock checks on `/learn/*`, `/checkpoint/*`, `/exam/*`, 24h cooldown reload survival) |
+| 11–14. Input Security, CSP, Secret Hygiene & DoS Bounds | `src/lib/security/headers.spec.ts`, `src/lib/security/bundleHygiene.spec.ts` (zero runtime `@anthropic-ai/sdk`, zero hardcoded secrets, `VITE_E2E` scoped to `asr.ts`, zero raw `{@html}` sinks), `src/lib/speech/modelSource.spec.ts` (`MAX_MODEL_BYTES` stream cap), `e2e/integrity-and-ux.e2e.ts` (zero external-origin requests) |
+| 15–18. Capabilities, Notifications, Sync & File Handling | `src/lib/audio/tts.spec.ts`, `src/lib/pwa/revisionNotify.spec.ts`, `src/lib/pwa/merge.spec.ts`, `e2e/sync.e2e.ts`, `e2e/backup.e2e.ts`, `e2e/integrity-and-ux.e2e.ts` |
+| UX & Retention Loop | `src/lib/path/legGroups.spec.ts`, `src/lib/utils/accentInsert.spec.ts`, `src/lib/srs/practiceQueue.spec.ts`, `src/lib/gamification/stamps.spec.ts`, `e2e/integrity-and-ux.e2e.ts` |
+
+**Added test IDs:** `voyage-city-{level}`, `voyage-city-v-{level}`, `voyage-leg-group`, `voyage-return-active`, `voyage-city-locked-note`, `freeze-info-banner`, `beta-info-trigger`, `beta-info-banner`, `french-accent-bar`, `accent-key`, `accent-shift`, `confidence-skip`, `review-load-retry`, `review-practice-tricky`, `review-practice-banner`, `passport-stamps`, `passport-stamp`, `record-mic-error`
 
 See [Data sovereignty](./data-sovereignty.md) for learner data model.
 

@@ -7,13 +7,15 @@
 	import { loadCaps } from '$lib/srs/caps';
 	import type { Caps } from '$lib/gamification/todayPlan';
 	import { resolve } from '$app/paths';
+	import ExitGuard from '$lib/components/ExitGuard.svelte';
 	import * as m from '$lib/paraglide/messages';
 	import { getReviewQueue } from '$lib/srs/queue';
 	import { recordReview, parseCardId } from '$lib/srs/review';
 	import { isRecalled } from '$lib/srs/contextGrade';
 	import { effectiveRetention } from '$lib/assessment/checkpoint';
-	import { settingsRepo } from '$lib/db';
+	import { settingsRepo, srsRepo } from '$lib/db';
 	import type { SrsCard } from '$lib/db/schema';
+	import { selectTrickyCards } from '$lib/srs/practiceQueue';
 	import { loadUnit } from '$lib/content/loader';
 	import type { Card } from '$lib/content/schema';
 	import { getGloss } from '$lib/content/gloss';
@@ -68,6 +70,9 @@
 	let sessionDurationMs = $state(0);
 	let asrReady = $state(false);
 	let ttsReady = $state(false);
+	let practiceMode = $state(false);
+	let trickyCards = $state<SrsCard[]>([]);
+	let loadedCaps = $state<Caps>({ tts: false, asr: false });
 	// card ids whose rescue panel was already shown this session (once per card)
 	const rescued = new SvelteSet<string>();
 	let cardArea = $state<HTMLElement>();
@@ -95,15 +100,26 @@
 
 	const intervalLocale = LANGUAGES[getLocale() as UiLanguage].htmlLang;
 
+	let startingPractice = $state(false);
+
 	/** How long until the card comes back for each grade, e.g. { good: '4 days' }. */
-	function intervalsFor(srs: SrsCard): Record<ReviewGrade, string> {
-		const now = new Date();
-		const due = previewDue(srs, { now, targetRetention, weights: fsrsWeights });
-		const text = (g: ReviewGrade) =>
-			formatInterval(due[g].getTime() - now.getTime(), intervalLocale);
-		return { again: text('again'), hard: text('hard'), good: text('good'), easy: text('easy') };
+	function intervalsFor(srs: SrsCard): Record<ReviewGrade, string> | undefined {
+		try {
+			const now = new Date();
+			const due = previewDue(srs, { now, targetRetention, weights: fsrsWeights });
+			const text = (g: ReviewGrade) =>
+				formatInterval(due[g].getTime() - now.getTime(), intervalLocale);
+			return { again: text('again'), hard: text('hard'), good: text('good'), easy: text('easy') };
+		} catch {
+			return undefined;
+		}
 	}
-	const flipIntervals = $derived(currentItem && revealed ? intervalsFor(currentItem.srs) : null);
+	const flipIntervals = $derived(
+		currentItem && revealed && !practiceMode ? (intervalsFor(currentItem.srs) ?? null) : null
+	);
+	const contextIntervals = $derived(
+		currentItem && !practiceMode ? intervalsFor(currentItem.srs) : undefined
+	);
 
 	function formatDuration(ms: number): string {
 		const mins = Math.floor(ms / 60_000);
@@ -111,7 +127,15 @@
 		return mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
 	}
 
-	onMount(async () => {
+	async function loadReviewSession() {
+		phase = 'loading';
+		practiceMode = false;
+		index = 0;
+		revealed = false;
+		reviewedCount = 0;
+		goodCount = 0;
+		pendingAnswer = null;
+		gradeError = false;
 		try {
 			const settings = await settingsRepo.getSettings();
 			targetRetention = effectiveRetention(settings.targetRetention, settings.difficultyTier);
@@ -119,9 +143,16 @@
 			difficultyTier = settings.difficultyTier;
 			fsrsWeights = settings.fsrsWeights;
 			const [due, caps] = await Promise.all([getReviewQueue(), loadCaps()]);
+			loadedCaps = caps;
 			asrReady = caps.asr;
 			ttsReady = caps.tts;
 			queue = await resolveContent(due, caps);
+			if (queue.length === 0) {
+				const allCards = await srsRepo.getAllCards();
+				trickyCards = selectTrickyCards(allCards);
+			} else {
+				trickyCards = [];
+			}
 			phase = 'reviewing';
 			sessionStartedAt = Date.now();
 			cardStartedAt = Date.now();
@@ -130,11 +161,40 @@
 			console.error('[review] load failed', error);
 			phase = 'error';
 		}
+	}
+
+	async function startPracticeRound() {
+		if (startingPractice || trickyCards.length === 0) return;
+		startingPractice = true;
+		try {
+			const items = await resolveContent(trickyCards, loadedCaps);
+			if (items.length === 0) return;
+			practiceMode = true;
+			queue = items;
+			index = 0;
+			revealed = false;
+			reviewedCount = 0;
+			goodCount = 0;
+			pendingAnswer = null;
+			gradeError = false;
+			sessionStartedAt = Date.now();
+			cardStartedAt = Date.now();
+			phase = 'reviewing';
+		} catch {
+			phase = 'error';
+		} finally {
+			startingPractice = false;
+		}
+	}
+
+	onMount(() => {
+		void loadReviewSession();
 	});
 
 	async function resolveContent(cards: SrsCard[], caps: Caps): Promise<ReviewItem[]> {
 		const unitIds = [...new Set(cards.map((srs) => parseCardId(srs.cardId).unitId))];
-		const loaded = await Promise.all(unitIds.map((id) => loadUnit(id)));
+		const settled = await Promise.allSettled(unitIds.map((id) => loadUnit(id)));
+		const loaded = settled.flatMap((res) => (res.status === 'fulfilled' ? [res.value] : []));
 		const byUnitId = new Map(loaded.map((unit) => [unit.id, unit]));
 
 		const candidates: CandidateCard[] = loaded.flatMap((unit) =>
@@ -209,13 +269,14 @@
 	// learner when it comes back, so ending the session must save it, not drop it.
 	let pendingAnswer: { grade: ReviewGrade; durationMs: number } | null = null;
 
-	async function endSession() {
+	async function endSession(): Promise<boolean> {
 		const pending = pendingAnswer;
 		// A pending answer is saved first and the session ends from inside that save, so the
 		// next card is never shown. If the save fails the session stays open with the answer kept.
-		if (pending) await grade(pending.grade, pending.durationMs, true);
+		if (pending) return grade(pending.grade, pending.durationMs, true);
 		// Nothing waiting to be saved: end now, even if an earlier grade failed to save.
-		else if (phase === 'reviewing') finishSession();
+		if (phase === 'reviewing') finishSession();
+		return true;
 	}
 
 	async function gradeItem(
@@ -226,11 +287,13 @@
 	) {
 		if (isNativePlatform()) void tapHaptic();
 		else if (typeof navigator !== 'undefined' && navigator.vibrate) navigator.vibrate(10);
-		await recordReview(item.srs, grade, {
-			targetRetention,
-			durationMs: measuredMs ?? Date.now() - cardStartedAt,
-			weights: fsrsWeights
-		});
+		if (!practiceMode) {
+			await recordReview(item.srs, grade, {
+				targetRetention,
+				durationMs: measuredMs ?? Date.now() - cardStartedAt,
+				weights: fsrsWeights
+			});
+		}
 		// Cleared only once the review is saved: a failed save keeps the answer for a retry.
 		pendingAnswer = null;
 		reviewedCount += 1;
@@ -250,7 +313,7 @@
 	function finishSession() {
 		sessionDurationMs = Date.now() - sessionStartedAt;
 		phase = 'done';
-		void maybeRunFsrsOptimizer();
+		if (!practiceMode) void maybeRunFsrsOptimizer();
 	}
 
 	async function reveal() {
@@ -294,18 +357,34 @@
 	</div>
 
 	{#if phase === 'loading'}
+		<h1 class="sr-only">{m.nav_review()}</h1>
 		<p class="mt-6 text-muted" role="status">{m.review_loading()}</p>
 	{:else if phase === 'error'}
-		<InfoBanner variant="error" role="alert" class="mt-6">
+		<h1 class="fp-display-md mt-4 text-foreground">{m.nav_review()}</h1>
+		<InfoBanner variant="error" role="alert" class="mt-4">
 			<p>{m.review_load_error()}</p>
-			<button type="button" class="btn-secondary mt-3 text-sm" onclick={() => location.reload()}>
+			<button
+				type="button"
+				class="btn-secondary mt-3 min-h-11 text-sm"
+				data-testid="review-load-retry"
+				onclick={() => void loadReviewSession()}
+			>
 				{m.common_retry()}
 			</button>
 		</InfoBanner>
 	{:else if phase === 'reviewing' && currentItem}
+		{#if !showRescue}
+			<h1 class="sr-only">{m.nav_review()}</h1>
+		{/if}
 		<p class="mt-2 text-sm text-muted">
 			{m.review_queue_progress({ current: index + 1, total: queue.length })}
 		</p>
+
+		{#if practiceMode}
+			<InfoBanner variant="note" class="mt-3 text-xs" data-testid="review-practice-banner">
+				{m.review_practice_banner()}
+			</InfoBanner>
+		{/if}
 
 		{#if gradeError}
 			<InfoBanner variant="error" role="alert" class="mt-4">
@@ -335,7 +414,7 @@
 							mode={currentItem.presentation as ReviewMode}
 							gloss={getGloss(currentItem.content, nativeLanguage).primary}
 							asr={asrReady}
-							intervals={intervalsFor(currentItem.srs)}
+							intervals={contextIntervals}
 							onPending={(grade, durationMs) => (pendingAnswer = { grade, durationMs })}
 							onAnswered={grade}
 						/>
@@ -352,9 +431,9 @@
 								</p>
 							{:else}
 								<div class="flex items-center justify-center gap-2">
-									<h1 class="fp-display-lg text-balance text-foreground">
+									<h2 class="fp-display-lg text-balance text-foreground">
 										<GlossText text={currentItem.content.french} lexicon={reviewLexicon} />
-									</h1>
+									</h2>
 									{#if canSpeak}
 										<IconButton
 											icon="speaker"
@@ -386,9 +465,9 @@
 							{#if currentItem}
 								{@const gloss = getGloss(currentItem.content, nativeLanguage)}
 								<div class="flex items-center justify-center gap-2">
-									<h1 class="fp-display-lg text-balance text-foreground">
+									<p class="fp-display-lg text-balance text-foreground">
 										<GlossText text={currentItem.content.french} lexicon={reviewLexicon} />
-									</h1>
+									</p>
 									{#if canSpeak}
 										<IconButton
 											icon="speaker"
@@ -407,7 +486,7 @@
 								<div class="mt-4 border-t border-border pt-4 text-left">
 									<p
 										class="text-foreground"
-										style="font-family: var(--fp-font-hindi); color: var(--fp-terracotta)"
+										style="font-family: var(--fp-font-hindi); color: var(--fp-saffron-text)"
 									>
 										{gloss.primary}
 									</p>
@@ -465,10 +544,12 @@
 			{/if}
 		</div>
 
-		<div class="mt-5 flex items-center gap-2 lg:mx-auto lg:max-w-2xl">
-			<CharacterMira size="xs" animate={false} />
-			<p class="text-xs text-muted">{m.review_fsrs_tip()}</p>
-		</div>
+		{#if index === 0 && !practiceMode}
+			<div class="mt-5 flex items-center gap-2 lg:mx-auto lg:max-w-2xl">
+				<CharacterMira size="xs" animate={false} />
+				<p class="text-xs text-muted">{m.review_fsrs_tip()}</p>
+			</div>
+		{/if}
 	{:else if phase === 'reviewing'}
 		<div class="mt-10 text-center" data-testid="no-reviews">
 			<span class="fp-medallion" aria-hidden="true"><Icon name="check" size={34} /></span>
@@ -476,12 +557,32 @@
 				{m.review_nothing_title()}
 			</h1>
 			<p class="mt-1 text-muted">{m.review_nothing_desc()}</p>
-			<a class="btn-primary mt-6 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
+			<div class="mt-6 flex flex-wrap justify-center gap-3">
+				{#if trickyCards.length > 0}
+					<button
+						type="button"
+						class="btn-secondary min-h-11"
+						data-testid="review-practice-tricky"
+						disabled={startingPractice}
+						onclick={() => void startPracticeRound()}
+					>
+						{m.review_practice_cta({ count: String(trickyCards.length) })}
+					</button>
+				{/if}
+				<a class="btn-primary inline-flex min-h-11 items-center" href={resolve('/')}>
+					{m.common_back_to_path()}
+				</a>
+			</div>
 		</div>
 	{:else if phase === 'done'}
 		<div class="mt-10 text-center" data-testid="review-done">
 			<span class="fp-medallion" aria-hidden="true"><Icon name="spark" size={34} /></span>
-			<h1 class="fp-display-md mt-3 text-balance text-foreground">{m.review_complete()}</h1>
+			<h1 class="fp-display-md mt-3 text-balance text-foreground">
+				{practiceMode ? m.review_practice_complete() : m.review_complete()}
+			</h1>
+			{#if practiceMode}
+				<p class="mt-2 text-xs text-muted">{m.review_practice_banner()}</p>
+			{/if}
 			<ul class="mt-3 space-y-1 text-sm text-muted">
 				<li data-testid="review-summary-accuracy">
 					{m.review_session_accuracy({ percent: accuracyPercent })}
@@ -498,9 +599,9 @@
 				class="btn-secondary mt-4"
 				data-testid="share-review"
 				onclick={() =>
-					shareProgress({
-						title: 'FrenchPath review',
-						subtitle: `${reviewedCount} cards · ${accuracyPercent}% accuracy`
+					void shareProgress({
+						title: m.share_review_done(),
+						subtitle: `${m.review_session_cards({ count: reviewedCount })} · ${m.review_session_accuracy({ percent: accuracyPercent })}`
 					})}
 			>
 				{m.share_progress()}
@@ -508,4 +609,12 @@
 			<a class="btn-primary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
 		</div>
 	{/if}
+	<ExitGuard
+		active={() =>
+			!practiceMode && phase === 'reviewing' && (reviewedCount > 0 || pendingAnswer !== null)}
+		beforeLeave={endSession}
+		title={m.review_exit_title()}
+		body={m.review_exit_body()}
+		confirmLabel={m.review_exit_confirm()}
+	/>
 </main>

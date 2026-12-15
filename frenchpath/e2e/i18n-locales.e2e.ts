@@ -90,13 +90,17 @@ async function expectRouteFits(page: Page, code: UiLanguage, route: string) {
 	await expectNoPageOverflow(page, where);
 
 	const nav = page.locator('nav.fp-mobile-nav');
-	const tabs = await measure(nav.locator('a'));
-	expect(tabs.length, `${where}: bottom tab bar links`).toBe(4);
-	expectFits(where, 'tab', tabs);
+	if (route === '/review') {
+		expect(await nav.count(), `${where}: review keeps Home inside the page`).toBe(0);
+	} else {
+		const tabs = await measure(nav.locator('a'));
+		expect(tabs.length, `${where}: bottom tab bar links`).toBe(4);
+		expectFits(where, 'tab', tabs);
+	}
 	if (route === '/progress')
 		expectFits(where, 'link', await measure(page.getByTestId('today-start')));
 
-	if (info.script.source !== LATIN_SOURCE) {
+	if (route !== '/review' && info.script.source !== LATIN_SOURCE) {
 		expect.soft(await nav.innerText(), `${where}: tab bar is not in ${code}`).toMatch(info.script);
 	}
 }

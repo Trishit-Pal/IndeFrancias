@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
+import { seedUnlockedExam } from './helpers';
 
 const EXAM_MS = 45 * 60 * 1000;
 
 test('a mock exam that times out scores the section in progress', async ({ page }) => {
+	await seedUnlockedExam(page, 'A2');
 	await page.clock.install();
 	await page.goto('/exam/delf-a2');
 	await page.getByTestId('start-exam').click();
@@ -42,6 +44,7 @@ async function readTimerSeconds(page: import('@playwright/test').Page): Promise<
 }
 
 test('a suspended tab does not pause the exam clock', async ({ page }) => {
+	await seedUnlockedExam(page, 'A2');
 	await page.clock.install();
 	await page.goto('/exam/delf-a2');
 	await page.getByTestId('start-exam').click();
@@ -61,6 +64,7 @@ test('a suspended tab does not pause the exam clock', async ({ page }) => {
 });
 
 test('a jump past the end finishes the exam', async ({ page }) => {
+	await seedUnlockedExam(page, 'A2');
 	await page.clock.install();
 	await page.goto('/exam/delf-a2');
 	await page.getByTestId('start-exam').click();

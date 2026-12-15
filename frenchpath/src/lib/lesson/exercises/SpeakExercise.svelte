@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import type { Exercise } from '$lib/content/schema';
 	import type { ExerciseResponse } from '$lib/lesson/engine';
 	import type { Lexicon } from '$lib/content/lexicon';
-	import { speakFrench, ttsAvailable } from '$lib/audio/tts';
+	import { speakFrench, stopSpeaking, ttsAvailable } from '$lib/audio/tts';
 	import { preloadAsr, hasAsrStub } from '$lib/speech/asr';
 	import { startRecording, type Recording } from '$lib/speech/recordAndScore';
 	import { getModelStatus, downloadModel } from '$lib/speech/modelSource';
@@ -15,7 +16,6 @@
 
 	let {
 		exercise,
-		// eslint-disable-next-line no-useless-assignment -- Svelte bindable prop
 		response = $bindable(),
 		submitted,
 		lexicon
@@ -33,6 +33,7 @@
 	let busy = $state(false);
 	let score = $state<PronunciationScore | null>(null);
 	let asrFailed = $state(false);
+	let skipDownload = $state(false);
 	let playing = $state(false);
 
 	let recorder: Recording | null = null;
@@ -41,31 +42,36 @@
 
 	const canSpeak = ttsAvailable();
 
-	$effect(() => {
+	onMount(() => {
+		let cancelled = false;
 		if (hasAsrStub()) {
 			modelStatus = 'ready';
-			return;
+		} else {
+			getModelStatus()
+				.then((s) => {
+					if (cancelled) return;
+					modelStatus = s;
+					if (s === 'ready') {
+						void preloadAsr().catch(() => {
+							if (!cancelled) asrFailed = true;
+						});
+					}
+				})
+				.catch(() => {
+					if (!cancelled) modelStatus = 'failed';
+				});
 		}
-		getModelStatus()
-			.then((s) => {
-				modelStatus = s;
-				if (s === 'ready') void preloadAsr().catch(() => (asrFailed = true));
-			})
-			.catch(() => (modelStatus = 'failed'));
-	});
-
-	// Cleanup microphone and AudioContext on component unmount or if recording is interrupted
-	$effect(() => {
 		return () => {
+			cancelled = true;
 			abortCtl?.abort();
 			recorder?.cancel();
+			stopSpeaking();
 		};
 	});
 
 	function play() {
 		playing = true;
-		speakFrench(exercise.audioText ?? exercise.phrase);
-		setTimeout(() => (playing = false), 1200);
+		speakFrench(exercise.audioText ?? exercise.phrase, { onEnd: () => (playing = false) });
 	}
 
 	async function startDownload() {
@@ -124,6 +130,8 @@
 
 	function retryFallback() {
 		asrFailed = false;
+		skipDownload = false;
+		if (modelStatus === 'failed') modelStatus = 'needs-download';
 		score = null;
 		response = null;
 	}
@@ -135,9 +143,7 @@
 		{#if canSpeak}
 			<button
 				type="button"
-				class="min-h-11 rounded-full border border-border px-4 py-2 hover:border-primary {playing
-					? 'fp-tts-pulse'
-					: ''}"
+				class="btn-secondary {playing ? 'fp-tts-pulse' : ''}"
 				onclick={play}
 				data-testid="speak-play"
 				aria-label={m.audio_play()}
@@ -147,7 +153,7 @@
 		{/if}
 	</div>
 
-	{#if modelStatus === 'needs-download' || modelStatus === 'downloading'}
+	{#if (modelStatus === 'needs-download' || modelStatus === 'downloading') && !skipDownload}
 		<div class="surface-card space-y-3 p-4" data-testid="speak-download-card">
 			<p class="font-semibold text-foreground">{m.speak_pack_title()}</p>
 			<p class="text-sm text-muted">{m.speak_pack_body({ size: MODEL_SIZE_MB })}</p>
@@ -165,19 +171,29 @@
 					{m.speak_pack_progress({ pct: downloadPct })}
 				</p>
 			{:else}
-				<button
-					type="button"
-					class="min-h-11 rounded-full border border-border px-4 py-2 hover:border-primary"
-					data-testid="speak-download-confirm"
-					onclick={startDownload}
-				>
-					{m.speak_pack_download()}
-				</button>
+				<div class="flex flex-wrap gap-2">
+					<button
+						type="button"
+						class="btn-primary text-sm"
+						data-testid="speak-download-confirm"
+						onclick={startDownload}
+					>
+						{m.speak_pack_download()}
+					</button>
+					<button
+						type="button"
+						class="btn-secondary text-sm"
+						data-testid="speak-skip-download"
+						onclick={() => (skipDownload = true)}
+					>
+						{m.speak_skip_download()}
+					</button>
+				</div>
 			{/if}
 		</div>
-	{:else if modelStatus === 'ready' && !asrFailed}
+	{:else if modelStatus === 'ready' && !asrFailed && !skipDownload}
 		<IconButton
-			icon="mic"
+			icon={recording ? 'stop' : 'mic'}
 			label={recording ? m.speak_stop() : m.speak_record()}
 			pressed={recording}
 			disabled={submitted || busy}
@@ -211,13 +227,13 @@
 		</p>
 	{/if}
 
-	{#if asrFailed || modelStatus === 'failed'}
+	{#if asrFailed || modelStatus === 'failed' || skipDownload}
 		<div class="surface-card space-y-3 p-4" data-testid="speak-fallback">
 			<p class="text-foreground">{m.speak_fallback_prompt()}</p>
 			<div class="flex flex-wrap gap-2">
 				<button
 					type="button"
-					class="min-h-11 rounded-full border border-border px-4 py-2 hover:border-primary"
+					class="btn-secondary text-sm"
 					data-testid="speak-fallback-yes"
 					disabled={submitted}
 					onclick={() => selfAssess(true)}
@@ -226,7 +242,7 @@
 				</button>
 				<button
 					type="button"
-					class="min-h-11 rounded-full border border-border px-4 py-2 hover:border-primary"
+					class="btn-secondary text-sm"
 					data-testid="speak-fallback-retry"
 					disabled={submitted}
 					onclick={retryFallback}

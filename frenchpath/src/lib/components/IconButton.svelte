@@ -1,4 +1,4 @@
-<!-- IconButton.svelte — round 44px icon-only button (listen/record/play…).
+<!-- IconButton.svelte — 44px stoneware icon-only button (listen/record/play…).
      `label` is the accessible name; `pressed` (when given) renders
      aria-pressed for toggle semantics the e2e suite asserts on. -->
 <script lang="ts">
@@ -45,11 +45,12 @@
 		justify-content: center;
 		min-width: 44px;
 		min-height: 44px;
-		border-radius: var(--fp-r-pill);
+		border-radius: var(--fp-r-md);
 		border: 1px solid var(--fp-border);
 		background: var(--fp-paper);
 		color: var(--fp-ink-soft);
 		cursor: pointer;
+		touch-action: manipulation;
 		transition:
 			border-color 0.15s ease,
 			color 0.15s ease,
