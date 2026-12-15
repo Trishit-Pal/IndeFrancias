@@ -20,22 +20,24 @@
 <svelte:head><title>{m.privacy_title()} · FrenchPath</title></svelte:head>
 
 <main class="page-shell" data-testid="privacy-page">
-	<a
-		class="inline-flex min-h-11 items-center text-sm text-muted hover:underline"
-		href={resolve('/settings')}
-		data-testid="privacy-back-settings"
-	>
-		{m.privacy_back_to_settings()}
-	</a>
-	<h1 class="fp-display-lg mt-2 text-balance text-foreground">{m.privacy_title()}</h1>
-	<p class="mt-1 text-sm text-muted">{m.privacy_updated({ date: LAST_UPDATED })}</p>
+	<div class="mx-auto w-full max-w-2xl">
+		<a
+			class="inline-flex min-h-11 items-center text-sm text-muted hover:underline"
+			href={resolve('/settings')}
+			data-testid="privacy-back-settings"
+		>
+			{m.privacy_back_to_settings()}
+		</a>
+		<h1 class="fp-display-lg mt-2 text-balance text-foreground">{m.privacy_title()}</h1>
+		<p class="mt-1 text-sm text-muted">{m.privacy_updated({ date: LAST_UPDATED })}</p>
 
-	<div class="mt-5 space-y-4">
-		{#each sections as section (section.id)}
-			<section class="surface-card p-4">
-				<h2 class="font-semibold text-balance text-foreground">{section.title()}</h2>
-				<p class="mt-2 text-sm text-foreground">{section.body()}</p>
-			</section>
-		{/each}
+		<div class="mt-5 space-y-4">
+			{#each sections as section (section.id)}
+				<section class="surface-card p-4">
+					<h2 class="font-semibold text-balance text-foreground">{section.title()}</h2>
+					<p class="mt-2 text-sm text-foreground">{section.body()}</p>
+				</section>
+			{/each}
+		</div>
 	</div>
 </main>

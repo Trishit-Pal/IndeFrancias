@@ -7,9 +7,11 @@ export {
 	DatabaseNewerError,
 	onDatabaseNotice,
 	type DatabaseNoticeKind,
+	readAtomically,
 	writeAtomically,
 	type WritableStore
 } from './db';
+export { isStorageQuotaError, isStorageUnavailableError } from './errors';
 export * as progressRepo from './repositories/progress';
 export * as srsRepo from './repositories/srs';
 export * as reviewLogRepo from './repositories/reviewLog';

@@ -1,7 +1,8 @@
 <script lang="ts">
 	import Icon from '$lib/components/Icon.svelte';
+	import CityGlyph from '$lib/path/CityGlyph.svelte';
 	import * as m from '$lib/paraglide/messages';
-	import type { CityGlyph, PassportStamp, StampId } from './stamps';
+	import type { PassportStamp, StampId } from './stamps';
 
 	let { stamps }: { stamps: readonly PassportStamp[] } = $props();
 
@@ -94,40 +95,6 @@
 	}
 </script>
 
-{#snippet cityLandmark(key: CityGlyph)}
-	<svg class="fp-stamp-svg" viewBox="0 0 24 24" aria-hidden="true">
-		{#if key === 'marseille'}
-			<path d="M4.5 16.5 H19.5 L17.5 20 H6.5 Z" />
-			<path d="M12 4 V16.5" />
-			<path d="M12 5 L18 15 H12 Z" />
-		{:else if key === 'lyon'}
-			<path d="M5 15.5 A7 7 0 0 1 19 15.5" />
-			<path d="M3.5 15.5 H20.5" />
-			<path d="M12 6 V8" />
-			<circle cx="12" cy="5.2" r="1.1" />
-		{:else if key === 'bordeaux'}
-			<path d="M12 3.5 V6.4" />
-			<path d="M12 5 Q15 4.2 15.6 6.6" />
-			<circle cx="10" cy="9" r="1.9" />
-			<circle cx="14" cy="9" r="1.9" />
-			<circle cx="12" cy="12" r="1.9" />
-			<circle cx="8.6" cy="12.6" r="1.9" />
-			<circle cx="15.4" cy="12.6" r="1.9" />
-			<circle cx="12" cy="15.4" r="1.9" />
-		{:else if key === 'strasbourg'}
-			<path d="M12 3.2 L8 20 H16 Z" />
-			<path d="M12 1 V3.2 M10.7 1.9 H13.3" />
-			<path d="M11 20 V16.4 A1 1 0 0 1 13 16.4 V20" />
-			<circle cx="12" cy="13" r="1.2" />
-		{:else if key === 'paris'}
-			<path d="M6.5 20 C9 13 11 8 12 3 C13 8 15 13 17.5 20" />
-			<path d="M8.7 13 H15.3" />
-			<path d="M7.3 17 H16.7" />
-			<path d="M6.5 20 H17.5" />
-		{/if}
-	</svg>
-{/snippet}
-
 <section class="surface-card p-4" data-testid="passport-stamps" aria-labelledby="stamps-heading">
 	<div class="flex flex-wrap items-baseline justify-between gap-2">
 		<div>
@@ -153,7 +120,7 @@
 			>
 				<span class="fp-stamp-seal" aria-hidden="true">
 					{#if stamp.cityGlyph}
-						{@render cityLandmark(stamp.cityGlyph)}
+						<CityGlyph glyph={stamp.cityGlyph} class="fp-stamp-svg" />
 					{:else if stamp.icon}
 						<Icon name={stamp.icon} size={22} />
 					{/if}
@@ -174,6 +141,7 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 4px;
+		min-width: 0;
 		padding: 12px 10px;
 		border: 1px dashed var(--fp-border);
 		border-radius: var(--fp-r-md);
@@ -201,7 +169,7 @@
 		border-color: var(--stamp-tint);
 		color: color-mix(in srgb, var(--stamp-tint) 75%, var(--fp-ink));
 	}
-	.fp-stamp-svg {
+	.fp-stamp-seal :global(.fp-stamp-svg) {
 		width: 22px;
 		height: 22px;
 		fill: none;
@@ -212,6 +180,8 @@
 	}
 	.fp-stamp-title {
 		margin-top: 2px;
+		max-width: 100%;
+		overflow-wrap: break-word;
 		font-size: 13px;
 		font-weight: 600;
 		line-height: 1.2;
@@ -221,6 +191,8 @@
 		color: var(--fp-ink);
 	}
 	.fp-stamp-req {
+		max-width: 100%;
+		overflow-wrap: break-word;
 		font-size: 11px;
 		line-height: 1.3;
 		color: var(--fp-muted);

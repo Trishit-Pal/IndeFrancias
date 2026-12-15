@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { todayKey, daysBetween, lastNDayKeys } from './date';
+import { todayKey, daysBetween, daysUntilDate, lastNDayKeys, nextNDayKeys } from './date';
 
 describe('todayKey', () => {
 	it('formats a date as YYYY-MM-DD with zero padding', () => {
@@ -16,12 +16,32 @@ describe('daysBetween', () => {
 	});
 });
 
+describe('daysUntilDate', () => {
+	it('computes whole local calendar days regardless of time of day', () => {
+		expect(daysUntilDate('2026-12-20', new Date('2026-12-15T23:55:00'))).toBe(5);
+		expect(daysUntilDate('2026-12-15', new Date('2026-12-15T00:05:00'))).toBe(0);
+		expect(daysUntilDate('2026-12-10', new Date('2026-12-15T10:00:00'))).toBe(0);
+		expect(daysUntilDate(null)).toBeNull();
+		expect(daysUntilDate('not-a-date')).toBeNull();
+	});
+});
+
 describe('lastNDayKeys', () => {
 	it('returns N keys ending on the given date, oldest first', () => {
 		expect(lastNDayKeys(3, new Date('2026-03-05T12:00:00'))).toEqual([
 			'2026-03-03',
 			'2026-03-04',
 			'2026-03-05'
+		]);
+	});
+});
+
+describe('nextNDayKeys', () => {
+	it('returns N keys starting on the given date, oldest first', () => {
+		expect(nextNDayKeys(3, new Date('2026-03-05T12:00:00'))).toEqual([
+			'2026-03-05',
+			'2026-03-06',
+			'2026-03-07'
 		]);
 	});
 });

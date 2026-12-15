@@ -254,7 +254,7 @@
 		<!-- answered by voice: nothing to type or pick -->
 	{:else if isType || isGlossOnly}
 		<form
-			class="mt-5 flex gap-2"
+			class="mt-5 flex flex-col gap-2 min-[360px]:flex-row"
 			onsubmit={(e) => {
 				e.preventDefault();
 				check();
@@ -291,7 +291,7 @@
 	{:else}
 		<div
 			bind:this={choicesEl}
-			class="mt-5 grid grid-cols-2 gap-2"
+			class="mt-5 grid grid-cols-1 gap-2 min-[340px]:grid-cols-2"
 			role="group"
 			aria-label={m.review_context_prompt()}
 		>
@@ -360,12 +360,15 @@
 	}
 	.fp-context-choice {
 		min-height: 44px;
+		min-width: 0;
 		padding: 0.5rem 0.75rem;
 		border: 1px solid var(--color-border, currentColor);
-		border-radius: 0.75rem;
+		border-radius: var(--fp-r-md);
 		font-weight: 600;
+		overflow-wrap: break-word;
 		background: transparent;
 		color: inherit;
+		touch-action: manipulation;
 	}
 	.fp-context-choice:focus-visible {
 		outline: 2px solid var(--fp-ink);

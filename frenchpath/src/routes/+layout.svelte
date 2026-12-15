@@ -4,13 +4,14 @@
 	import { afterNavigate, onNavigate } from '$app/navigation';
 	import { pwaInfo } from 'virtual:pwa-info';
 	import { page } from '$app/state';
-	import { resolve } from '$app/paths';
-	import Icon from '$lib/components/Icon.svelte';
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import UpdateToast from '$lib/components/UpdateToast.svelte';
+	import AppNav from '$lib/shell/AppNav.svelte';
 	import { isSessionRoute } from '$lib/pwa/updatePrompt';
 	import { shellChrome, refreshDueCount } from '$lib/shell/chrome.svelte';
 	import { formatNavBadgeCount } from '$lib/shell/dueBadge';
+	import { initViewportObserver } from '$lib/platform/viewport.svelte';
+	import { installState } from '$lib/pwa/installState.svelte';
 	import type { IconName } from '$lib/components/icons';
 	import { LANGUAGES } from '$lib/i18n/languages';
 	import * as m from '$lib/paraglide/messages';
@@ -20,6 +21,8 @@
 		settingsRepo,
 		onDatabaseNotice,
 		DatabaseNewerError,
+		isStorageQuotaError,
+		isStorageUnavailableError,
 		type DatabaseNoticeKind
 	} from '$lib/db';
 	import { countDue } from '$lib/srs/queue';
@@ -67,7 +70,8 @@
 	const hideNav = $derived(
 		shellChrome.hideNav ||
 			(page.route.id?.startsWith('/learn/') ?? false) ||
-			page.route.id === '/review'
+			page.route.id === '/review' ||
+			page.route.id === '/placement'
 	);
 	const reviewBadge = $derived(formatNavBadgeCount(shellChrome.dueCount));
 
@@ -127,6 +131,8 @@
 
 	onMount(() => {
 		let cleanup: (() => void) | undefined;
+		const stopViewport = initViewportObserver();
+		const stopInstall = installState.init();
 
 		let notifying = false; // overlapping visibilitychange events must not double-notify
 
@@ -191,9 +197,17 @@
 
 		const onVisibility = () => void maybeNotifyRevision();
 		document.addEventListener('visibilitychange', onVisibility);
-		// A DatabaseNewerError already has its own, more useful banner.
+		// DatabaseNewerError, storage-quota, and restricted-storage errors already have dedicated notices.
 		const onUnhandledRejection = (event: PromiseRejectionEvent) => {
 			if (event.reason instanceof DatabaseNewerError) return;
+			if (isStorageQuotaError(event.reason)) {
+				dbNotice = 'quota';
+				return;
+			}
+			if (isStorageUnavailableError(event.reason)) {
+				dbNotice = 'unavailable';
+				return;
+			}
 			unexpectedError = true;
 		};
 		window.addEventListener('unhandledrejection', onUnhandledRejection);
@@ -204,6 +218,8 @@
 		});
 
 		return () => {
+			stopViewport();
+			stopInstall();
 			cleanup?.();
 			offDatabaseNotice();
 			window.removeEventListener('unhandledrejection', onUnhandledRejection);
@@ -214,6 +230,9 @@
 	function tabActive(href: string): boolean {
 		if (href === '/') {
 			return path === '/' || path.startsWith('/checkpoint/') || path.startsWith('/exam/');
+		}
+		if (href === '/progress') {
+			return path.startsWith('/progress') || path.startsWith('/lexicon');
 		}
 		if (href === '/settings') {
 			return path.startsWith('/settings') || path.startsWith('/privacy');
@@ -229,18 +248,38 @@
 		name="description"
 		content="Offline-first French learning for Indian learners (A1–C1) with spaced repetition. No account needed."
 	/>
+	<link rel="canonical" href="https://frenchpath.vercel.app/" />
 	<meta property="og:title" content="FrenchPath — Learn French" />
 	<meta
 		property="og:description"
 		content="Offline-first French PWA with Hindi/English bridges. Your progress stays on your device."
 	/>
 	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://frenchpath.vercel.app/" />
+	<meta property="og:image" content="https://frenchpath.vercel.app/og-card.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="FrenchPath — Offline-first French A1 to C1 learning PWA for Indian learners"
+	/>
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="FrenchPath — Learn French" />
+	<meta
+		name="twitter:description"
+		content="Offline-first French PWA with Indian language bridges and FSRS spaced repetition."
+	/>
+	<meta name="twitter:image" content="https://frenchpath.vercel.app/og-card.png" />
 	<meta name="theme-color" content="#f7f3ec" />
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted build-time string -->
 	{@html webManifestLink}
 </svelte:head>
 
-<div class="flex min-h-dvh flex-col bg-background text-foreground">
+<div
+	class="fp-app-shell flex min-h-dvh flex-col bg-background text-foreground"
+	data-offline={!network.online || undefined}
+	data-hide-nav={hideNav || undefined}
+>
 	<a
 		href="#main"
 		class="btn-secondary sr-only bg-card focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
@@ -249,64 +288,14 @@
 	</a>
 	<div role="status" aria-live="polite" class="sr-only">{routeAnnouncement}</div>
 
-	<!-- Desktop editorial top bar (lg+). Hidden during a lesson, a review, and onboarding. -->
 	{#if !hideNav}
-		<header
-			class="sticky top-0 z-20 hidden border-b border-border bg-nav lg:block"
-			data-testid="desktop-header"
-		>
-			<div class="mx-auto flex h-16 max-w-[1040px] items-center justify-between gap-6 px-8">
-				<a
-					href={resolve('/')}
-					class="flex items-center gap-3 rounded-lg py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--fp-ink)]"
-				>
-					<img src="/icon.svg" alt="" class="h-9 w-9 rounded-[10px]" />
-					<div class="flex items-baseline gap-2.5">
-						<span class="fp-wordmark text-foreground">FrenchPath</span>
-						<span class="hidden text-xs text-muted xl:inline">{m.home_subtitle()}</span>
-					</div>
-				</a>
-
-				<nav aria-label={m.nav_primary_label()}>
-					<ul class="flex items-center gap-1">
-						{#each tabs as tab (tab.href)}
-							{@const active = tabActive(tab.href)}
-							<li>
-								<a
-									href={resolve(tab.href)}
-									class="fp-top-tab relative flex min-h-11 items-center gap-2 rounded-[10px] px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {active
-										? 'fp-top-tab--active bg-jaipur-light text-primary'
-										: 'text-muted hover:bg-subtle hover:text-foreground'}"
-									aria-current={active ? 'page' : undefined}
-								>
-									<Icon name={tab.icon} size={17} />
-									<span>{tab.label()}</span>
-									{#if tab.href === '/review' && reviewBadge}
-										<span
-											class="fp-nav-badge fp-figure"
-											data-testid="nav-review-badge"
-											aria-hidden="true"
-										>
-											{reviewBadge}
-										</span>
-										<span class="sr-only">
-											({m.nav_review_due({ count: String(shellChrome.dueCount) })})
-										</span>
-									{/if}
-								</a>
-							</li>
-						{/each}
-					</ul>
-				</nav>
-			</div>
-		</header>
+		<AppNav {tabs} {tabActive} {reviewBadge} dueCount={shellChrome.dueCount} />
 	{/if}
 
-	<div class="flex flex-1 flex-col">
+	<div class="fp-shell-body flex flex-1 flex-col">
 		{#if !network.online}
 			<div
-				class="border-b border-saffron/40 bg-saffron/15 px-4 py-1.5 text-center text-xs font-medium text-saffron-text"
-				style="padding-top: calc(0.375rem + env(safe-area-inset-top))"
+				class="fp-offline-banner border-b border-saffron/40 bg-saffron/15 py-1.5 text-center text-xs font-medium text-saffron-text"
 				role="status"
 				data-testid="offline-banner"
 			>
@@ -316,13 +305,23 @@
 
 		{#if dbNotice}
 			<div
-				class="mx-auto w-full max-w-xl px-4 pt-3"
-				role={dbNotice === 'newer' ? 'alert' : 'status'}
+				class="fp-system-banner mx-auto w-full max-w-xl pt-3"
+				role={dbNotice === 'blocked' ? 'status' : 'alert'}
 				data-testid="db-update-banner"
 			>
-				<InfoBanner variant="info">
-					<p>{dbNotice === 'newer' ? m.db_update_newer() : m.db_update_blocked()}</p>
-					{#if dbNotice === 'newer'}
+				<InfoBanner variant={dbNotice === 'quota' || dbNotice === 'unavailable' ? 'error' : 'info'}>
+					<p>
+						{#if dbNotice === 'newer'}
+							{m.db_update_newer()}
+						{:else if dbNotice === 'blocked'}
+							{m.db_update_blocked()}
+						{:else if dbNotice === 'quota'}
+							{m.db_storage_quota()}
+						{:else}
+							{m.db_storage_unavailable()}
+						{/if}
+					</p>
+					{#if dbNotice === 'newer' || dbNotice === 'unavailable'}
 						<div class="mt-3">
 							<button
 								type="button"
@@ -333,13 +332,19 @@
 								{m.error_reload()}
 							</button>
 						</div>
+					{:else if dbNotice === 'quota'}
+						<div class="mt-3 flex flex-wrap gap-2">
+							<button type="button" class="btn-secondary text-sm" onclick={() => (dbNotice = null)}>
+								{m.save_failed_dismiss()}
+							</button>
+						</div>
 					{/if}
 				</InfoBanner>
 			</div>
 		{/if}
 
 		{#if unexpectedError}
-			<div class="mx-auto w-full max-w-xl px-4 pt-3">
+			<div class="fp-system-banner mx-auto w-full max-w-xl pt-3">
 				<InfoBanner variant="error" role="alert">
 					<p>{m.unexpected_error_banner()}</p>
 					<div class="mt-3 flex flex-wrap gap-2">
@@ -358,111 +363,61 @@
 			</div>
 		{/if}
 
-		<div
-			id="main"
-			tabindex="-1"
-			class="flex-1 outline-none {hideNav
-				? 'pb-6'
-				: 'pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-6'}"
-			style="padding-top: env(safe-area-inset-top)"
-		>
+		<div id="main" tabindex="-1" class="fp-main flex-1 outline-none">
 			{@render children()}
 			{#if showUpdatePrompt}
 				<!-- Room for the floating update prompt, so the end of the page can scroll clear of it. -->
-				<div class="h-36" aria-hidden="true" data-testid="update-toast-spacer"></div>
+				<div class="h-48 md:h-28" aria-hidden="true" data-testid="update-toast-spacer"></div>
 			{/if}
 		</div>
 
 		{#if showUpdatePrompt}
 			<UpdateToast onupdate={applyUpdate} onlater={() => (updateReady = false)} />
 		{/if}
-
-		<!-- Mobile bottom nav (< lg). Shares hideNav with the desktop editorial header. -->
-		{#if !hideNav}
-			<nav
-				class="fp-mobile-nav fixed inset-x-0 bottom-0 z-10 border-t border-border bg-nav pb-[env(safe-area-inset-bottom)] lg:hidden"
-				aria-label={m.nav_primary_label()}
-			>
-				<ul class="mx-auto flex max-w-xl">
-					{#each tabs as tab (tab.href)}
-						{@const active = tabActive(tab.href)}
-						<li class="flex-1">
-							<a
-								href={resolve(tab.href)}
-								class="flex min-h-11 flex-col items-center justify-center gap-0.5 py-2 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {active
-									? 'text-primary'
-									: 'text-muted'}"
-								aria-current={active ? 'page' : undefined}
-							>
-								<span class="relative inline-flex">
-									<Icon name={tab.icon} size={21} />
-									{#if tab.href === '/review' && reviewBadge}
-										<span
-											class="fp-nav-badge fp-nav-badge--mobile fp-figure"
-											data-testid="nav-review-badge-mobile"
-											aria-hidden="true"
-										>
-											{reviewBadge}
-										</span>
-									{/if}
-								</span>
-								<span>{tab.label()}</span>
-								{#if tab.href === '/review' && reviewBadge}
-									<span class="sr-only">
-										({m.nav_review_due({ count: String(shellChrome.dueCount) })})
-									</span>
-								{/if}
-							</a>
-						</li>
-					{/each}
-				</ul>
-			</nav>
-		{/if}
 	</div>
 </div>
 
 <style>
-	.fp-wordmark {
-		font-family: var(--fp-font-display);
-		font-weight: 550;
-		font-size: 1.2rem;
-		letter-spacing: -0.015em;
-		line-height: 1.1;
+	.fp-shell-body {
+		padding-inline-start: var(--fp-rail-w);
 	}
-	.fp-top-tab {
-		touch-action: manipulation;
+	.fp-app-shell[data-hide-nav] .fp-shell-body {
+		padding-inline-start: 0;
 	}
-	.fp-top-tab--active::after {
-		content: '';
-		position: absolute;
-		left: 0.875rem;
-		right: 0.875rem;
-		bottom: 4px;
-		height: 2px;
-		border-radius: 999px;
-		background: var(--fp-primary);
+	.fp-offline-banner {
+		padding-top: calc(0.375rem + var(--fp-safe-top));
+		padding-inline-start: var(--fp-gutter-start);
+		padding-inline-end: var(--fp-gutter-end);
 	}
-	.fp-nav-badge {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-width: 1.35rem;
-		height: 1.25rem;
-		padding: 0 0.35rem;
-		border-radius: var(--fp-r-pill);
-		background: var(--fp-primary);
-		color: var(--fp-primary-foreground);
-		font-size: 0.7rem;
-		font-weight: 700;
-		line-height: 1;
+	@media (min-width: 768px) and (min-height: 501px) {
+		.fp-app-shell:not([data-hide-nav]) .fp-offline-banner {
+			/* Desktop header already absorbs top safe area above this banner. */
+			padding-top: 0.375rem;
+		}
 	}
-	.fp-nav-badge--mobile {
-		position: absolute;
-		top: -0.35rem;
-		right: -0.65rem;
-		min-width: 1.15rem;
-		height: 1.05rem;
-		padding: 0 0.25rem;
-		font-size: 0.65rem;
+	.fp-system-banner {
+		padding-inline-start: var(--fp-gutter-start);
+		padding-inline-end: var(--fp-gutter-end);
+	}
+	.fp-main {
+		padding-top: var(--fp-safe-top);
+		padding-bottom: calc(var(--fp-bottom-nav-h) + 0.75rem);
+	}
+	.fp-app-shell[data-offline] .fp-main {
+		padding-top: 0;
+	}
+	@media (min-width: 768px) and (min-height: 501px) {
+		.fp-app-shell:not([data-hide-nav]) .fp-main {
+			padding-top: 0;
+			padding-bottom: max(1.5rem, var(--fp-safe-bottom));
+		}
+	}
+	@media (orientation: landscape) and (max-height: 500px) {
+		.fp-main {
+			padding-bottom: max(0.75rem, var(--fp-safe-bottom));
+		}
+	}
+	.fp-app-shell[data-hide-nav] .fp-main {
+		padding-bottom: max(1.5rem, var(--fp-safe-bottom));
 	}
 </style>

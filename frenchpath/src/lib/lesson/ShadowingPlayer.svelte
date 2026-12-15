@@ -5,7 +5,7 @@
 	// that don't fire it (e.g. the Capacitor native shell) fall back to an even
 	// per-word timer paced by the user's configured speech rate.
 	import { onMount } from 'svelte';
-	import { speakFrench, stopSpeaking, getConfiguredRate } from '$lib/audio/tts';
+	import { hasFrenchVoice, speakFrench, stopSpeaking, getConfiguredRate } from '$lib/audio/tts';
 	import IconButton from '$lib/components/IconButton.svelte';
 	import * as m from '$lib/paraglide/messages';
 
@@ -26,6 +26,7 @@
 	let currentIndex = $state(-1);
 	let playing = $state(false);
 	let loop = $state(false);
+	let missingFrenchVoice = $state(false);
 	let fallbackTimer: ReturnType<typeof setInterval> | null = null;
 	let stopping = false; // Chrome fires onend on cancel(); don't loop-restart on our own stop
 
@@ -81,13 +82,25 @@
 	}
 
 	onMount(() => {
+		let alive = true;
+		void hasFrenchVoice().then((ok) => {
+			if (alive) missingFrenchVoice = !ok;
+		});
 		play();
-		return stop;
+		return () => {
+			alive = false;
+			stop();
+		};
 	});
 </script>
 
 <div class="space-y-2">
 	<p class="text-sm text-muted">{m.shadow_hint()}</p>
+	{#if missingFrenchVoice}
+		<p class="text-xs text-muted" data-testid="shadow-no-voice-notice">
+			{m.tts_missing_voice_shadow_hint()}
+		</p>
+	{/if}
 	<div class="flex items-center gap-2">
 		<IconButton
 			icon={playing ? 'stop' : 'headphones'}

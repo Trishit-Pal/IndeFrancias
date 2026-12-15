@@ -19,17 +19,17 @@
 </script>
 
 <div class="fp-lesson-shell">
-	<div class="mb-4 flex items-center gap-4">
+	<div class="fp-lesson-bar mb-4 flex items-center gap-3 sm:gap-4">
 		{#if onExit}
 			<IconButton icon="close" label={m.lesson_exit()} testid="lesson-exit" onclick={onExit} />
 		{/if}
 		<!-- One progress indicator: the bar, named by the "Exercise n of m" line. -->
-		<div class="flex-1">
+		<div class="min-w-0 flex-1">
 			<p id="lesson-progress-label" class="text-sm font-medium text-foreground">
 				{m.lesson_shell_progress({ current: String(current), total: String(total) })}
 			</p>
 			<div
-				class="mt-2 h-3 overflow-hidden rounded-full"
+				class="mt-1.5 h-3 overflow-hidden rounded-full"
 				style="border: 1.5px solid var(--fp-ink); background: var(--fp-paper)"
 				role="progressbar"
 				aria-labelledby="lesson-progress-label"
@@ -46,3 +46,11 @@
 	</div>
 	{@render children()}
 </div>
+
+<style>
+	@media (orientation: landscape) and (max-height: 500px) {
+		.fp-lesson-bar {
+			margin-bottom: 0.5rem;
+		}
+	}
+</style>

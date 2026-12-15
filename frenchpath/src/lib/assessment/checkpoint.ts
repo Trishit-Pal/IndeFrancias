@@ -86,7 +86,12 @@ export async function awardAssessmentXp(
 	return writeAtomically(['assessments', 'stats', 'streak'], async (tx) => {
 		const assessments = tx.objectStore('assessments');
 		const existing = await assessments.get(assessmentId);
-		if (existing && existing.xpAwarded > 0) return { awarded: false, xp: 0 };
+		if (existing && existing.xpAwarded > 0) {
+			if (score > existing.score) {
+				await assessments.put({ ...existing, score, completedAt: now.getTime() });
+			}
+			return { awarded: false, xp: 0 };
+		}
 		await assessments.put(record);
 		await addStatsInTx(tx.objectStore('stats'), day, { xp });
 		await recordDailyActivityInTx(tx.objectStore('streak'), day);

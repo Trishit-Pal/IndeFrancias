@@ -80,8 +80,8 @@
 	}
 </script>
 
-<div class="flex flex-col items-end gap-1">
-	<div class="flex items-center gap-1">
+<div class="flex shrink-0 flex-col items-end gap-1">
+	<div class="flex shrink-0 items-center gap-1">
 		{#if ttsAvailable()}
 			<IconButton
 				icon="speaker"
@@ -108,7 +108,11 @@
 		{/if}
 	</div>
 	{#if micDenied}
-		<p class="max-w-52 text-right text-xs text-error" role="alert" data-testid="record-mic-error">
+		<p
+			class="w-full max-w-52 text-right text-xs text-error"
+			role="alert"
+			data-testid="record-mic-error"
+		>
 			{m.audio_mic_denied()}
 		</p>
 	{/if}

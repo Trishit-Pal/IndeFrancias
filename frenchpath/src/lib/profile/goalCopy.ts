@@ -1,4 +1,5 @@
 import * as m from '$lib/paraglide/messages';
+import { daysUntilDate } from '$lib/utils/date';
 import type { LearningGoal } from './types';
 
 export function goalLabel(goal: LearningGoal): string {
@@ -20,8 +21,8 @@ export function goalLabel(goal: LearningGoal): string {
 
 export function homeSubtitleForGoal(goal: LearningGoal, examDate: string | null): string {
 	if ((goal === 'delf_a2' || goal === 'delf_b2') && examDate) {
-		const days = Math.max(0, Math.ceil((new Date(examDate).getTime() - Date.now()) / 86_400_000));
-		if (days > 0) {
+		const days = daysUntilDate(examDate);
+		if (days !== null && days > 0) {
 			const exam = goal === 'delf_b2' ? 'DELF B2' : 'DELF A2';
 			return m.goal_subtitle_exam_countdown({ exam, days: String(days) });
 		}

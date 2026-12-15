@@ -57,9 +57,11 @@
 			background-color 0.15s ease,
 			transform 0.1s ease;
 	}
-	.fp-icon-btn:hover:not(:disabled) {
-		border-color: var(--fp-jaipur);
-		color: var(--fp-jaipur-text);
+	@media (hover: hover) and (pointer: fine) {
+		.fp-icon-btn:hover:not(:disabled) {
+			border-color: var(--fp-jaipur);
+			color: var(--fp-jaipur-text);
+		}
 	}
 	.fp-icon-btn:focus-visible {
 		outline: 2px solid var(--fp-ink);

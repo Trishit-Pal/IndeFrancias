@@ -35,7 +35,7 @@
 	const skillLabel = $derived(TYPE_LABELS[exercise.type]());
 </script>
 
-<div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+<div class="fp-exercise-chrome mb-4 flex flex-wrap items-center justify-between gap-2">
 	<div class="flex flex-wrap items-center gap-2">
 		<span class="fp-skill-chip rounded-full px-2 py-0.5 text-xs font-semibold uppercase">
 			{unit.cefrLevel}
@@ -55,3 +55,11 @@
 		</button>
 	{/if}
 </div>
+
+<style>
+	@media (orientation: landscape) and (max-height: 500px) {
+		.fp-exercise-chrome {
+			margin-bottom: 0.5rem;
+		}
+	}
+</style>

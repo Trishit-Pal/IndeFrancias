@@ -73,7 +73,8 @@ export const settingsSchema = z.object({
 	fsrsOptimizedAt: epochMsSchema.nullable().optional(),
 	fsrsOptimizedReviewCount: z.number().int().min(0).optional(),
 	updateCheckEnabled: z.boolean().optional(),
-	lastExportAt: z.string().nullable().optional()
+	lastExportAt: z.string().nullable().optional(),
+	placedLevel: cefr.optional()
 });
 
 export const progressSchema = z.object({
@@ -148,6 +149,13 @@ export const skillProfileSchema = z.object({
 	updatedAt: epochMsSchema
 });
 
+const examSkillScoresSchema = z.object({
+	listening: z.number().finite().min(0).max(25),
+	reading: z.number().finite().min(0).max(25),
+	writing: z.number().finite().min(0).max(25),
+	speaking: z.number().finite().min(0).max(25)
+});
+
 export const assessmentSchema = z.object({
 	assessmentId: z.string().min(1),
 	kind: z.enum(['unit_checkpoint', 'cefr_milestone', 'delf_mock']),
@@ -155,7 +163,8 @@ export const assessmentSchema = z.object({
 	score: z.number().finite().min(0).max(100),
 	xpAwarded: z.number().finite().min(0),
 	completedAt: epochMsSchema,
-	lastFailedAt: epochMsSchema.optional()
+	lastFailedAt: epochMsSchema.optional(),
+	skillScores: examSkillScoresSchema.optional()
 });
 
 // Key order here is the canonical order used to compute the checksum.

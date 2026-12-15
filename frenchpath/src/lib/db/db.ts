@@ -8,6 +8,7 @@ import {
 	type StoreNames
 } from 'idb';
 import { DB_NAME, DB_VERSION, type FrenchPathDB } from './schema';
+import { isStorageQuotaError, isStorageUnavailableError } from './errors';
 
 let dbPromise: Promise<IDBPDatabase<FrenchPathDB>> | null = null;
 
@@ -34,7 +35,7 @@ export class DatabaseNewerError extends Error {
 }
 
 /** `'ready'` follows `'blocked'` once that blocked open has resolved; ordinary opens never emit it. */
-export type DatabaseNoticeKind = 'newer' | 'blocked' | 'ready';
+export type DatabaseNoticeKind = 'newer' | 'blocked' | 'ready' | 'quota' | 'unavailable';
 
 const noticeListeners = new Set<(kind: DatabaseNoticeKind) => void>();
 
@@ -69,6 +70,7 @@ function isVersionError(error: unknown): boolean {
  */
 export function getDB(): Promise<IDBPDatabase<FrenchPathDB>> {
 	if (typeof indexedDB === 'undefined') {
+		notify('unavailable');
 		throw new Error('IndexedDB is not available in this environment.');
 	}
 	if (!dbPromise) {
@@ -124,9 +126,16 @@ export function getDB(): Promise<IDBPDatabase<FrenchPathDB>> {
 			.catch((error: unknown) => {
 				// A failed open must not be cached forever: the next call retries.
 				if (dbPromise === opening) dbPromise = null;
-				if (!isVersionError(error)) throw error;
-				notify('newer');
-				throw new DatabaseNewerError();
+				if (isVersionError(error)) {
+					notify('newer');
+					throw new DatabaseNewerError();
+				}
+				if (isStorageQuotaError(error)) {
+					notify('quota');
+				} else if (isStorageUnavailableError(error)) {
+					notify('unavailable');
+				}
+				throw error;
 			});
 		dbPromise = opening;
 	}
@@ -140,6 +149,20 @@ export type WritableStore<Name extends StoreNames<FrenchPathDB>> = IDBPObjectSto
 	Name,
 	'readwrite'
 >;
+
+/**
+ * Runs `body` in ONE readonly transaction over `stores`, guaranteeing a
+ * point-in-time consistent snapshot across multiple stores with a single tx.
+ */
+export async function readAtomically<Name extends StoreNames<FrenchPathDB>, T>(
+	stores: Name[],
+	body: (tx: IDBPTransaction<FrenchPathDB, Name[], 'readonly'>) => Promise<T>
+): Promise<T> {
+	const tx = (await getDB()).transaction(stores, 'readonly');
+	const result = await body(tx);
+	await tx.done;
+	return result;
+}
 
 /**
  * Runs `body` in ONE readwrite transaction over `stores`, resolving once it has
@@ -164,6 +187,9 @@ export async function writeAtomically<Name extends StoreNames<FrenchPathDB>, T>(
 			tx.abort();
 		} catch {
 			// Already finished (committed or aborted by the browser) — nothing to undo.
+		}
+		if (isStorageQuotaError(error)) {
+			notify('quota');
 		}
 		throw error;
 	}

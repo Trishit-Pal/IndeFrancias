@@ -11,7 +11,7 @@
 	import { gradeExercise, scorePercent, type ExerciseResponse } from '$lib/lesson/engine';
 	import { evaluateRubric, type RubricHint } from '$lib/lesson/rubric';
 	import { completeLesson, type CompleteOutcome } from '$lib/lesson/complete';
-	import { computeUnitStates, isUnitLocked } from '$lib/lesson/progression';
+	import { computeUnitStates, isUnitLocked, pickCurrentUnitId } from '$lib/lesson/progression';
 	import {
 		availableGates,
 		lockReasonDescriptorForUnit,
@@ -85,6 +85,7 @@
 	const COMPACT_VOCAB_LIMIT = 8;
 	let vocabExpanded = $state(false);
 	let loadSeq = 0;
+	let lessonStartedAt = 0;
 
 	const visibleCards = $derived(
 		unit
@@ -122,9 +123,15 @@
 			const all = await progressRepo.getAllProgress();
 			if (seq !== loadSeq) return;
 			const progressById = Object.fromEntries(all.map((p) => [p.lessonId, p]));
-			if (isUnitLocked(unitId, listUnitSummaries(), progressById, passed)) {
+			if (isUnitLocked(unitId, listUnitSummaries(), progressById, passed, settings.placedLevel)) {
 				lockReason = formatLockReason(
-					lockReasonDescriptorForUnit(unitId, listUnitSummaries(), progressById, passed)
+					lockReasonDescriptorForUnit(
+						unitId,
+						listUnitSummaries(),
+						progressById,
+						passed,
+						settings.placedLevel
+					)
 				);
 				phase = 'locked';
 				return;
@@ -149,6 +156,7 @@
 			confidenceAnswered = false;
 			showConfidencePulse = false;
 			pendingAdvance = false;
+			lessonStartedAt = Date.now();
 			phase = 'intro';
 		} catch {
 			if (seq !== loadSeq) return;
@@ -281,13 +289,18 @@
 	async function findNextStep(
 		finishedId: string
 	): Promise<{ nextUnitId: string | null; nextGate: GateDefinition | null }> {
-		const [all, passed] = await Promise.all([progressRepo.getAllProgress(), passedAssessmentIds()]);
+		const [all, passed, settings] = await Promise.all([
+			progressRepo.getAllProgress(),
+			passedAssessmentIds(),
+			settingsRepo.getSettings()
+		]);
 		const summaries = listUnitSummaries();
 		const progressById = Object.fromEntries(all.map((p) => [p.lessonId, p]));
-		const states = computeUnitStates(summaries, progressById, passed);
-		const unitId =
-			summaries.find((u) => u.id !== finishedId && states.get(u.id) === 'available')?.id ?? null;
-		const gate = unitId ? null : (availableGates(progressById, passed)[0] ?? null);
+		const states = computeUnitStates(summaries, progressById, passed, settings.placedLevel);
+		const unitId = pickCurrentUnitId(summaries, states, settings.placedLevel, finishedId);
+		const gate = unitId
+			? null
+			: (availableGates(progressById, passed, settings.placedLevel)[0] ?? null);
 		return { nextUnitId: unitId, nextGate: gate };
 	}
 
@@ -302,7 +315,8 @@
 			rubricHints = [];
 			focusCurrentExercise();
 		} else {
-			outcome = await completeLesson(unit, { correct: correctCount, total, score });
+			const durationMs = lessonStartedAt > 0 ? Date.now() - lessonStartedAt : 0;
+			outcome = await completeLesson(unit, { correct: correctCount, total, score }, { durationMs });
 			// Best-effort: the lesson is already saved, so this must not fail the finish (or a retry re-awards).
 			await ensurePersistence().catch(() => false);
 			void refreshDueCount();
@@ -353,7 +367,11 @@
 <svelte:window onkeydown={onWindowKeydown} />
 
 <main class="page-shell">
-	<div class="mx-auto w-full max-w-2xl">
+	<div
+		class="mx-auto w-full {phase === 'exercise' && current?.type === 'reading'
+			? 'max-w-4xl'
+			: 'max-w-2xl'}"
+	>
 		{#if phase === 'loading'}
 			<div class="mt-5 space-y-6" aria-busy="true">
 				<h1 class="sr-only">{m.lesson_loading()}</h1>
@@ -438,13 +456,13 @@
 						</h2>
 						<span class="fp-figure text-xs text-muted">{unit.cards.length}</span>
 					</div>
-					<ul class="grid gap-2 {unit.cards.length > 6 ? 'sm:grid-cols-2' : ''}">
+					<ul class="grid gap-2 {unit.cards.length > 6 ? 'md:grid-cols-2' : ''}">
 						{#each visibleCards as card (card.id)}
 							{@const gloss = getGloss(card, nativeLanguage)}
 							<li
-								class="surface-card fp-slide-in flex items-center justify-between gap-2 px-3.5 py-2.5"
+								class="surface-card fp-slide-in flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5"
 							>
-								<div class="min-w-0">
+								<div class="min-w-0 flex-1">
 									<p class="font-medium text-foreground">
 										<GlossText text={card.french} {lexicon} class="inline" />
 										{#if card.gender !== 'none'}
@@ -480,7 +498,7 @@
 				</section>
 			{/if}
 
-			<div class="sticky bottom-4 z-10 mt-6">
+			<div class="fp-lesson-start-sticky sticky z-10 mt-6">
 				<button
 					type="button"
 					class="btn-primary w-full shadow-md"
@@ -609,7 +627,7 @@
 
 					<!-- One form so Enter in any input submits (check) or continues once graded. -->
 					<form onsubmit={onAnswerSubmit}>
-						<div class="grid grid-cols-1 grid-rows-1">
+						<div class="grid grid-cols-1 grid-rows-1 overflow-x-clip">
 							{#key current.id}
 								<div
 									bind:this={exerciseHostEl}
@@ -760,6 +778,15 @@
 	.fp-rubric-hint__label {
 		font-weight: 700;
 		margin-right: 4px;
+	}
+
+	.fp-lesson-start-sticky {
+		bottom: max(1rem, var(--fp-safe-bottom));
+	}
+	@media (orientation: landscape) and (max-height: 500px) {
+		.fp-lesson-start-sticky {
+			position: static;
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

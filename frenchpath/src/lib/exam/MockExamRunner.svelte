@@ -10,19 +10,15 @@
 		productiveSkillScore,
 		type ExamResult
 	} from '$lib/exam/score';
-	import { recordDailyActivity } from '$lib/gamification/activity';
-	import {
-		awardAssessmentXp,
-		DELF_XP_BY_TIER,
-		passedAssessmentIds
-	} from '$lib/assessment/checkpoint';
+	import { completeMockExam } from '$lib/exam/completeExam';
+	import { passedAssessmentIds } from '$lib/assessment/checkpoint';
 	import { examRequiredLevel, isExamSlugUnlocked } from '$lib/lesson/gates';
 	import { settingsRepo } from '$lib/db';
 	import CelebrationOverlay from '$lib/celebration/CelebrationOverlay.svelte';
 	import type { CelebrationRequest } from '$lib/celebration/orchestrator';
 	import { shareProgress } from '$lib/share/shareCard';
 	import Exercise from '$lib/lesson/exercises/Exercise.svelte';
-	import ExamTimer from '$lib/exam/ExamTimer.svelte';
+	import ExamHeader from '$lib/exam/ExamHeader.svelte';
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import ExitGuard from '$lib/components/ExitGuard.svelte';
@@ -67,6 +63,7 @@
 	let celebrationLevel = $state<'full' | 'minimal'>('full');
 	let xpAwarded = $state(0);
 	let saveError = $state(false);
+	let examStartedAt = 0;
 
 	let itemIndex = $state(0);
 	let response = $state<ExerciseResponse | null>(null);
@@ -90,7 +87,7 @@
 			if (destroyed) return;
 			reduceMotion = settings.reduceMotion;
 			celebrationLevel = settings.celebrationLevel;
-			if (!isExamSlugUnlocked(assessmentSlug, passed)) {
+			if (!isExamSlugUnlocked(assessmentSlug, passed, settings.placedLevel)) {
 				phase = 'locked';
 				return;
 			}
@@ -148,22 +145,19 @@
 	}
 
 	// The result is shown at once; saving it can fail (disk full) and is safe to retry:
-	// the streak is once-per-day and awardAssessmentXp never awards the same exam twice.
+	// completeMockExam runs in one atomic transaction and never awards the same exam twice.
 	async function saveResult() {
 		const scored = result;
 		if (!scored) return;
 		saveError = false;
 		try {
-			await recordDailyActivity();
-			if (!scored.passed) return;
-			const settings = await settingsRepo.getSettings();
-			const outcome = await awardAssessmentXp(
+			const durationMs = examStartedAt > 0 ? Date.now() - examStartedAt : 0;
+			const outcome = await completeMockExam({
 				assessmentId,
-				'delf_mock',
 				assessmentSlug,
-				scored.total,
-				DELF_XP_BY_TIER[settings.difficultyTier]
-			);
+				result: scored,
+				durationMs
+			});
 			xpAwarded = outcome.xp;
 			if (outcome.awarded) {
 				celebration = {
@@ -211,230 +205,238 @@
 />
 
 <main class="page-shell">
-	<a
-		class="inline-flex min-h-11 items-center text-sm text-muted hover:underline"
-		href={resolve('/')}
-	>
-		{m.common_home()}
-	</a>
-
-	<header class="fp-exam-header mt-3">
-		<div>
-			<p class="fp-exam-eyebrow">{examEyebrow}</p>
-			<h1 class="fp-exam-title">{examName} {examLevel} — Épreuve blanche</h1>
-		</div>
-		{#if phase === 'section'}
-			<ExamTimer totalSeconds={EXAM_SECONDS} onExpire={expireExam} />
-		{:else}
-			<div class="fp-exam-badge">
-				<span>{examLevel}</span>
-				<small>CEFR</small>
-			</div>
-		{/if}
-	</header>
-
-	{#if phase === 'loading'}
-		<p class="mt-6 text-muted" role="status">{m.common_loading()}</p>
-	{:else if phase === 'load-error'}
-		<InfoBanner variant="error" role="alert" class="mt-4">
-			<p>{m.home_load_error()}</p>
-			<div class="mt-3 flex flex-wrap gap-2">
-				<button type="button" class="btn-secondary text-sm" onclick={() => void loadExam()}>
-					{m.common_retry()}
-				</button>
-				<a class="btn-secondary text-sm" href={resolve('/')}>{m.common_back_to_path()}</a>
-			</div>
-		</InfoBanner>
-	{:else if phase === 'locked'}
-		<div class="surface-card mt-4 p-6 text-center" data-testid="locked">
-			<span class="fp-medallion fp-medallion--quiet" aria-hidden="true">
-				<Icon name="lock" size={30} />
-			</span>
-			<p class="mt-2 font-semibold text-foreground">{m.exam_locked_title()}</p>
-			<p class="mt-1 text-sm text-muted">
-				{m.exam_locked_desc({ level: examRequiredLevel(assessmentSlug) })}
-			</p>
-			<a class="btn-primary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
-		</div>
-	{:else if phase === 'intro'}
-		<p class="mt-4 text-muted">{m.exam_intro_desc()}</p>
-		<ul class="mt-4 space-y-1 text-sm text-muted">
-			{#each sections as s (s.skill)}
-				<li>• {s.title}</li>
-			{/each}
-		</ul>
-		<button
-			type="button"
-			class="btn-primary mt-6 w-full"
-			data-testid="start-exam"
-			onclick={() => (phase = 'section')}
+	<div class="mx-auto w-full max-w-2xl">
+		<a
+			class="inline-flex min-h-11 items-center text-sm text-muted hover:underline"
+			href={resolve('/')}
 		>
-			{m.exam_start()}
-		</button>
-	{:else if phase === 'section' && section}
-		<p class="fp-eyebrow mt-2 text-primary">
-			{m.exam_section_progress({
-				current: String(sectionIndex + 1),
-				total: String(sections.length)
-			})} · {formatExamSkill(section.skill)}
-		</p>
-		<h2 class="mt-1 text-xl font-bold text-foreground">{section.title}</h2>
-		<p class="mt-1 text-sm text-muted">{section.instructions}</p>
+			{m.common_home()}
+		</a>
 
-		{#if isObjective && objItem}
-			<p class="mt-4 mb-2 text-sm text-muted">
-				<span class="fp-figure">
-					{m.exam_question_progress({
-						current: String(itemIndex + 1),
-						total: String('items' in section ? section.items.length : 0)
-					})}
-				</span>
-			</p>
-			{#key objItem.id}
-				<Exercise exercise={objItem} bind:response {submitted} lexicon={new Map()} />
-			{/key}
-			{#if submitted}
-				<button
-					type="button"
-					class="btn-primary mt-5 w-full"
-					data-testid="exam-continue"
-					onclick={advanceObjective}
-				>
-					{m.exam_continue()}
-				</button>
-			{:else}
-				<button
-					type="button"
-					class="btn-primary mt-5 w-full"
-					data-testid="exam-check"
-					disabled={response === null}
-					onclick={checkItem}
-				>
-					{m.exam_check()}
-				</button>
-			{/if}
-		{:else if section && 'prompt' in section}
-			<p class="surface-card mt-4 bg-subtle p-4 text-foreground">{section.prompt}</p>
-			<textarea
-				class="field-input mt-3"
-				rows="4"
-				placeholder={m.exam_notes_placeholder()}
-				aria-label={m.productive_response_label()}></textarea>
-			<button
-				type="button"
-				class="btn-secondary mt-3 text-sm"
-				onclick={() => (modelShown = !modelShown)}
-			>
-				{modelShown ? m.exam_hide_model() : m.exam_show_model()}
-			</button>
-			{#if modelShown}
-				<p class="feedback-correct mt-2 rounded-lg p-3 text-sm italic">{section.modelAnswer}</p>
-			{/if}
-			<fieldset class="mt-4">
-				<legend class="text-sm font-semibold text-foreground">{m.exam_self_assess()}</legend>
-				<div class="mt-2 space-y-2">
-					{#each section.rubric as item, i (i)}
-						<label class="flex min-h-11 items-start gap-3 py-2.5 text-sm text-foreground">
-							<input
-								type="checkbox"
-								class="h-5 w-5 shrink-0 accent-primary"
-								bind:checked={checkedRubric[i]}
-							/>
-							{item}
-						</label>
-					{/each}
+		<ExamHeader
+			eyebrow={examEyebrow}
+			{examName}
+			{examLevel}
+			activeSection={phase === 'section'}
+			totalSeconds={EXAM_SECONDS}
+			onExpire={expireExam}
+		/>
+
+		{#if phase === 'loading'}
+			<p class="mt-6 text-muted" role="status">{m.common_loading()}</p>
+		{:else if phase === 'load-error'}
+			<InfoBanner variant="error" role="alert" class="mt-4">
+				<p>{m.home_load_error()}</p>
+				<div class="mt-3 flex flex-wrap gap-2">
+					<button type="button" class="btn-secondary text-sm" onclick={() => void loadExam()}>
+						{m.common_retry()}
+					</button>
+					<a class="btn-secondary text-sm" href={resolve('/')}>{m.common_back_to_path()}</a>
 				</div>
-			</fieldset>
-			<button
-				type="button"
-				class="btn-primary mt-5 w-full"
-				data-testid="exam-submit-section"
-				onclick={submitProductive}
-			>
-				{m.exam_submit_section()}
-			</button>
-		{/if}
-	{:else if phase === 'result' && result}
-		{#if saveError}
-			<InfoBanner variant="error" role="alert" class="mt-4 lg:mx-auto lg:max-w-2xl">
-				<p>{m.save_failed_banner()}</p>
-				<button type="button" class="btn-secondary mt-3 text-sm" onclick={() => void saveResult()}>
-					{m.common_retry()}
-				</button>
 			</InfoBanner>
-		{/if}
-		<div class="surface-card mt-4 p-6 lg:mx-auto lg:max-w-2xl" data-testid="exam-result">
-			<p class="text-center">
-				<span class="fp-medallion {result.passed ? '' : 'fp-medallion--quiet'}" aria-hidden="true">
-					<Icon name={result.passed ? 'check' : 'cards'} size={34} />
+		{:else if phase === 'locked'}
+			<div class="surface-card mt-4 p-6 text-center" data-testid="locked">
+				<span class="fp-medallion fp-medallion--quiet" aria-hidden="true">
+					<Icon name="lock" size={30} />
 				</span>
-			</p>
-			<h2 class="fp-display-md mt-2 text-center text-balance text-foreground">
-				<span class="fp-figure">{result.total} / 100</span> — {result.passed
-					? m.exam_pass()
-					: m.exam_not_yet()}
-			</h2>
-			<div class="mt-3 flex justify-center">
-				{#if result.passed}
-					<span class="fp-admis-stamp">ADMIS</span>
-				{:else}
-					<span class="fp-recale-stamp">RECALÉ</span>
-				{/if}
-			</div>
-			{#if result.passed && xpAwarded > 0}
-				<p
-					class="fp-figure mt-1 text-center text-sm font-medium"
-					style="color: var(--fp-saffron-text)"
-				>
-					+{xpAwarded} XP
+				<p class="mt-2 font-semibold text-foreground">{m.exam_locked_title()}</p>
+				<p class="mt-1 text-sm text-muted">
+					{m.exam_locked_desc({ level: examRequiredLevel(assessmentSlug) })}
 				</p>
-			{/if}
-			{#if result.eliminated && !result.passed}
-				<p class="mt-1 text-center text-sm" style="color: var(--fp-error)">{m.exam_eliminated()}</p>
-			{/if}
-			<ul class="mt-5 space-y-3">
-				{#each Object.entries(result.perSkill) as [skill, score] (skill)}
-					<li data-testid="exam-skill-score" data-skill={skill}>
-						<div class="flex justify-between text-sm">
-							<span class="text-foreground">{formatExamSkill(skill as ExamSkill)}</span>
-							<span
-								class="fp-figure"
-								style="color: {score < 5 ? 'var(--fp-error)' : 'var(--fp-muted)'}"
-							>
-								{score} / 25
-							</span>
-						</div>
-						<div class="mt-1 h-2 overflow-hidden rounded-full bg-subtle">
-							<div
-								class="h-full rounded-full"
-								style="width: {(score / 25) * 100}%; background: {score < 5
-									? 'var(--fp-error)'
-									: 'var(--fp-primary)'}"
-							></div>
-						</div>
-					</li>
+				<a class="btn-primary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
+			</div>
+		{:else if phase === 'intro'}
+			<p class="mt-4 text-muted">{m.exam_intro_desc()}</p>
+			<ul class="mt-4 space-y-1 text-sm text-muted">
+				{#each sections as s (s.skill)}
+					<li>• {s.title}</li>
 				{/each}
 			</ul>
-			{#if result.passed}
+			<button
+				type="button"
+				class="btn-primary mt-6 w-full"
+				data-testid="start-exam"
+				onclick={() => {
+					examStartedAt = Date.now();
+					phase = 'section';
+				}}
+			>
+				{m.exam_start()}
+			</button>
+		{:else if phase === 'section' && section}
+			<p class="fp-eyebrow mt-2 text-primary">
+				{m.exam_section_progress({
+					current: String(sectionIndex + 1),
+					total: String(sections.length)
+				})} · {formatExamSkill(section.skill)}
+			</p>
+			<h2 class="mt-1 text-xl font-bold text-foreground">{section.title}</h2>
+			<p class="mt-1 text-sm text-muted">{section.instructions}</p>
+
+			{#if isObjective && objItem}
+				<p class="mt-4 mb-2 text-sm text-muted">
+					<span class="fp-figure">
+						{m.exam_question_progress({
+							current: String(itemIndex + 1),
+							total: String('items' in section ? section.items.length : 0)
+						})}
+					</span>
+				</p>
+				{#key objItem.id}
+					<Exercise exercise={objItem} bind:response {submitted} lexicon={new Map()} />
+				{/key}
+				{#if submitted}
+					<button
+						type="button"
+						class="btn-primary mt-5 w-full"
+						data-testid="exam-continue"
+						onclick={advanceObjective}
+					>
+						{m.exam_continue()}
+					</button>
+				{:else}
+					<button
+						type="button"
+						class="btn-primary mt-5 w-full"
+						data-testid="exam-check"
+						disabled={response === null}
+						onclick={checkItem}
+					>
+						{m.exam_check()}
+					</button>
+				{/if}
+			{:else if section && 'prompt' in section}
+				<p class="surface-card mt-4 bg-subtle p-4 text-foreground">{section.prompt}</p>
+				<textarea
+					class="field-input mt-3"
+					rows="4"
+					placeholder={m.exam_notes_placeholder()}
+					aria-label={m.productive_response_label()}></textarea>
 				<button
 					type="button"
-					class="btn-secondary mt-6 w-full"
-					data-testid="share-exam"
-					onclick={() =>
-						void shareProgress({
-							title: `FrenchPath ${exam.title}`,
-							subtitle: m.share_exam_score({ score: String(result?.total ?? 0) }),
-							milestone: m.share_exam_passed({ exam: exam.title })
-						})}
+					class="btn-secondary mt-3 text-sm"
+					onclick={() => (modelShown = !modelShown)}
 				>
-					{m.share_progress()}
+					{modelShown ? m.exam_hide_model() : m.exam_show_model()}
+				</button>
+				{#if modelShown}
+					<p class="feedback-correct mt-2 rounded-lg p-3 text-sm italic">{section.modelAnswer}</p>
+				{/if}
+				<fieldset class="mt-4">
+					<legend class="text-sm font-semibold text-foreground">{m.exam_self_assess()}</legend>
+					<div class="mt-2 space-y-2">
+						{#each section.rubric as item, i (i)}
+							<label class="flex min-h-11 items-start gap-3 py-2.5 text-sm text-foreground">
+								<input
+									type="checkbox"
+									class="h-5 w-5 shrink-0 accent-primary"
+									bind:checked={checkedRubric[i]}
+								/>
+								{item}
+							</label>
+						{/each}
+					</div>
+				</fieldset>
+				<button
+					type="button"
+					class="btn-primary mt-5 w-full"
+					data-testid="exam-submit-section"
+					onclick={submitProductive}
+				>
+					{m.exam_submit_section()}
 				</button>
 			{/if}
-			<a class="btn-primary mt-4 block text-center" href={resolve('/')}>
-				{m.common_back_to_path()}
-			</a>
-		</div>
-	{/if}
+		{:else if phase === 'result' && result}
+			{#if saveError}
+				<InfoBanner variant="error" role="alert" class="mt-4">
+					<p>{m.save_failed_banner()}</p>
+					<button
+						type="button"
+						class="btn-secondary mt-3 text-sm"
+						onclick={() => void saveResult()}
+					>
+						{m.common_retry()}
+					</button>
+				</InfoBanner>
+			{/if}
+			<div class="surface-card mt-4 p-6" data-testid="exam-result">
+				<p class="text-center">
+					<span
+						class="fp-medallion {result.passed ? '' : 'fp-medallion--quiet'}"
+						aria-hidden="true"
+					>
+						<Icon name={result.passed ? 'check' : 'cards'} size={34} />
+					</span>
+				</p>
+				<h2 class="fp-display-md mt-2 text-center text-balance text-foreground">
+					<span class="fp-figure">{result.total} / 100</span> — {result.passed
+						? m.exam_pass()
+						: m.exam_not_yet()}
+				</h2>
+				<div class="mt-3 flex justify-center">
+					{#if result.passed}
+						<span class="fp-admis-stamp">ADMIS</span>
+					{:else}
+						<span class="fp-recale-stamp">RECALÉ</span>
+					{/if}
+				</div>
+				{#if result.passed && xpAwarded > 0}
+					<p
+						class="fp-figure mt-1 text-center text-sm font-medium"
+						style="color: var(--fp-saffron-text)"
+					>
+						+{xpAwarded} XP
+					</p>
+				{/if}
+				{#if result.eliminated && !result.passed}
+					<p class="mt-1 text-center text-sm" style="color: var(--fp-error)">
+						{m.exam_eliminated()}
+					</p>
+				{/if}
+				<ul class="mt-5 space-y-3">
+					{#each Object.entries(result.perSkill) as [skill, score] (skill)}
+						<li data-testid="exam-skill-score" data-skill={skill}>
+							<div class="flex justify-between text-sm">
+								<span class="text-foreground">{formatExamSkill(skill as ExamSkill)}</span>
+								<span
+									class="fp-figure"
+									style="color: {score < 5 ? 'var(--fp-error)' : 'var(--fp-muted)'}"
+								>
+									{score} / 25
+								</span>
+							</div>
+							<div class="mt-1 h-2 overflow-hidden rounded-full bg-subtle">
+								<div
+									class="h-full rounded-full"
+									style="width: {(score / 25) * 100}%; background: {score < 5
+										? 'var(--fp-error)'
+										: 'var(--fp-primary)'}"
+								></div>
+							</div>
+						</li>
+					{/each}
+				</ul>
+				{#if result.passed}
+					<button
+						type="button"
+						class="btn-secondary mt-6 w-full"
+						data-testid="share-exam"
+						onclick={() =>
+							void shareProgress({
+								title: `FrenchPath ${exam.title}`,
+								subtitle: m.share_exam_score({ score: String(result?.total ?? 0) }),
+								milestone: m.share_exam_passed({ exam: exam.title })
+							})}
+					>
+						{m.share_progress()}
+					</button>
+				{/if}
+				<a class="btn-primary mt-4 block text-center" href={resolve('/')}>
+					{m.common_back_to_path()}
+				</a>
+			</div>
+		{/if}
+	</div>
 </main>
 
 <CelebrationOverlay

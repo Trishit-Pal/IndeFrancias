@@ -8,24 +8,23 @@
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { listUnitSummaries } from '$lib/content/loader';
-	import {
-		progressRepo,
-		streakRepo,
-		settingsRepo,
-		skillProfileRepo,
-		srsRepo,
-		statsRepo
-	} from '$lib/db';
-	import type { LearningGoal, ProgressRecord, Settings, SkillProfileRecord } from '$lib/db/schema';
-	import { countDue } from '$lib/srs/queue';
-	import { passedAssessmentIds } from '$lib/assessment/checkpoint';
+	import { settingsRepo } from '$lib/db';
+	import type {
+		CefrLevel,
+		LearningGoal,
+		ProgressRecord,
+		Settings,
+		SkillProfileRecord
+	} from '$lib/db/schema';
+	import { loadHomeSnapshot } from '$lib/path/homeSnapshot';
 	import {
 		availableGates,
 		computeUnitStates,
 		delfUnlocked,
 		delfB1Unlocked,
 		delfB2Unlocked,
-		dalfC1Unlocked
+		dalfC1Unlocked,
+		pickCurrentUnitId
 	} from '$lib/lesson/progression';
 	import { buildLockReasonDescriptorMap } from '$lib/lesson/gates';
 	import {
@@ -45,7 +44,6 @@
 	import Icon from '$lib/components/Icon.svelte';
 	import CelebrationOverlay from '$lib/celebration/CelebrationOverlay.svelte';
 	import type { CelebrationRequest } from '$lib/celebration/orchestrator';
-	import { getNextDueMs } from '$lib/srs/queue';
 	import { dailyGoalProgress, type DailyGoal } from '$lib/gamification/activity';
 	import {
 		ensurePersistence,
@@ -58,6 +56,7 @@
 	import type OnboardingWizardComponent from '$lib/components/OnboardingWizard.svelte';
 	import CoachTip from '$lib/components/CoachTip.svelte';
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
+	import InstallAppBanner from '$lib/components/InstallAppBanner.svelte';
 	import { suggestUnitForWeakSkill } from '$lib/gamification/adaptiveSuggestions';
 	import { homeSubtitleForGoal } from '$lib/profile/goalCopy';
 	import * as m from '$lib/paraglide/messages';
@@ -81,24 +80,23 @@
 	let celebration = $state<CelebrationRequest | null>(null);
 	let celebrationLevel = $state<'full' | 'minimal'>('full');
 	let skillProfiles = $state<SkillProfileRecord[]>([]);
+	let placedLevel = $state<CefrLevel | undefined>(undefined);
 	let OnboardingWizard = $state<typeof OnboardingWizardComponent | null>(null);
 
-	const states = $derived(computeUnitStates(units, progressById, passedIds));
+	const states = $derived(computeUnitStates(units, progressById, passedIds, placedLevel));
 	const lockReasons = $derived(
-		formatLockReasonMap(buildLockReasonDescriptorMap(units, progressById, passedIds))
+		formatLockReasonMap(buildLockReasonDescriptorMap(units, progressById, passedIds, placedLevel))
 	);
-	const openGates = $derived(availableGates(progressById, passedIds));
+	const openGates = $derived(availableGates(progressById, passedIds, placedLevel));
 	const goalPercent = $derived(
 		goal.goal === 0 ? 0 : Math.min(100, Math.round((goal.xp / goal.goal) * 100))
 	);
 	const homeSubtitle = $derived(homeSubtitleForGoal(learningGoal, targetExamDate));
-	const a2Completed = $derived(delfUnlocked(passedIds));
-	const b1Completed = $derived(delfB1Unlocked(passedIds));
-	const b2Completed = $derived(delfB2Unlocked(passedIds));
-	const c1ExamUnlocked = $derived(dalfC1Unlocked(passedIds));
-	const currentUnitId = $derived(
-		units.find((u) => (states.get(u.id) ?? 'locked') === 'available')?.id
-	);
+	const a2Completed = $derived(delfUnlocked(passedIds, placedLevel));
+	const b1Completed = $derived(delfB1Unlocked(passedIds, placedLevel));
+	const b2Completed = $derived(delfB2Unlocked(passedIds, placedLevel));
+	const c1ExamUnlocked = $derived(dalfC1Unlocked(passedIds, placedLevel));
+	const currentUnitId = $derived(pickCurrentUnitId(units, states, placedLevel) ?? undefined);
 	const pendingGate = $derived(
 		openGates[0] ? { id: openGates[0].id, label: formatGateLabel(openGates[0]) } : null
 	);
@@ -177,49 +175,44 @@
 	});
 
 	async function loadHome() {
-		const [
-			s,
-			all,
-			dueCount,
-			streakRecord,
-			goalProgress,
-			passed,
-			profiles,
-			nextDue,
-			cardCount,
-			allStats
-		] = await Promise.all([
-			settingsRepo.getSettings().then(migrateLegacyLastExport),
-			progressRepo.getAllProgress(),
-			countDue(),
-			streakRepo.getStreak(),
-			dailyGoalProgress(),
-			passedAssessmentIds(),
-			skillProfileRepo.getAllSkillProfiles(),
-			getNextDueMs(),
-			srsRepo.countCards(),
-			statsRepo.getAllStats()
-		]);
-		totalXp = allStats.reduce((sum, day) => sum + (day.xp ?? 0), 0);
+		let onbHintDone = false;
+		try {
+			onbHintDone = localStorage.getItem('fp-onb-done') === '1';
+		} catch {
+			// Ignore restricted storage.
+		}
+		// Start loading the onboarding chunk in parallel with IndexedDB on first visit.
+		const onbPreload = onbHintDone ? null : import('$lib/components/OnboardingWizard.svelte');
+		const snap = await loadHomeSnapshot();
+		const s = await migrateLegacyLastExport(snap.settings);
+		totalXp = snap.totalXp;
 
 		loadedSettings = s;
-		hasExistingProgress = cardCount > 0 || all.some((p) => p.status === 'completed');
+		hasExistingProgress = snap.cardCount > 0 || snap.progress.some((p) => p.status === 'completed');
 		onboarded = s.onboarded;
+		if (s.onboarded) {
+			try {
+				localStorage.setItem('fp-onb-done', '1');
+			} catch {
+				// Ignore restricted storage.
+			}
+		}
+		placedLevel = s.placedLevel;
 		learningGoal = s.learningGoal;
 		targetExamDate = s.targetExamDate;
 		reduceMotion = s.reduceMotion;
 		celebrationLevel = s.celebrationLevel;
-		progressById = Object.fromEntries(all.map((p) => [p.lessonId, p]));
-		due = dueCount;
-		shellChrome.dueCount = dueCount;
+		progressById = Object.fromEntries(snap.progress.map((p) => [p.lessonId, p]));
+		due = snap.dueCount;
+		shellChrome.dueCount = snap.dueCount;
 		// Shown value is recomputed for today; the stored record is untouched.
-		const shownStreak = effectiveStreak(streakRecord, todayKey());
+		const shownStreak = effectiveStreak(snap.streak, todayKey());
 		streak = shownStreak;
-		freezesAvailable = streakRecord.freezesAvailable;
-		goal = goalProgress;
-		passedIds = passed;
-		skillProfiles = profiles;
-		nextReviewIn = formatNextDueLabel(nextDue);
+		freezesAvailable = snap.streak.freezesAvailable;
+		goal = snap.goal;
+		passedIds = snap.passedIds;
+		skillProfiles = snap.skillProfiles;
+		nextReviewIn = formatNextDueLabel(snap.nextDue);
 		await checkStreakMilestones(shownStreak, s.celebratedMilestones ?? []);
 		showBackupNudge =
 			!backupNudgeDismissed &&
@@ -230,18 +223,26 @@
 				now: Date.now()
 			});
 		if (!s.onboarded) {
-			const mod = await import('$lib/components/OnboardingWizard.svelte');
+			const mod = await (onbPreload ?? import('$lib/components/OnboardingWizard.svelte'));
 			OnboardingWizard = mod.default;
 		}
 	}
 
-	async function finishOnboarding(profile: Partial<Settings>) {
+	async function finishOnboarding(
+		profile: Partial<Settings>,
+		options?: { redirectToPlacement?: boolean }
+	) {
 		onboarded = true;
 		if (profile.learningGoal) learningGoal = profile.learningGoal;
 		if (profile.targetExamDate !== undefined) targetExamDate = profile.targetExamDate;
 		loadedSettings = await settingsRepo.saveSettings(profile);
+		placedLevel = loadedSettings.placedLevel;
 		goal = await dailyGoalProgress();
 		void ensurePersistence();
+		if (options?.redirectToPlacement) {
+			await goto(resolve('/placement'));
+			return;
+		}
 		// First-time learners launch straight into Unit 1; returning learners who re-ran setup stay on Home.
 		if (!hasExistingProgress) {
 			const first = currentUnitId ?? units[0]?.id;
@@ -316,10 +317,10 @@
 	<div class="relative isolate">
 		<JourneySky />
 		<main class="page-shell">
-			<header class="flex flex-wrap items-center justify-between gap-4 lg:sr-only">
+			<header class="fp-home-mobile-header flex flex-wrap items-center justify-between gap-4">
 				<div class="flex items-center gap-3">
-					<img src="/icon.svg" alt="" class="h-10 w-10 rounded-[10px] lg:hidden" />
-					<div>
+					<img src="/icon.svg" alt="" class="h-10 w-10 shrink-0 rounded-[10px]" />
+					<div class="min-w-0">
 						<h1 class="fp-display-lg text-balance text-foreground">FrenchPath</h1>
 						<p class="text-sm text-muted">{homeSubtitle}</p>
 					</div>
@@ -353,12 +354,12 @@
 				</div>
 			{/if}
 
-			<div
-				class="mt-5 flex flex-col gap-6 lg:mt-2 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.15fr)] lg:gap-7"
-			>
-				<div class="order-2 space-y-4 lg:order-1">
+			<div class="fp-home-layout mt-4 flex flex-col gap-6 md:mt-2">
+				<div class="fp-home-companion order-2">
 					<!-- Time-of-day ritual greeting -->
-					<DailyRitual {ritual} />
+					<div class="fp-home-ritual">
+						<DailyRitual {ritual} />
+					</div>
 
 					<!-- Compact daily goal + Coco companion card -->
 					<section
@@ -421,6 +422,20 @@
 						<CoachTip tip={adaptiveTip} />
 					{/if}
 
+					<InstallAppBanner />
+
+					<a
+						href={resolve('/lexicon')}
+						class="surface-card flex min-h-11 items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-foreground transition hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
+						data-testid="home-lexicon-link"
+					>
+						<span class="inline-flex items-center gap-2.5">
+							<Icon name="cards" size={16} class="shrink-0 text-primary" />
+							{m.lexicon_open_link()}
+						</span>
+						<Icon name="chevron-right" size={16} class="shrink-0 text-muted" />
+					</a>
+
 					{#if a2Completed || b1Completed || b2Completed || c1ExamUnlocked}
 						<section class="surface-card p-4" aria-label={m.home_mock_exams()}>
 							<h2 class="fp-serif mb-2 text-sm font-semibold">{m.home_mock_exams()}</h2>
@@ -482,13 +497,13 @@
 					{/if}
 				</div>
 
-				<section class="order-1 lg:order-2">
-					<div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+				<section class="fp-home-path order-1 min-w-0">
+					<div class="fp-home-path-head mb-3 flex flex-wrap items-baseline justify-between gap-2">
 						<div>
 							<p class="fp-eyebrow text-primary" lang="fr">Le Voyage</p>
 							<h2 class="fp-serif text-2xl text-balance text-foreground">{m.home_your_path()}</h2>
 						</div>
-						<p class="hidden text-xs text-muted lg:block">{homeSubtitle}</p>
+						<p class="hidden text-xs text-muted md:block">{homeSubtitle}</p>
 					</div>
 					<VoyageMap
 						{units}
@@ -512,3 +527,74 @@
 	{reduceMotion}
 	onDismiss={() => (celebration = null)}
 />
+
+<style>
+	/* Tablet & desktop already display brand mark in desktop-header; landscape phone compacts for CTA-above-fold. */
+	@media (min-width: 768px) and (min-height: 501px) {
+		.fp-home-mobile-header {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
+		}
+	}
+	@media (orientation: landscape) and (max-height: 500px) {
+		.fp-home-mobile-header {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
+		}
+		.fp-home-layout {
+			margin-top: 0;
+			gap: 1rem;
+		}
+		.fp-home-path-head {
+			margin-bottom: 0.5rem;
+		}
+	}
+
+	.fp-home-companion {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		min-width: 0;
+	}
+	/* 768–1179px (tablets & compact laptops): full-width 6-city VoyageMap above a balanced 2-col companion bento. */
+	@media (min-width: 768px) and (max-width: 1179px) {
+		.fp-home-companion {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: start;
+			gap: 1rem;
+		}
+		.fp-home-ritual {
+			grid-column: 1 / -1;
+		}
+	}
+	/* >=1180px (wide laptops, desktops, ultrawides): airy 2-column studio with roomy 800px+ VoyageMap. */
+	@media (min-width: 1180px) and (min-height: 501px) {
+		.fp-home-layout {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+			align-items: start;
+			gap: 1.75rem;
+		}
+		.fp-home-companion {
+			order: 1;
+		}
+		.fp-home-path {
+			order: 2;
+		}
+	}
+</style>

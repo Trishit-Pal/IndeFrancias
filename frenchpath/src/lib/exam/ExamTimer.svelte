@@ -54,21 +54,25 @@
 		display: flex;
 		flex-direction: column;
 		align-items: flex-end;
+		flex-shrink: 0;
+		white-space: nowrap;
 	}
 	.fp-timer-label {
 		font-family: var(--fp-font-mono);
 		font-size: 10px;
 		letter-spacing: 0.14em;
-		opacity: 0.6;
+		color: var(--fp-ivory);
+		opacity: 0.78;
 	}
 	.fp-timer-value {
 		font-family: var(--fp-font-mono);
+		font-variant-numeric: tabular-nums;
 		font-size: 20px;
 		font-weight: 700;
-		color: var(--fp-saffron-text);
+		color: var(--fp-ivory);
 	}
 	.fp-exam-timer--urgent .fp-timer-value {
-		color: var(--fp-error);
+		color: var(--fp-exam-timer-urgent);
 		animation: fp-pulse 0.8s ease-in-out infinite;
 	}
 	:global(html.reduce-motion) .fp-exam-timer--urgent .fp-timer-value {

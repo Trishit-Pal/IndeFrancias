@@ -8,7 +8,7 @@
 </script>
 
 <div
-	class="fp-update-toast fixed inset-x-0 z-20 mx-auto w-full max-w-md px-4"
+	class="fp-update-toast fixed z-20 mx-auto w-full max-w-md"
 	role="status"
 	aria-live="polite"
 	data-testid="update-toast"
@@ -27,13 +27,25 @@
 </div>
 
 <style>
-	/* Sits above the mobile bottom nav; on lg+ there is no bottom nav. */
+	/* Automatically tracks bottom nav, left landscape rail, and safe-area insets. */
 	.fp-update-toast {
-		bottom: calc(5rem + env(safe-area-inset-bottom));
+		inset-inline: 0;
+		bottom: calc(var(--fp-bottom-nav-h) + 0.75rem);
+		padding-inline-start: calc(var(--fp-rail-w) + var(--fp-gutter-start));
+		padding-inline-end: var(--fp-gutter-end);
 	}
-	@media (min-width: 64rem) {
+	@media (min-width: 768px) and (min-height: 501px) {
 		.fp-update-toast {
-			bottom: 1.5rem;
+			bottom: max(1.5rem, var(--fp-safe-bottom));
+		}
+	}
+	@media (orientation: landscape) and (max-height: 500px) {
+		.fp-update-toast {
+			inset-inline-start: auto;
+			inset-inline-end: var(--fp-gutter-end);
+			bottom: max(0.75rem, var(--fp-safe-bottom));
+			padding-inline: 0;
+			max-width: min(22rem, calc(100% - var(--fp-rail-w) - 1.5rem));
 		}
 	}
 	.fp-update-toast :global(.fp-update-toast__panel) {

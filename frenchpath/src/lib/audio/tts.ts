@@ -77,6 +77,17 @@ export function voicesReady(timeoutMs = 3000): Promise<SpeechSynthesisVoice[]> {
 	});
 }
 
+/**
+ * Resolves to true when at least one French voice is available (or on Capacitor native TTS).
+ * Uses a short timeout so devices without French packs surface the readable fallback promptly.
+ */
+export async function hasFrenchVoice(timeoutMs = 800): Promise<boolean> {
+	if (isNativePlatform()) return true;
+	if (!ttsAvailable()) return false;
+	const voices = await voicesReady(timeoutMs);
+	return voices.length > 0;
+}
+
 /** Best default: first fr-FR local voice, else any fr voice. */
 export function getDefaultFrenchVoiceUri(
 	voices: SpeechSynthesisVoice[] = getVoices()

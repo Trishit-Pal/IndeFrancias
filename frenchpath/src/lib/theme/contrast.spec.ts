@@ -101,6 +101,11 @@ describe('token contrast (WCAG AA)', () => {
 		it(`${theme}: --fp-ivory on --fp-navy (exam header & data-sovereignty card) >= ${AA}`, () => {
 			expect(contrast(themes.light['--fp-ivory'], t['--fp-navy'])).toBeGreaterThanOrEqual(AA);
 		});
+		it(`${theme}: --fp-exam-timer-urgent on --fp-navy (urgent exam timer) >= ${AA}`, () => {
+			expect(
+				contrast(themes.light['--fp-exam-timer-urgent'], t['--fp-navy'])
+			).toBeGreaterThanOrEqual(AA);
+		});
 		it(`${theme}: --fp-paper on --fp-sage-text (completed lesson node icon) >= ${AA}`, () => {
 			expect(contrast(t['--fp-paper'], t['--fp-sage-text'])).toBeGreaterThanOrEqual(AA);
 		});

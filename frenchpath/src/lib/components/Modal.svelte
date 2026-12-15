@@ -69,10 +69,14 @@
 		height: 100%;
 		max-height: none;
 		margin: 0;
-		padding: 1rem;
+		padding-top: max(1rem, var(--fp-safe-top));
+		padding-right: max(1rem, var(--fp-safe-right));
+		padding-bottom: max(1rem, var(--fp-safe-bottom));
+		padding-left: max(1rem, var(--fp-safe-left));
 		border: 0;
 		background: transparent;
 		color: inherit;
+		overflow-y: auto;
 	}
 	.fp-modal[open] {
 		display: flex;
@@ -85,6 +89,10 @@
 		backdrop-filter: blur(2px);
 	}
 	.fp-modal-panel {
+		margin: auto;
+		max-height: calc(100dvh - 2rem - var(--fp-safe-top) - var(--fp-safe-bottom));
+		overflow-y: auto;
+		overscroll-behavior: contain;
 		box-shadow: var(--fp-elevation-3);
 		animation: fp-modal-in var(--fp-duration-normal) var(--fp-ease-out);
 	}

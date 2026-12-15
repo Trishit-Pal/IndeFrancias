@@ -21,7 +21,7 @@
 	);
 </script>
 
-<section class="surface-card mb-5 p-4" data-testid="today-card" aria-label={m.today_title()}>
+<section class="surface-card p-4" data-testid="today-card" aria-label={m.today_title()}>
 	<h2 class="text-sm font-semibold text-balance text-foreground">{m.today_title()}</h2>
 	<p class="mt-1 text-sm text-foreground">
 		{#if plan.kind === 'review'}

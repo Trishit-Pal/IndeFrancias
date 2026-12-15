@@ -37,14 +37,14 @@
 </script>
 
 <div
-	class="flex flex-wrap items-center gap-1.5"
+	class="fp-accent-bar flex flex-wrap items-center gap-1.5"
 	role="group"
 	aria-label={m.accent_bar_label()}
 	data-testid="french-accent-bar"
 >
 	<button
 		type="button"
-		class="min-h-11 min-w-11 rounded-[12px] border px-2.5 text-xs font-semibold whitespace-nowrap transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {upper
+		class="min-h-11 min-w-11 shrink-0 rounded-[12px] border px-2.5 text-xs font-semibold whitespace-nowrap transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {upper
 			? 'border-primary bg-primary text-primary-foreground'
 			: 'border-border bg-subtle text-muted hover:border-primary hover:text-foreground'}"
 		{disabled}
@@ -61,7 +61,7 @@
 		{@const shown = accentCase(ch, upper)}
 		<button
 			type="button"
-			class="min-h-11 min-w-11 rounded-[12px] border border-border bg-card px-2.5 text-base font-medium whitespace-nowrap text-foreground transition hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
+			class="min-h-11 min-w-11 shrink-0 rounded-[12px] border border-border bg-card px-2.5 text-base font-medium whitespace-nowrap text-foreground transition hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
 			{disabled}
 			data-testid="accent-key"
 			onpointerdown={(e) => e.preventDefault()}
@@ -71,3 +71,15 @@
 		</button>
 	{/each}
 </div>
+
+<style>
+	/* Short landscape phones: single-row scrollable strip keeps input + Check above soft keyboard. */
+	@media (orientation: landscape) and (max-height: 500px) {
+		.fp-accent-bar {
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			padding-bottom: 4px;
+			scrollbar-width: thin;
+		}
+	}
+</style>

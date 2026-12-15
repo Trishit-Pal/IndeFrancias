@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Exercise } from '$lib/content/schema';
 	import { gradeExercise, type ExerciseResponse } from '$lib/lesson/engine';
-	import { answerInputClass } from './inputClass';
+	import { answerInputClass, INLINE_ANSWER_BASE } from './inputClass';
 	import type { Lexicon } from '$lib/content/lexicon';
 	import GlossText from '$lib/components/GlossText.svelte';
 	import FrenchAccentBar from '$lib/components/FrenchAccentBar.svelte';
@@ -37,12 +37,16 @@
 	<p class="text-lg font-semibold text-foreground">
 		<GlossText text={promptText} {lexicon} />
 	</p>
-	<p class="text-xl text-foreground">
-		<span class="text-muted"><GlossText text={exercise.pronoun} {lexicon} /></span>
+	<div class="flex flex-wrap items-center gap-2 text-xl text-foreground">
+		<span class="shrink-0 text-muted"><GlossText text={exercise.pronoun} {lexicon} /></span>
 		<input
 			bind:this={inputEl}
 			type="text"
-			class="ml-2 inline-block w-40 {answerInputClass(submitted, isCorrect)}"
+			class="max-w-xs min-w-[8rem] flex-1 {answerInputClass(
+				submitted,
+				isCorrect,
+				INLINE_ANSWER_BASE
+			)}"
 			{value}
 			disabled={submitted}
 			aria-label={m.conjugation_input_label({ verb: exercise.verb })}
@@ -53,7 +57,7 @@
 			enterkeyhint="done"
 			oninput={onInput}
 		/>
-	</p>
+	</div>
 	{#if !submitted}
 		<FrenchAccentBar input={inputEl} {value} disabled={submitted} onValue={setText} />
 	{/if}

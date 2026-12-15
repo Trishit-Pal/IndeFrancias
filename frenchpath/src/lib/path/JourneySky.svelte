@@ -5,9 +5,9 @@
 
 <style>
 	.fp-sky {
-		position: absolute;
+		position: fixed;
 		z-index: -1;
-		inset: 0 0 calc(-5rem - env(safe-area-inset-bottom)) 0;
+		inset: 0;
 		overflow: hidden;
 		pointer-events: none;
 		background:
@@ -22,11 +22,6 @@
 				transparent 70%
 			),
 			var(--fp-canvas);
-	}
-	@media (min-width: 1024px) {
-		.fp-sky {
-			inset: 0 0 -1.5rem 0;
-		}
 	}
 	/* Whisper-quiet architectural meridian lines (no animation, zero clutter). */
 	.fp-sky::after {

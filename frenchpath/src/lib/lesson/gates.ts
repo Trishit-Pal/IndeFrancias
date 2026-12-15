@@ -277,13 +277,49 @@ export function pendingGateAfterUnit(
 	return gates.find((g) => !gatePassed(g.id, passedAssessmentIds));
 }
 
+const CEFR_RANK: Record<CefrLevel, number> = { A1: 0, A2: 1, B1: 2, B2: 3, C1: 4 };
+
+export function cefrRank(level: CefrLevel): number {
+	return CEFR_RANK[level];
+}
+
+/** True when a band sits strictly below the learner's placement level. */
+export function isBandUnlockedByPlacement(level: CefrLevel, placedLevel?: CefrLevel): boolean {
+	if (!placedLevel) return false;
+	return CEFR_RANK[level] < CEFR_RANK[placedLevel];
+}
+
+/** Picks the primary next available unit, preferring bands at or above `placedLevel`. */
+export function pickCurrentUnitId(
+	summaries: readonly UnitSummary[],
+	states: ReadonlyMap<string, LessonStatus>,
+	placedLevel?: CefrLevel,
+	excludeUnitId?: string
+): string | null {
+	const sorted = sortUnits(summaries);
+	const minRank = placedLevel ? CEFR_RANK[placedLevel] : 0;
+	const primary = sorted.find(
+		(u) =>
+			u.id !== excludeUnitId &&
+			CEFR_RANK[u.cefrLevel] >= minRank &&
+			(states.get(u.id) ?? 'locked') === 'available'
+	);
+	if (primary) return primary.id;
+	return (
+		sorted.find((u) => u.id !== excludeUnitId && (states.get(u.id) ?? 'locked') === 'available')
+			?.id ?? null
+	);
+}
+
 /** All gates that are unlocked (prereq units done) but not yet passed. */
 export function availableGates(
 	progressById: Record<string, ProgressRecord>,
-	passedAssessmentIds: Set<string>
+	passedAssessmentIds: Set<string>,
+	placedLevel?: CefrLevel
 ): GateDefinition[] {
 	return CHECKPOINT_GATES.filter((g) => {
 		if (gatePassed(g.id, passedAssessmentIds)) return false;
+		if (isBandUnlockedByPlacement(g.cefrLevel, placedLevel)) return false;
 		return g.unitIds.every((id) => unitCompleted(id, progressById));
 	});
 }
@@ -291,7 +327,8 @@ export function availableGates(
 export function computeUnitStatesWithGates(
 	summaries: readonly UnitSummary[],
 	progressById: Record<string, ProgressRecord>,
-	passedAssessmentIds: Set<string>
+	passedAssessmentIds: Set<string>,
+	placedLevel?: CefrLevel
 ): Map<string, LessonStatus> {
 	const states = new Map<string, LessonStatus>();
 	const sorted = sortUnits(summaries);
@@ -305,15 +342,22 @@ export function computeUnitStatesWithGates(
 			continue;
 		}
 
+		// Bands strictly below `placedLevel` stay open for optional brush-up and never block later bands.
+		if (isBandUnlockedByPlacement(unit.cefrLevel, placedLevel)) {
+			states.set(unit.id, 'available');
+			continue;
+		}
+
 		if (!allPriorCompleted) {
 			states.set(unit.id, 'locked');
 			continue;
 		}
 
 		// Any unpassed gate whose afterUnitId precedes unit `i` blocks progression,
-		// regardless of whether gapped backup data omitted an earlier prerequisite unit.
+		// unless that gate sits strictly below the learner's placement band.
 		const blockingGate = CHECKPOINT_GATES.find((g) => {
 			if (gatePassed(g.id, passedAssessmentIds)) return false;
+			if (isBandUnlockedByPlacement(g.cefrLevel, placedLevel)) return false;
 			const afterIdx = indexById.get(g.afterUnitId);
 			return afterIdx !== undefined && afterIdx < i;
 		});
@@ -331,7 +375,8 @@ export function computeUnitStatesWithGates(
 export function buildLockReasonDescriptorMap(
 	summaries: readonly UnitSummary[],
 	progressById: Record<string, ProgressRecord>,
-	passedAssessmentIds: Set<string>
+	passedAssessmentIds: Set<string>,
+	placedLevel?: CefrLevel
 ): Map<string, LockReasonDescriptor | null> {
 	const map = new Map<string, LockReasonDescriptor | null>();
 	const sorted = sortUnits(summaries);
@@ -340,6 +385,11 @@ export function buildLockReasonDescriptorMap(
 
 	for (let idx = 0; idx < sorted.length; idx++) {
 		const unit = sorted[idx]!;
+		if (isBandUnlockedByPlacement(unit.cefrLevel, placedLevel)) {
+			map.set(unit.id, null);
+			continue;
+		}
+
 		if (idx <= 0) {
 			map.set(unit.id, null);
 			if (!unitCompleted(unit.id, progressById)) firstIncomplete = unit;
@@ -347,7 +397,10 @@ export function buildLockReasonDescriptorMap(
 		}
 
 		const prev = sorted[idx - 1]!;
-		if (!unitCompleted(prev.id, progressById)) {
+		if (
+			!isBandUnlockedByPlacement(prev.cefrLevel, placedLevel) &&
+			!unitCompleted(prev.id, progressById)
+		) {
 			map.set(unit.id, { kind: 'complete_unit', unitId: prev.id, unitTitle: prev.title });
 			if (!firstIncomplete) firstIncomplete = prev;
 			continue;
@@ -362,11 +415,10 @@ export function buildLockReasonDescriptorMap(
 			continue;
 		}
 
-		// Scan every gate preceding `idx` in definition order (so shared afterUnitId
-		// collisions like g15 + mA1 after a1-unit-12 or g16 + mA2 after a2-unit-12
-		// always surface the first unpassed gate at any distance).
+		// Scan every gate preceding `idx` in definition order (skipping gates unlocked by placement).
 		const blockingGate = CHECKPOINT_GATES.find((g) => {
 			if (gatePassed(g.id, passedAssessmentIds)) return false;
+			if (isBandUnlockedByPlacement(g.cefrLevel, placedLevel)) return false;
 			const afterIdx = indexById.get(g.afterUnitId);
 			return afterIdx !== undefined && afterIdx < idx;
 		});
@@ -393,9 +445,15 @@ function formatDescriptorEnglish(desc: LockReasonDescriptor | null): string | nu
 export function buildLockReasonMap(
 	summaries: readonly UnitSummary[],
 	progressById: Record<string, ProgressRecord>,
-	passedAssessmentIds: Set<string>
+	passedAssessmentIds: Set<string>,
+	placedLevel?: CefrLevel
 ): Map<string, string | null> {
-	const descriptors = buildLockReasonDescriptorMap(summaries, progressById, passedAssessmentIds);
+	const descriptors = buildLockReasonDescriptorMap(
+		summaries,
+		progressById,
+		passedAssessmentIds,
+		placedLevel
+	);
 	const map = new Map<string, string | null>();
 	for (const [id, desc] of descriptors) {
 		map.set(id, formatDescriptorEnglish(desc));
@@ -407,10 +465,13 @@ export function lockReasonDescriptorForUnit(
 	unitId: string,
 	summaries: readonly UnitSummary[],
 	progressById: Record<string, ProgressRecord>,
-	passedAssessmentIds: Set<string>
+	passedAssessmentIds: Set<string>,
+	placedLevel?: CefrLevel
 ): LockReasonDescriptor | null {
 	return (
-		buildLockReasonDescriptorMap(summaries, progressById, passedAssessmentIds).get(unitId) ?? null
+		buildLockReasonDescriptorMap(summaries, progressById, passedAssessmentIds, placedLevel).get(
+			unitId
+		) ?? null
 	);
 }
 
@@ -418,37 +479,43 @@ export function lockReasonForUnit(
 	unitId: string,
 	summaries: readonly UnitSummary[],
 	progressById: Record<string, ProgressRecord>,
-	passedAssessmentIds: Set<string>
+	passedAssessmentIds: Set<string>,
+	placedLevel?: CefrLevel
 ): string | null {
-	return buildLockReasonMap(summaries, progressById, passedAssessmentIds).get(unitId) ?? null;
+	return (
+		buildLockReasonMap(summaries, progressById, passedAssessmentIds, placedLevel).get(unitId) ??
+		null
+	);
 }
 
-export function delfUnlocked(passedAssessmentIds: Set<string>): boolean {
-	return passedAssessmentIds.has('milestone:A2');
+export function delfUnlocked(passedAssessmentIds: Set<string>, placedLevel?: CefrLevel): boolean {
+	return passedAssessmentIds.has('milestone:A2') || isBandUnlockedByPlacement('A2', placedLevel);
 }
 
-export function delfB1Unlocked(passedAssessmentIds: Set<string>): boolean {
-	return passedAssessmentIds.has('milestone:B1');
+export function delfB1Unlocked(passedAssessmentIds: Set<string>, placedLevel?: CefrLevel): boolean {
+	return passedAssessmentIds.has('milestone:B1') || isBandUnlockedByPlacement('B1', placedLevel);
 }
 
-export function delfB2Unlocked(passedAssessmentIds: Set<string>): boolean {
-	return passedAssessmentIds.has('milestone:B2');
+export function delfB2Unlocked(passedAssessmentIds: Set<string>, placedLevel?: CefrLevel): boolean {
+	return passedAssessmentIds.has('milestone:B2') || isBandUnlockedByPlacement('B2', placedLevel);
 }
 
-export function dalfC1Unlocked(passedAssessmentIds: Set<string>): boolean {
-	return passedAssessmentIds.has('milestone:C1');
+export function dalfC1Unlocked(passedAssessmentIds: Set<string>, placedLevel?: CefrLevel): boolean {
+	return passedAssessmentIds.has('milestone:C1') || isBandUnlockedByPlacement('C1', placedLevel);
 }
 
 export function gateLockReasonDescriptor(
 	gateId: string,
 	summaries: readonly UnitSummary[],
 	progressById: Record<string, ProgressRecord>,
-	passedAssessmentIds: Set<string>
+	passedAssessmentIds: Set<string>,
+	placedLevel?: CefrLevel
 ): LockReasonDescriptor | null {
 	const gateIndex = CHECKPOINT_GATES.findIndex((g) => g.id === gateId);
 	if (gateIndex < 0) return null;
 	const gate = CHECKPOINT_GATES[gateIndex]!;
 	if (gatePassed(gate.id, passedAssessmentIds)) return null;
+	if (isBandUnlockedByPlacement(gate.cefrLevel, placedLevel)) return null;
 
 	const titleById = new Map(summaries.map((u) => [u.id, u.title] as const));
 	for (const unitId of gate.unitIds) {
@@ -459,6 +526,7 @@ export function gateLockReasonDescriptor(
 
 	for (let i = 0; i < gateIndex; i++) {
 		const prior = CHECKPOINT_GATES[i]!;
+		if (isBandUnlockedByPlacement(prior.cefrLevel, placedLevel)) continue;
 		if (!gatePassed(prior.id, passedAssessmentIds)) {
 			return { kind: 'pass_gate', gate: prior };
 		}
@@ -475,22 +543,24 @@ export function gateLockReason(
 	gateId: string,
 	summaries: readonly UnitSummary[],
 	progressById: Record<string, ProgressRecord>,
-	passedAssessmentIds: Set<string>
+	passedAssessmentIds: Set<string>,
+	placedLevel?: CefrLevel
 ): string | null {
 	return formatDescriptorEnglish(
-		gateLockReasonDescriptor(gateId, summaries, progressById, passedAssessmentIds)
+		gateLockReasonDescriptor(gateId, summaries, progressById, passedAssessmentIds, placedLevel)
 	);
 }
 
 /** Direct-URL access check for DELF/DALF mock exam slugs. */
 export function isExamSlugUnlocked(
 	assessmentSlug: string,
-	passedAssessmentIds: Set<string>
+	passedAssessmentIds: Set<string>,
+	placedLevel?: CefrLevel
 ): boolean {
-	if (assessmentSlug === 'delf-a2') return delfUnlocked(passedAssessmentIds);
-	if (assessmentSlug === 'delf-b1') return delfB1Unlocked(passedAssessmentIds);
-	if (assessmentSlug === 'delf-b2') return delfB2Unlocked(passedAssessmentIds);
-	if (assessmentSlug === 'dalf-c1') return dalfC1Unlocked(passedAssessmentIds);
+	if (assessmentSlug === 'delf-a2') return delfUnlocked(passedAssessmentIds, placedLevel);
+	if (assessmentSlug === 'delf-b1') return delfB1Unlocked(passedAssessmentIds, placedLevel);
+	if (assessmentSlug === 'delf-b2') return delfB2Unlocked(passedAssessmentIds, placedLevel);
+	if (assessmentSlug === 'dalf-c1') return dalfC1Unlocked(passedAssessmentIds, placedLevel);
 	return false;
 }
 

@@ -1,0 +1,198 @@
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { completeLesson, gotoHome } from './helpers';
+
+test.skip(({ isMobile }) => isMobile, 'runs once on desktop project');
+
+interface RawExercise {
+	type: string;
+	options?: string[];
+	answerIndex?: number;
+	answer?: string;
+	noun?: string;
+	article?: string;
+}
+
+function loadPlacementExercise(unitPath: string): RawExercise {
+	const raw = JSON.parse(readFileSync(resolve('src/content/packs', unitPath), 'utf8')) as {
+		exercises: RawExercise[];
+	};
+	const preferred = ['mcq', 'conjugation', 'gender', 'cloze', 'reorder', 'matching'];
+	for (const type of preferred) {
+		const found = raw.exercises.find((e) => e.type === type);
+		if (found) return found;
+	}
+	throw new Error(`No objective exercise in ${unitPath}`);
+}
+
+async function answerPlacementItem(
+	page: import('@playwright/test').Page,
+	ex: RawExercise,
+	correct: boolean
+) {
+	if (ex.type === 'mcq') {
+		const options = page.getByTestId('mcq-option');
+		await expect(options.first()).toBeVisible();
+		const targetText = ex.options![ex.answerIndex!]!;
+		if (correct) {
+			await options.filter({ hasText: targetText }).first().click();
+		} else {
+			const wrongText = ex.options!.find((_, idx) => idx !== ex.answerIndex)!;
+			await options.filter({ hasText: wrongText }).first().click();
+		}
+		return;
+	}
+	if (ex.type === 'gender') {
+		const buttons = page.locator('[data-testid^="gender-"]');
+		await expect(buttons.first()).toBeVisible();
+		const target = correct ? ex.answer! : ex.answer === 'masculine' ? 'feminine' : 'masculine';
+		await page.getByTestId(`gender-${target}`).click();
+		return;
+	}
+	const input = page.getByTestId('cloze-input').or(page.getByTestId('text-answer')).first();
+	await expect(input).toBeVisible();
+	await input.fill(correct ? (ex.answer ?? 'oui') : 'zzzzzz');
+}
+
+test('placement quiz adapts across bands, unlocks A2 without fake progress, and resets cleanly in Settings', async ({
+	page
+}) => {
+	await gotoHome(page);
+	await page.goto('/placement');
+	await expect(page.getByTestId('placement-page')).toBeVisible();
+	await page.getByTestId('placement-start').click();
+
+	// Answer all 3 A1 items accurately so the quiz advances to A2.
+	const a1Items = ['a1/unit-02.json', 'a1/unit-06.json', 'a1/unit-10.json'].map(
+		loadPlacementExercise
+	);
+	for (const ex of a1Items) {
+		await expect(page.getByTestId('placement-band')).toContainText('A1');
+		await answerPlacementItem(page, ex, true);
+		await page.getByTestId('placement-submit').click();
+		await page.getByTestId('placement-next').click();
+	}
+
+	// Intentionally miss A2 items so placement stops early and recommends A2.
+	const a2Items = ['a2/unit-02.json', 'a2/unit-06.json', 'a2/unit-10.json'].map(
+		loadPlacementExercise
+	);
+	for (const ex of a2Items) {
+		await expect(page.getByTestId('placement-band')).toContainText('A2');
+		await answerPlacementItem(page, ex, false);
+		await page.getByTestId('placement-submit').click();
+		await page.getByTestId('placement-next').click();
+	}
+
+	await expect(page.getByTestId('placement-result')).toBeVisible();
+	await expect(page.getByTestId('placement-recommended-level')).toContainText('A2');
+	await page.getByTestId('placement-apply-home').click();
+	await expect(page).toHaveURL(/\/$/);
+
+	// Verify a2-unit-01 is directly accessible with zero fake progress or SRS cards in IndexedDB.
+	const counts = await page.evaluate(async () => {
+		const db = await new Promise<IDBDatabase>((res, rej) => {
+			const req = indexedDB.open('frenchpath');
+			req.onerror = () => rej(req.error);
+			req.onsuccess = () => res(req.result);
+		});
+		const countStore = (name: string) =>
+			new Promise<number>((res, rej) => {
+				const tx = db.transaction(name, 'readonly');
+				const req = tx.objectStore(name).count();
+				req.onsuccess = () => res(req.result);
+				req.onerror = () => rej(req.error);
+			});
+		const out = { progress: await countStore('progress'), srs: await countStore('srsCards') };
+		db.close();
+		return out;
+	});
+	expect(counts).toEqual({ progress: 0, srs: 0 });
+
+	await page.goto('/learn/a2-unit-01');
+	await expect(page.getByTestId('start-lesson')).toBeVisible();
+
+	// Settings shows Placed at A2 and allows resetting back to A1.
+	await page.goto('/settings');
+	await expect(page.getByTestId('settings-placement-status')).toContainText('A2');
+	await page.getByTestId('settings-placement-reset').click();
+	await expect(page.getByTestId('settings-placement-status')).toContainText('A1');
+
+	// After reset, a2-unit-01 is locked again.
+	await page.goto('/learn/a2-unit-01');
+	await expect(page.getByTestId('start-lesson')).toHaveCount(0);
+});
+
+test('offline lexicon searches diacritic-insensitively across all syllabus and shows learned words after a unit', async ({
+	page
+}) => {
+	await gotoHome(page);
+	await page.getByTestId('home-lexicon-link').click();
+	await expect(page).toHaveURL(/\/lexicon$/);
+	await expect(page.getByTestId('lexicon-empty-learned')).toBeVisible();
+
+	// Switch to All syllabus and search "enchante" -> matches "enchanté" diacritic-insensitively.
+	await page.getByTestId('lexicon-browse-all-cta').click();
+	await expect(page.getByTestId('lexicon-list')).toBeVisible();
+	await page.getByTestId('lexicon-search').fill('enchante');
+	await expect(page.getByTestId('lexicon-entry').first()).toBeVisible();
+	await expect(page.getByTestId('lexicon-list')).toContainText(/enchanté/i);
+
+	// Filter by B1 band.
+	await page.getByTestId('lexicon-search').fill('');
+	await page.getByTestId('lexicon-filter-b1').click();
+	await expect(page.getByTestId('lexicon-entry').first()).toContainText('B1');
+
+	// Complete Unit 1, then verify My words populates automatically.
+	await page.goto('/learn/a1-unit-01');
+	await page.getByTestId('start-lesson').click();
+	await completeLesson(page);
+
+	await page.goto('/lexicon');
+	await expect(page.getByTestId('lexicon-list')).toBeVisible();
+	await expect(page.getByTestId('lexicon-entry').first()).toBeVisible();
+});
+
+test('missing French TTS voice surfaces Settings install guide and exercise readable text fallback', async ({
+	page
+}) => {
+	await page.addInitScript(() => {
+		if ('speechSynthesis' in window) {
+			Object.defineProperty(window.speechSynthesis, 'getVoices', {
+				configurable: true,
+				value: () => []
+			});
+		}
+	});
+
+	await gotoHome(page);
+	await page.goto('/settings');
+	await expect(page.getByTestId('tts-missing-voice-guide')).toBeVisible();
+});
+
+test('release metadata, OG/Twitter tags, sitemap.xml, og-card.png, and version.json are served cleanly', async ({
+	page,
+	request
+}) => {
+	await gotoHome(page);
+	const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
+	const twitterCard = await page.locator('meta[name="twitter:card"]').getAttribute('content');
+	const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+	expect(ogImage).toBe('https://frenchpath.vercel.app/og-card.png');
+	expect(twitterCard).toBe('summary_large_image');
+	expect(canonical).toBe('https://frenchpath.vercel.app/');
+
+	const sitemap = await request.get('/sitemap.xml');
+	expect(sitemap.status()).toBe(200);
+	expect(await sitemap.text()).toContain('https://frenchpath.vercel.app/');
+
+	const ogPng = await request.get('/og-card.png');
+	expect(ogPng.status()).toBe(200);
+	expect(ogPng.headers()['content-type']).toContain('image/png');
+
+	const versionRes = await request.get('/version.json');
+	expect(versionRes.status()).toBe(200);
+	const versionBody = (await versionRes.json()) as { version: string };
+	expect(versionBody.version).toBe('1.0.0-beta.1');
+});

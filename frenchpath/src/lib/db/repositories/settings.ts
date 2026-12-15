@@ -2,10 +2,13 @@ import { getDB, writeAtomically } from '../db';
 import { DEFAULT_SETTINGS, SETTINGS_KEY, type Settings } from '../schema';
 import { xpFromPreset } from '$lib/profile/types';
 
-function normalizeSettings(stored: Partial<Settings> | undefined): Settings {
+export function normalizeSettings(stored: Partial<Settings> | undefined): Settings {
 	const merged = { ...DEFAULT_SETTINGS, ...stored };
 	if (stored?.dailyGoalPreset && stored.dailyGoalXp === undefined) {
 		merged.dailyGoalXp = xpFromPreset(stored.dailyGoalPreset);
+	}
+	if (merged.placedLevel === undefined) {
+		delete merged.placedLevel;
 	}
 	return merged;
 }

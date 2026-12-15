@@ -3,7 +3,7 @@
 // tab kill mid-way leaves the card, log, stats and streak all-or-nothing.
 import { writeAtomically } from '../db';
 import type { ReviewLogRecord, SrsCard } from '../db/schema';
-import { addStatsInTx } from '../db/repositories/stats';
+import { addStatsInTx, clampedMinutes } from '../db/repositories/stats';
 import { gradeCard, type ReviewGrade } from './fsrs';
 import { recordDailyActivityInTx } from '../gamification/activity';
 import { todayKey } from '../utils/date';
@@ -49,10 +49,15 @@ export async function recordReview(
 		reviewDurationMs: opts.durationMs
 	};
 
+	const minutes = clampedMinutes(opts.durationMs, 5);
 	await writeAtomically(['srsCards', 'reviewLog', 'stats', 'streak'], async (tx) => {
 		await tx.objectStore('srsCards').put(updated);
 		await tx.objectStore('reviewLog').add(entry);
-		await addStatsInTx(tx.objectStore('stats'), day, { reviewsDone: 1, xp: XP_PER_REVIEW });
+		await addStatsInTx(tx.objectStore('stats'), day, {
+			reviewsDone: 1,
+			xp: XP_PER_REVIEW,
+			minutes
+		});
 		await recordDailyActivityInTx(tx.objectStore('streak'), day);
 	});
 

@@ -139,11 +139,15 @@
 
 <div class="space-y-4" data-testid="speak-exercise">
 	<div class="flex items-start justify-between gap-3">
-		<GlossText text={exercise.phrase} {lexicon} class="fp-quote-fr text-xl text-foreground" />
+		<GlossText
+			text={exercise.phrase}
+			{lexicon}
+			class="fp-quote-fr min-w-0 flex-1 text-xl break-words text-foreground"
+		/>
 		{#if canSpeak}
 			<button
 				type="button"
-				class="btn-secondary {playing ? 'fp-tts-pulse' : ''}"
+				class="btn-secondary shrink-0 {playing ? 'fp-tts-pulse' : ''}"
 				onclick={play}
 				data-testid="speak-play"
 				aria-label={m.audio_play()}

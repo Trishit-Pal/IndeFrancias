@@ -13,6 +13,9 @@ const config = {
 		// Emit absolute paths from resolve() (e.g. /learn/...). Relative paths
 		// resolve against the wrong base under the SW navigateFallback.
 		paths: { relative: false },
+		// Inline small component CSS chunks into prerendered HTML to eliminate
+		// slow-4G render-blocking stylesheet waterfalls (style-src already allows inline).
+		inlineStyleThreshold: 6144,
 		csp: {
 			mode: 'hash',
 			directives: {

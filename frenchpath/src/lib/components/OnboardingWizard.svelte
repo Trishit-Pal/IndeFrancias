@@ -24,7 +24,10 @@
 		reduceMotion = false,
 		initialSettings = null
 	}: {
-		onComplete: (profile: Partial<Settings>) => void | Promise<void>;
+		onComplete: (
+			profile: Partial<Settings>,
+			options?: { redirectToPlacement?: boolean }
+		) => void | Promise<void>;
 		reduceMotion?: boolean;
 		initialSettings?: Settings | null;
 	} = $props();
@@ -95,7 +98,7 @@
 		}
 	}
 
-	async function finish() {
+	async function finish(redirectToPlacement = false) {
 		if (finishing) return;
 		finishing = true;
 		saveError = false;
@@ -106,18 +109,21 @@
 			? (NATIVE_TO_UI[nativeLanguage] ?? currentLocale)
 			: currentLocale;
 		try {
-			await onComplete({
-				nativeLanguage,
-				learningGoal,
-				targetExamDate: targetExamDate || null,
-				dailyGoalPreset,
-				dailyGoalXp: xpFromPreset(dailyGoalPreset),
-				showFrenchTips: initialSettings?.showFrenchTips ?? true,
-				celebrationLevel: initialSettings?.celebrationLevel ?? 'full',
-				difficultyTier,
-				uiLanguage,
-				onboarded: true
-			});
+			await onComplete(
+				{
+					nativeLanguage,
+					learningGoal,
+					targetExamDate: targetExamDate || null,
+					dailyGoalPreset,
+					dailyGoalXp: xpFromPreset(dailyGoalPreset),
+					showFrenchTips: initialSettings?.showFrenchTips ?? true,
+					celebrationLevel: initialSettings?.celebrationLevel ?? 'full',
+					difficultyTier,
+					uiLanguage,
+					onboarded: true
+				},
+				redirectToPlacement ? { redirectToPlacement: true } : undefined
+			);
 			if (uiLanguage !== currentLocale) {
 				setLocale(uiLanguage);
 			}
@@ -130,7 +136,7 @@
 </script>
 
 <main
-	class="page-shell flex min-h-dvh flex-col justify-center py-6"
+	class="page-shell fp-onb-shell flex flex-col justify-center py-6"
 	data-testid="onboarding-wizard"
 >
 	<div
@@ -196,7 +202,7 @@
 							{#each NATIVE_LANGUAGES as lang (lang)}
 								<label
 									data-testid="native-lang-{lang}"
-									class="surface-card fp-pressable fp-focus-within flex min-h-11 cursor-pointer items-center px-3 py-2 text-left text-sm {nativeLanguage ===
+									class="surface-card fp-pressable fp-focus-within flex min-h-11 min-w-0 cursor-pointer items-center px-3 py-2 text-left text-sm {nativeLanguage ===
 									lang
 										? 'option-selected'
 										: 'hover:border-primary/50'}"
@@ -210,7 +216,9 @@
 										class="sr-only"
 									/>
 									<!-- The native language also picks the UI locale (NATIVE_TO_UI), so flag beta locales. -->
-									<span class="font-semibold text-foreground">{uiLanguageLabel(lang)}</span>
+									<span class="min-w-0 font-semibold break-words text-foreground">
+										{uiLanguageLabel(lang)}
+									</span>
 								</label>
 							{/each}
 						</div>
@@ -229,7 +237,7 @@
 						class="btn-secondary mt-2 w-full text-sm"
 						data-testid="onboarding-skip"
 						disabled={finishing}
-						onclick={finish}
+						onclick={() => void finish()}
 					>
 						{m.onb_skip_defaults()}
 					</button>
@@ -289,14 +297,14 @@
 					</h2>
 					<p class="mt-0.5 text-xs text-muted">{m.onb_rhythm_desc()}</p>
 					<div
-						class="mt-2.5 grid grid-cols-3 gap-2"
+						class="mt-2.5 grid grid-cols-1 gap-2 min-[360px]:grid-cols-3"
 						role="radiogroup"
 						aria-labelledby="onb-rhythm-heading"
 					>
 						{#each presets as preset (preset.value)}
 							<label
 								data-testid="preset-{preset.value}"
-								class="surface-card fp-pressable fp-focus-within flex min-h-11 cursor-pointer flex-col justify-center px-3 py-2.5 text-center {dailyGoalPreset ===
+								class="surface-card fp-pressable fp-focus-within flex min-h-11 min-w-0 cursor-pointer flex-col justify-center px-2.5 py-2.5 text-center {dailyGoalPreset ===
 								preset.value
 									? 'option-selected'
 									: 'hover:border-primary/50'}"
@@ -308,7 +316,9 @@
 									bind:group={dailyGoalPreset}
 									class="sr-only"
 								/>
-								<span class="text-sm font-semibold text-foreground">{preset.label()}</span>
+								<span class="text-sm font-semibold break-words text-foreground">
+									{preset.label()}
+								</span>
 								<span class="fp-figure mt-0.5 text-xs text-muted">
 									{preset.xp}
 									{m.common_xp_per_day()}
@@ -323,14 +333,14 @@
 						{m.onb_difficulty_title()}
 					</h2>
 					<div
-						class="mt-2 grid grid-cols-3 gap-2"
+						class="mt-2 grid grid-cols-1 gap-2 min-[360px]:grid-cols-3"
 						role="radiogroup"
 						aria-labelledby="onb-tier-heading"
 					>
 						{#each tiers as t (t.value)}
 							<label
 								data-testid="tier-{t.value}"
-								class="surface-card fp-pressable fp-focus-within flex min-h-11 cursor-pointer items-center justify-center px-3 py-2 text-center text-sm font-semibold {difficultyTier ===
+								class="surface-card fp-pressable fp-focus-within flex min-h-11 min-w-0 cursor-pointer items-center justify-center px-2.5 py-2 text-center text-sm font-semibold break-words {difficultyTier ===
 								t.value
 									? 'option-selected'
 									: 'hover:border-primary/50'}"
@@ -349,7 +359,7 @@
 					<p class="mt-1.5 text-xs text-muted" aria-live="polite">{activeTier.desc()}</p>
 				</section>
 
-				<div class="mt-6 flex gap-2">
+				<div class="mt-6 flex flex-wrap gap-2">
 					<button type="button" class="btn-secondary flex-1" onclick={back}>{m.onb_back()}</button>
 					<button
 						type="button"
@@ -413,7 +423,7 @@
 						</InfoBanner>
 					{/if}
 
-					<div class="mt-6 flex gap-2">
+					<div class="mt-6 flex flex-wrap gap-2">
 						<button type="button" class="btn-secondary flex-1" onclick={back}>
 							{m.onb_back()}
 						</button>
@@ -422,11 +432,20 @@
 							class="btn-primary flex-[2] text-base"
 							data-testid="onboarding-start"
 							disabled={finishing}
-							onclick={finish}
+							onclick={() => void finish()}
 						>
 							{m.onb_cta()}
 						</button>
 					</div>
+					<button
+						type="button"
+						class="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
+						data-testid="onboarding-placement"
+						disabled={finishing}
+						onclick={() => void finish(true)}
+					>
+						{m.onb_placement_cta()}
+					</button>
 				</div>
 			{/if}
 		</div>
@@ -436,3 +455,11 @@
 		{m.onb_beta()}
 	</InfoBanner>
 </main>
+
+<style>
+	@media (orientation: landscape) and (max-height: 500px) {
+		.fp-onb-shell {
+			justify-content: flex-start;
+		}
+	}
+</style>
