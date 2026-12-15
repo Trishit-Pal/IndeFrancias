@@ -4,8 +4,8 @@
 // natively; `syncNativeStatusBar` is re-run on every theme change.
 
 // Mirrors --fp-canvas in src/lib/theme/tokens.css (status bar sits on the canvas).
-const CANVAS_LIGHT = '#faf7f0';
-const CANVAS_DARK = '#16142b';
+const CANVAS_LIGHT = '#f7f3ec';
+const CANVAS_DARK = '#14110f';
 
 /** Status-bar icons and (Android) background follow the active theme. */
 export async function syncNativeStatusBar(dark: boolean): Promise<void> {

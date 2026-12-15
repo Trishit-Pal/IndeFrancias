@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { beginCheckpoint, gotoHome } from './helpers';
+import { beginCheckpoint, gotoHome, seedUnlockedCheckpoint, seedUnlockedExam } from './helpers';
 
 // Lesson runner chrome: an exit control that confirms before discarding
 // progress, and Enter submitting the current answer.
@@ -55,6 +55,15 @@ test('exit control leaves immediately before any answer, confirms once there is 
 	await expect(page).toHaveURL(/\/$/);
 });
 
+test('unknown lesson shows a retry that stays on the lesson', async ({ page }) => {
+	await gotoHome(page);
+	await page.goto('/learn/not-a-unit');
+	await expect(page.getByTestId('lesson-load-retry')).toBeVisible();
+	await page.getByTestId('lesson-load-retry').click();
+	await expect(page).toHaveURL(/\/learn\/not-a-unit$/);
+	await expect(page.getByTestId('lesson-load-retry')).toBeVisible();
+});
+
 test('Enter inside a text answer submits it', async ({ page }) => {
 	await startFirstLesson(page);
 	// Walk to the first exercise with a text field (MCQ options are buttons, where
@@ -94,21 +103,20 @@ test('Enter inside a text answer submits it', async ({ page }) => {
 	test.skip(true, 'no text exercise in the first lesson');
 });
 
-test('tab-bar navigation mid-lesson asks before discarding progress', async ({ page }) => {
+test('a lesson hides the tab bar and confirms before the exit control discards progress', async ({
+	page
+}) => {
 	await startFirstLesson(page);
+	await expect(page.locator('nav.fp-mobile-nav')).toHaveCount(0);
+	await expect(page.getByTestId('desktop-header')).toHaveCount(0);
 	const mcq = page.getByTestId('mcq-option');
 	if (await mcq.count()) await mcq.first().click();
 	else await page.getByTestId('text-answer').or(page.getByTestId('cloze-input')).first().fill('x');
-	// The global nav stays live during a lesson; leaving through it must confirm too.
-	await page
-		.getByRole('link', { name: /^review$/i })
-		.filter({ visible: true })
-		.first()
-		.click();
+	await page.getByTestId('lesson-exit').click();
 	await expect(page.getByTestId('lesson-exit-confirm')).toBeVisible();
 	await expect(page).toHaveURL(/\/learn\//);
 	await page.getByTestId('lesson-exit-leave').click();
-	await expect(page).toHaveURL(/\/review/);
+	await expect(page).toHaveURL(/\/$/);
 });
 
 // The same guard covers the other sessions: a stray tab tap must not silently
@@ -121,6 +129,7 @@ const tapReviewTab = (page: import('@playwright/test').Page) =>
 		.click();
 
 test('tab-bar navigation mid-exam asks before discarding the attempt', async ({ page }) => {
+	await seedUnlockedExam(page, 'A2');
 	await page.goto('/exam/delf-a2');
 	await page.getByTestId('start-exam').click();
 	await tapReviewTab(page);
@@ -134,6 +143,7 @@ test('tab-bar navigation mid-exam asks before discarding the attempt', async ({ 
 
 test('tab-bar navigation mid-checkpoint asks before discarding the attempt', async ({ page }) => {
 	await gotoHome(page);
+	await seedUnlockedCheckpoint(page, 'g1');
 	await page.goto('/checkpoint/g1');
 	await beginCheckpoint(page);
 	await tapReviewTab(page);

@@ -125,7 +125,16 @@ export function speakFrench(text: string, options: SpeakOptions = {}): void {
 	if (options.onBoundary) {
 		utterance.onboundary = (event) => options.onBoundary?.(event.charIndex);
 	}
-	if (options.onEnd) utterance.onend = () => options.onEnd?.();
+	if (options.onEnd) {
+		let ended = false;
+		const finish = () => {
+			if (ended) return;
+			ended = true;
+			options.onEnd?.();
+		};
+		utterance.onend = finish;
+		utterance.onerror = finish;
+	}
 
 	window.speechSynthesis.cancel();
 	window.speechSynthesis.speak(utterance);

@@ -8,7 +8,7 @@
 </script>
 
 <div
-	class="fp-update-toast fixed inset-x-0 z-20 mx-auto w-full max-w-md px-4 lg:left-64"
+	class="fp-update-toast fixed inset-x-0 z-20 mx-auto w-full max-w-md px-4"
 	role="status"
 	aria-live="polite"
 	data-testid="update-toast"

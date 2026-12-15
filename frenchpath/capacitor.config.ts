@@ -7,19 +7,19 @@ const config: CapacitorConfig = {
 	appId: 'app.frenchpath',
 	appName: 'FrenchPath',
 	webDir: 'build',
-	backgroundColor: '#faf7f0', // --fp-canvas (light); the WebView repaints for dark once the app boots
+	backgroundColor: '#f7f3ec', // --fp-canvas (light); the WebView repaints for dark once the app boots
 	android: {
-		backgroundColor: '#faf7f0'
+		backgroundColor: '#f7f3ec'
 	},
 	ios: {
-		backgroundColor: '#faf7f0',
+		backgroundColor: '#f7f3ec',
 		// App is fully on-device; default WKWebView is fine.
 		contentInset: 'always'
 	},
 	plugins: {
 		SplashScreen: {
 			launchShowDuration: 800,
-			backgroundColor: '#faf7f0',
+			backgroundColor: '#f7f3ec',
 			showSpinner: false
 		}
 	}

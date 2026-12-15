@@ -57,10 +57,10 @@ export async function runFsrsOptimizer(): Promise<FsrsOptimizerResult> {
 export async function maybeRunFsrsOptimizer(
 	onResult?: (result: FsrsOptimizerResult) => void | Promise<void>
 ): Promise<void> {
-	const settings = await settingsRepo.getSettings();
-	const reviewCount = await reviewLogRepo.countReviews();
-	if (!shouldRunOptimizer(reviewCount, settings.fsrsOptimizedAt, Date.now())) return;
 	try {
+		const settings = await settingsRepo.getSettings();
+		const reviewCount = await reviewLogRepo.countReviews();
+		if (!shouldRunOptimizer(reviewCount, settings.fsrsOptimizedAt, Date.now())) return;
 		const result = await runFsrsOptimizer();
 		if (!result.weights) return;
 		await settingsRepo.saveSettings({

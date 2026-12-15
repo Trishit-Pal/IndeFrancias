@@ -170,4 +170,190 @@ describe('backupSchema', () => {
 		};
 		expect(backupFileSchema.safeParse(file).success).toBe(false);
 	});
+
+	it('rejects negative counters, invalid review grades/states, and malformed stats dates', () => {
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				stats: [{ date: 'not-a-date', xp: 10, minutes: 1, lessonsCompleted: 0, reviewsDone: 0 }]
+			}).success
+		).toBe(false);
+
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				stats: [{ date: '2026-06-01', xp: -5, minutes: 1, lessonsCompleted: 0, reviewsDone: 0 }]
+			}).success
+		).toBe(false);
+
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				progress: [
+					{
+						lessonId: 'a1-unit-01',
+						status: 'completed',
+						score: 80,
+						attempts: -1,
+						lastVisited: 1,
+						cefrLevel: 'A1'
+					}
+				]
+			}).success
+		).toBe(false);
+
+		for (const badGrade of [0, 5, 2.5]) {
+			expect(
+				backupPayloadSchema.safeParse({
+					...emptyPayload,
+					reviewLog: [
+						{
+							cardId: 'u1:c1',
+							ts: 1,
+							grade: badGrade,
+							state: 2,
+							stability: 1,
+							difficulty: 5,
+							elapsedDays: 0,
+							scheduledDays: 1
+						}
+					]
+				}).success
+			).toBe(false);
+		}
+	});
+
+	it('rejects duplicate primary keys within store arrays', () => {
+		const progRow = {
+			lessonId: 'a1-unit-01',
+			status: 'completed',
+			score: 80,
+			attempts: 1,
+			lastVisited: 1,
+			cefrLevel: 'A1'
+		};
+		expect(
+			backupPayloadSchema.safeParse({ ...emptyPayload, progress: [progRow, progRow] }).success
+		).toBe(false);
+
+		const statRow = {
+			date: '2026-06-01',
+			xp: 20,
+			minutes: 2,
+			lessonsCompleted: 1,
+			reviewsDone: 0
+		};
+		expect(
+			backupPayloadSchema.safeParse({ ...emptyPayload, stats: [statRow, statRow] }).success
+		).toBe(false);
+
+		const assessRow = {
+			assessmentId: 'checkpoint:g1',
+			kind: 'unit_checkpoint',
+			refId: 'g1',
+			score: 90,
+			xpAwarded: 60,
+			completedAt: 100
+		};
+		expect(
+			backupPayloadSchema.safeParse({ ...emptyPayload, assessments: [assessRow, assessRow] })
+				.success
+		).toBe(false);
+	});
+
+	it('rejects prototype-pollution keys on strict backup envelope', () => {
+		const crafted = JSON.parse(
+			`{"schemaVersion":3,"exportedAt":"now","checksum":"x","payload":${JSON.stringify(emptyPayload)},"__proto__":{"polluted":true}}`
+		);
+		expect(backupFileSchema.safeParse(crafted).success).toBe(false);
+		expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+	});
+
+	it('rejects invalid FSRS memory states that would crash ts-fsrs', () => {
+		const baseCard = {
+			cardId: 'a1-unit-01:c1',
+			contentId: 'c1',
+			cefrLevel: 'A1' as const,
+			skill: 'reading' as const,
+			due: '2026-06-01T00:00:00.000Z',
+			stability: 1,
+			difficulty: 0.5,
+			elapsed_days: 0,
+			scheduled_days: 1,
+			learning_steps: 0,
+			reps: 1,
+			lapses: 0,
+			state: 2,
+			schedulerVersion: 'fsrs-5'
+		};
+		expect(backupPayloadSchema.safeParse({ ...emptyPayload, srsCards: [baseCard] }).success).toBe(
+			false
+		);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				srsCards: [{ ...baseCard, difficulty: 5, stability: 0 }]
+			}).success
+		).toBe(false);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				srsCards: [{ ...baseCard, difficulty: 0, stability: 0 }]
+			}).success
+		).toBe(true);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				srsCards: [{ ...baseCard, difficulty: 5, stability: 2 }]
+			}).success
+		).toBe(true);
+	});
+
+	it('rejects non-calendar YYYY-MM-DD keys and out-of-range epoch timestamps', () => {
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				stats: [
+					{
+						date: '2025-99-99',
+						xp: 10,
+						minutes: 5,
+						lessonsCompleted: 1,
+						reviewsDone: 0
+					}
+				]
+			}).success
+		).toBe(false);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				stats: [
+					{
+						date: '2025-02-31',
+						xp: 10,
+						minutes: 5,
+						lessonsCompleted: 1,
+						reviewsDone: 0
+					}
+				]
+			}).success
+		).toBe(false);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				reviewLog: [
+					{
+						cardId: 'a1-unit-01:c1',
+						ts: 1e20,
+						grade: 3,
+						state: 2,
+						stability: 2,
+						difficulty: 5,
+						elapsedDays: 1,
+						scheduledDays: 4
+					}
+				]
+			}).success
+		).toBe(false);
+	});
 });

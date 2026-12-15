@@ -6,13 +6,17 @@
 	let { recap }: { recap: WeeklyRecap } = $props();
 
 	let busy = $state(false);
+	let shareError = $state(false);
 	async function share(): Promise<void> {
 		if (busy) return;
 		busy = true;
+		shareError = false;
 		try {
 			await sharePostcard(recap, labels);
-		} catch {
-			// ponytail: failures and cancels (AbortError) stay silent; add a calm note if the share UI gains one
+		} catch (err) {
+			if (!(err instanceof DOMException && err.name === 'AbortError')) {
+				shareError = true;
+			}
 		} finally {
 			busy = false;
 		}
@@ -50,10 +54,7 @@
 			{#each items as item (item.label)}
 				<div>
 					<dt class="text-xs text-muted">{item.label}</dt>
-					<dd
-						class="fp-figure text-xl font-bold"
-						style="color: var(--fp-saffron-text); font-family: var(--fp-font-display)"
-					>
+					<dd class="fp-figure text-xl font-bold" style="color: var(--fp-saffron-text)">
 						{item.value}
 					</dd>
 				</div>
@@ -70,4 +71,9 @@
 	>
 		{m.postcard_share()}
 	</button>
+	{#if shareError}
+		<p class="mt-2 text-xs text-error" role="status" aria-live="polite">
+			{m.postcard_share_error()}
+		</p>
+	{/if}
 </section>

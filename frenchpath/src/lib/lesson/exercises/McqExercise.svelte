@@ -4,6 +4,7 @@
 	import type { Lexicon } from '$lib/content/lexicon';
 	import GlossText from '$lib/components/GlossText.svelte';
 	import { shuffledIndices } from '$lib/utils/seededShuffle';
+	import { digitKey } from '$lib/utils/digitKey';
 
 	let {
 		exercise,
@@ -27,10 +28,21 @@
 	// replay. Every index used below is still the authored index.
 	const orderNonce = Math.random().toString(36).slice(2);
 	const order = $derived(shuffledIndices(exercise.options.length, `${orderNonce}:${exercise.id}`));
+	const visibleOrder = $derived(order.filter((i) => !hiddenMcqIndices.includes(i)));
 
 	function choose(i: number) {
 		if (submitted) return;
 		response = { type: 'mcq', selectedIndex: i };
+	}
+
+	function onKeydown(event: KeyboardEvent) {
+		if (submitted) return;
+		const key = digitKey(event);
+		if (key === null) return;
+		const target = visibleOrder[key - 1];
+		if (target === undefined) return;
+		event.preventDefault();
+		choose(target);
 	}
 
 	function optionClass(i: number): string {
@@ -43,22 +55,23 @@
 	}
 </script>
 
+<svelte:window onkeydown={onKeydown} />
+
 <fieldset class="space-y-3" disabled={submitted}>
 	<legend class="mb-2 text-lg font-semibold text-foreground">
 		<GlossText text={exercise.prompt} {lexicon} forceGlossWords={exercise.promptGlosses ?? []} />
 	</legend>
-	{#each order as i (i)}
-		{#if !hiddenMcqIndices.includes(i)}
-			<button
-				type="button"
-				class={optionClass(i)}
-				aria-pressed={i === selected}
-				data-testid="mcq-option"
-				data-option-index={i}
-				onclick={() => choose(i)}
-			>
-				{exercise.options[i]}
-			</button>
-		{/if}
+	{#each visibleOrder as i, pos (i)}
+		<button
+			type="button"
+			class={optionClass(i)}
+			aria-pressed={i === selected}
+			aria-keyshortcuts={String(pos + 1)}
+			data-testid="mcq-option"
+			data-option-index={i}
+			onclick={() => choose(i)}
+		>
+			<kbd class="fp-key-hint" aria-hidden="true">{pos + 1}</kbd>{exercise.options[i]}
+		</button>
 	{/each}
 </fieldset>

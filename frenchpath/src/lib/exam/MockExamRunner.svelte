@@ -11,7 +11,12 @@
 		type ExamResult
 	} from '$lib/exam/score';
 	import { recordDailyActivity } from '$lib/gamification/activity';
-	import { awardAssessmentXp, DELF_XP_BY_TIER } from '$lib/assessment/checkpoint';
+	import {
+		awardAssessmentXp,
+		DELF_XP_BY_TIER,
+		passedAssessmentIds
+	} from '$lib/assessment/checkpoint';
+	import { examRequiredLevel, isExamSlugUnlocked } from '$lib/lesson/gates';
 	import { settingsRepo } from '$lib/db';
 	import CelebrationOverlay from '$lib/celebration/CelebrationOverlay.svelte';
 	import type { CelebrationRequest } from '$lib/celebration/orchestrator';
@@ -21,6 +26,7 @@
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import ExitGuard from '$lib/components/ExitGuard.svelte';
+	import { formatExamSkill } from '$lib/i18n/formatters';
 
 	let {
 		exam,
@@ -36,10 +42,18 @@
 
 	// Formal exam identity for the header (DELF/DALF + CEFR level).
 	const examName = $derived(assessmentSlug.startsWith('dalf') ? 'DALF' : 'DELF');
+	const examEyebrow = $derived(
+		examName === 'DALF'
+			? 'Diplôme approfondi de langue française'
+			: "Diplôme d'études en langue française"
+	);
 	const examLevel = $derived(assessmentSlug.replace(/^d[ae]lf-/, '').toUpperCase());
 	const EXAM_SECONDS = 45 * 60;
 
-	let phase = $state<'intro' | 'section' | 'result'>('intro');
+	let phase = $state<'loading' | 'load-error' | 'locked' | 'intro' | 'section' | 'result'>(
+		'loading'
+	);
+	let destroyed = false;
 	let sectionIndex = $state(0);
 	let perSkill = $state<Record<ExamSkill, number>>({
 		listening: 0,
@@ -66,13 +80,33 @@
 	const isObjective = $derived(section && 'items' in section);
 	const objItem = $derived(section && 'items' in section ? section.items[itemIndex] : null);
 
-	onMount(async () => {
-		document.body.classList.add('fp-exam-mode');
-		const settings = await settingsRepo.getSettings();
-		reduceMotion = settings.reduceMotion;
-		celebrationLevel = settings.celebrationLevel;
+	async function loadExam() {
+		phase = 'loading';
+		try {
+			const [settings, passed] = await Promise.all([
+				settingsRepo.getSettings(),
+				passedAssessmentIds()
+			]);
+			if (destroyed) return;
+			reduceMotion = settings.reduceMotion;
+			celebrationLevel = settings.celebrationLevel;
+			if (!isExamSlugUnlocked(assessmentSlug, passed)) {
+				phase = 'locked';
+				return;
+			}
+			document.body.classList.add('fp-exam-mode');
+			phase = 'intro';
+		} catch {
+			if (!destroyed) phase = 'load-error';
+		}
+	}
+
+	onMount(() => {
+		void loadExam();
 	});
+
 	onDestroy(() => {
+		destroyed = true;
 		if (typeof document !== 'undefined') document.body.classList.remove('fp-exam-mode');
 	});
 
@@ -169,9 +203,14 @@
 <svelte:head><title>{exam.title} · FrenchPath</title></svelte:head>
 
 <!-- The timer is running for the whole section phase: any departure would discard the attempt. -->
-<ExitGuard active={() => phase === 'section'} />
+<ExitGuard
+	active={() => phase === 'section'}
+	title={m.exam_exit_title()}
+	body={m.exam_exit_body()}
+	confirmLabel={m.exam_exit_confirm()}
+/>
 
-<main class="page-shell lg:max-w-3xl">
+<main class="page-shell">
 	<a
 		class="inline-flex min-h-11 items-center text-sm text-muted hover:underline"
 		href={resolve('/')}
@@ -181,7 +220,7 @@
 
 	<header class="fp-exam-header mt-3">
 		<div>
-			<p class="fp-exam-eyebrow">Diplôme d'études en langue française</p>
+			<p class="fp-exam-eyebrow">{examEyebrow}</p>
 			<h1 class="fp-exam-title">{examName} {examLevel} — Épreuve blanche</h1>
 		</div>
 		{#if phase === 'section'}
@@ -194,7 +233,30 @@
 		{/if}
 	</header>
 
-	{#if phase === 'intro'}
+	{#if phase === 'loading'}
+		<p class="mt-6 text-muted" role="status">{m.common_loading()}</p>
+	{:else if phase === 'load-error'}
+		<InfoBanner variant="error" role="alert" class="mt-4">
+			<p>{m.home_load_error()}</p>
+			<div class="mt-3 flex flex-wrap gap-2">
+				<button type="button" class="btn-secondary text-sm" onclick={() => void loadExam()}>
+					{m.common_retry()}
+				</button>
+				<a class="btn-secondary text-sm" href={resolve('/')}>{m.common_back_to_path()}</a>
+			</div>
+		</InfoBanner>
+	{:else if phase === 'locked'}
+		<div class="surface-card mt-4 p-6 text-center" data-testid="locked">
+			<span class="fp-medallion fp-medallion--quiet" aria-hidden="true">
+				<Icon name="lock" size={30} />
+			</span>
+			<p class="mt-2 font-semibold text-foreground">{m.exam_locked_title()}</p>
+			<p class="mt-1 text-sm text-muted">
+				{m.exam_locked_desc({ level: examRequiredLevel(assessmentSlug) })}
+			</p>
+			<a class="btn-primary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
+		</div>
+	{:else if phase === 'intro'}
 		<p class="mt-4 text-muted">{m.exam_intro_desc()}</p>
 		<ul class="mt-4 space-y-1 text-sm text-muted">
 			{#each sections as s (s.skill)}
@@ -211,17 +273,21 @@
 		</button>
 	{:else if phase === 'section' && section}
 		<p class="fp-eyebrow mt-2 text-primary">
-			Section <span class="fp-figure">{sectionIndex + 1} / {sections.length}</span> ·
-			{section.skill}
+			{m.exam_section_progress({
+				current: String(sectionIndex + 1),
+				total: String(sections.length)
+			})} · {formatExamSkill(section.skill)}
 		</p>
 		<h2 class="mt-1 text-xl font-bold text-foreground">{section.title}</h2>
 		<p class="mt-1 text-sm text-muted">{section.instructions}</p>
 
 		{#if isObjective && objItem}
 			<p class="mt-4 mb-2 text-sm text-muted">
-				Question
 				<span class="fp-figure">
-					{itemIndex + 1} of {'items' in section ? section.items.length : 0}
+					{m.exam_question_progress({
+						current: String(itemIndex + 1),
+						total: String('items' in section ? section.items.length : 0)
+					})}
 				</span>
 			</p>
 			{#key objItem.id}
@@ -248,11 +314,12 @@
 				</button>
 			{/if}
 		{:else if section && 'prompt' in section}
-			<p class="surface-card mt-4 rounded-xl bg-subtle p-4 text-foreground">{section.prompt}</p>
+			<p class="surface-card mt-4 bg-subtle p-4 text-foreground">{section.prompt}</p>
 			<textarea
 				class="field-input mt-3"
 				rows="4"
-				placeholder="Write or note your answer here (not graded automatically)…"></textarea>
+				placeholder={m.exam_notes_placeholder()}
+				aria-label={m.productive_response_label()}></textarea>
 			<button
 				type="button"
 				class="btn-secondary mt-3 text-sm"
@@ -296,20 +363,17 @@
 				</button>
 			</InfoBanner>
 		{/if}
-		<div
-			class="surface-card mt-4 rounded-2xl p-6 lg:mx-auto lg:max-w-2xl"
-			data-testid="exam-result"
-		>
+		<div class="surface-card mt-4 p-6 lg:mx-auto lg:max-w-2xl" data-testid="exam-result">
 			<p class="text-center">
 				<span class="fp-medallion {result.passed ? '' : 'fp-medallion--quiet'}" aria-hidden="true">
 					<Icon name={result.passed ? 'check' : 'cards'} size={34} />
 				</span>
 			</p>
-			<h1 class="fp-display-md mt-2 text-center text-balance text-foreground">
+			<h2 class="fp-display-md mt-2 text-center text-balance text-foreground">
 				<span class="fp-figure">{result.total} / 100</span> — {result.passed
 					? m.exam_pass()
 					: m.exam_not_yet()}
-			</h1>
+			</h2>
 			<div class="mt-3 flex justify-center">
 				{#if result.passed}
 					<span class="fp-admis-stamp">ADMIS</span>
@@ -332,7 +396,7 @@
 				{#each Object.entries(result.perSkill) as [skill, score] (skill)}
 					<li data-testid="exam-skill-score" data-skill={skill}>
 						<div class="flex justify-between text-sm">
-							<span class="text-foreground capitalize">{skill}</span>
+							<span class="text-foreground">{formatExamSkill(skill as ExamSkill)}</span>
 							<span
 								class="fp-figure"
 								style="color: {score < 5 ? 'var(--fp-error)' : 'var(--fp-muted)'}"
@@ -357,10 +421,10 @@
 					class="btn-secondary mt-6 w-full"
 					data-testid="share-exam"
 					onclick={() =>
-						shareProgress({
+						void shareProgress({
 							title: `FrenchPath ${exam.title}`,
-							subtitle: `Score ${result?.total}/100`,
-							milestone: `${exam.title} passed`
+							subtitle: m.share_exam_score({ score: String(result?.total ?? 0) }),
+							milestone: m.share_exam_passed({ exam: exam.title })
 						})}
 				>
 					{m.share_progress()}

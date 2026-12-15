@@ -98,7 +98,25 @@ describe('backup export/import', () => {
 	});
 
 	it('rejects an unsupported backup version', async () => {
-		await expect(importBackup(JSON.stringify({ version: 999 }))).rejects.toThrow(/version/);
+		await expect(importBackup(JSON.stringify({ version: 999 }))).rejects.toMatchObject({
+			name: 'DataFileError',
+			code: 'backup_version_unsupported'
+		});
+		await expect(importBackup(JSON.stringify({ schemaVersion: 1.5 }))).rejects.toMatchObject({
+			name: 'DataFileError',
+			code: 'backup_version_unsupported'
+		});
+	});
+
+	it('rejects non-object JSON literals with typed backup_invalid error', async () => {
+		await expect(importBackup('null')).rejects.toMatchObject({
+			name: 'DataFileError',
+			code: 'backup_invalid'
+		});
+		await expect(importBackup('[]')).rejects.toMatchObject({
+			name: 'DataFileError',
+			code: 'backup_invalid'
+		});
 	});
 
 	it('rejects a tampered checksum and leaves existing data intact', async () => {
@@ -308,20 +326,22 @@ describe('backup export/import', () => {
 		await db.add('reviewLog', { ...entry, elapsedDays: 0, scheduledDays: 1 });
 		await db.add('reviewLog', { ...entry, elapsedDays: 0, scheduledDays: 1 });
 		const file = JSON.parse(await exportBackup());
-		// Review-log ids are dropped on restore, so the colliding key is a duplicated stats day.
-		const day = { date: '2026-01-01', xp: 1, minutes: 1, lessonsCompleted: 0, reviewsDone: 0 };
-		file.payload.stats = [day, day]; // valid file, colliding key
+		// Valid file with two distinct days; the spy forces a mid-transaction key collision
+		// after all stores were cleared (simulating an async write/quota error inside the tx).
+		const day1 = { date: '2026-01-01', xp: 1, minutes: 1, lessonsCompleted: 0, reviewsDone: 0 };
+		const day2 = { date: '2026-01-02', xp: 1, minutes: 1, lessonsCompleted: 0, reviewsDone: 0 };
+		file.payload.stats = [day1, day2];
 		file.checksum = await sha256Hex(JSON.stringify(file.payload));
 
-		// Route stats writes through add(), so the colliding key fails the request
-		// asynchronously the way a quota error would, after the stores were cleared.
 		const realPut = IDBObjectStore.prototype.put;
 		const put = vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(function (
 			this: IDBObjectStore,
 			value: unknown,
 			key?: IDBValidKey
 		) {
-			if (this.name === 'stats') return this.add(value);
+			if (this.name === 'stats') {
+				return this.add({ ...(value as Record<string, unknown>), date: '2026-01-01' });
+			}
 			return realPut.call(this, value, key);
 		});
 		try {

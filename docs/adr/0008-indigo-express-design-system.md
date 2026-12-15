@@ -1,6 +1,6 @@
 # ADR-8: "L'Indigo Express" unified design system
 
-**Status:** Accepted — supersedes ADR-6 "Le Grand Voyage" UI (retroactive — documents decisions shipped on `feat/ui-revamp-indigo-express`, 12 commits ahead of `origin/main`)
+**Status:** Superseded by ADR-11 "Riviera & Terracotta" design system (2026-12-14) — previously superseded ADR-6 "Le Grand Voyage" UI
 **Date:** 2026-11-06
 **Deciders:** Product owner (design interview, locked decisions in `docs/superpowers/plans/2026-07-12-premium-ui-revamp.md`)
 

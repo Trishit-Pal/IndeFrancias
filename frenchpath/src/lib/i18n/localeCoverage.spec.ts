@@ -18,7 +18,7 @@ const KEYS = Object.keys(EN).filter((key) => key !== '$schema');
 
 /** Values that may equal English in every locale: not prose, nothing to translate. */
 const SAME_AS_EN_ALLOWED = new Set([
-	'onb_title', // French greeting + emoji ("Bonjour ! 👋")
+	'onb_title', // French greeting ("Bonjour !")
 	'settings_retention_85', // number ("85%")
 	'settings_goal_xp' // placeholder + unit ("{xp} XP")
 ]);
@@ -92,6 +92,12 @@ describe('locale coverage', () => {
 			(key) => !SAME_AS_EN_ALLOWED.has(key) && !script.test(LOCALES[locale]![key] ?? '')
 		);
 		expect(untranslated).toEqual([]);
+	});
+
+	it('en.json contains no structural pictographic emoji (use Icon.svelte instead)', () => {
+		const emojiRe = /[\u{1F300}-\u{1FAFF}\u{23F0}-\u{23FF}\u{2600}-\u{26FF}]/u;
+		const offenders = KEYS.filter((key) => emojiRe.test(EN[key] ?? ''));
+		expect(offenders).toEqual([]);
 	});
 });
 

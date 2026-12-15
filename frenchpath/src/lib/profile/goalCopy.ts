@@ -1,27 +1,43 @@
+import * as m from '$lib/paraglide/messages';
 import type { LearningGoal } from './types';
 
-const GOAL_SUBTITLES: Record<LearningGoal, string> = {
-	travel: 'Build practical French for trips and everyday conversations.',
-	delf_a2: 'Structured path toward DELF A2 certification.',
-	delf_b2: 'Advanced track toward DELF B2 proficiency.',
-	work: 'Professional French for meetings, email, and interviews.',
-	heritage: 'Reconnect with French culture and family heritage.',
-	general: 'French for Indian learners · A1 → C1'
-};
-
-export function homeSubtitleForGoal(goal: LearningGoal, examDate: string | null): string {
-	if (goal === 'delf_a2' && examDate) {
-		const days = Math.max(0, Math.ceil((new Date(examDate).getTime() - Date.now()) / 86_400_000));
-		if (days > 0) return `DELF A2 prep · ${days} days to your target date`;
+export function goalLabel(goal: LearningGoal): string {
+	switch (goal) {
+		case 'travel':
+			return m.goal_label_travel();
+		case 'delf_a2':
+			return m.goal_label_delf_a2();
+		case 'delf_b2':
+			return m.goal_label_delf_b2();
+		case 'work':
+			return m.goal_label_work();
+		case 'heritage':
+			return m.goal_label_heritage();
+		case 'general':
+			return m.goal_label_general();
 	}
-	return GOAL_SUBTITLES[goal];
 }
 
-export const LEARNING_GOAL_LABELS: Record<LearningGoal, string> = {
-	travel: 'Travel & conversation',
-	delf_a2: 'DELF A2 exam',
-	delf_b2: 'DELF B2 exam',
-	work: 'Work & career',
-	heritage: 'Heritage & culture',
-	general: 'General learning'
-};
+export function homeSubtitleForGoal(goal: LearningGoal, examDate: string | null): string {
+	if ((goal === 'delf_a2' || goal === 'delf_b2') && examDate) {
+		const days = Math.max(0, Math.ceil((new Date(examDate).getTime() - Date.now()) / 86_400_000));
+		if (days > 0) {
+			const exam = goal === 'delf_b2' ? 'DELF B2' : 'DELF A2';
+			return m.goal_subtitle_exam_countdown({ exam, days: String(days) });
+		}
+	}
+	switch (goal) {
+		case 'travel':
+			return m.goal_subtitle_travel();
+		case 'delf_a2':
+			return m.goal_subtitle_delf_a2();
+		case 'delf_b2':
+			return m.goal_subtitle_delf_b2();
+		case 'work':
+			return m.goal_subtitle_work();
+		case 'heritage':
+			return m.goal_subtitle_heritage();
+		case 'general':
+			return m.home_subtitle();
+	}
+}

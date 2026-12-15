@@ -70,6 +70,18 @@ describe('gradeCard', () => {
 		expect(card.reps).toBe(0);
 		expect(card.due.getTime()).toBe(snapshotDue);
 	});
+
+	it('handles backward device clock shifts and edge FSRS states without throwing', () => {
+		const graded = gradeCard(freshCard(), 'good', { now: NOW }).card;
+		const earlier = new Date(NOW.getTime() - 86_400_000);
+		expect(() => gradeCard(graded, 'good', { now: earlier })).not.toThrow();
+		expect(() => previewDue(graded, { now: earlier })).not.toThrow();
+		expect(() => retrievability(graded, earlier)).not.toThrow();
+
+		const corrupt = { ...graded, difficulty: 0.5, stability: 1 };
+		expect(() => gradeCard(corrupt, 'good', { now: NOW })).not.toThrow();
+		expect(() => previewDue(corrupt, { now: NOW })).not.toThrow();
+	});
 });
 
 describe('custom FSRS weights', () => {

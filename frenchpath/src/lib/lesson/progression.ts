@@ -14,7 +14,10 @@ export {
 	delfB1Unlocked,
 	delfB2Unlocked,
 	dalfC1Unlocked,
-	assessmentIdForGate
+	assessmentIdForGate,
+	gateLockReason,
+	isExamSlugUnlocked,
+	examRequiredLevel
 } from './gates';
 
 const LEVEL_ORDER: CefrLevel[] = ['A1', 'A2', 'B1', 'B2', 'C1'];

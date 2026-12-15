@@ -1,4 +1,5 @@
 import type { Settings } from '$lib/db/schema';
+import * as m from '$lib/paraglide/messages';
 
 // Per-device convenience (not learner data), so it lives outside IndexedDB and backups.
 const LAST_NOTIFIED_KEY = 'frenchpath:lastRevisionNotifiedDay';
@@ -56,5 +57,7 @@ export async function showLocalNotification(
 }
 
 export function revisionNotificationBody(dueCount: number): string {
-	return `${dueCount} card${dueCount === 1 ? '' : 's'} ready for review.`;
+	return dueCount === 1
+		? m.revision_notify_body_one()
+		: m.revision_notify_body_many({ count: String(dueCount) });
 }

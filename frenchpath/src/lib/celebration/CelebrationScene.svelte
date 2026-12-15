@@ -24,7 +24,7 @@
 			style="left:{piece.left}%; animation-delay:{piece.delay}s; background:var({piece.color})"
 		></span>
 	{/each}
-	<!-- Milestones ("dance") get Coco's chef hat. -->
+	<!-- Milestones ("dance") display Coco's Level 5 laurel crown medallion. -->
 	<CharacterCoco size="lg" animate level={clip === 'dance' ? 5 : 1} />
 </div>
 

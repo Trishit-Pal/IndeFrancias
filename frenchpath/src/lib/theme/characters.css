@@ -1,16 +1,22 @@
-/* FrenchPath Characters — CSS-only, zero images */
-/* Each character is assembled from absolutely-positioned divs.              */
-/* Import after tokens.css + animations.css                                  */
-/* Usage: <div class="fp-char fp-char--mira fp-char--sm fp-bob"></div>      */
+/* FrenchPath Editorial Medallions — inline SVG stoneware emblems (ADR-11) */
+/* Import after tokens.css + animations.css                                */
 
-/* ── Base ── */
 .fp-char {
 	position: relative;
-	display: inline-block;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
 	aspect-ratio: 1;
 }
 
-/* ── Size modifiers ── */
+.fp-char-svg {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+
+/* ── Size scale ── */
 .fp-char--xs {
 	width: 28px;
 }
@@ -18,299 +24,84 @@
 	width: 44px;
 }
 .fp-char--md {
-	width: 72px;
+	width: 64px;
 }
 .fp-char--lg {
-	width: 120px;
+	width: 88px;
 }
 .fp-char--xl {
-	width: 200px;
+	width: 120px;
 }
 
-/* ── Mira (terracotta fox-like mentor) ── */
-.fp-char--mira .fp-ear-l,
-.fp-char--mira .fp-ear-r {
-	position: absolute;
-	width: 24%;
-	height: 30%;
-	background: var(--fp-terracotta);
-	border: 2px solid var(--fp-ink);
-	top: 6%;
+/* ── Stoneware disc & stroke styling (adapts automatically to both themes) ── */
+.fp-med-disc {
+	stroke-width: 1.5;
 }
-.fp-char--mira .fp-ear-l {
-	left: 14%;
-	border-radius: 60% 40% 0 50%;
-	transform: rotate(-18deg);
+.fp-med-disc--mira {
+	fill: color-mix(in srgb, var(--fp-terracotta) 12%, var(--fp-paper));
+	stroke: color-mix(in srgb, var(--fp-terracotta) 42%, var(--fp-border));
 }
-.fp-char--mira .fp-ear-r {
-	right: 14%;
-	border-radius: 40% 60% 50% 0;
-	transform: rotate(18deg);
+.fp-med-disc--leo {
+	fill: var(--fp-jaipur-light);
+	stroke: color-mix(in srgb, var(--fp-jaipur) 42%, var(--fp-border));
 }
-.fp-char--mira .fp-head {
-	position: absolute;
-	inset: 14% 8% 6%;
-	background: #e2845b;
-	border: 2.5px solid var(--fp-ink);
-	border-radius: 48% 48% 46% 46% / 50% 50% 46% 46%;
-}
-.fp-char--mira .fp-snout {
-	position: absolute;
-	left: 32%;
-	top: 54%;
-	width: 36%;
-	height: 30%;
-	background: #f7dcc5;
-	border: 2px solid var(--fp-ink);
-	border-radius: 50%;
-}
-.fp-char--mira .fp-eye-l {
-	position: absolute;
-	left: 32%;
-	top: 42%;
-	width: 8%;
-	aspect-ratio: 1;
-	background: var(--fp-ink);
-	border-radius: 50%;
-	animation: fp-blink 5s infinite;
-	transform-origin: 50% 50%;
-}
-.fp-char--mira .fp-eye-r {
-	position: absolute;
-	right: 32%;
-	top: 42%;
-	width: 8%;
-	aspect-ratio: 1;
-	background: var(--fp-ink);
-	border-radius: 50%;
-	animation: fp-blink 5s 1.5s infinite;
-	transform-origin: 50% 50%;
-}
-.fp-char--mira .fp-nose {
-	position: absolute;
-	left: 46%;
-	top: 60%;
-	width: 8%;
-	aspect-ratio: 1;
-	background: var(--fp-ink);
-	border-radius: 50%;
-}
-.fp-char--mira .fp-bindi {
-	position: absolute;
-	left: 48%;
-	top: 28%;
-	width: 5%;
-	aspect-ratio: 1;
-	background: var(--fp-jaipur);
-	border-radius: 50%;
-	box-shadow: 0 0 0 1.5px var(--fp-ink);
+.fp-med-disc--coco {
+	fill: var(--fp-paper);
+	stroke: var(--fp-border);
 }
 
-/* ── Léo (French blue sparrow) ── */
-.fp-char--leo .fp-beret {
-	position: absolute;
-	left: 14%;
-	top: 0%;
-	width: 72%;
-	height: 22%;
-	background: var(--fp-seine);
-	border: 2.5px solid var(--fp-ink);
-	border-radius: 50% 50% 12% 12%;
-}
-.fp-char--leo .fp-beret-pom {
-	position: absolute;
-	left: 48%;
-	top: -4%;
-	width: 8%;
-	height: 10%;
-	background: var(--fp-seine);
-	border: 2px solid var(--fp-ink);
-	border-radius: 50%;
-}
-.fp-char--leo .fp-head {
-	position: absolute;
-	inset: 18% 12% 8%;
-	background: var(--fp-seine-light);
-	border: 2.5px solid var(--fp-ink);
-	border-radius: 48% 48% 50% 50%;
-}
-.fp-char--leo .fp-belly {
-	position: absolute;
-	left: 30%;
-	top: 48%;
-	width: 40%;
-	height: 36%;
-	background: var(--fp-paper);
-	border: 2px solid var(--fp-ink);
-	border-radius: 50%;
-}
-.fp-char--leo .fp-eye-l {
-	position: absolute;
-	left: 34%;
-	top: 30%;
-	width: 8%;
-	aspect-ratio: 1;
-	background: var(--fp-ink);
-	border-radius: 50%;
-	animation: fp-blink 5s 1s infinite;
-	transform-origin: 50% 50%;
-}
-.fp-char--leo .fp-eye-r {
-	position: absolute;
-	right: 34%;
-	top: 30%;
-	width: 8%;
-	aspect-ratio: 1;
-	background: var(--fp-ink);
-	border-radius: 50%;
-	animation: fp-blink 5s 2.5s infinite;
-	transform-origin: 50% 50%;
-}
-.fp-char--leo .fp-beak {
-	position: absolute;
-	left: 46%;
-	top: 42%;
-	width: 8%;
-	height: 10%;
-	background: var(--fp-saffron);
-	border: 2px solid var(--fp-ink);
-	transform: rotate(45deg);
-	border-radius: 10% 10% 30% 10%;
-}
-.fp-char--leo .fp-tail {
-	position: absolute;
-	right: -12%;
-	bottom: 18%;
-	width: 38%;
-	height: 14%;
-	background: var(--fp-saffron);
-	border: 2px solid var(--fp-ink);
-	border-radius: 50%;
-	transform-origin: 0% 50%;
-	animation: fp-tail 2s ease-in-out infinite;
+.fp-med-ring {
+	stroke: color-mix(in srgb, var(--fp-ink) 12%, transparent);
+	stroke-width: 1;
+	stroke-dasharray: 2 3;
 }
 
-/* ── Coco (white kitten companion) ── */
-.fp-char--coco .fp-ear-l,
-.fp-char--coco .fp-ear-r {
-	position: absolute;
-	width: 22%;
-	height: 24%;
-	background: var(--fp-paper);
-	border: 2px solid var(--fp-ink);
-	top: 6%;
+.fp-med-stroke {
+	stroke: var(--fp-ink);
+	stroke-width: 1.85;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
-.fp-char--coco .fp-ear-l {
-	left: 18%;
-	border-radius: 50% 50% 0 50%;
-	transform: rotate(-12deg);
+.fp-med-stroke--muted {
+	stroke: color-mix(in srgb, var(--fp-ink) 45%, transparent);
+	stroke-width: 1.4;
 }
-.fp-char--coco .fp-ear-r {
-	right: 18%;
-	border-radius: 50% 50% 50% 0;
-	transform: rotate(12deg);
+.fp-med-stroke--terra {
+	stroke: var(--fp-saffron-text);
+	stroke-width: 1.75;
+	stroke-linecap: round;
 }
-.fp-char--coco .fp-ear-inner-l {
-	position: absolute;
-	left: 23%;
-	top: 11%;
-	width: 10%;
-	height: 12%;
-	background: #f4b3be;
-	border-radius: 50%;
+.fp-med-stroke--verdigris {
+	stroke: var(--fp-jaipur-text);
+	stroke-width: 1.85;
+	stroke-linecap: round;
+	stroke-linejoin: round;
 }
-.fp-char--coco .fp-ear-inner-r {
-	position: absolute;
-	right: 23%;
-	top: 11%;
-	width: 10%;
-	height: 12%;
-	background: #f4b3be;
-	border-radius: 50%;
-}
-.fp-char--coco .fp-head {
-	position: absolute;
-	inset: 16% 8% 4%;
-	background: var(--fp-paper);
-	border: 2.5px solid var(--fp-ink);
-	border-radius: 50%;
-}
-.fp-char--coco .fp-eye-l {
-	position: absolute;
-	left: 32%;
-	top: 44%;
-	width: 9%;
-	aspect-ratio: 1;
-	background: var(--fp-ink);
-	border-radius: 50%;
-	animation: fp-blink 5s infinite;
-	transform-origin: 50% 50%;
-}
-.fp-char--coco .fp-eye-r {
-	position: absolute;
-	right: 32%;
-	top: 44%;
-	width: 9%;
-	aspect-ratio: 1;
-	background: var(--fp-ink);
-	border-radius: 50%;
-	animation: fp-blink 5s 2s infinite;
-	transform-origin: 50% 50%;
-}
-.fp-char--coco .fp-nose {
-	position: absolute;
-	left: 46%;
-	top: 56%;
-	width: 8%;
-	aspect-ratio: 1;
-	background: var(--fp-jaipur);
-	border-radius: 50%;
-}
-.fp-char--coco .fp-whisker-l-t {
-	position: absolute;
-	left: 10%;
-	top: 62%;
-	width: 18%;
-	height: 1.5px;
-	background: var(--fp-ink);
-	transform: rotate(-6deg);
-}
-.fp-char--coco .fp-whisker-r-t {
-	position: absolute;
-	right: 10%;
-	top: 62%;
-	width: 18%;
-	height: 1.5px;
-	background: var(--fp-ink);
-	transform: rotate(6deg);
-}
-.fp-char--coco .fp-whisker-l-b {
-	position: absolute;
-	left: 10%;
-	top: 68%;
-	width: 18%;
-	height: 1.5px;
-	background: var(--fp-ink);
-	transform: rotate(4deg);
-}
-.fp-char--coco .fp-whisker-r-b {
-	position: absolute;
-	right: 10%;
-	top: 68%;
-	width: 18%;
-	height: 1.5px;
-	background: var(--fp-ink);
-	transform: rotate(-4deg);
+.fp-med-stroke--olive {
+	stroke: var(--fp-sage-text);
+	stroke-width: 1.85;
+	stroke-linecap: round;
 }
 
-/* ── chef hat add-on (Coco level 5+) ── */
-.fp-char--coco .fp-chef-hat {
-	position: absolute;
-	left: 30%;
-	top: -12%;
-	width: 40%;
-	height: 22%;
-	background: var(--fp-paper);
-	border: 2px solid var(--fp-ink);
-	border-radius: 50% 50% 10% 10%;
+.fp-med-fill-ink {
+	fill: var(--fp-ink);
+}
+.fp-med-accent--terra {
+	fill: var(--fp-terracotta);
+}
+.fp-med-accent--verdigris {
+	fill: var(--fp-jaipur-text);
+}
+
+/* Subtle idle float — disabled cleanly under both reduce-motion paths. */
+.fp-medallion-float {
+	animation: fp-bob 5.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+	.fp-medallion-float {
+		animation: none !important;
+	}
+}
+.reduce-motion .fp-medallion-float {
+	animation: none !important;
 }

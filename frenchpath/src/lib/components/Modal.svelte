@@ -81,7 +81,7 @@
 	}
 	.fp-modal::backdrop {
 		/* Literal night scrim: older WebViews don't inherit custom props into ::backdrop. */
-		background: color-mix(in srgb, #100e20 55%, transparent);
+		background: color-mix(in srgb, #14110f 55%, transparent);
 		backdrop-filter: blur(2px);
 	}
 	.fp-modal-panel {

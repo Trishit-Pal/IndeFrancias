@@ -23,11 +23,7 @@ whatever strengthens the daily loop AND the free/offline/private promise.
 
 ## Brand Personality
 
-Warm, honest, journey-like. The "Le Grand Voyage" world (Mumbai→Paris path, characters
-Mira/Léo/Coco) gives a hand-crafted travel-journal feel: editorial serif display type,
-ink-on-cream paper surfaces, Jaipur pink / terracotta / saffron / Seine blue accents,
-offset ink shadows. Voice is encouraging but never manipulative — celebration without
-guilt.
+Warm, honest, journey-like. The **Riviera & Terracotta** design system (ADR-11; Mumbai→Paris atlas, stoneware medallions for Mira/Léo/Coco) gives a calm warm-Mediterranean studio feel: Newsreader display type, Plus Jakarta Sans UI type, sun-baked linen and warm espresso-ink surfaces, verdigris primary actions, terracotta/ochre progress accents, and hairline-first elevation. Voice is encouraging but never manipulative — celebration without guilt.
 
 ## Anti-references
 
@@ -44,8 +40,8 @@ guilt.
 2. **Private by construction, visible to the user** — privacy is a feature users can
    see (sovereignty panel, local-data notices), not a policy page.
 3. **Earned familiarity, journal flavour** — standard product affordances (forms,
-   buttons, settings) with Le Grand Voyage materials; display serif for moments,
-   Manrope for tasks.
+   buttons, settings) with Riviera & Terracotta stoneware materials; Newsreader display serif
+   for moments, Plus Jakarta Sans for tasks.
 4. **Non-coercive motivation** — celebrate progress, never punish absence.
 5. **Low-end first** — budget Android phones are the primary hardware; performance
    and offline behaviour are design constraints, not optimizations.

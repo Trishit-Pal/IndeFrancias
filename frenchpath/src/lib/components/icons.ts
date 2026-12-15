@@ -1,7 +1,7 @@
 /**
- * FrenchPath icon registry — hand-drawn 24×24 stroke paths (L'Indigo Express).
+ * FrenchPath icon registry — clean 24×24 stroke paths (Riviera & Terracotta).
  * Rendered by Icon.svelte with round caps/joins at 1.75px stroke so the set
- * matches Fraunces' warmth. Multiple subpaths live in one `d` string.
+ * matches Newsreader's editorial warmth. Multiple subpaths live in one `d` string.
  * Self-hosted by construction (inline SVG — CSP-safe, zero assets).
  */
 export const icons = {
@@ -14,7 +14,12 @@ export const icons = {
 	settings: 'M4 6h16M4 12h16M4 18h16M15 4v4M8 10v4M17 16v4',
 	/* ── Actions ── */
 	play: 'M8.5 5.5v13a.4.4 0 0 0 .6.3l10-6.5a.4.4 0 0 0 0-.6l-10-6.5a.4.4 0 0 0-.6.3z',
-	pause: 'M8 5.5v13M16 5.5v13',
+	stop: 'M7 7h10v10H7z',
+	headphones:
+		'M4 13a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-1.5a1.5 1.5 0 0 1-1.5-1.5v-4a1.5 1.5 0 0 1 1.5-1.5H20M4 13v5a2 2 0 0 0 2 2h1.5A1.5 1.5 0 0 0 9 18.5v-4A1.5 1.5 0 0 0 7.5 13H4',
+	eye: 'M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6zm9.5 2.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+	'eye-off':
+		'M3 3l18 18M10.6 10.7a2.5 2.5 0 0 0 2.8 2.8M6.5 6.8C4.2 8.4 2.5 12 2.5 12s3.5 6 9.5 6c1.8 0 3.4-.5 4.7-1.2M9.9 6.2A9.8 9.8 0 0 1 12 6c6 0 9.5 6 9.5 6a16.5 16.5 0 0 1-2.4 3.2',
 	speaker:
 		'M11 5.5 6.8 9H4a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5h2.8l4.2 3.5zM14.8 9.6a4 4 0 0 1 0 4.8M17.4 7.2a7.3 7.3 0 0 1 0 9.6',
 	mic: 'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11.5a6.5 6.5 0 0 0 13 0M12 18.5V21',
@@ -25,7 +30,6 @@ export const icons = {
 	hint: 'M9.5 18.5h5M10.5 21h3M12 3a6 6 0 0 0-3.4 10.9c.6.5.9 1.1.9 1.9v.7h5v-.7c0-.8.3-1.4.9-1.9A6 6 0 0 0 12 3z',
 	share: 'M12 3.5V15M8 7l4-3.5L16 7M5 12.5V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6.5',
 	loop: 'M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3',
-	'chevron-left': 'M14.5 5.5 8 12l6.5 6.5',
 	'chevron-right': 'M9.5 5.5 16 12l-6.5 6.5',
 	/* ── Status ── */
 	lock: 'M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5m-11 0h13v7.5a2.5 2.5 0 0 1-2.5 2.5H8a2.5 2.5 0 0 1-2.5-2.5z',
@@ -33,8 +37,6 @@ export const icons = {
 		'M12 3.5c.6 2.8-1.3 4.5-2.4 6-1 1.4-1.6 2.7-1.6 4a6 6 0 0 0 12 0c0-1.6-.6-3-1.5-4.2-.7 1.2-1.6 1.6-2.5 1.2.5-2.4-.8-5.4-4-7z',
 	spark: 'M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z',
 	snowflake: 'M12 3v18M4.5 7l15 10M19.5 7l-15 10',
-	'map-pin':
-		'M12 21S5.5 15.4 5.5 10.5a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21zm0-8.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
 	train:
 		'M6.5 4h11A1.5 1.5 0 0 1 19 5.5V15a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5.5A1.5 1.5 0 0 1 6.5 4zM5 10.5h14M9 14.6h.01M15 14.6h.01M7.5 21 9 18M16.5 21 15 18',
 	cards:
@@ -44,7 +46,12 @@ export const icons = {
 	offline:
 		'M3 3l18 18M5 12.5a10 10 0 0 1 4-2.6M19 12.5a10 10 0 0 0-5.3-3M8.5 16a5 5 0 0 1 7 0M12 19.5h.01',
 	sun: 'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4',
-	moon: 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'
+	moon: 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',
+	stamp:
+		'M5 17h14v2.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V17zm2 0v-2.2a2 2 0 0 1 1.6-2l1.4-.3V9.5a2 2 0 1 1 4 0v3l1.4.3a2 2 0 0 1 1.6 2V17',
+	award: 'M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm-3.2-.8L7.5 21l4.5-2.2L16.5 21l-1.3-7.8',
+	compass: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm3.6-12.6-2 5.2-5.2 2 2-5.2 5.2-2z',
+	info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-12.5h.01M12 11.5v5'
 } as const;
 
 export type IconName = keyof typeof icons;

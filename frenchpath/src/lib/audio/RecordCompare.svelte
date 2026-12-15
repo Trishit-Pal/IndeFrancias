@@ -14,6 +14,7 @@
 		typeof MediaRecorder !== 'undefined';
 
 	let recording = $state(false);
+	let micDenied = $state(false);
 	let audioUrl = $state<string | null>(null);
 	let recorder: MediaRecorder | null = null;
 	let stream: MediaStream | null = null;
@@ -38,6 +39,7 @@
 	async function startRecording() {
 		if (recording || starting) return;
 		starting = true;
+		micDenied = false;
 		try {
 			const mic = await navigator.mediaDevices.getUserMedia({ audio: true });
 			if (destroyed) {
@@ -59,7 +61,8 @@
 			active.start();
 			recording = true;
 		} catch {
-			recording = false; // mic denied/unavailable — silently fall back
+			recording = false;
+			if (!destroyed) micDenied = true;
 			releaseMic();
 		} finally {
 			starting = false;
@@ -77,29 +80,36 @@
 	}
 </script>
 
-<div class="flex items-center gap-1">
-	{#if ttsAvailable()}
-		<IconButton
-			icon="speaker"
-			label={m.audio_listen_to({ text: label ?? text })}
-			size={16}
-			onclick={() => speakFrench(text)}
-		/>
-	{/if}
-	{#if canRecord}
-		<IconButton
-			icon="mic"
-			label={recording ? m.audio_record_stop() : m.audio_record_start()}
-			pressed={recording}
-			size={16}
-			onclick={recording ? stopRecording : startRecording}
-		/>
-		<IconButton
-			icon="play"
-			label={m.audio_play_recording()}
-			disabled={!audioUrl}
-			size={16}
-			onclick={playBack}
-		/>
+<div class="flex flex-col items-end gap-1">
+	<div class="flex items-center gap-1">
+		{#if ttsAvailable()}
+			<IconButton
+				icon="speaker"
+				label={m.audio_listen_to({ text: label ?? text })}
+				size={16}
+				onclick={() => speakFrench(text)}
+			/>
+		{/if}
+		{#if canRecord}
+			<IconButton
+				icon="mic"
+				label={recording ? m.audio_record_stop() : m.audio_record_start()}
+				pressed={recording}
+				size={16}
+				onclick={recording ? stopRecording : startRecording}
+			/>
+			<IconButton
+				icon="play"
+				label={m.audio_play_recording()}
+				disabled={!audioUrl}
+				size={16}
+				onclick={playBack}
+			/>
+		{/if}
+	</div>
+	{#if micDenied}
+		<p class="max-w-52 text-right text-xs text-error" role="alert" data-testid="record-mic-error">
+			{m.audio_mic_denied()}
+		</p>
 	{/if}
 </div>

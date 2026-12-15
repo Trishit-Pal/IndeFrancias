@@ -91,15 +91,33 @@ export interface GradeResult {
 	log: ReviewLog;
 }
 
+const MIN_STABILITY = 0.001;
+const MIN_DIFFICULTY = 1;
+
+function sanitizeCardForFsrs(card: SrsCard): ReturnType<typeof toFsrsCard> {
+	const fsrsCard = toFsrsCard(card);
+	const hasMemory = fsrsCard.difficulty !== 0 || fsrsCard.stability !== 0;
+	if (hasMemory && (fsrsCard.difficulty < MIN_DIFFICULTY || fsrsCard.stability < MIN_STABILITY)) {
+		return createEmptyCard(fsrsCard.due);
+	}
+	return fsrsCard;
+}
+
 /** Applies a grade, returning the rescheduled card and the review log entry. */
 export function gradeCard(
 	card: SrsCard,
 	grade: ReviewGrade,
 	opts: { now?: Date; targetRetention?: number; weights?: number[] | null } = {}
 ): GradeResult {
-	const now = opts.now ?? new Date();
+	const rawNow = opts.now ?? new Date();
+	const fsrsCard = sanitizeCardForFsrs(card);
+	// Clamp backward clock shifts (travel, NTP adjustment) so ts-fsrs never throws Invalid delta_t.
+	const now =
+		fsrsCard.last_review && rawNow.getTime() < fsrsCard.last_review.getTime()
+			? fsrsCard.last_review
+			: rawNow;
 	const scheduler = getScheduler(opts.targetRetention, opts.weights);
-	const { card: nextCard, log } = scheduler.next(toFsrsCard(card), now, GRADE_TO_RATING[grade]);
+	const { card: nextCard, log } = scheduler.next(fsrsCard, now, GRADE_TO_RATING[grade]);
 	return {
 		card: {
 			...card,
@@ -128,5 +146,10 @@ export function previewDue(
 
 /** Estimated current recall probability (0–1) for display. */
 export function retrievability(card: SrsCard, now: Date = new Date()): number {
-	return getScheduler().get_retrievability(toFsrsCard(card), now, false);
+	const fsrsCard = sanitizeCardForFsrs(card);
+	const effectiveNow =
+		fsrsCard.last_review && now.getTime() < fsrsCard.last_review.getTime()
+			? fsrsCard.last_review
+			: now;
+	return getScheduler().get_retrievability(fsrsCard, effectiveNow, false);
 }

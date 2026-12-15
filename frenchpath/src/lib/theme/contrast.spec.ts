@@ -42,6 +42,8 @@ function mix(a: string, b: string, pct: number): string {
 const AA = 4.5;
 const TEXT_TOKENS = [
 	'--fp-ink',
+	'--fp-ink-soft',
+	'--fp-muted',
 	'--fp-saffron-text',
 	'--fp-sage-text',
 	'--fp-jaipur-text',
@@ -50,13 +52,13 @@ const TEXT_TOKENS = [
 const themes = { light: block('.light'), dark: block('.dark') };
 
 describe('token contrast (WCAG AA)', () => {
-	it('helper rejects the raw marigold fill as text on light canvas', () => {
-		expect(contrast('#d99a2b', '#faf7f0')).toBeLessThan(AA);
+	it('helper rejects the raw terracotta fill as text on light canvas', () => {
+		expect(contrast('#c86432', '#f7f3ec')).toBeLessThan(AA);
 	});
 
-	// DailyRitual's evening gradient is dark in both themes; its lightest stops
-	// are hard-coded in that component (light #7a5a55, dark #4a3549).
-	for (const stop of ['#7a5a55', '#4a3549']) {
+	// DailyRitual's evening gradient is warm espresso-terracotta in both themes;
+	// its lightest stops are hard-coded in that component (light #634031, dark #422d23).
+	for (const stop of ['#634031', '#422d23']) {
 		it(`--fp-ivory on the evening ritual gradient (${stop}) >= ${AA}`, () => {
 			expect(contrast(themes.light['--fp-ivory'], stop)).toBeGreaterThanOrEqual(AA);
 		});
@@ -95,6 +97,15 @@ describe('token contrast (WCAG AA)', () => {
 		});
 		it(`${theme}: --fp-jaipur-text on --fp-jaipur-light (chips, active nav) >= ${AA}`, () => {
 			expect(contrast(t['--fp-jaipur-text'], t['--fp-jaipur-light'])).toBeGreaterThanOrEqual(AA);
+		});
+		it(`${theme}: --fp-ivory on --fp-navy (exam header & data-sovereignty card) >= ${AA}`, () => {
+			expect(contrast(themes.light['--fp-ivory'], t['--fp-navy'])).toBeGreaterThanOrEqual(AA);
+		});
+		it(`${theme}: --fp-paper on --fp-sage-text (completed lesson node icon) >= ${AA}`, () => {
+			expect(contrast(t['--fp-paper'], t['--fp-sage-text'])).toBeGreaterThanOrEqual(AA);
+		});
+		it(`${theme}: --fp-paper on --fp-saffron-text (current lesson node icon) >= ${AA}`, () => {
+			expect(contrast(t['--fp-paper'], t['--fp-saffron-text'])).toBeGreaterThanOrEqual(AA);
 		});
 	}
 });

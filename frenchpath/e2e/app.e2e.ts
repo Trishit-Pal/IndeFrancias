@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoHome, completeLesson, reviewUntilDone } from './helpers';
+import { gotoHome, completeLesson, reviewUntilDone, seedUnlockedExam } from './helpers';
 
 test('learner can complete the A1 lesson and see a score', async ({ page }) => {
 	await gotoHome(page);
@@ -121,6 +121,7 @@ test('app shell still loads when offline', async ({ page, context }) => {
 });
 
 test('mock DELF A2 runs through all sections and shows a scored result', async ({ page }) => {
+	await seedUnlockedExam(page, 'A2');
 	await page.goto('/exam/delf-a2');
 	await page.getByTestId('start-exam').click();
 

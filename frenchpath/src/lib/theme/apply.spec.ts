@@ -41,20 +41,23 @@ describe('applyTheme', () => {
 		});
 	});
 
-	it('applies light class for light theme', () => {
+	it('applies light class and syncs light theme-color meta', () => {
 		applyTheme('light');
 		expect(classList.contains('light')).toBe(true);
 		expect(classList.contains('dark')).toBe(false);
+		expect(meta.setAttribute).toHaveBeenCalledWith('content', '#f7f3ec');
 	});
 
-	it('applies dark class for dark theme', () => {
+	it('applies dark class and syncs dark theme-color meta', () => {
 		applyTheme('dark');
 		expect(classList.contains('dark')).toBe(true);
 		expect(classList.contains('light')).toBe(false);
+		expect(meta.setAttribute).toHaveBeenCalledWith('content', '#14110f');
 	});
 
 	it('follows system preference for system theme', () => {
 		applyTheme('system');
 		expect(classList.contains('dark')).toBe(true);
+		expect(meta.setAttribute).toHaveBeenCalledWith('content', '#14110f');
 	});
 });

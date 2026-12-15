@@ -72,14 +72,14 @@ export function lookupLexicon(lexicon: Lexicon, rawToken: string): LexiconEntry 
 	return lexicon.get(norm) ?? null;
 }
 
-/** Split French text into tokens preserving punctuation as separate segments. */
+/** Split text into tokens preserving Unicode combining marks (Indic matras) and punctuation. */
 export function tokenizeFrench(
 	text: string
 ): { type: 'word' | 'space' | 'punct'; value: string }[] {
-	const parts = text.match(/\s+|[^\s\p{L}\p{N}'-]+|[\p{L}\p{N}'-]+/gu) ?? [text];
+	const parts = text.match(/\s+|[^\s\p{L}\p{M}\p{N}'-]+|[\p{L}\p{M}\p{N}'-]+/gu) ?? [text];
 	return parts.map((value) => {
 		if (/^\s+$/.test(value)) return { type: 'space' as const, value };
-		if (/^[\p{L}\p{N}'-]+$/u.test(value)) return { type: 'word' as const, value };
+		if (/^[\p{L}\p{M}\p{N}'-]+$/u.test(value)) return { type: 'word' as const, value };
 		return { type: 'punct' as const, value };
 	});
 }
