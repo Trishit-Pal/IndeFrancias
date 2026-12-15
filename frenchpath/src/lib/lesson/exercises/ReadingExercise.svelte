@@ -49,26 +49,50 @@
 	}
 </script>
 
-<article class="space-y-4">
-	<div class="surface-card p-4 text-base leading-relaxed text-foreground">
+<article class="fp-reading-split space-y-4">
+	<div class="fp-reading-passage surface-card p-4 text-base leading-relaxed text-foreground">
 		<GlossText text={exercise.passage} {lexicon} />
 	</div>
-	{#each exercise.questions as q, qi (qi)}
-		<fieldset class="space-y-2" disabled={submitted} data-testid="reading-question">
-			<legend class="mb-2 font-semibold text-foreground">
-				<GlossText text={q.prompt} {lexicon} frenchOnly={false} />
-			</legend>
-			{#each orders[qi] ?? [] as oi (oi)}
-				<button
-					type="button"
-					class={optionClass(qi, oi)}
-					data-testid="reading-option"
-					data-option-index={oi}
-					onclick={() => choose(qi, oi)}
-				>
-					{q.options[oi]}
-				</button>
-			{/each}
-		</fieldset>
-	{/each}
+	<div class="min-w-0 space-y-4">
+		{#each exercise.questions as q, qi (qi)}
+			<fieldset class="space-y-2" disabled={submitted} data-testid="reading-question">
+				<legend class="mb-2 font-semibold text-foreground">
+					<GlossText text={q.prompt} {lexicon} frenchOnly={false} />
+				</legend>
+				{#each orders[qi] ?? [] as oi (oi)}
+					<button
+						type="button"
+						class={optionClass(qi, oi)}
+						data-testid="reading-option"
+						data-option-index={oi}
+						onclick={() => choose(qi, oi)}
+					>
+						{q.options[oi]}
+					</button>
+				{/each}
+			</fieldset>
+		{/each}
+	</div>
 </article>
+
+<style>
+	@media (min-width: 1024px) and (min-height: 501px),
+		(orientation: landscape) and (min-width: 640px) and (max-height: 500px) {
+		.fp-reading-split {
+			display: grid;
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+			align-items: start;
+			gap: 1.5rem;
+		}
+		.fp-reading-split > :global(* + *) {
+			margin-top: 0;
+		}
+		.fp-reading-passage {
+			position: sticky;
+			top: calc(var(--fp-header-h) + 1rem);
+			max-height: calc(100dvh - var(--fp-header-h) - 6rem);
+			overflow-y: auto;
+			overscroll-behavior: contain;
+		}
+	}
+</style>

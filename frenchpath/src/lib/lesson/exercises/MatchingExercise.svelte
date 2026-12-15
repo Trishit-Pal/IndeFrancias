@@ -37,7 +37,7 @@
 	}
 
 	function selectClass(left: string): string {
-		const base = 'field-input flex-1 py-2';
+		const base = 'field-input min-w-0 max-w-full flex-1 py-2';
 		if (submitted && rowCorrect(left)) return `${base} option-correct`;
 		if (submitted) return `${base} option-incorrect`;
 		return base;
@@ -52,8 +52,8 @@
 	{/if}
 	<ul class="space-y-2">
 		{#each exercise.pairs as pair (pair.left)}
-			<li class="flex items-center gap-3">
-				<span class="w-28 shrink-0 font-medium text-foreground">
+			<li class="flex flex-col items-stretch gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+				<span class="min-w-0 font-medium break-words text-foreground sm:w-32 sm:shrink-0">
 					<GlossText text={pair.left} {lexicon} />
 				</span>
 				<select

@@ -34,6 +34,8 @@
 	import TodayCard from '$lib/gamification/TodayCard.svelte';
 	import WeeklyPostcard from '$lib/gamification/WeeklyPostcard.svelte';
 	import PassportStamps from '$lib/gamification/PassportStamps.svelte';
+	import XpWeekChart from '$lib/gamification/XpWeekChart.svelte';
+	import ActivityHeatmap from '$lib/gamification/ActivityHeatmap.svelte';
 	import { evaluatePassportStamps } from '$lib/gamification/stamps';
 	import { buildWeeklyRecap, weekStartMs, type WeeklyRecap } from '$lib/gamification/weeklyRecap';
 	import { getLogsSince } from '$lib/db/repositories/reviewLog';
@@ -56,7 +58,6 @@
 	let due = $state(0);
 	const unitSummaries = listUnitSummaries();
 	let weekXp = $state<{ date: string; label: string; xp: number }[]>([]);
-	let selectedXpIndex = $state<number | null>(null);
 	let skillProfiles = $state<SkillProfileRecord[]>([]);
 	let assessments = $state<AssessmentRecord[]>([]);
 	let targetExamDate = $state<string | null>(null);
@@ -67,9 +68,6 @@
 	let weekReviewed = $state(0);
 	let totalXp = $state(0);
 	let heatmap = $state<{ date: string; xp: number }[]>([]);
-	let selectedHeatIndex = $state<number | null>(null);
-	let focusedHeatIndex = $state(83);
-	let heatmapGridEl = $state<HTMLElement | null>(null);
 
 	function skillLabel(skill: Skill): string {
 		if (skill === 'listening') return m.weak_skill_listening();
@@ -87,34 +85,11 @@
 		writing: 'var(--fp-ochre)'
 	};
 
-	// 12-week practice heatmap: a sage-growth ramp built from tokens with
-	// color-mix, so level 0 stays a faint neutral and 1–3 deepen toward sage —
-	// both themes adapt automatically (--fp-paper flips per theme).
-	const HEAT_COLORS = [
-		'color-mix(in srgb, var(--fp-ink) 7%, var(--fp-paper))',
-		'color-mix(in srgb, var(--fp-sage) 30%, var(--fp-paper))',
-		'color-mix(in srgb, var(--fp-sage) 58%, var(--fp-paper))',
-		'var(--fp-sage)'
-	];
-	function heatLevel(xp: number): number {
-		if (xp <= 0) return 0;
-		if (xp < 20) return 1;
-		if (xp < 50) return 2;
-		return 3;
-	}
-
 	// Coco companion grows with cumulative XP (laurel crown at Level 5, caps at 100% on Level 10).
 	const coco = $derived(cocoProgress(totalXp));
 	const cocoLevel = $derived(coco.level);
 	const cocoXpPercent = $derived(coco.percent);
 	const xpToNextLevel = $derived(cocoLevel >= 10 ? 0 : 250 - (totalXp % 250));
-	const heatmapTotalXp = $derived(heatmap.reduce((sum, cell) => sum + cell.xp, 0));
-	const selectedHeatCell = $derived(
-		selectedHeatIndex !== null ? (heatmap[selectedHeatIndex] ?? null) : null
-	);
-	const selectedXpDay = $derived(
-		selectedXpIndex !== null ? (weekXp[selectedXpIndex] ?? null) : null
-	);
 
 	const passportStamps = $derived(
 		evaluatePassportStamps({
@@ -238,7 +213,6 @@
 			weekReviewed = keys.reduce((sum, date) => sum + (statsByDate.get(date)?.reviewsDone ?? 0), 0);
 			totalXp = allStats.reduce((sum, s) => sum + (s.xp ?? 0), 0);
 			heatmap = lastNDayKeys(84).map((date) => ({ date, xp: statsByDate.get(date)?.xp ?? 0 }));
-			focusedHeatIndex = Math.max(0, heatmap.length - 1);
 			skillProfiles = profiles;
 			try {
 				await loadTodayInputs(progress);
@@ -256,25 +230,6 @@
 			loadError = true;
 		}
 	});
-
-	const maxWeekXp = $derived(Math.max(1, ...weekXp.map((d) => d.xp)));
-
-	function onHeatmapKeydown(event: KeyboardEvent, index: number) {
-		if (heatmap.length === 0) return;
-		let next: number | null = null;
-		if (event.key === 'ArrowRight') next = Math.min(heatmap.length - 1, index + 7);
-		else if (event.key === 'ArrowLeft') next = Math.max(0, index - 7);
-		else if (event.key === 'ArrowDown') next = Math.min(heatmap.length - 1, index + 1);
-		else if (event.key === 'ArrowUp') next = Math.max(0, index - 1);
-		else if (event.key === 'Home') next = 0;
-		else if (event.key === 'End') next = heatmap.length - 1;
-		if (next === null || next === index) return;
-		event.preventDefault();
-		focusedHeatIndex = next;
-		selectedHeatIndex = next;
-		const btn = heatmapGridEl?.querySelector<HTMLButtonElement>(`[data-heat-index="${next}"]`);
-		btn?.focus();
-	}
 
 	function assessmentLabel(a: AssessmentRecord): string {
 		if (a.kind === 'delf_mock') {
@@ -376,9 +331,9 @@
 			</div>
 		{/if}
 
-		<!-- Unified KPI strip: Streak (+ longest), Today XP, Lessons, Cards, Due (+ review link) -->
-		<ul class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
-			<li class="fp-stat-card">
+		<!-- Unified KPI strip: 2+2+1 on phones, balanced 3+2 on tablets, 5-up on desktop -->
+		<ul class="grid grid-cols-2 gap-3 md:grid-cols-6 lg:grid-cols-5">
+			<li class="fp-stat-card md:col-span-2 lg:col-span-1">
 				<span class="fp-stat-icon" style="color: var(--fp-saffron-text)">
 					<Icon name="flame" size={20} />
 				</span>
@@ -393,7 +348,7 @@
 				</span>
 			</li>
 
-			<li class="fp-stat-card">
+			<li class="fp-stat-card md:col-span-2 lg:col-span-1">
 				<span class="fp-stat-icon" style="color: var(--fp-saffron-text)">
 					<Icon name="spark" size={20} />
 				</span>
@@ -401,7 +356,7 @@
 				<span class="fp-stat-lbl">{m.stat_xp()}</span>
 			</li>
 
-			<li class="fp-stat-card">
+			<li class="fp-stat-card md:col-span-2 lg:col-span-1">
 				<span class="fp-stat-icon" style="color: var(--fp-sage-text)">
 					<Icon name="check" size={20} />
 				</span>
@@ -409,7 +364,7 @@
 				<span class="fp-stat-lbl">{m.stat_lessons()}</span>
 			</li>
 
-			<li class="fp-stat-card">
+			<li class="fp-stat-card md:col-span-3 lg:col-span-1">
 				<span class="fp-stat-icon" style="color: var(--fp-seine-text)">
 					<Icon name="cards" size={20} />
 				</span>
@@ -417,7 +372,7 @@
 				<span class="fp-stat-lbl">{m.stat_cards()}</span>
 			</li>
 
-			<li class="fp-stat-card col-span-2 md:col-span-1">
+			<li class="fp-stat-card col-span-2 md:col-span-3 lg:col-span-1">
 				<span class="fp-stat-icon" style="color: var(--fp-jaipur-text)">
 					<Icon name="review" size={20} />
 				</span>
@@ -435,62 +390,7 @@
 		</ul>
 
 		<div class="grid gap-4 lg:grid-cols-3">
-			<section class="surface-card p-4 lg:col-span-2" aria-label={m.progress_xp_chart()}>
-				<div class="flex flex-wrap items-baseline justify-between gap-2">
-					<h2 class="text-sm font-semibold text-balance text-foreground">
-						{m.progress_xp_chart()}
-					</h2>
-					<p class="fp-figure text-xs text-muted" aria-live="polite" data-testid="xp-bar-readout">
-						{#if selectedXpDay}
-							{selectedXpDay.date} · {m.settings_goal_xp({ xp: selectedXpDay.xp })}
-						{:else}
-							<span data-testid="weekly-reviews">
-								{m.progress_weekly_reviews({ count: weekReviewed })}
-							</span>
-						{/if}
-					</p>
-				</div>
-				{#if selectedXpDay}
-					<p class="sr-only" data-testid="weekly-reviews">
-						{m.progress_weekly_reviews({ count: weekReviewed })}
-					</p>
-				{/if}
-
-				<div
-					class="mt-4 flex items-end justify-between gap-1.5 md:gap-3"
-					style="height: 10.5rem"
-					data-testid="xp-chart"
-				>
-					{#each weekXp as day, i (day.date)}
-						{@const active = selectedXpIndex === i}
-						<button
-							type="button"
-							class="fp-xp-col flex h-full flex-1 flex-col items-center justify-end gap-1 rounded-lg px-0.5 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {active
-								? 'bg-subtle'
-								: ''}"
-							aria-pressed={active}
-							aria-label="{day.date}: {m.settings_goal_xp({ xp: day.xp })}"
-							onclick={() => (selectedXpIndex = active ? null : i)}
-						>
-							<span
-								class="fp-figure text-[11px] font-semibold {day.xp > 0
-									? 'text-foreground'
-									: 'text-muted'}"
-							>
-								{day.xp}
-							</span>
-							<span
-								class="fp-progress-fill block w-full max-w-10 rounded-t bg-saffron {active
-									? 'ring-2 ring-[var(--fp-ink)]'
-									: ''}"
-								style="height: {Math.max(4, (day.xp / maxWeekXp) * 108)}px"
-								aria-hidden="true"
-							></span>
-							<span class="fp-figure text-[10px] text-muted md:text-xs">{day.label}</span>
-						</button>
-					{/each}
-				</div>
-			</section>
+			<XpWeekChart days={weekXp} {weekReviewed} />
 
 			<div class="surface-card flex flex-col items-center justify-center p-4 text-center">
 				<CharacterCoco size="lg" level={cocoLevel} animate={!reduceMotion} />
@@ -604,62 +504,7 @@
 	</section>
 
 	<section id="activity" class="fp-anchor-section mt-5">
-		<div class="surface-card p-4">
-			<div class="flex flex-wrap items-center justify-between gap-2">
-				<h2 class="fp-serif text-lg text-balance text-foreground" data-testid="heatmap-title">
-					{m.progress_activity_title()}
-				</h2>
-				<div class="flex items-center gap-1.5 text-xs text-muted" aria-hidden="true">
-					<span>{m.progress_heatmap_less()}</span>
-					{#each HEAT_COLORS as swatch, level (level)}
-						<span class="fp-heat-swatch" style="background: {swatch}"></span>
-					{/each}
-					<span>{m.progress_heatmap_more()}</span>
-				</div>
-			</div>
-
-			<div
-				bind:this={heatmapGridEl}
-				class="fp-heatmap mt-3"
-				role="group"
-				aria-label={m.progress_heatmap_aria()}
-				data-testid="heatmap-grid"
-			>
-				{#each heatmap as cell, i (cell.date)}
-					{@const selected = selectedHeatIndex === i}
-					<button
-						type="button"
-						class="fp-heat-cell fp-heat-cell--interactive {selected
-							? 'fp-heat-cell--selected'
-							: ''}"
-						style="background: {HEAT_COLORS[heatLevel(cell.xp)]}"
-						tabindex={focusedHeatIndex === i ? 0 : -1}
-						aria-pressed={selected}
-						aria-label="{cell.date}: {m.settings_goal_xp({ xp: cell.xp })}"
-						data-testid="heatmap-cell"
-						data-heat-index={i}
-						onclick={() => {
-							focusedHeatIndex = i;
-							selectedHeatIndex = selected ? null : i;
-						}}
-						onkeydown={(e) => onHeatmapKeydown(e, i)}
-					></button>
-				{/each}
-			</div>
-
-			<p
-				class="fp-figure mt-3 text-xs text-muted"
-				role="status"
-				aria-live="polite"
-				data-testid="heatmap-readout"
-			>
-				{#if selectedHeatCell}
-					{selectedHeatCell.date} · {m.settings_goal_xp({ xp: selectedHeatCell.xp })}
-				{:else}
-					{m.progress_heatmap_total({ xp: String(heatmapTotalXp) })}
-				{/if}
-			</p>
-		</div>
+		<ActivityHeatmap cells={heatmap} />
 	</section>
 
 	<section id="passport" class="fp-anchor-section mt-5">
@@ -677,28 +522,5 @@
 		height: 34px;
 		border-radius: 10px;
 		background: var(--fp-paper-warm);
-	}
-	.fp-xp-col {
-		border: 0;
-		background: transparent;
-		cursor: pointer;
-		touch-action: manipulation;
-	}
-	.fp-heat-swatch {
-		display: inline-block;
-		width: 11px;
-		height: 11px;
-		border-radius: 2px;
-		border: 1px solid color-mix(in srgb, var(--fp-ink) 12%, transparent);
-	}
-	.fp-heat-cell--interactive {
-		padding: 0;
-		cursor: pointer;
-		touch-action: manipulation;
-	}
-	.fp-heat-cell--interactive:focus-visible,
-	.fp-heat-cell--selected {
-		outline: 2px solid var(--fp-ink);
-		outline-offset: 1px;
 	}
 </style>

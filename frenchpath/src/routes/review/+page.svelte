@@ -20,15 +20,13 @@
 	import type { Card } from '$lib/content/schema';
 	import { getGloss } from '$lib/content/gloss';
 	import { buildLexicon } from '$lib/content/lexicon';
-	import GlossText from '$lib/components/GlossText.svelte';
 	import CharacterMira from '$lib/components/CharacterMira.svelte';
 	import Icon from '$lib/components/Icon.svelte';
-	import IconButton from '$lib/components/IconButton.svelte';
 	import { isNativePlatform } from '$lib/platform';
 	import { tapHaptic } from '$lib/platform/haptics';
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import type { NativeLanguage } from '$lib/db/schema';
-	import { speakFrench, ttsAvailable } from '$lib/audio/tts';
+	import { ttsAvailable } from '$lib/audio/tts';
 	import { shareProgress } from '$lib/share/shareCard';
 	import { previewDue, type ReviewGrade } from '$lib/srs/fsrs';
 	import { formatInterval } from '$lib/srs/interval';
@@ -37,6 +35,7 @@
 	import { LANGUAGES, type UiLanguage } from '$lib/i18n/languages';
 	import type { ReviewMode } from '$lib/gamification/todayPlan';
 	import ContextCard from '$lib/srs/ContextCard.svelte';
+	import FlipReviewCard from '$lib/srs/FlipReviewCard.svelte';
 	import LeechRescue from '$lib/srs/LeechRescue.svelte';
 	import { isLeech } from '$lib/srs/leech';
 	import {
@@ -336,279 +335,179 @@
 <svelte:window onkeydown={onKeydown} />
 
 <main class="page-shell">
-	<div class="flex items-center justify-between gap-3">
-		<a
-			class="inline-flex min-h-11 items-center text-sm text-muted hover:underline"
-			href={resolve('/')}
-		>
-			{m.common_home()}
-		</a>
-		{#if phase === 'reviewing' && reviewedCount > 0}
-			<button
-				type="button"
+	<div class="mx-auto w-full max-w-2xl">
+		<div class="flex items-center justify-between gap-3">
+			<a
 				class="inline-flex min-h-11 items-center text-sm text-muted hover:underline"
-				data-testid="review-end"
-				disabled={grading}
-				onclick={endSession}
+				href={resolve('/')}
 			>
-				{m.review_end_session()}
-			</button>
-		{/if}
-	</div>
-
-	{#if phase === 'loading'}
-		<h1 class="sr-only">{m.nav_review()}</h1>
-		<p class="mt-6 text-muted" role="status">{m.review_loading()}</p>
-	{:else if phase === 'error'}
-		<h1 class="fp-display-md mt-4 text-foreground">{m.nav_review()}</h1>
-		<InfoBanner variant="error" role="alert" class="mt-4">
-			<p>{m.review_load_error()}</p>
-			<button
-				type="button"
-				class="btn-secondary mt-3 min-h-11 text-sm"
-				data-testid="review-load-retry"
-				onclick={() => void loadReviewSession()}
-			>
-				{m.common_retry()}
-			</button>
-		</InfoBanner>
-	{:else if phase === 'reviewing' && currentItem}
-		{#if !showRescue}
-			<h1 class="sr-only">{m.nav_review()}</h1>
-		{/if}
-		<p class="mt-2 text-sm text-muted">
-			{m.review_queue_progress({ current: index + 1, total: queue.length })}
-		</p>
-
-		{#if practiceMode}
-			<InfoBanner variant="note" class="mt-3 text-xs" data-testid="review-practice-banner">
-				{m.review_practice_banner()}
-			</InfoBanner>
-		{/if}
-
-		{#if gradeError}
-			<InfoBanner variant="error" role="alert" class="mt-4">
-				<p data-testid="review-grade-error">{m.review_grade_error()}</p>
-			</InfoBanner>
-		{/if}
-
-		<div bind:this={cardArea}>
-			{#if showRescue}
-				{#key currentItem.srs.cardId}
-					<div class="mt-4">
-						<LeechRescue
-							content={currentItem.content}
-							exampleGloss={currentItem.content.example
-								? getGloss(currentItem.content.example, nativeLanguage).primary
-								: ''}
-							canSpeak={ttsReady}
-							onDone={dismissRescue}
-						/>
-					</div>
-				{/key}
-			{:else if currentItem.prompt && currentItem.presentation !== 'flip'}
-				{#key currentItem.srs.cardId}
-					<div class="mt-4">
-						<ContextCard
-							prompt={currentItem.prompt}
-							mode={currentItem.presentation as ReviewMode}
-							gloss={getGloss(currentItem.content, nativeLanguage).primary}
-							asr={asrReady}
-							intervals={contextIntervals}
-							onPending={(grade, durationMs) => (pendingAnswer = { grade, durationMs })}
-							onAnswered={grade}
-						/>
-					</div>
-				{/key}
-			{:else}
-				<div class="fp-flip-card mt-4 lg:mx-auto lg:max-w-2xl">
-					<div class="fp-flip-inner" class:fp-flipped={revealed}>
-						<!-- inert: the face that isn't showing is out of the tab order and the a11y tree. -->
-						<section class="fp-flip-front surface-card p-6 text-center shadow-sm" inert={revealed}>
-							{#if difficultyTier === 'hard' && !revealed}
-								<p class="text-3xl font-bold text-muted" data-testid="hard-prompt">
-									{m.review_hard_prompt()}
-								</p>
-							{:else}
-								<div class="flex items-center justify-center gap-2">
-									<h2 class="fp-display-lg text-balance text-foreground">
-										<GlossText text={currentItem.content.french} lexicon={reviewLexicon} />
-									</h2>
-									{#if canSpeak}
-										<IconButton
-											icon="speaker"
-											label={m.audio_play()}
-											onclick={() => speakFrench(currentItem.content.french)}
-										/>
-									{/if}
-								</div>
-								{#if currentItem.content.gender !== 'none'}
-									<p class="mt-1 text-xs text-muted">
-										{currentItem.content.gender === 'masculine'
-											? m.review_gender_masculine()
-											: m.review_gender_feminine()}
-									</p>
-								{/if}
-							{/if}
-
-							{#if difficultyTier === 'easy' && !revealed}
-								{@const gloss = getGloss(currentItem.content, nativeLanguage)}
-								<p class="mt-3 text-sm text-muted" data-testid="easy-gloss-hint">{gloss.primary}</p>
-							{/if}
-						</section>
-
-						<section
-							class="fp-flip-back surface-card p-6 text-center shadow-sm"
-							data-testid="card-back"
-							inert={!revealed}
-						>
-							{#if currentItem}
-								{@const gloss = getGloss(currentItem.content, nativeLanguage)}
-								<div class="flex items-center justify-center gap-2">
-									<p class="fp-display-lg text-balance text-foreground">
-										<GlossText text={currentItem.content.french} lexicon={reviewLexicon} />
-									</p>
-									{#if canSpeak}
-										<IconButton
-											icon="speaker"
-											label={m.audio_play()}
-											onclick={() => speakFrench(currentItem.content.french)}
-										/>
-									{/if}
-								</div>
-								{#if currentItem.content.gender !== 'none'}
-									<p class="mt-1 text-xs text-muted">
-										{currentItem.content.gender === 'masculine'
-											? m.review_gender_masculine()
-											: m.review_gender_feminine()}
-									</p>
-								{/if}
-								<div class="mt-4 border-t border-border pt-4 text-left">
-									<p
-										class="text-foreground"
-										style="font-family: var(--fp-font-hindi); color: var(--fp-saffron-text)"
-									>
-										{gloss.primary}
-									</p>
-									{#if gloss.secondary}
-										<p class="text-muted">{gloss.secondary}</p>
-									{/if}
-									{#if currentItem.content.example}
-										<p class="mt-3 text-sm text-muted italic">
-											"{currentItem.content.example.french}"
-										</p>
-									{/if}
-								</div>
-							{/if}
-						</section>
-					</div>
-				</div>
-
-				{#if revealed}
-					<div
-						bind:this={gradeGroup}
-						class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:mx-auto lg:max-w-2xl"
-						role="group"
-						aria-label={m.review_grade_prompt()}
-						tabindex="-1"
-						data-testid="grade-buttons"
-					>
-						{#each grades as g, i (g.grade)}
-							<button
-								type="button"
-								class="fp-grade-btn fp-grade-btn--{g.grade}"
-								data-grade={g.grade}
-								aria-keyshortcuts={String(i + 1)}
-								disabled={grading}
-								onclick={() => grade(g.grade)}
-							>
-								<kbd class="fp-key-hint" aria-hidden="true">{i + 1}</kbd>{g.label()}
-								{#if flipIntervals}
-									<span class="fp-grade-interval" data-testid="grade-interval">
-										{flipIntervals[g.grade]}
-									</span>
-								{/if}
-							</button>
-						{/each}
-					</div>
-				{:else}
-					<button
-						type="button"
-						class="btn-primary mt-5 w-full lg:mx-auto lg:block lg:max-w-2xl"
-						data-testid="reveal"
-						onclick={reveal}
-					>
-						{m.review_show_answer()}
-					</button>
-				{/if}
+				{m.common_home()}
+			</a>
+			{#if phase === 'reviewing' && reviewedCount > 0}
+				<button
+					type="button"
+					class="inline-flex min-h-11 items-center text-sm text-muted hover:underline"
+					data-testid="review-end"
+					disabled={grading}
+					onclick={endSession}
+				>
+					{m.review_end_session()}
+				</button>
 			{/if}
 		</div>
 
-		{#if index === 0 && !practiceMode}
-			<div class="mt-5 flex items-center gap-2 lg:mx-auto lg:max-w-2xl">
-				<CharacterMira size="xs" animate={false} />
-				<p class="text-xs text-muted">{m.review_fsrs_tip()}</p>
+		{#if phase === 'loading'}
+			<h1 class="sr-only">{m.nav_review()}</h1>
+			<p class="mt-6 text-muted" role="status">{m.review_loading()}</p>
+		{:else if phase === 'error'}
+			<h1 class="fp-display-md mt-4 text-foreground">{m.nav_review()}</h1>
+			<InfoBanner variant="error" role="alert" class="mt-4">
+				<p>{m.review_load_error()}</p>
+				<button
+					type="button"
+					class="btn-secondary mt-3 min-h-11 text-sm"
+					data-testid="review-load-retry"
+					onclick={() => void loadReviewSession()}
+				>
+					{m.common_retry()}
+				</button>
+			</InfoBanner>
+		{:else if phase === 'reviewing' && currentItem}
+			{#if !showRescue}
+				<h1 class="sr-only">{m.nav_review()}</h1>
+			{/if}
+			<p class="mt-2 text-sm text-muted">
+				{m.review_queue_progress({ current: index + 1, total: queue.length })}
+			</p>
+
+			{#if practiceMode}
+				<InfoBanner variant="note" class="mt-3 text-xs" data-testid="review-practice-banner">
+					{m.review_practice_banner()}
+				</InfoBanner>
+			{/if}
+
+			{#if gradeError}
+				<InfoBanner variant="error" role="alert" class="mt-4">
+					<p data-testid="review-grade-error">{m.review_grade_error()}</p>
+				</InfoBanner>
+			{/if}
+
+			<div bind:this={cardArea}>
+				{#if showRescue}
+					{#key currentItem.srs.cardId}
+						<div class="mt-4">
+							<LeechRescue
+								content={currentItem.content}
+								exampleGloss={currentItem.content.example
+									? getGloss(currentItem.content.example, nativeLanguage).primary
+									: ''}
+								canSpeak={ttsReady}
+								onDone={dismissRescue}
+							/>
+						</div>
+					{/key}
+				{:else if currentItem.prompt && currentItem.presentation !== 'flip'}
+					{#key currentItem.srs.cardId}
+						<div class="mt-4">
+							<ContextCard
+								prompt={currentItem.prompt}
+								mode={currentItem.presentation as ReviewMode}
+								gloss={getGloss(currentItem.content, nativeLanguage).primary}
+								asr={asrReady}
+								intervals={contextIntervals}
+								onPending={(grade, durationMs) => (pendingAnswer = { grade, durationMs })}
+								onAnswered={grade}
+							/>
+						</div>
+					{/key}
+				{:else}
+					<FlipReviewCard
+						content={currentItem.content}
+						lexicon={reviewLexicon}
+						{nativeLanguage}
+						{difficultyTier}
+						{canSpeak}
+						{revealed}
+						{grading}
+						{grades}
+						{flipIntervals}
+						bind:gradeGroup
+						onReveal={reveal}
+						onGrade={(g) => void grade(g)}
+					/>
+				{/if}
 			</div>
-		{/if}
-	{:else if phase === 'reviewing'}
-		<div class="mt-10 text-center" data-testid="no-reviews">
-			<span class="fp-medallion" aria-hidden="true"><Icon name="check" size={34} /></span>
-			<h1 class="fp-display-md mt-3 text-balance text-foreground">
-				{m.review_nothing_title()}
-			</h1>
-			<p class="mt-1 text-muted">{m.review_nothing_desc()}</p>
-			<div class="mt-6 flex flex-wrap justify-center gap-3">
-				{#if trickyCards.length > 0}
+
+			{#if index === 0 && !practiceMode}
+				<div class="mt-5 flex items-center gap-2">
+					<CharacterMira size="xs" animate={false} />
+					<p class="text-xs text-muted">{m.review_fsrs_tip()}</p>
+				</div>
+			{/if}
+		{:else if phase === 'reviewing'}
+			<div class="mt-10 text-center" data-testid="no-reviews">
+				<span class="fp-medallion" aria-hidden="true"><Icon name="check" size={34} /></span>
+				<h1 class="fp-display-md mt-3 text-balance text-foreground">
+					{m.review_nothing_title()}
+				</h1>
+				<p class="mt-1 text-muted">{m.review_nothing_desc()}</p>
+				<div class="mt-6 flex flex-wrap justify-center gap-3">
+					{#if trickyCards.length > 0}
+						<button
+							type="button"
+							class="btn-secondary min-h-11"
+							data-testid="review-practice-tricky"
+							disabled={startingPractice}
+							onclick={() => void startPracticeRound()}
+						>
+							{m.review_practice_cta({ count: String(trickyCards.length) })}
+						</button>
+					{/if}
+					<a class="btn-primary inline-flex min-h-11 items-center" href={resolve('/')}>
+						{m.common_back_to_path()}
+					</a>
+				</div>
+			</div>
+		{:else if phase === 'done'}
+			<div class="mt-10 text-center" data-testid="review-done">
+				<span class="fp-medallion" aria-hidden="true"><Icon name="spark" size={34} /></span>
+				<h1 class="fp-display-md mt-3 text-balance text-foreground">
+					{practiceMode ? m.review_practice_complete() : m.review_complete()}
+				</h1>
+				{#if practiceMode}
+					<p class="mt-2 text-xs text-muted">{m.review_practice_banner()}</p>
+				{/if}
+				<ul class="mt-3 space-y-1 text-sm text-muted">
+					<li data-testid="review-summary-accuracy">
+						{m.review_session_accuracy({ percent: accuracyPercent })}
+					</li>
+					<li data-testid="review-summary-time">
+						{m.review_session_time({ time: formatDuration(sessionDurationMs) })}
+					</li>
+					<li data-testid="review-summary-cards">
+						{m.review_session_cards({ count: reviewedCount })}
+					</li>
+				</ul>
+				<div class="mt-6 flex flex-wrap justify-center gap-3">
 					<button
 						type="button"
 						class="btn-secondary min-h-11"
-						data-testid="review-practice-tricky"
-						disabled={startingPractice}
-						onclick={() => void startPracticeRound()}
+						data-testid="share-review"
+						onclick={() =>
+							void shareProgress({
+								title: m.share_review_done(),
+								subtitle: `${m.review_session_cards({ count: reviewedCount })} · ${m.review_session_accuracy({ percent: accuracyPercent })}`
+							})}
 					>
-						{m.review_practice_cta({ count: String(trickyCards.length) })}
+						{m.share_progress()}
 					</button>
-				{/if}
-				<a class="btn-primary inline-flex min-h-11 items-center" href={resolve('/')}>
-					{m.common_back_to_path()}
-				</a>
+					<a class="btn-primary inline-flex min-h-11 items-center" href={resolve('/')}>
+						{m.common_back_to_path()}
+					</a>
+				</div>
 			</div>
-		</div>
-	{:else if phase === 'done'}
-		<div class="mt-10 text-center" data-testid="review-done">
-			<span class="fp-medallion" aria-hidden="true"><Icon name="spark" size={34} /></span>
-			<h1 class="fp-display-md mt-3 text-balance text-foreground">
-				{practiceMode ? m.review_practice_complete() : m.review_complete()}
-			</h1>
-			{#if practiceMode}
-				<p class="mt-2 text-xs text-muted">{m.review_practice_banner()}</p>
-			{/if}
-			<ul class="mt-3 space-y-1 text-sm text-muted">
-				<li data-testid="review-summary-accuracy">
-					{m.review_session_accuracy({ percent: accuracyPercent })}
-				</li>
-				<li data-testid="review-summary-time">
-					{m.review_session_time({ time: formatDuration(sessionDurationMs) })}
-				</li>
-				<li data-testid="review-summary-cards">
-					{m.review_session_cards({ count: reviewedCount })}
-				</li>
-			</ul>
-			<button
-				type="button"
-				class="btn-secondary mt-4"
-				data-testid="share-review"
-				onclick={() =>
-					void shareProgress({
-						title: m.share_review_done(),
-						subtitle: `${m.review_session_cards({ count: reviewedCount })} · ${m.review_session_accuracy({ percent: accuracyPercent })}`
-					})}
-			>
-				{m.share_progress()}
-			</button>
-			<a class="btn-primary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
-		</div>
-	{/if}
+		{/if}
+	</div>
 	<ExitGuard
 		active={() =>
 			!practiceMode && phase === 'reviewing' && (reviewedCount > 0 || pendingAnswer !== null)}

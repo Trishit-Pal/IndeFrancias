@@ -45,7 +45,7 @@
 		<GlossText text={exercise.prompt} {lexicon} />
 	</p>
 	<textarea
-		class="field-input min-h-32"
+		class="fp-productive-input field-input min-h-32"
 		placeholder={m.productive_placeholder()}
 		disabled={submitted}
 		aria-label={m.productive_response_label()}></textarea>
@@ -70,10 +70,20 @@
 	</ul>
 	{#if submitted}
 		<details class="text-sm">
-			<summary class="cursor-pointer text-primary">{m.productive_model_answer()}</summary>
+			<summary class="flex min-h-11 cursor-pointer items-center font-medium text-primary">
+				{m.productive_model_answer()}
+			</summary>
 			<p class="mt-2 text-foreground">
 				<GlossText text={exercise.modelAnswer} {lexicon} />
 			</p>
 		</details>
 	{/if}
 </div>
+
+<style>
+	@media (orientation: landscape) and (max-height: 500px) {
+		.fp-productive-input {
+			min-height: 5rem;
+		}
+	}
+</style>

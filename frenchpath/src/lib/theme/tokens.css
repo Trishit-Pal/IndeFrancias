@@ -42,6 +42,7 @@
 	--fp-on-error: #ffffff; /* text on --fp-error fills (5.40:1)   */
 	--fp-error-text: #a22c24; /* clay crimson text on tint (5.85:1)  */
 	--fp-ivory: #f5efe4; /* theme-fixed warm linen on dark card */
+	--fp-exam-timer-urgent: #f6a69e; /* theme-fixed coral on --fp-navy (AA) */
 
 	/* Sunlit wash backdrop: warm terracotta-apricot glow → soft sea-mist.
 	   Text sits directly on these; contrast.spec.ts enforces >= 4.5:1. */
@@ -87,6 +88,52 @@
 	--fp-disabled: color-mix(in srgb, var(--fp-ink) 25%, var(--fp-canvas));
 	--fp-input: var(--fp-paper);
 	--fp-ring-offset: var(--fp-canvas);
+
+	/* ── Safe-area & 3-tier adaptive shell geometry ── */
+	--fp-safe-top: env(safe-area-inset-top, 0px);
+	--fp-safe-right: env(safe-area-inset-right, 0px);
+	--fp-safe-bottom: env(safe-area-inset-bottom, 0px);
+	--fp-safe-left: env(safe-area-inset-left, 0px);
+	--fp-header-h: 0px;
+	--fp-rail-w: 0px;
+	--fp-bottom-nav-h: calc(4.25rem + var(--fp-safe-bottom));
+	--fp-gutter-start: max(1rem, var(--fp-safe-left));
+	--fp-gutter-end: max(1rem, var(--fp-safe-right));
+}
+
+@media (max-width: 359px) {
+	:root {
+		--fp-gutter-start: max(0.75rem, var(--fp-safe-left));
+		--fp-gutter-end: max(0.75rem, var(--fp-safe-right));
+	}
+}
+
+/* Tablet (>=768px) through desktop/ultrawide when viewport has vertical room. */
+@media (min-width: 768px) and (min-height: 501px) {
+	:root {
+		--fp-header-h: calc(4rem + var(--fp-safe-top));
+		--fp-bottom-nav-h: 0px;
+		--fp-gutter-start: max(1.5rem, var(--fp-safe-left));
+		--fp-gutter-end: max(1.5rem, var(--fp-safe-right));
+	}
+}
+
+@media (min-width: 1024px) and (min-height: 501px) {
+	:root {
+		--fp-gutter-start: max(2rem, var(--fp-safe-left));
+		--fp-gutter-end: max(2rem, var(--fp-safe-right));
+	}
+}
+
+/* Short landscape phones (<=500px tall): reclaim vertical height with a 64px left rail. */
+@media (orientation: landscape) and (max-height: 500px) {
+	:root {
+		--fp-header-h: 0px;
+		--fp-bottom-nav-h: 0px;
+		--fp-rail-w: calc(4rem + var(--fp-safe-left));
+		--fp-gutter-start: 1rem;
+		--fp-gutter-end: max(1rem, var(--fp-safe-right));
+	}
 }
 
 /* Charcoal-Espresso night: a warm tactile studio after dusk, never cold gray. */
@@ -152,17 +199,21 @@
 	font-family: var(--fp-font-display);
 	font-weight: 450;
 	font-optical-sizing: auto;
-	font-size: clamp(2rem, 1.5rem + 2vw, 3.1rem);
+	font-size: clamp(1.75rem, 1.35rem + 2vw, 3.1rem);
 	line-height: 1.06;
 	letter-spacing: -0.02em;
+	overflow-wrap: break-word;
+	min-width: 0;
 }
 .fp-display-md {
 	font-family: var(--fp-font-display);
 	font-weight: 460;
 	font-optical-sizing: auto;
-	font-size: clamp(1.5rem, 1.25rem + 1vw, 2.15rem);
+	font-size: clamp(1.35rem, 1.15rem + 1vw, 2.15rem);
 	line-height: 1.12;
 	letter-spacing: -0.015em;
+	overflow-wrap: break-word;
+	min-width: 0;
 }
 .fp-serif {
 	font-family: var(--fp-font-display);

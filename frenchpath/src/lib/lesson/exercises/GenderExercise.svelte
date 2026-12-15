@@ -50,7 +50,7 @@
 
 	function optionClass(value: Gender): string {
 		const base =
-			'rounded-xl border px-4 py-3 text-lg font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+			'min-h-11 min-w-0 rounded-[12px] border px-4 py-3 text-lg font-medium break-words transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]';
 		if (submitted && value === exercise.answer) return `${base} option-correct`;
 		if (submitted && value === choice) return `${base} option-incorrect`;
 		if (value === choice) return `${base} option-selected`;
@@ -64,7 +64,7 @@
 	<legend class="mb-1 text-lg font-semibold text-foreground">
 		{m.gender_prompt()}: « <GlossText text={exercise.noun} {lexicon} class="inline" /> »
 	</legend>
-	<div class="grid grid-cols-2 gap-3">
+	<div class="grid grid-cols-1 gap-3 min-[340px]:grid-cols-2">
 		{#each options as opt, idx (opt.value)}
 			<button
 				type="button"

@@ -45,15 +45,19 @@
 	});
 </script>
 
-<section class="surface-card p-4" data-testid="weekly-postcard" aria-label={m.postcard_title()}>
+<section
+	class="surface-card @container min-w-0 p-4"
+	data-testid="weekly-postcard"
+	aria-label={m.postcard_title()}
+>
 	<h2 class="text-sm font-semibold text-balance text-foreground">{m.postcard_title()}</h2>
 	{#if isEmpty}
 		<p class="mt-2 text-sm text-muted">{m.postcard_empty()}</p>
 	{:else}
-		<dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+		<dl class="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 @md:grid-cols-4">
 			{#each items as item (item.label)}
-				<div>
-					<dt class="text-xs text-muted">{item.label}</dt>
+				<div class="min-w-0">
+					<dt class="text-xs break-words text-muted">{item.label}</dt>
 					<dd class="fp-figure text-xl font-bold" style="color: var(--fp-saffron-text)">
 						{item.value}
 					</dd>

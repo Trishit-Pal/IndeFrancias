@@ -48,7 +48,7 @@
 <div class="space-y-3">
 	<p class="text-lg font-semibold text-foreground">{m.listening_prompt()}</p>
 	{#if ttsAvailable()}
-		<div class="flex items-center gap-3">
+		<div class="flex flex-wrap items-center gap-3">
 			<button
 				type="button"
 				class="btn-secondary inline-flex items-center gap-2 {playing ? 'fp-tts-pulse' : ''}"
@@ -71,7 +71,9 @@
 	{/if}
 	{#if exercise.passage}
 		<details class="text-sm text-muted">
-			<summary>{m.listening_show_transcript()}</summary>
+			<summary class="flex min-h-11 cursor-pointer items-center font-medium text-foreground">
+				{m.listening_show_transcript()}
+			</summary>
 			<p class="mt-2 text-foreground">
 				<GlossText text={exercise.passage} {lexicon} />
 			</p>

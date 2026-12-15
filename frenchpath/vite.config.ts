@@ -87,7 +87,7 @@ export default defineConfig(({ mode }) => ({
 					theme_color: '#f7f3ec',
 					background_color: '#f7f3ec',
 					display: 'standalone',
-					orientation: 'portrait',
+					orientation: 'any',
 					start_url: '/',
 					scope: '/',
 					categories: ['education'],

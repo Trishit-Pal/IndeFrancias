@@ -38,6 +38,7 @@ html {
 	font-family: system-ui, 'Segoe UI', 'Noto Sans Devanagari', 'Roboto', sans-serif;
 	background-color: var(--fp-background);
 	color: var(--fp-foreground);
+	overflow-x: clip;
 }
 
 /* Riviera & Terracotta page surface (sun-baked linen / charcoal-espresso night). */
@@ -46,6 +47,7 @@ body {
 	color: var(--fp-ink);
 	font-family: var(--fp-font-ui);
 	-webkit-font-smoothing: antialiased;
+	overflow-x: clip;
 }
 
 html:not(.reduce-motion) .fp-stagger-item {
@@ -65,6 +67,7 @@ html:not(.reduce-motion) .fp-flip-card {
 }
 
 .fp-flip-inner {
+	display: grid;
 	position: relative;
 	min-height: 12rem;
 	transform-style: preserve-3d;
@@ -77,13 +80,13 @@ html:not(.reduce-motion) .fp-flip-inner.fp-flipped {
 
 .fp-flip-front,
 .fp-flip-back {
+	grid-area: 1 / 1;
+	min-width: 0;
 	backface-visibility: hidden;
 	-webkit-backface-visibility: hidden;
 }
 
 .fp-flip-back {
-	position: absolute;
-	inset: 0;
 	transform: rotateY(180deg);
 }
 
@@ -270,15 +273,19 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 }
 .fp-heatmap {
 	display: grid;
-	grid-template-rows: repeat(7, 1fr);
+	grid-template-rows: repeat(7, minmax(18px, 24px));
 	grid-auto-flow: column;
-	grid-auto-columns: 1fr;
-	gap: 3px;
+	grid-auto-columns: minmax(18px, 24px);
+	gap: 4px;
+	width: max-content;
 }
 .fp-heat-cell {
+	width: 100%;
+	height: 100%;
 	aspect-ratio: 1;
-	border-radius: 2px;
+	border-radius: 3px;
 	border: 1px solid color-mix(in srgb, var(--fp-ink) 8%, transparent);
+	touch-action: manipulation;
 }
 
 /* ── Review grade buttons ── */
@@ -303,8 +310,10 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 	outline: 2px solid var(--fp-ink);
 	outline-offset: 2px;
 }
-.fp-grade-btn:hover {
-	box-shadow: var(--fp-elevation-2);
+@media (hover: hover) and (pointer: fine) {
+	.fp-grade-btn:hover {
+		box-shadow: var(--fp-elevation-2);
+	}
 }
 .fp-grade-btn:active {
 	transform: translateY(1px);
@@ -348,31 +357,34 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 /* ── Exam mode (formal DELF/DALF) ── */
 .fp-exam-header {
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: space-between;
 	align-items: center;
-	gap: 16px;
+	gap: 12px 16px;
 	background: var(--fp-navy);
 	/* --fp-ivory is theme-fixed: this panel stays a dark formal slate in both themes. */
 	color: var(--fp-ivory);
 	border: 1px solid var(--fp-hairline-color);
 	border-radius: var(--fp-r-lg);
-	padding: 16px 22px;
+	padding: 14px 18px;
 	box-shadow: var(--fp-elevation-2);
 }
 .fp-exam-eyebrow {
 	font-family: var(--fp-font-mono);
 	font-size: 11px;
-	letter-spacing: 0.24em;
+	letter-spacing: 0.16em;
 	text-transform: uppercase;
-	opacity: 0.7;
+	opacity: 0.78;
 	margin: 0;
+	overflow-wrap: break-word;
 }
 .fp-exam-title {
 	font-family: var(--fp-font-display);
-	font-size: 24px;
-	line-height: 1.1;
+	font-size: clamp(1.125rem, 1rem + 1vw, 1.5rem);
+	line-height: 1.15;
 	margin: 2px 0 0;
 	color: var(--fp-ivory);
+	overflow-wrap: break-word;
 }
 .fp-exam-badge {
 	width: 54px;
@@ -416,9 +428,11 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 
 @layer components {
 	.page-shell {
-		/* No lg:/xl: max-w-* here: the unlayered `main{}` rule below is the single
-		   source of truth for column width at >=1024px (see that rule's comment). */
-		@apply mx-auto min-h-dvh w-full max-w-xl px-4 py-6 md:max-w-2xl md:px-6 lg:px-8;
+		/* Fluid editorial canvas: no inner min-h-dvh (the root layout owns 100dvh)
+		   and inline gutters honor left/right display safe areas in landscape. */
+		@apply mx-auto w-full max-w-xl py-6 md:max-w-3xl;
+		padding-inline-start: var(--fp-gutter-start);
+		padding-inline-end: var(--fp-gutter-end);
 	}
 
 	.surface-card {
@@ -449,9 +463,11 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 			background-color 0.15s ease;
 		cursor: pointer;
 	}
-	.btn-primary:hover:not(:disabled) {
-		background: var(--fp-primary-hover);
-		box-shadow: var(--fp-elevation-2);
+	@media (hover: hover) and (pointer: fine) {
+		.btn-primary:hover:not(:disabled) {
+			background: var(--fp-primary-hover);
+			box-shadow: var(--fp-elevation-2);
+		}
 	}
 	.btn-primary:focus-visible {
 		outline: 2px solid var(--fp-ink);
@@ -483,9 +499,11 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 			background-color 0.15s ease;
 		cursor: pointer;
 	}
-	.btn-secondary:hover:not(:disabled) {
-		border-color: var(--fp-jaipur);
-		background: var(--fp-cream);
+	@media (hover: hover) and (pointer: fine) {
+		.btn-secondary:hover:not(:disabled) {
+			border-color: var(--fp-jaipur);
+			background: var(--fp-cream);
+		}
 	}
 	.btn-secondary:focus-visible {
 		outline: 2px solid var(--fp-ink);
@@ -508,8 +526,10 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 		outline: 2px solid var(--fp-ink);
 		outline-offset: 2px;
 	}
-	.field-input:hover {
-		border-color: color-mix(in srgb, var(--fp-ink) 30%, var(--fp-paper));
+	@media (hover: hover) and (pointer: fine) {
+		.field-input:hover {
+			border-color: color-mix(in srgb, var(--fp-ink) 30%, var(--fp-paper));
+		}
 	}
 
 	/* Keyboard focus ring for <label> controls wrapping an sr-only radio or file input. */
@@ -540,17 +560,19 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 			border-color 0.15s ease,
 			background-color 0.15s ease;
 	}
-	.fp-jump-pill:hover {
-		border-color: var(--fp-jaipur);
-		background: var(--fp-jaipur-light);
-		color: var(--fp-jaipur-text);
+	@media (hover: hover) and (pointer: fine) {
+		.fp-jump-pill:hover {
+			border-color: var(--fp-jaipur);
+			background: var(--fp-jaipur-light);
+			color: var(--fp-jaipur-text);
+		}
 	}
 	.fp-jump-pill:focus-visible {
 		outline: 2px solid var(--fp-ink);
 		outline-offset: 2px;
 	}
 	.fp-anchor-section {
-		scroll-margin-top: 1.25rem;
+		scroll-margin-top: calc(var(--fp-header-h) + 1rem);
 	}
 
 	/* Correct/incorrect/selected treatments share one mechanism: a sage-,
@@ -594,22 +616,35 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 	}
 }
 
-/* ── Wide-window editorial column (M2.5) ──                                  */
-/* Applies to any viewport ≥1024px — desktop browser tabs and the Tauri       */
-/* .exe window alike — so the mobile-first layout doesn't stretch full-width. */
+/* ── Progressive tablet → desktop → wide editorial column ──                  */
 /* Unlayered on purpose: .page-shell's mx-auto/max-w-* utilities compile into */
 /* @layer components above, and unlayered rules always beat layered ones      */
-/* regardless of specificity, so plain `main` reliably overrides it here.     */
-@media (min-width: 1024px) {
+/* regardless of specificity, so plain `main` reliably sizes the canvas while */
+/* focused study/reading stages cap internally at max-w-2xl.                  */
+@media (min-width: 768px) and (min-height: 501px) {
 	main {
-		/* Single source of truth for the >=1024px editorial canvas under the
-		   sticky 64px top bar (unlayered beats @layer components). */
+		max-width: 896px;
+		margin-inline: auto;
+	}
+}
+@media (min-width: 1024px) and (min-height: 501px) {
+	main {
 		max-width: 1040px;
 		margin-inline: auto;
 	}
-	.fp-anchor-section {
-		/* Clear the sticky 64px desktop editorial header on anchor jumps. */
-		scroll-margin-top: 5.5rem;
+}
+@media (min-width: 1280px) and (min-height: 501px) {
+	main {
+		max-width: 1240px;
+		margin-inline: auto;
+	}
+}
+
+/* Short-height landscape phones (<=500px tall): reclaim vertical padding & width. */
+@media (orientation: landscape) and (max-height: 500px) {
+	main {
+		max-width: none;
+		padding-block: 0.75rem !important;
 	}
 }
 

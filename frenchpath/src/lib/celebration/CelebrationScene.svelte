@@ -34,7 +34,7 @@
 		display: flex;
 		align-items: flex-end;
 		justify-content: center;
-		height: 12rem;
+		height: clamp(5.5rem, 22dvh, 12rem);
 		overflow: hidden;
 	}
 	.fp-confetti-piece {

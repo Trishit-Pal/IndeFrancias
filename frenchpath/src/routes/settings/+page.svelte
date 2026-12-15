@@ -461,8 +461,10 @@
 					{m.settings_my_learning()}
 				</h2>
 
-				<div class="mt-4 grid gap-4 sm:grid-cols-2">
-					<div>
+				<div
+					class="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[repeat(2,minmax(0,1fr))]"
+				>
+					<div class="min-w-0">
 						<label class="block text-sm text-muted" for="native-language">
 							{m.settings_native_language()}
 						</label>
@@ -629,8 +631,10 @@
 					{m.settings_section_appearance_audio()}
 				</h2>
 
-				<div class="mt-4 grid gap-4 sm:grid-cols-2">
-					<div>
+				<div
+					class="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[repeat(2,minmax(0,1fr))]"
+				>
+					<div class="min-w-0">
 						<label class="block text-sm text-muted" for="language">
 							{m.settings_ui_language_label()}
 						</label>
@@ -699,8 +703,10 @@
 					<h3 class="text-sm font-semibold text-foreground">{m.settings_tts_section()}</h3>
 					<p class="mt-1 text-sm text-muted">{m.settings_tts_desc()}</p>
 
-					<div class="mt-3 grid gap-4 sm:grid-cols-2">
-						<div>
+					<div
+						class="mt-3 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-[repeat(2,minmax(0,1fr))]"
+					>
+						<div class="min-w-0">
 							<label class="block text-sm text-muted" for="tts-voice">
 								{m.settings_tts_voice()}
 							</label>
@@ -850,7 +856,7 @@
 							type={showPassphrase ? 'text' : 'password'}
 							autocomplete="off"
 							spellcheck={false}
-							class="field-input flex-1"
+							class="field-input min-w-0 flex-1"
 							bind:value={syncPassphrase}
 							data-testid="sync-passphrase"
 						/>
@@ -975,7 +981,7 @@
 						<p class="fp-danger-text mt-2 text-sm">
 							{m.settings_reset_confirm_desc()}
 						</p>
-						<div class="mt-2 flex gap-2">
+						<div class="mt-2 flex flex-wrap gap-2">
 							<button
 								type="button"
 								class="fp-danger-btn min-h-11 rounded-[12px] px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
@@ -1195,7 +1201,7 @@
 <style>
 	.fp-settings-feedback {
 		position: sticky;
-		bottom: calc(5.5rem + env(safe-area-inset-bottom));
+		bottom: calc(var(--fp-bottom-nav-h) + 0.75rem);
 		z-index: 5;
 		padding: 10px 14px;
 		background: var(--fp-paper);
@@ -1203,9 +1209,14 @@
 		border-radius: var(--fp-r-md);
 		box-shadow: var(--fp-elevation-2);
 	}
-	@media (min-width: 1024px) {
+	@media (min-width: 768px) and (min-height: 501px) {
 		.fp-settings-feedback {
-			bottom: 1rem;
+			bottom: max(1rem, var(--fp-safe-bottom));
+		}
+	}
+	@media (orientation: landscape) and (max-height: 500px) {
+		.fp-settings-feedback {
+			bottom: max(0.5rem, var(--fp-safe-bottom));
 		}
 	}
 	/* Danger zone — error token instead of raw red scale, themed both ways. */
@@ -1225,16 +1236,20 @@
 		background: var(--fp-error);
 		color: var(--fp-on-error);
 		outline-color: var(--fp-ink);
-	}
-	.fp-danger-btn:hover {
-		background: color-mix(in srgb, var(--fp-error) 85%, #000);
+		touch-action: manipulation;
 	}
 	.fp-danger-btn-outline {
 		border: 1px solid color-mix(in srgb, var(--fp-error) 45%, transparent);
 		color: color-mix(in srgb, var(--fp-error) 80%, var(--fp-ink));
 		outline-color: var(--fp-ink);
+		touch-action: manipulation;
 	}
-	.fp-danger-btn-outline:hover {
-		border-color: var(--fp-error);
+	@media (hover: hover) and (pointer: fine) {
+		.fp-danger-btn:hover {
+			background: color-mix(in srgb, var(--fp-error) 85%, #000);
+		}
+		.fp-danger-btn-outline:hover {
+			border-color: var(--fp-error);
+		}
 	}
 </style>

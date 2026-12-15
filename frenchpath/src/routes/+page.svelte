@@ -316,10 +316,10 @@
 	<div class="relative isolate">
 		<JourneySky />
 		<main class="page-shell">
-			<header class="flex flex-wrap items-center justify-between gap-4 lg:sr-only">
+			<header class="fp-home-mobile-header flex flex-wrap items-center justify-between gap-4">
 				<div class="flex items-center gap-3">
-					<img src="/icon.svg" alt="" class="h-10 w-10 rounded-[10px] lg:hidden" />
-					<div>
+					<img src="/icon.svg" alt="" class="h-10 w-10 shrink-0 rounded-[10px]" />
+					<div class="min-w-0">
 						<h1 class="fp-display-lg text-balance text-foreground">FrenchPath</h1>
 						<p class="text-sm text-muted">{homeSubtitle}</p>
 					</div>
@@ -353,12 +353,12 @@
 				</div>
 			{/if}
 
-			<div
-				class="mt-5 flex flex-col gap-6 lg:mt-2 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2.15fr)] lg:gap-7"
-			>
-				<div class="order-2 space-y-4 lg:order-1">
+			<div class="fp-home-layout mt-4 flex flex-col gap-6 md:mt-2">
+				<div class="fp-home-companion order-2">
 					<!-- Time-of-day ritual greeting -->
-					<DailyRitual {ritual} />
+					<div class="fp-home-ritual">
+						<DailyRitual {ritual} />
+					</div>
 
 					<!-- Compact daily goal + Coco companion card -->
 					<section
@@ -482,13 +482,13 @@
 					{/if}
 				</div>
 
-				<section class="order-1 lg:order-2">
-					<div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+				<section class="fp-home-path order-1 min-w-0">
+					<div class="fp-home-path-head mb-3 flex flex-wrap items-baseline justify-between gap-2">
 						<div>
 							<p class="fp-eyebrow text-primary" lang="fr">Le Voyage</p>
 							<h2 class="fp-serif text-2xl text-balance text-foreground">{m.home_your_path()}</h2>
 						</div>
-						<p class="hidden text-xs text-muted lg:block">{homeSubtitle}</p>
+						<p class="hidden text-xs text-muted md:block">{homeSubtitle}</p>
 					</div>
 					<VoyageMap
 						{units}
@@ -512,3 +512,74 @@
 	{reduceMotion}
 	onDismiss={() => (celebration = null)}
 />
+
+<style>
+	/* Tablet & desktop already display brand mark in desktop-header; landscape phone compacts for CTA-above-fold. */
+	@media (min-width: 768px) and (min-height: 501px) {
+		.fp-home-mobile-header {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
+		}
+	}
+	@media (orientation: landscape) and (max-height: 500px) {
+		.fp-home-mobile-header {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
+		}
+		.fp-home-layout {
+			margin-top: 0;
+			gap: 1rem;
+		}
+		.fp-home-path-head {
+			margin-bottom: 0.5rem;
+		}
+	}
+
+	.fp-home-companion {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		min-width: 0;
+	}
+	/* 768–1179px (tablets & compact laptops): full-width 6-city VoyageMap above a balanced 2-col companion bento. */
+	@media (min-width: 768px) and (max-width: 1179px) {
+		.fp-home-companion {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: start;
+			gap: 1rem;
+		}
+		.fp-home-ritual {
+			grid-column: 1 / -1;
+		}
+	}
+	/* >=1180px (wide laptops, desktops, ultrawides): airy 2-column studio with roomy 800px+ VoyageMap. */
+	@media (min-width: 1180px) and (min-height: 501px) {
+		.fp-home-layout {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr);
+			align-items: start;
+			gap: 1.75rem;
+		}
+		.fp-home-companion {
+			order: 1;
+		}
+		.fp-home-path {
+			order: 2;
+		}
+	}
+</style>

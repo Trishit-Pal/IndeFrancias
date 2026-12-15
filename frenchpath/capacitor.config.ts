@@ -13,8 +13,8 @@ const config: CapacitorConfig = {
 	},
 	ios: {
 		backgroundColor: '#f7f3ec',
-		// App is fully on-device; default WKWebView is fine.
-		contentInset: 'always'
+		// CSS env(safe-area-inset-*) owns safe-area clearance across all 4 edges.
+		contentInset: 'never'
 	},
 	plugins: {
 		SplashScreen: {

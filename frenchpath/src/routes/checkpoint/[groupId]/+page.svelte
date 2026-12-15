@@ -222,159 +222,161 @@
 />
 
 <main class="page-shell">
-	<a
-		class="inline-flex min-h-11 items-center text-sm text-muted hover:underline"
-		href={resolve('/')}
-	>
-		{m.common_home()}
-	</a>
+	<div class="mx-auto w-full max-w-2xl">
+		<a
+			class="inline-flex min-h-11 items-center text-sm text-muted hover:underline"
+			href={resolve('/')}
+		>
+			{m.common_home()}
+		</a>
 
-	{#if phase === 'loading'}
-		<h1 class="sr-only">{m.checkpoint_loading()}</h1>
-		<p class="mt-6 text-muted" role="status">{m.checkpoint_loading()}</p>
-	{:else if phase === 'error'}
-		<h1 class="fp-display-md mt-4 text-foreground">{m.checkpoint_unknown()}</h1>
-	{:else if phase === 'locked'}
-		<div class="surface-card mt-4 p-6 text-center" data-testid="locked">
-			<span class="fp-medallion fp-medallion--quiet" aria-hidden="true">
-				<Icon name="lock" size={30} />
-			</span>
-			<h1 class="mt-2 text-lg font-semibold text-foreground">{m.checkpoint_locked_title()}</h1>
-			{#if lockReason}
-				<p class="mt-1 text-sm text-muted">{lockReason}</p>
-			{/if}
-			<a class="btn-primary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
-		</div>
-	{:else if phase === 'load-error'}
-		<h1 class="fp-display-md mt-4 text-foreground">{activeGateLabel || m.checkpoint_start()}</h1>
-		<InfoBanner variant="error" role="alert" class="mt-4">
-			<p>{m.checkpoint_load_error()}</p>
-			<div class="mt-3 flex flex-wrap gap-2">
-				<button type="button" class="btn-primary text-sm" onclick={() => void loadCheckpoint()}>
-					{m.common_retry()}
-				</button>
-				<a class="btn-secondary inline-flex items-center text-sm" href={resolve('/')}>
-					{m.common_back_to_path()}
-				</a>
-			</div>
-		</InfoBanner>
-	{:else if phase === 'cooldown'}
-		<h1 class="fp-display-md mt-4 text-foreground">{activeGateLabel}</h1>
-		<p class="mt-3 text-muted" role="alert" data-testid="checkpoint-cooldown">
-			{m.checkpoint_cooldown({ hours: cooldownHours })}
-		</p>
-		<a class="btn-secondary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
-	{:else if phase === 'intro'}
-		{#if activeGate}
-			<h1 class="fp-display-md mt-4 text-balance">{activeGateLabel}</h1>
-			<p class="mt-2 text-muted">{m.checkpoint_intro_desc()}</p>
-			<div class="mt-4 flex items-center gap-2">
-				<TierBadge {tier} />
-				<span class="text-sm text-muted">
-					{m.checkpoint_questions_to_pass({
-						count: cfg.questionCount,
-						percent: cfg.passPercent
-					})}
+		{#if phase === 'loading'}
+			<h1 class="sr-only">{m.checkpoint_loading()}</h1>
+			<p class="mt-6 text-muted" role="status">{m.checkpoint_loading()}</p>
+		{:else if phase === 'error'}
+			<h1 class="fp-display-md mt-4 text-foreground">{m.checkpoint_unknown()}</h1>
+		{:else if phase === 'locked'}
+			<div class="surface-card mt-4 p-6 text-center" data-testid="locked">
+				<span class="fp-medallion fp-medallion--quiet" aria-hidden="true">
+					<Icon name="lock" size={30} />
 				</span>
+				<h1 class="mt-2 text-lg font-semibold text-foreground">{m.checkpoint_locked_title()}</h1>
+				{#if lockReason}
+					<p class="mt-1 text-sm text-muted">{lockReason}</p>
+				{/if}
+				<a class="btn-primary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
 			</div>
-			<ul class="mt-4 list-inside list-disc text-sm text-muted">
-				<li>{m.checkpoint_hints_available({ count: cfg.maxHints })}</li>
-				<li>
-					{m.checkpoint_xp_first_pass({
-						range: activeGate.kind === 'milestone' ? MILESTONE_XP_RANGE : CHECKPOINT_XP_RANGE
-					})}
-				</li>
-			</ul>
-			<button
-				type="button"
-				class="btn-primary mt-6 w-full"
-				data-testid="checkpoint-start"
-				onclick={start}
-			>
-				{m.checkpoint_start()}
-			</button>
-		{/if}
-	{:else if phase === 'exam' && current}
-		<h1 class="sr-only">{activeGateLabel}</h1>
-		<p class="mt-4 text-sm text-muted">
-			{m.checkpoint_question_label()} <span class="fp-figure">{index + 1} / {total}</span>
-			{#if cfg.maxHints > 0}
-				· {m.checkpoint_hints_label()} <span class="fp-figure">{hintsUsed}/{cfg.maxHints}</span>
-			{/if}
-		</p>
-		{#if cfg.maxHints > hintsUsed}
-			<button type="button" class="btn-secondary mt-2 text-sm" onclick={applyHint}>
-				{m.checkpoint_hint()}
-			</button>
-		{/if}
-		<div class="mt-4">
-			<ExerciseView
-				exercise={current}
-				bind:response
-				{submitted}
-				{hintText}
-				hiddenMcqIndices={hiddenMcq}
-				{lexicon}
-			/>
-		</div>
-		{#if !submitted}
-			<button
-				type="button"
-				class="btn-primary mt-4 w-full"
-				disabled={!response}
-				data-testid="checkpoint-check"
-				onclick={submit}
-			>
-				{m.lesson_check()}
-			</button>
-		{:else}
-			<button
-				type="button"
-				class="btn-primary mt-4 w-full"
-				data-testid="checkpoint-continue"
-				disabled={finishing}
-				onclick={next}
-			>
-				{index + 1 >= total ? m.lesson_finish() : m.lesson_continue()}
-			</button>
-			{#if finishError}
-				<InfoBanner variant="error" role="alert" class="mt-4">
-					<p>{m.checkpoint_save_error()}</p>
-					<button
-						type="button"
-						class="btn-secondary mt-3 text-sm"
-						disabled={finishing}
-						onclick={() => void finishNow()}
-					>
+		{:else if phase === 'load-error'}
+			<h1 class="fp-display-md mt-4 text-foreground">{activeGateLabel || m.checkpoint_start()}</h1>
+			<InfoBanner variant="error" role="alert" class="mt-4">
+				<p>{m.checkpoint_load_error()}</p>
+				<div class="mt-3 flex flex-wrap gap-2">
+					<button type="button" class="btn-primary text-sm" onclick={() => void loadCheckpoint()}>
 						{m.common_retry()}
 					</button>
-				</InfoBanner>
+					<a class="btn-secondary inline-flex items-center text-sm" href={resolve('/')}>
+						{m.common_back_to_path()}
+					</a>
+				</div>
+			</InfoBanner>
+		{:else if phase === 'cooldown'}
+			<h1 class="fp-display-md mt-4 text-foreground">{activeGateLabel}</h1>
+			<p class="mt-3 text-muted" role="alert" data-testid="checkpoint-cooldown">
+				{m.checkpoint_cooldown({ hours: cooldownHours })}
+			</p>
+			<a class="btn-secondary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
+		{:else if phase === 'intro'}
+			{#if activeGate}
+				<h1 class="fp-display-md mt-4 text-balance">{activeGateLabel}</h1>
+				<p class="mt-2 text-muted">{m.checkpoint_intro_desc()}</p>
+				<div class="mt-4 flex items-center gap-2">
+					<TierBadge {tier} />
+					<span class="text-sm text-muted">
+						{m.checkpoint_questions_to_pass({
+							count: cfg.questionCount,
+							percent: cfg.passPercent
+						})}
+					</span>
+				</div>
+				<ul class="mt-4 list-inside list-disc text-sm text-muted">
+					<li>{m.checkpoint_hints_available({ count: cfg.maxHints })}</li>
+					<li>
+						{m.checkpoint_xp_first_pass({
+							range: activeGate.kind === 'milestone' ? MILESTONE_XP_RANGE : CHECKPOINT_XP_RANGE
+						})}
+					</li>
+				</ul>
+				<button
+					type="button"
+					class="btn-primary mt-6 w-full"
+					data-testid="checkpoint-start"
+					onclick={start}
+				>
+					{m.checkpoint_start()}
+				</button>
 			{/if}
+		{:else if phase === 'exam' && current}
+			<h1 class="sr-only">{activeGateLabel}</h1>
+			<p class="mt-4 text-sm text-muted">
+				{m.checkpoint_question_label()} <span class="fp-figure">{index + 1} / {total}</span>
+				{#if cfg.maxHints > 0}
+					· {m.checkpoint_hints_label()} <span class="fp-figure">{hintsUsed}/{cfg.maxHints}</span>
+				{/if}
+			</p>
+			{#if cfg.maxHints > hintsUsed}
+				<button type="button" class="btn-secondary mt-2 text-sm" onclick={applyHint}>
+					{m.checkpoint_hint()}
+				</button>
+			{/if}
+			<div class="mt-4">
+				<ExerciseView
+					exercise={current}
+					bind:response
+					{submitted}
+					{hintText}
+					hiddenMcqIndices={hiddenMcq}
+					{lexicon}
+				/>
+			</div>
+			{#if !submitted}
+				<button
+					type="button"
+					class="btn-primary mt-4 w-full"
+					disabled={!response}
+					data-testid="checkpoint-check"
+					onclick={submit}
+				>
+					{m.lesson_check()}
+				</button>
+			{:else}
+				<button
+					type="button"
+					class="btn-primary mt-4 w-full"
+					data-testid="checkpoint-continue"
+					disabled={finishing}
+					onclick={next}
+				>
+					{index + 1 >= total ? m.lesson_finish() : m.lesson_continue()}
+				</button>
+				{#if finishError}
+					<InfoBanner variant="error" role="alert" class="mt-4">
+						<p>{m.checkpoint_save_error()}</p>
+						<button
+							type="button"
+							class="btn-secondary mt-3 text-sm"
+							disabled={finishing}
+							onclick={() => void finishNow()}
+						>
+							{m.common_retry()}
+						</button>
+					</InfoBanner>
+				{/if}
+			{/if}
+		{:else if phase === 'result' && result}
+			<h1 class="fp-display-md mt-4 text-balance">
+				{result.passed ? m.checkpoint_passed() : m.checkpoint_not_yet()}
+			</h1>
+			<p class="mt-2 text-muted">{m.checkpoint_score({ percent: result.percent })}</p>
+			{#if result.passed}
+				<p class="fp-figure font-semibold" style="color: var(--fp-saffron-text)">+{result.xp} XP</p>
+				<button
+					type="button"
+					class="btn-secondary mt-4 w-full"
+					onclick={() =>
+						void shareProgress({
+							title: m.checkpoint_share_title(),
+							subtitle: m.checkpoint_share_subtitle({ label: activeGateLabel || gateId }),
+							xp: result?.xp
+						})}
+				>
+					{m.share_progress()}
+				</button>
+			{/if}
+			<a class="btn-primary mt-4 block w-full text-center" href={resolve('/')}>
+				{m.common_back_to_path()}
+			</a>
 		{/if}
-	{:else if phase === 'result' && result}
-		<h1 class="fp-display-md mt-4 text-balance">
-			{result.passed ? m.checkpoint_passed() : m.checkpoint_not_yet()}
-		</h1>
-		<p class="mt-2 text-muted">{m.checkpoint_score({ percent: result.percent })}</p>
-		{#if result.passed}
-			<p class="fp-figure font-semibold" style="color: var(--fp-saffron-text)">+{result.xp} XP</p>
-			<button
-				type="button"
-				class="btn-secondary mt-4 w-full"
-				onclick={() =>
-					void shareProgress({
-						title: m.checkpoint_share_title(),
-						subtitle: m.checkpoint_share_subtitle({ label: activeGateLabel || gateId }),
-						xp: result?.xp
-					})}
-			>
-				{m.share_progress()}
-			</button>
-		{/if}
-		<a class="btn-primary mt-4 block w-full text-center" href={resolve('/')}>
-			{m.common_back_to_path()}
-		</a>
-	{/if}
+	</div>
 </main>
 
 <CelebrationOverlay

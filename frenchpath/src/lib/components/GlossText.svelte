@@ -5,6 +5,8 @@
 		tokenizeFrench,
 		type Lexicon
 	} from '$lib/content/lexicon';
+	import { readSafeAreaInsets, viewport } from '$lib/platform/viewport.svelte';
+	import { computePopoverPosition } from '$lib/platform/viewportGeometry';
 	import GlossPopover from './GlossPopover.svelte';
 
 	let {
@@ -26,6 +28,9 @@
 	let activeWord = $state<string | null>(null);
 	let anchorRect = $state<DOMRect | null>(null);
 	let triggerEl = $state<HTMLElement | null>(null);
+	let popoverWrapEl = $state<HTMLElement | null>(null);
+	let popoverSize = $state({ width: 288, height: 210 });
+	let safeInsets = $state({ top: 0, right: 0, bottom: 0, left: 0 });
 
 	const tokens = $derived(tokenizeFrench(text));
 
@@ -43,8 +48,9 @@
 
 	function openWord(word: string, el: HTMLElement) {
 		activeWord = word;
-		anchorRect = el.getBoundingClientRect();
 		triggerEl = el;
+		anchorRect = el.getBoundingClientRect();
+		safeInsets = readSafeAreaInsets();
 	}
 
 	function closePopover() {
@@ -57,26 +63,61 @@
 
 	const popoverStyle = $derived.by(() => {
 		if (!anchorRect || typeof window === 'undefined') return '';
-		const pad = 12;
-		const estWidth = 288;
-		const estHeight = 220;
-		const left = Math.max(pad, Math.min(anchorRect.left, window.innerWidth - estWidth - pad));
-		const flipUp =
-			anchorRect.bottom + estHeight + pad > window.innerHeight && anchorRect.top > estHeight;
-		return flipUp
-			? `left:${left}px;bottom:${window.innerHeight - anchorRect.top + 8}px`
-			: `left:${left}px;top:${anchorRect.bottom + 8}px`;
+		// Subscribe to viewport.revision so orientation and visualViewport shifts trigger re-clamp.
+		void viewport.revision;
+		const vvWidth = viewport.visualWidth || window.innerWidth;
+		const vvHeight = viewport.visualHeight || window.innerHeight;
+		const pos = computePopoverPosition(
+			anchorRect,
+			popoverSize,
+			{
+				width: vvWidth,
+				height: vvHeight,
+				offsetTop: viewport.visualOffsetTop,
+				offsetLeft: viewport.visualOffsetLeft
+			},
+			safeInsets
+		);
+		return `left:${pos.left}px;top:${pos.top}px;max-width:${pos.maxWidth}px;max-height:${pos.maxHeight}px`;
 	});
 
 	const activeEntry = $derived(activeWord ? lookupLexicon(lexicon, activeWord) : null);
 
 	$effect(() => {
-		if (!activeWord) return;
+		if (!activeWord || !triggerEl) return;
+		const el = triggerEl;
+
+		function measure() {
+			const rect = el.getBoundingClientRect();
+			const vh = viewport.visualHeight || window.innerHeight;
+			if (rect.bottom < -16 || rect.top > vh + 16) {
+				closePopover();
+				return;
+			}
+			anchorRect = rect;
+			safeInsets = readSafeAreaInsets();
+			if (popoverWrapEl) {
+				const box = popoverWrapEl.getBoundingClientRect();
+				if (box.width > 0 && box.height > 0) {
+					popoverSize = { width: Math.ceil(box.width), height: Math.ceil(box.height) };
+				}
+			}
+		}
+
+		// Re-measure when the viewport rotates, resizes, or the soft keyboard changes visualViewport.
+		void viewport.revision;
+		const raf = window.requestAnimationFrame(measure);
 		const onKey = (e: KeyboardEvent) => {
 			if (e.key === 'Escape') closePopover();
 		};
+		const onScroll = () => measure();
 		window.addEventListener('keydown', onKey);
-		return () => window.removeEventListener('keydown', onKey);
+		window.addEventListener('scroll', onScroll, { capture: true, passive: true });
+		return () => {
+			window.cancelAnimationFrame(raf);
+			window.removeEventListener('keydown', onKey);
+			window.removeEventListener('scroll', onScroll, { capture: true });
+		};
 	});
 </script>
 
@@ -109,7 +150,7 @@
 		onclick={closePopover}
 		onkeydown={(e) => e.key === 'Escape' && closePopover()}
 	></div>
-	<div class="fixed z-50" style={popoverStyle}>
+	<div bind:this={popoverWrapEl} class="fixed z-50" style={popoverStyle}>
 		<GlossPopover entry={activeEntry} unknownWord={activeWord} onclose={closePopover} />
 	</div>
 {/if}

@@ -19,7 +19,7 @@ Offline-first French-learning PWA for Indian learners. All UI lives under `frenc
 
 ## Conventions
 
-- **Responsive:** mobile-first; opaque docked bottom nav below `lg`; sticky 64px editorial top header at `lg+` (≥1024px). Main content uses a centered `1040px` editorial column (`page-shell`) with `max-w-2xl` study stages.
+- **Responsive:** mobile-first 3-tier shell (`AppNav.svelte`): opaque bottom nav on portrait phones (`<768px`), slim `64px` vertical left rail on short landscape phones (`orientation: landscape` & `max-height: 500px`), and sticky 64px editorial top header from tablets (`>=768px`, height `>500px`) through desktop/ultrawide. Main canvas scales progressively (`896px` → `1040px` → `1240px`) with 4-edge `env(safe-area-inset-*)` gutters and `max-w-2xl` focused study stages (`max-w-4xl` for side-by-side Reading). Orientation is unlocked (`orientation: 'any'`); use `$lib/platform/viewport.svelte.ts` for runtime orientation/keyboard reactions.
 - **Theme:** Riviera & Terracotta semantic tokens in `src/lib/theme/tokens.css` (`bg-background`, `bg-card`, `text-foreground`, `text-primary`, etc.) and `layout.css` (16px stoneware cards, 12px buttons, unified `2px solid var(--fp-ink)` focus rings). Apply via `src/lib/theme/apply.ts` — settings `theme`: `system` | `light` | `dark`. Dark mode is **warm Charcoal-Espresso** (`#14110f` canvas / `#1d1916` surface). Never hardcode `bg-white`/`text-slate-900` or use raw fills (`--fp-terracotta`, `--fp-sage`) as body text.
 - Imports: `$lib/...`, `$app/paths` `resolve()` for internal links
 - Add `data-testid` on interactive elements targeted by Playwright — see `docs/testing.md` §3.1

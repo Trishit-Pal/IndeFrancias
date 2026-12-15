@@ -8,7 +8,7 @@
 	import * as m from '$lib/paraglide/messages';
 
 	const CLOZE_BASE =
-		'inline-block min-w-32 rounded-lg border-2 bg-input px-2 py-1 text-center text-base text-foreground focus:outline-none';
+		'inline-block min-h-11 w-[min(12rem,100%)] max-w-full rounded-[12px] border-2 bg-input px-3 py-2 text-center text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]';
 
 	let {
 		exercise,

@@ -49,7 +49,7 @@
 <div class="space-y-3">
 	<p class="text-lg font-semibold text-foreground">{m.dictation_prompt()}</p>
 	{#if canSpeak}
-		<div class="flex items-center gap-3">
+		<div class="flex flex-wrap items-center gap-3">
 			<button
 				type="button"
 				class="btn-secondary inline-flex items-center gap-2 {playing ? 'fp-tts-pulse' : ''}"
