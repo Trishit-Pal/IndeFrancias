@@ -109,7 +109,13 @@
 
 			const progressById = Object.fromEntries(allProgress.map((p) => [p.lessonId, p]));
 			const reason = formatLockReason(
-				gateLockReasonDescriptor(gateId, listUnitSummaries(), progressById, passed)
+				gateLockReasonDescriptor(
+					gateId,
+					listUnitSummaries(),
+					progressById,
+					passed,
+					settings.placedLevel
+				)
 			);
 			if (reason) {
 				lockReason = reason;

@@ -60,6 +60,8 @@ export interface Settings {
 	updateCheckEnabled: boolean;
 	/** ISO time of the last learner-initiated backup export; null = never. */
 	lastExportAt: string | null;
+	/** Optional starting CEFR band unlocked by the placement quiz (strictly lower bands open without fake XP/cards). */
+	placedLevel?: CefrLevel;
 }
 
 export const SETTINGS_KEY = 'app';

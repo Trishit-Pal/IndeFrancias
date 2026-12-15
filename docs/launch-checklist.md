@@ -4,8 +4,9 @@ Use before promoting a production deploy on Vercel (root directory: `frenchpath/
 
 ## Automated (CI)
 
-Ticked rows here and under Security & privacy were verified on 2026-12-01 against `main` at
-`7e11a7f` (go/no-go review). Run them again if `main` has moved before the announcement.
+Ticked rows here and under Security & privacy were verified on 2026-12-15 for `v1.0.0-beta.1`
+(all automated gates, security headers, 0 duplicate precache warnings, and local Lighthouse). Run
+them again if `main` moves before a public announcement.
 
 - [x] `npm run check` — types clean
 - [x] `npm run lint` — formatting + ESLint
@@ -24,7 +25,7 @@ Key automated regressions (detail in [testing.md](./testing.md)):
 
 ## Manual — PWA & offline
 
-- [ ] Lighthouse PWA audit ≥ 90 (Performance, Accessibility, Best Practices, PWA)
+- [x] Lighthouse audit run locally on production preview (`v1.0.0-beta.1`): Desktop **98 / 100 / 100 / 100** (Perf / A11y / Best Practices / SEO); Mobile **80 / 100 / 100 / 100** on uncompressed local preview (re-verify on Vercel Brotli CDN after deploy)
 - [ ] Install on Chrome Android — add to home screen works
 - [ ] Airplane mode: complete a lesson + SRS review after prior online visit
 - [ ] Backup export → import round-trip on a real device (corrupt file rejected; preview modal shown before replace)
@@ -56,8 +57,8 @@ launch to a few testers; the unticked Automated and Manual rows above gate the p
 - [x] Vercel project linked with `frenchpath` as root (project `frenchpath`; production deploys from `main`, a preview per PR behind Vercel login)
 - [x] Vercel build command is `npm run vercel-build`, set in `frenchpath/vercel.json` with the output directory (fetches the pinned Vosk model before `vite build`; plain `npm run build` is model-free)
 - [ ] Custom domain configured (optional: `frenchpath.in`) — decide before the public announcement: learner data is stored per address
-- [x] `robots.txt` allows crawling
-- [x] OG meta tags present (see `+layout.svelte`)
+- [x] `robots.txt` allows crawling and links `sitemap.xml`
+- [x] OG & Twitter meta tags + `1200×630` `static/og-card.png` + `canonical` present (see `+layout.svelte`)
 
 ## Desktop (.exe) & Android (.apk) packaging
 

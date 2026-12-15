@@ -87,7 +87,7 @@
 			if (destroyed) return;
 			reduceMotion = settings.reduceMotion;
 			celebrationLevel = settings.celebrationLevel;
-			if (!isExamSlugUnlocked(assessmentSlug, passed)) {
+			if (!isExamSlugUnlocked(assessmentSlug, passed, settings.placedLevel)) {
 				phase = 'locked';
 				return;
 			}

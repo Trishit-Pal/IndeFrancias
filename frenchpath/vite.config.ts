@@ -70,14 +70,6 @@ export default defineConfig(({ mode }) => ({
 				maximumFileSizeToCacheInBytes: PRECACHE_MAX_FILE_BYTES,
 				// v2 fails the build on an oversized file unless told not to; skipping is what we want.
 				throwMaximumFileSizeToCacheInBytes: false,
-				includeAssets: [
-					'icon.svg',
-					'pwa-64x64.png',
-					'pwa-192x192.png',
-					'pwa-512x512.png',
-					'maskable-icon-512x512.png',
-					'apple-touch-icon-180x180.png'
-				],
 				manifest: {
 					name: 'FrenchPath — Learn French',
 					short_name: 'FrenchPath',
@@ -113,7 +105,16 @@ export default defineConfig(({ mode }) => ({
 					// version.json must also stay out of the precache — checkForUpdate()
 					// needs a live network fetch to detect a newer deployment; a precached
 					// copy would always compare equal to itself (see updates.ts).
-					globIgnores: ['**/models/**', '**/version.json'],
+					// Exclude unused font script subsets (Vietnamese/Cyrillic) and HTTP-only
+					// social/crawler files so mobile 4G precache stays lean.
+					globIgnores: [
+						'**/models/**',
+						'**/version.json',
+						'**/*-vietnamese-*',
+						'**/*-cyrillic-*',
+						'**/og-card.png',
+						'**/sitemap.xml'
+					],
 					navigateFallback: '/200.html',
 					// v1 turned this on by default; v2 does not. Without it, precache entries from a
 					// previous deployment are never deleted from the learner's device.

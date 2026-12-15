@@ -66,6 +66,16 @@ export function buildReviewForecast(
 	}));
 }
 
+export type MemoryStage = 'new' | 'learning' | 'young' | 'mature';
+
+/** Classifies a single SRS card into its FSRS memory maturity stage. */
+export function classifyMemoryStage(card: SrsCard): MemoryStage {
+	if (card.state === 0 || card.reps === 0) return 'new';
+	if (card.state === 1 || card.state === 3) return 'learning';
+	if (card.stability >= MATURE_STABILITY_DAYS) return 'mature';
+	return 'young';
+}
+
 export interface MemoryMaturity {
 	total: number;
 	newCount: number;
@@ -85,15 +95,11 @@ export function buildMemoryMaturity(cards: readonly SrsCard[]): MemoryMaturity {
 
 	for (const card of cards) {
 		if (isLeech(card)) leechCount += 1;
-		if (card.state === 0 || card.reps === 0) {
-			newCount += 1;
-		} else if (card.state === 1 || card.state === 3) {
-			learningCount += 1;
-		} else if (card.stability >= MATURE_STABILITY_DAYS) {
-			matureCount += 1;
-		} else {
-			youngCount += 1;
-		}
+		const stage = classifyMemoryStage(card);
+		if (stage === 'new') newCount += 1;
+		else if (stage === 'learning') learningCount += 1;
+		else if (stage === 'mature') matureCount += 1;
+		else youngCount += 1;
 	}
 
 	return {

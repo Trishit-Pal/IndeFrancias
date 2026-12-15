@@ -12,7 +12,7 @@
 	} from '$lib/db/schema';
 	import type { ExamSkill } from '$lib/exam/types';
 	import { listUnitSummaries } from '$lib/content/loader';
-	import { computeUnitStates } from '$lib/lesson/progression';
+	import { computeUnitStates, pickCurrentUnitId } from '$lib/lesson/progression';
 	import type { DailyGoal } from '$lib/gamification/activity';
 	import {
 		buildTodayPlan,
@@ -179,11 +179,12 @@
 			const states = computeUnitStates(
 				unitSummaries,
 				Object.fromEntries(snap.progress.map((p) => [p.lessonId, p])),
-				snap.passedIds
+				snap.passedIds,
+				snap.settings.placedLevel
 			);
 			todayInputs = {
 				goal: snap.goal,
-				nextUnitId: unitSummaries.find((u) => states.get(u.id) === 'available')?.id ?? null
+				nextUnitId: pickCurrentUnitId(unitSummaries, states, snap.settings.placedLevel)
 			};
 
 			const weekKeySet = new Set(keys);
@@ -337,6 +338,13 @@
 				</span>
 				<span class="fp-stat-num fp-serif">{totalCards}</span>
 				<span class="fp-stat-lbl">{m.stat_cards()}</span>
+				<a
+					class="mt-1 inline-flex min-h-11 items-center text-xs font-semibold text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
+					href={resolve('/lexicon')}
+					data-testid="progress-lexicon-link"
+				>
+					{m.lexicon_short_link()} →
+				</a>
 			</li>
 
 			<li class="fp-stat-card col-span-2 md:col-span-3 lg:col-span-1">

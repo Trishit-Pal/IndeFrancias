@@ -24,7 +24,10 @@
 		reduceMotion = false,
 		initialSettings = null
 	}: {
-		onComplete: (profile: Partial<Settings>) => void | Promise<void>;
+		onComplete: (
+			profile: Partial<Settings>,
+			options?: { redirectToPlacement?: boolean }
+		) => void | Promise<void>;
 		reduceMotion?: boolean;
 		initialSettings?: Settings | null;
 	} = $props();
@@ -95,7 +98,7 @@
 		}
 	}
 
-	async function finish() {
+	async function finish(redirectToPlacement = false) {
 		if (finishing) return;
 		finishing = true;
 		saveError = false;
@@ -106,18 +109,21 @@
 			? (NATIVE_TO_UI[nativeLanguage] ?? currentLocale)
 			: currentLocale;
 		try {
-			await onComplete({
-				nativeLanguage,
-				learningGoal,
-				targetExamDate: targetExamDate || null,
-				dailyGoalPreset,
-				dailyGoalXp: xpFromPreset(dailyGoalPreset),
-				showFrenchTips: initialSettings?.showFrenchTips ?? true,
-				celebrationLevel: initialSettings?.celebrationLevel ?? 'full',
-				difficultyTier,
-				uiLanguage,
-				onboarded: true
-			});
+			await onComplete(
+				{
+					nativeLanguage,
+					learningGoal,
+					targetExamDate: targetExamDate || null,
+					dailyGoalPreset,
+					dailyGoalXp: xpFromPreset(dailyGoalPreset),
+					showFrenchTips: initialSettings?.showFrenchTips ?? true,
+					celebrationLevel: initialSettings?.celebrationLevel ?? 'full',
+					difficultyTier,
+					uiLanguage,
+					onboarded: true
+				},
+				redirectToPlacement ? { redirectToPlacement: true } : undefined
+			);
 			if (uiLanguage !== currentLocale) {
 				setLocale(uiLanguage);
 			}
@@ -231,7 +237,7 @@
 						class="btn-secondary mt-2 w-full text-sm"
 						data-testid="onboarding-skip"
 						disabled={finishing}
-						onclick={finish}
+						onclick={() => void finish()}
 					>
 						{m.onb_skip_defaults()}
 					</button>
@@ -426,11 +432,20 @@
 							class="btn-primary flex-[2] text-base"
 							data-testid="onboarding-start"
 							disabled={finishing}
-							onclick={finish}
+							onclick={() => void finish()}
 						>
 							{m.onb_cta()}
 						</button>
 					</div>
+					<button
+						type="button"
+						class="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
+						data-testid="onboarding-placement"
+						disabled={finishing}
+						onclick={() => void finish(true)}
+					>
+						{m.onb_placement_cta()}
+					</button>
 				</div>
 			{/if}
 		</div>

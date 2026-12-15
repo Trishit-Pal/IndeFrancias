@@ -288,6 +288,17 @@ function mergeStreak(
 	};
 }
 
+const CEFR_ORDER = { A1: 0, A2: 1, B1: 2, B2: 3, C1: 4 } as const;
+
+function maxPlacedLevel(
+	a: SettingsT['placedLevel'],
+	b: SettingsT['placedLevel']
+): SettingsT['placedLevel'] {
+	if (!a) return b;
+	if (!b) return a;
+	return CEFR_ORDER[b] > CEFR_ORDER[a] ? b : a;
+}
+
 function mergeSettings(local: SettingsT | null, remote: SettingsT | null): SettingsT | null {
 	if (!local) return remote;
 	if (!remote) return local;
@@ -295,5 +306,10 @@ function mergeSettings(local: SettingsT | null, remote: SettingsT | null): Setti
 		...(local.celebratedMilestones ?? []),
 		...(remote.celebratedMilestones ?? [])
 	]);
-	return { ...local, celebratedMilestones: [...milestones] };
+	const placedLevel = maxPlacedLevel(local.placedLevel, remote.placedLevel);
+	return {
+		...local,
+		celebratedMilestones: [...milestones],
+		...(placedLevel ? { placedLevel } : {})
+	};
 }

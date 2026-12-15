@@ -186,5 +186,22 @@
 			<Icon name="speaker" size={16} />
 			{m.settings_tts_preview()}
 		</button>
+
+		{#if canSpeak && frenchVoices.length === 0}
+			<details
+				class="mt-3 rounded-lg border border-border bg-subtle px-3 py-2 text-xs text-muted"
+				data-testid="tts-missing-voice-guide"
+			>
+				<summary class="flex min-h-10 cursor-pointer items-center font-semibold text-foreground">
+					{m.settings_tts_missing_title()}
+				</summary>
+				<p class="mt-1.5">{m.settings_tts_missing_intro()}</p>
+				<ul class="mt-2 list-disc space-y-1 pl-4">
+					<li>{m.settings_tts_missing_android()}</li>
+					<li>{m.settings_tts_missing_ios()}</li>
+					<li>{m.settings_tts_missing_desktop()}</li>
+				</ul>
+			</details>
+		{/if}
 	</div>
 </section>

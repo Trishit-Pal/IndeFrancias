@@ -11,7 +11,7 @@
 	import { gradeExercise, scorePercent, type ExerciseResponse } from '$lib/lesson/engine';
 	import { evaluateRubric, type RubricHint } from '$lib/lesson/rubric';
 	import { completeLesson, type CompleteOutcome } from '$lib/lesson/complete';
-	import { computeUnitStates, isUnitLocked } from '$lib/lesson/progression';
+	import { computeUnitStates, isUnitLocked, pickCurrentUnitId } from '$lib/lesson/progression';
 	import {
 		availableGates,
 		lockReasonDescriptorForUnit,
@@ -123,9 +123,15 @@
 			const all = await progressRepo.getAllProgress();
 			if (seq !== loadSeq) return;
 			const progressById = Object.fromEntries(all.map((p) => [p.lessonId, p]));
-			if (isUnitLocked(unitId, listUnitSummaries(), progressById, passed)) {
+			if (isUnitLocked(unitId, listUnitSummaries(), progressById, passed, settings.placedLevel)) {
 				lockReason = formatLockReason(
-					lockReasonDescriptorForUnit(unitId, listUnitSummaries(), progressById, passed)
+					lockReasonDescriptorForUnit(
+						unitId,
+						listUnitSummaries(),
+						progressById,
+						passed,
+						settings.placedLevel
+					)
 				);
 				phase = 'locked';
 				return;
@@ -283,13 +289,18 @@
 	async function findNextStep(
 		finishedId: string
 	): Promise<{ nextUnitId: string | null; nextGate: GateDefinition | null }> {
-		const [all, passed] = await Promise.all([progressRepo.getAllProgress(), passedAssessmentIds()]);
+		const [all, passed, settings] = await Promise.all([
+			progressRepo.getAllProgress(),
+			passedAssessmentIds(),
+			settingsRepo.getSettings()
+		]);
 		const summaries = listUnitSummaries();
 		const progressById = Object.fromEntries(all.map((p) => [p.lessonId, p]));
-		const states = computeUnitStates(summaries, progressById, passed);
-		const unitId =
-			summaries.find((u) => u.id !== finishedId && states.get(u.id) === 'available')?.id ?? null;
-		const gate = unitId ? null : (availableGates(progressById, passed)[0] ?? null);
+		const states = computeUnitStates(summaries, progressById, passed, settings.placedLevel);
+		const unitId = pickCurrentUnitId(summaries, states, settings.placedLevel, finishedId);
+		const gate = unitId
+			? null
+			: (availableGates(progressById, passed, settings.placedLevel)[0] ?? null);
 		return { nextUnitId: unitId, nextGate: gate };
 	}
 

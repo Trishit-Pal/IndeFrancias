@@ -3,6 +3,7 @@
 	import { checkForUpdate, type UpdateInfo } from '$lib/platform/updates';
 	import { completeBlockedReset, wipeLocalData } from '$lib/pwa/wipeLocalData';
 	import AboutSection from '$lib/components/AboutSection.svelte';
+	import InstallAppBanner from '$lib/components/InstallAppBanner.svelte';
 	import * as m from '$lib/paraglide/messages';
 
 	let {
@@ -66,6 +67,8 @@
 </script>
 
 <div id="about" class="fp-anchor-section space-y-6">
+	<InstallAppBanner compact />
+
 	<section class="surface-card p-5" data-testid="updates-section">
 		<h2 class="fp-serif text-lg font-semibold text-balance text-foreground">
 			{m.updates_title()}

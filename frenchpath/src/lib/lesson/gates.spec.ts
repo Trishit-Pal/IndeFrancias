@@ -12,7 +12,8 @@ import {
 	lockReasonForUnit,
 	gateLockReason,
 	isExamSlugUnlocked,
-	examRequiredLevel
+	examRequiredLevel,
+	pickCurrentUnitId
 } from './gates';
 import type { UnitSummary } from '../content/schema';
 import type { ProgressRecord } from '../db/schema';
@@ -219,5 +220,35 @@ describe('checkpoint gates', () => {
 		expect(lockReasonForUnit('a1-unit-07', summaries, u1to6, new Set())).toMatch(
 			/Pass A1 Checkpoint 1/
 		);
+	});
+
+	it('placedLevel unlocks bands strictly below it without fake progress and sequences from placedLevel', () => {
+		const multiBand: UnitSummary[] = [
+			...summaries,
+			{ id: 'a2-unit-01', cefrLevel: 'A2', order: 1, title: 'A2 Unit 1', objective: 'o' },
+			{ id: 'a2-unit-02', cefrLevel: 'A2', order: 2, title: 'A2 Unit 2', objective: 'o' },
+			{ id: 'b1-unit-01', cefrLevel: 'B1', order: 1, title: 'B1 Unit 1', objective: 'o' },
+			{ id: 'b1-unit-02', cefrLevel: 'B1', order: 2, title: 'B1 Unit 2', objective: 'o' }
+		];
+
+		const states = computeUnitStatesWithGates(multiBand, {}, new Set(), 'B1');
+		// All A1 and A2 units stay available for optional brush-up, never fake-completed.
+		expect(states.get('a1-unit-01')).toBe('available');
+		expect(states.get('a2-unit-01')).toBe('available');
+		expect(states.get('a2-unit-02')).toBe('available');
+		// First B1 unit opens; second B1 unit stays locked until b1-unit-01 finishes.
+		expect(states.get('b1-unit-01')).toBe('available');
+		expect(states.get('b1-unit-02')).toBe('locked');
+		expect(lockReasonForUnit('b1-unit-01', multiBand, {}, new Set(), 'B1')).toBeNull();
+		expect(lockReasonForUnit('b1-unit-02', multiBand, {}, new Set(), 'B1')).toBe(
+			'Complete B1 Unit 1 first.'
+		);
+		expect(pickCurrentUnitId(multiBand, states, 'B1')).toBe('b1-unit-01');
+		// Lower gates do not nag in availableGates and are directly reachable.
+		expect(availableGates({}, new Set(), 'B1')).toEqual([]);
+		expect(gateLockReason('g1', multiBand, {}, new Set(), 'B1')).toBeNull();
+		// DELF A2 (A2 < B1) unlocks; DELF B1 still requires passing B1.
+		expect(isExamSlugUnlocked('delf-a2', new Set(), 'B1')).toBe(true);
+		expect(isExamSlugUnlocked('delf-b1', new Set(), 'B1')).toBe(false);
 	});
 });

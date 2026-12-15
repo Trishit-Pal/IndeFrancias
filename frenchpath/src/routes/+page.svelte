@@ -9,7 +9,13 @@
 	import { goto } from '$app/navigation';
 	import { listUnitSummaries } from '$lib/content/loader';
 	import { settingsRepo } from '$lib/db';
-	import type { LearningGoal, ProgressRecord, Settings, SkillProfileRecord } from '$lib/db/schema';
+	import type {
+		CefrLevel,
+		LearningGoal,
+		ProgressRecord,
+		Settings,
+		SkillProfileRecord
+	} from '$lib/db/schema';
 	import { loadHomeSnapshot } from '$lib/path/homeSnapshot';
 	import {
 		availableGates,
@@ -17,7 +23,8 @@
 		delfUnlocked,
 		delfB1Unlocked,
 		delfB2Unlocked,
-		dalfC1Unlocked
+		dalfC1Unlocked,
+		pickCurrentUnitId
 	} from '$lib/lesson/progression';
 	import { buildLockReasonDescriptorMap } from '$lib/lesson/gates';
 	import {
@@ -49,6 +56,7 @@
 	import type OnboardingWizardComponent from '$lib/components/OnboardingWizard.svelte';
 	import CoachTip from '$lib/components/CoachTip.svelte';
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
+	import InstallAppBanner from '$lib/components/InstallAppBanner.svelte';
 	import { suggestUnitForWeakSkill } from '$lib/gamification/adaptiveSuggestions';
 	import { homeSubtitleForGoal } from '$lib/profile/goalCopy';
 	import * as m from '$lib/paraglide/messages';
@@ -72,24 +80,23 @@
 	let celebration = $state<CelebrationRequest | null>(null);
 	let celebrationLevel = $state<'full' | 'minimal'>('full');
 	let skillProfiles = $state<SkillProfileRecord[]>([]);
+	let placedLevel = $state<CefrLevel | undefined>(undefined);
 	let OnboardingWizard = $state<typeof OnboardingWizardComponent | null>(null);
 
-	const states = $derived(computeUnitStates(units, progressById, passedIds));
+	const states = $derived(computeUnitStates(units, progressById, passedIds, placedLevel));
 	const lockReasons = $derived(
-		formatLockReasonMap(buildLockReasonDescriptorMap(units, progressById, passedIds))
+		formatLockReasonMap(buildLockReasonDescriptorMap(units, progressById, passedIds, placedLevel))
 	);
-	const openGates = $derived(availableGates(progressById, passedIds));
+	const openGates = $derived(availableGates(progressById, passedIds, placedLevel));
 	const goalPercent = $derived(
 		goal.goal === 0 ? 0 : Math.min(100, Math.round((goal.xp / goal.goal) * 100))
 	);
 	const homeSubtitle = $derived(homeSubtitleForGoal(learningGoal, targetExamDate));
-	const a2Completed = $derived(delfUnlocked(passedIds));
-	const b1Completed = $derived(delfB1Unlocked(passedIds));
-	const b2Completed = $derived(delfB2Unlocked(passedIds));
-	const c1ExamUnlocked = $derived(dalfC1Unlocked(passedIds));
-	const currentUnitId = $derived(
-		units.find((u) => (states.get(u.id) ?? 'locked') === 'available')?.id
-	);
+	const a2Completed = $derived(delfUnlocked(passedIds, placedLevel));
+	const b1Completed = $derived(delfB1Unlocked(passedIds, placedLevel));
+	const b2Completed = $derived(delfB2Unlocked(passedIds, placedLevel));
+	const c1ExamUnlocked = $derived(dalfC1Unlocked(passedIds, placedLevel));
+	const currentUnitId = $derived(pickCurrentUnitId(units, states, placedLevel) ?? undefined);
 	const pendingGate = $derived(
 		openGates[0] ? { id: openGates[0].id, label: formatGateLabel(openGates[0]) } : null
 	);
@@ -168,6 +175,14 @@
 	});
 
 	async function loadHome() {
+		let onbHintDone = false;
+		try {
+			onbHintDone = localStorage.getItem('fp-onb-done') === '1';
+		} catch {
+			// Ignore restricted storage.
+		}
+		// Start loading the onboarding chunk in parallel with IndexedDB on first visit.
+		const onbPreload = onbHintDone ? null : import('$lib/components/OnboardingWizard.svelte');
 		const snap = await loadHomeSnapshot();
 		const s = await migrateLegacyLastExport(snap.settings);
 		totalXp = snap.totalXp;
@@ -175,6 +190,14 @@
 		loadedSettings = s;
 		hasExistingProgress = snap.cardCount > 0 || snap.progress.some((p) => p.status === 'completed');
 		onboarded = s.onboarded;
+		if (s.onboarded) {
+			try {
+				localStorage.setItem('fp-onb-done', '1');
+			} catch {
+				// Ignore restricted storage.
+			}
+		}
+		placedLevel = s.placedLevel;
 		learningGoal = s.learningGoal;
 		targetExamDate = s.targetExamDate;
 		reduceMotion = s.reduceMotion;
@@ -200,18 +223,26 @@
 				now: Date.now()
 			});
 		if (!s.onboarded) {
-			const mod = await import('$lib/components/OnboardingWizard.svelte');
+			const mod = await (onbPreload ?? import('$lib/components/OnboardingWizard.svelte'));
 			OnboardingWizard = mod.default;
 		}
 	}
 
-	async function finishOnboarding(profile: Partial<Settings>) {
+	async function finishOnboarding(
+		profile: Partial<Settings>,
+		options?: { redirectToPlacement?: boolean }
+	) {
 		onboarded = true;
 		if (profile.learningGoal) learningGoal = profile.learningGoal;
 		if (profile.targetExamDate !== undefined) targetExamDate = profile.targetExamDate;
 		loadedSettings = await settingsRepo.saveSettings(profile);
+		placedLevel = loadedSettings.placedLevel;
 		goal = await dailyGoalProgress();
 		void ensurePersistence();
+		if (options?.redirectToPlacement) {
+			await goto(resolve('/placement'));
+			return;
+		}
 		// First-time learners launch straight into Unit 1; returning learners who re-ran setup stay on Home.
 		if (!hasExistingProgress) {
 			const first = currentUnitId ?? units[0]?.id;
@@ -390,6 +421,20 @@
 					{#if adaptiveTip}
 						<CoachTip tip={adaptiveTip} />
 					{/if}
+
+					<InstallAppBanner />
+
+					<a
+						href={resolve('/lexicon')}
+						class="surface-card flex min-h-11 items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-foreground transition hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
+						data-testid="home-lexicon-link"
+					>
+						<span class="inline-flex items-center gap-2.5">
+							<Icon name="cards" size={16} class="shrink-0 text-primary" />
+							{m.lexicon_open_link()}
+						</span>
+						<Icon name="chevron-right" size={16} class="shrink-0 text-muted" />
+					</a>
 
 					{#if a2Completed || b1Completed || b2Completed || c1ExamUnlocked}
 						<section class="surface-card p-4" aria-label={m.home_mock_exams()}>

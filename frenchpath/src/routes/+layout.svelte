@@ -11,6 +11,7 @@
 	import { shellChrome, refreshDueCount } from '$lib/shell/chrome.svelte';
 	import { formatNavBadgeCount } from '$lib/shell/dueBadge';
 	import { initViewportObserver } from '$lib/platform/viewport.svelte';
+	import { installState } from '$lib/pwa/installState.svelte';
 	import type { IconName } from '$lib/components/icons';
 	import { LANGUAGES } from '$lib/i18n/languages';
 	import * as m from '$lib/paraglide/messages';
@@ -20,6 +21,8 @@
 		settingsRepo,
 		onDatabaseNotice,
 		DatabaseNewerError,
+		isStorageQuotaError,
+		isStorageUnavailableError,
 		type DatabaseNoticeKind
 	} from '$lib/db';
 	import { countDue } from '$lib/srs/queue';
@@ -67,7 +70,8 @@
 	const hideNav = $derived(
 		shellChrome.hideNav ||
 			(page.route.id?.startsWith('/learn/') ?? false) ||
-			page.route.id === '/review'
+			page.route.id === '/review' ||
+			page.route.id === '/placement'
 	);
 	const reviewBadge = $derived(formatNavBadgeCount(shellChrome.dueCount));
 
@@ -128,6 +132,7 @@
 	onMount(() => {
 		let cleanup: (() => void) | undefined;
 		const stopViewport = initViewportObserver();
+		const stopInstall = installState.init();
 
 		let notifying = false; // overlapping visibilitychange events must not double-notify
 
@@ -192,9 +197,17 @@
 
 		const onVisibility = () => void maybeNotifyRevision();
 		document.addEventListener('visibilitychange', onVisibility);
-		// A DatabaseNewerError already has its own, more useful banner.
+		// DatabaseNewerError, storage-quota, and restricted-storage errors already have dedicated notices.
 		const onUnhandledRejection = (event: PromiseRejectionEvent) => {
 			if (event.reason instanceof DatabaseNewerError) return;
+			if (isStorageQuotaError(event.reason)) {
+				dbNotice = 'quota';
+				return;
+			}
+			if (isStorageUnavailableError(event.reason)) {
+				dbNotice = 'unavailable';
+				return;
+			}
 			unexpectedError = true;
 		};
 		window.addEventListener('unhandledrejection', onUnhandledRejection);
@@ -206,6 +219,7 @@
 
 		return () => {
 			stopViewport();
+			stopInstall();
 			cleanup?.();
 			offDatabaseNotice();
 			window.removeEventListener('unhandledrejection', onUnhandledRejection);
@@ -216,6 +230,9 @@
 	function tabActive(href: string): boolean {
 		if (href === '/') {
 			return path === '/' || path.startsWith('/checkpoint/') || path.startsWith('/exam/');
+		}
+		if (href === '/progress') {
+			return path.startsWith('/progress') || path.startsWith('/lexicon');
 		}
 		if (href === '/settings') {
 			return path.startsWith('/settings') || path.startsWith('/privacy');
@@ -231,12 +248,28 @@
 		name="description"
 		content="Offline-first French learning for Indian learners (A1–C1) with spaced repetition. No account needed."
 	/>
+	<link rel="canonical" href="https://frenchpath.vercel.app/" />
 	<meta property="og:title" content="FrenchPath — Learn French" />
 	<meta
 		property="og:description"
 		content="Offline-first French PWA with Hindi/English bridges. Your progress stays on your device."
 	/>
 	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://frenchpath.vercel.app/" />
+	<meta property="og:image" content="https://frenchpath.vercel.app/og-card.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="FrenchPath — Offline-first French A1 to C1 learning PWA for Indian learners"
+	/>
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="FrenchPath — Learn French" />
+	<meta
+		name="twitter:description"
+		content="Offline-first French PWA with Indian language bridges and FSRS spaced repetition."
+	/>
+	<meta name="twitter:image" content="https://frenchpath.vercel.app/og-card.png" />
 	<meta name="theme-color" content="#f7f3ec" />
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted build-time string -->
 	{@html webManifestLink}
@@ -273,12 +306,22 @@
 		{#if dbNotice}
 			<div
 				class="fp-system-banner mx-auto w-full max-w-xl pt-3"
-				role={dbNotice === 'newer' ? 'alert' : 'status'}
+				role={dbNotice === 'blocked' ? 'status' : 'alert'}
 				data-testid="db-update-banner"
 			>
-				<InfoBanner variant="info">
-					<p>{dbNotice === 'newer' ? m.db_update_newer() : m.db_update_blocked()}</p>
-					{#if dbNotice === 'newer'}
+				<InfoBanner variant={dbNotice === 'quota' || dbNotice === 'unavailable' ? 'error' : 'info'}>
+					<p>
+						{#if dbNotice === 'newer'}
+							{m.db_update_newer()}
+						{:else if dbNotice === 'blocked'}
+							{m.db_update_blocked()}
+						{:else if dbNotice === 'quota'}
+							{m.db_storage_quota()}
+						{:else}
+							{m.db_storage_unavailable()}
+						{/if}
+					</p>
+					{#if dbNotice === 'newer' || dbNotice === 'unavailable'}
 						<div class="mt-3">
 							<button
 								type="button"
@@ -287,6 +330,12 @@
 								onclick={() => location.reload()}
 							>
 								{m.error_reload()}
+							</button>
+						</div>
+					{:else if dbNotice === 'quota'}
+						<div class="mt-3 flex flex-wrap gap-2">
+							<button type="button" class="btn-secondary text-sm" onclick={() => (dbNotice = null)}>
+								{m.save_failed_dismiss()}
 							</button>
 						</div>
 					{/if}

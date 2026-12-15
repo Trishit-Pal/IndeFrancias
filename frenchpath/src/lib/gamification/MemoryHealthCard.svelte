@@ -136,4 +136,14 @@
 			{/if}
 		</div>
 	{/if}
+
+	<div class="mt-3 border-t border-border pt-2">
+		<a
+			href={resolve('/lexicon')}
+			class="inline-flex min-h-11 items-center text-xs font-semibold text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
+			data-testid="memory-lexicon-link"
+		>
+			{m.lexicon_open_link()} →
+		</a>
+	</div>
 </section>

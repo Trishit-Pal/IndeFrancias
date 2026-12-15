@@ -1,7 +1,7 @@
 # FrenchPath — Engineering Architecture Map
 
 > Read this first. A concise map of the codebase + decision log so a new session orients
-> without re-exploring. Last revised 2026-12-14.
+> without re-exploring. Last revised 2026-12-15.
 
 ## Repo layout
 ```
@@ -18,14 +18,14 @@ Svelte 5 (runes, forced via `svelte.config.js`), SvelteKit + `@sveltejs/adapter-
 ## `src/lib/` domains
 | Domain | Path | Responsibility |
 |---|---|---|
-| **Data** | `db/` | IndexedDB schema + repos: settings, progress, srs cards, review log, stats, streak, skill profiles, assessments. |
+| **Data** | `db/` | IndexedDB schema + repos (`settings`, `progress`, `srs`, `reviewLog`, `stats`, `streak`, `skillProfile`, `assessments`) + `errors.ts` (quota & restricted-storage classification). |
 | **SRS** | `srs/` | FSRS-6 spaced repetition (`ts-fsrs`) + on-device weight optimizer (`fsrs-browser`), contextual review, leech rescue, tricky-word practice. |
 | **Lesson** | `lesson/` | `engine.ts` (grading, scoring), `complete.ts`, `gates.ts` / `progression.ts` (unit & checkpoint gating), `rubric.ts`, `exercises/*` (12 types). |
-| **Content** | `content/` | `loader`, `schema`, `lexicon`, `gloss` (native-language bridges), `packs/` (58 A1–C1 JSON units), `exams/` (DELF/DALF). |
-| **Assessment** | `assessment/` | `checkpoint.ts`, `tiers.ts` (gates g1..g16, milestones mA1..mC1, passed-ids, XP awards). |
+| **Content** | `content/` | `loader`, `schema`, `lexicon`, `lexiconIndex.ts` (searchable offline vocabulary index), `gloss` (native-language bridges), `packs/` (58 A1–C1 JSON units), `exams/` (DELF/DALF). |
+| **Assessment** | `assessment/` | `checkpoint.ts`, `placement.ts` (12-question adaptive A1–B2 placement quiz), `tiers.ts` (gates g1..g16, milestones mA1..mC1, passed-ids, XP awards). |
 | **Gamification** | `gamification/` | `streak`, `activity`, `progressSnapshot.ts`, `learningAnalytics.ts`, `stamps.ts` + `PassportStamps`, `TodayCard`, `WeeklyPostcard`, `XpWeekChart`, `ActivityHeatmap`, `ReviewForecastChart`, `MemoryHealthCard`, `CefrMasteryCard`, `skillProfileUpdate`, `adaptiveSuggestions`. |
 | **Audio & Speech** | `audio/` `speech/` | `tts.ts` (Web Speech → native plugin), `RecordCompare.svelte`, on-device Vosk ASR (`modelSource.ts`, `asr.ts`, `score.ts`, `recordAndScore.ts`). |
-| **PWA & Sync** | `pwa/` `sync/` | `backup.ts` / `backupSchema.ts` / `merge.ts`, `crypto.ts` / `mergeFile.ts` (E2EE sync), `persist.ts`, `revisionNotify.ts`, `updatePrompt.ts`, `wipeLocalData.ts`. |
+| **PWA & Sync** | `pwa/` `sync/` | `backup.ts` / `backupSchema.ts` / `merge.ts`, `crypto.ts` / `mergeFile.ts` (E2EE sync), `persist.ts`, `revisionNotify.ts`, `updatePrompt.ts`, `installPrompt.ts` / `installState.svelte.ts`, `wipeLocalData.ts`. |
 | **i18n & Profile** | `i18n/` `profile/` | `languages.ts` (13-locale registry), `formatters.ts`, `types`, `goalCopy`, `frenchTips`. |
 | **Theme & Shell** | `theme/` `shell/` `stores/` | `apply.ts` (+ zero-flash `static/theme-init.js`), `tokens.css` / `animations.css` / `characters.css` (**Riviera & Terracotta**, ADR-11), `AppNav.svelte` (3-tier shell: bottom bar, short-landscape 64px left rail, tablet-to-ultrawide sticky top bar), `chrome.svelte.ts`, `dueBadge.ts`, `online.svelte.ts`. |
 | **Exam** | `exam/` | `MockExamRunner.svelte`, `MockExamLoader.svelte`, `ExamHeader.svelte`, `ExamTimer.svelte`, `completeExam.ts`, `score.ts`, `types.ts`. |
@@ -33,7 +33,7 @@ Svelte 5 (runes, forced via `svelte.config.js`), SvelteKit + `@sveltejs/adapter-
 | **Platform & Security** | `platform/` `security/` `utils/` | Capacitor/Tauri/web seam (`shell.ts`, `haptics.ts`, `updates.ts`, `backup.ts`, `viewport.svelte.ts`, `viewportGeometry.ts`), header & bundle hygiene specs, `seededShuffle.ts`, `accentInsert.ts`, `digitKey.ts`, `date.ts`. |
 
 ## Routes (`src/routes/`)
-`/` home (Riviera atlas + 3-tier adaptive shell: portrait bottom bar, short-landscape 64px left rail, tablet-to-ultrawide sticky editorial top bar) · `/learn` (redirects to `/`) · `/learn/[unitId]` lesson · `/review` FSRS (`FlipReviewCard`, `ContextCard`) · `/progress` L'Atelier / Progress · `/settings` · `/privacy` · `/checkpoint/[groupId]` · `/exam/{delf-a2,delf-b1,delf-b2,dalf-c1}`. Global chrome + nav in `+layout.svelte` + `AppNav.svelte`; global CSS `routes/layout.css`.
+`/` home (Riviera atlas + 3-tier adaptive shell: portrait bottom bar, short-landscape 64px left rail, tablet-to-ultrawide sticky editorial top bar) · `/learn` (redirects to `/`) · `/learn/[unitId]` lesson · `/review` FSRS (`FlipReviewCard`, `ContextCard`) · `/progress` L'Atelier / Progress · `/lexicon` searchable offline vocabulary dictionary · `/placement` adaptive CEFR placement check · `/settings` · `/privacy` · `/checkpoint/[groupId]` · `/exam/{delf-a2,delf-b1,delf-b2,dalf-c1}`. Global chrome + nav in `+layout.svelte` + `AppNav.svelte`; global CSS `routes/layout.css`.
 
 ## Cross-cutting
 - **i18n** — paraglide; messages in `messages/{locale}.json` (13 locales: en, hi, hinglish, bn, ta, te, kn, mr, gu, pa, ml, or, as; base `en`; the one list is `src/lib/i18n/languages.ts`). Generated code in `src/lib/paraglide` (**gitignored**, regen on build).

@@ -73,7 +73,8 @@ export const settingsSchema = z.object({
 	fsrsOptimizedAt: epochMsSchema.nullable().optional(),
 	fsrsOptimizedReviewCount: z.number().int().min(0).optional(),
 	updateCheckEnabled: z.boolean().optional(),
-	lastExportAt: z.string().nullable().optional()
+	lastExportAt: z.string().nullable().optional(),
+	placedLevel: cefr.optional()
 });
 
 export const progressSchema = z.object({

@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import type { Exercise } from '$lib/content/schema';
 	import { gradeExercise, type ExerciseResponse } from '$lib/lesson/engine';
-	import { speakFrench, stopSpeaking, ttsAvailable } from '$lib/audio/tts';
+	import { hasFrenchVoice, speakFrench, stopSpeaking, ttsAvailable } from '$lib/audio/tts';
 	import { answerInputClass } from './inputClass';
 	import type { Lexicon } from '$lib/content/lexicon';
 	import GlossText from '$lib/components/GlossText.svelte';
@@ -25,9 +26,29 @@
 
 	const value = $derived(response?.type === 'listening' ? response.text : '');
 	const isCorrect = $derived(submitted && response ? gradeExercise(exercise, response) : false);
+	const canSpeak = ttsAvailable();
 	let playing = $state(false);
 	let showShadow = $state(false);
+	let missingFrenchVoice = $state(false);
+	let showAudioFallback = $state(false);
 	let inputEl = $state<HTMLInputElement | null>(null);
+
+	onMount(() => {
+		if (!canSpeak) {
+			missingFrenchVoice = true;
+			showAudioFallback = true;
+			return;
+		}
+		let alive = true;
+		void hasFrenchVoice().then((ok) => {
+			if (alive && !ok) {
+				missingFrenchVoice = true;
+			}
+		});
+		return () => {
+			alive = false;
+		};
+	});
 
 	$effect(() => () => stopSpeaking());
 
@@ -47,7 +68,7 @@
 
 <div class="space-y-3">
 	<p class="text-lg font-semibold text-foreground">{m.listening_prompt()}</p>
-	{#if ttsAvailable()}
+	{#if canSpeak}
 		<div class="flex flex-wrap items-center gap-3">
 			<button
 				type="button"
@@ -69,8 +90,31 @@
 			<ShadowingPlayer audioText={exercise.audioText} />
 		{/if}
 	{/if}
+	{#if missingFrenchVoice}
+		<div
+			class="rounded-lg border border-border bg-subtle px-3 py-2.5 text-sm"
+			data-testid="listening-no-voice-notice"
+		>
+			<p class="text-xs text-muted">{m.tts_missing_voice_exercise_hint()}</p>
+			{#if !exercise.passage}
+				<button
+					type="button"
+					class="mt-1.5 text-xs font-semibold text-primary underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
+					onclick={() => (showAudioFallback = !showAudioFallback)}
+					data-testid="listening-text-fallback-toggle"
+				>
+					{showAudioFallback ? m.tts_hide_text_fallback() : m.tts_show_text_fallback()}
+				</button>
+				{#if showAudioFallback}
+					<p class="mt-2 text-base text-foreground" data-testid="listening-text-fallback">
+						<GlossText text={exercise.audioText} {lexicon} />
+					</p>
+				{/if}
+			{/if}
+		</div>
+	{/if}
 	{#if exercise.passage}
-		<details class="text-sm text-muted">
+		<details class="text-sm text-muted" open={missingFrenchVoice}>
 			<summary class="flex min-h-11 cursor-pointer items-center font-medium text-foreground">
 				{m.listening_show_transcript()}
 			</summary>

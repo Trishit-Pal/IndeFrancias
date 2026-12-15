@@ -741,4 +741,15 @@ describe('mergePayloads', () => {
 		expect(local).toEqual(localSnapshot);
 		expect(remote).toEqual(remoteSnapshot);
 	});
+
+	it('settings merge keeps the higher placedLevel across devices (ADR-9)', () => {
+		const a = payload({ settings: settings({ placedLevel: 'A2' }) });
+		const b = payload({ settings: settings({ placedLevel: 'B2' }) });
+		expect(mergePayloads(a, b).merged.settings?.placedLevel).toBe('B2');
+		expect(mergePayloads(b, a).merged.settings?.placedLevel).toBe('B2');
+
+		const none = payload({ settings: settings() });
+		expect(mergePayloads(none, a).merged.settings?.placedLevel).toBe('A2');
+		expect(mergePayloads(a, none).merged.settings?.placedLevel).toBe('A2');
+	});
 });

@@ -4,7 +4,7 @@
 // state in memory. So the prompt is held while one of those screens is open and
 // appears on the next screen instead: the daily loop wins ties (PRODUCT.md).
 
-const SESSION_ROUTE_PREFIXES = ['/learn/', '/checkpoint/', '/exam/', '/review'];
+const SESSION_ROUTE_PREFIXES = ['/learn/', '/checkpoint/', '/exam/', '/review', '/placement'];
 
 /** `routeId` is SvelteKit's `page.route.id`, e.g. `/learn/[unitId]`; null on an error page. */
 export function isSessionRoute(routeId: string | null): boolean {

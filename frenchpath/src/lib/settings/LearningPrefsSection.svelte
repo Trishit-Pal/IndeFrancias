@@ -258,6 +258,36 @@
 		</label>
 	</div>
 
+	<div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+		<div>
+			<p class="text-sm font-medium text-foreground">{m.settings_placement_label()}</p>
+			<p class="text-xs text-muted" data-testid="settings-placement-status">
+				{settings.placedLevel
+					? m.settings_placement_placed({ level: settings.placedLevel })
+					: m.settings_placement_beginner()}
+			</p>
+		</div>
+		<div class="flex flex-wrap gap-2">
+			<a
+				href={resolve('/placement')}
+				class="btn-secondary text-sm"
+				data-testid="settings-placement-link"
+			>
+				{settings.placedLevel ? m.settings_placement_retake() : m.settings_placement_take()}
+			</a>
+			{#if settings.placedLevel}
+				<button
+					type="button"
+					class="btn-secondary text-sm"
+					onclick={() => void onUpdate({ placedLevel: undefined })}
+					data-testid="settings-placement-reset"
+				>
+					{m.settings_placement_reset()}
+				</button>
+			{/if}
+		</div>
+	</div>
+
 	<div class="mt-4 flex flex-wrap gap-2">
 		<button
 			type="button"

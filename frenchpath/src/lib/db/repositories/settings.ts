@@ -7,6 +7,9 @@ export function normalizeSettings(stored: Partial<Settings> | undefined): Settin
 	if (stored?.dailyGoalPreset && stored.dailyGoalXp === undefined) {
 		merged.dailyGoalXp = xpFromPreset(stored.dailyGoalPreset);
 	}
+	if (merged.placedLevel === undefined) {
+		delete merged.placedLevel;
+	}
 	return merged;
 }
 

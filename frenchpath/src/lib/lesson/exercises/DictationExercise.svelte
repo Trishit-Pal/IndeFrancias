@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import type { Exercise } from '$lib/content/schema';
 	import { gradeExercise, type ExerciseResponse } from '$lib/lesson/engine';
-	import { speakFrench, stopSpeaking, ttsAvailable } from '$lib/audio/tts';
+	import { hasFrenchVoice, speakFrench, stopSpeaking, ttsAvailable } from '$lib/audio/tts';
 	import { answerInputClass } from './inputClass';
 	import type { Lexicon } from '$lib/content/lexicon';
 	import GlossText from '$lib/components/GlossText.svelte';
@@ -28,7 +29,20 @@
 	const canSpeak = ttsAvailable();
 	let playing = $state(false);
 	let showShadow = $state(false);
+	let missingFrenchVoice = $state(false);
+	let showTextFallback = $state(false);
 	let inputEl = $state<HTMLInputElement | null>(null);
+
+	onMount(() => {
+		if (!canSpeak) return;
+		let alive = true;
+		void hasFrenchVoice().then((ok) => {
+			if (alive) missingFrenchVoice = !ok;
+		});
+		return () => {
+			alive = false;
+		};
+	});
 
 	$effect(() => () => stopSpeaking());
 
@@ -79,6 +93,27 @@
 		</div>
 		{#if showShadow}
 			<ShadowingPlayer audioText={exercise.audioText} />
+		{/if}
+		{#if missingFrenchVoice}
+			<div
+				class="rounded-lg border border-border bg-subtle px-3 py-2.5 text-sm"
+				data-testid="dictation-no-voice-notice"
+			>
+				<p class="text-xs text-muted">{m.tts_missing_voice_exercise_hint()}</p>
+				<button
+					type="button"
+					class="mt-1.5 text-xs font-semibold text-primary underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
+					onclick={() => (showTextFallback = !showTextFallback)}
+					data-testid="dictation-text-fallback-toggle"
+				>
+					{showTextFallback ? m.tts_hide_text_fallback() : m.tts_show_text_fallback()}
+				</button>
+				{#if showTextFallback}
+					<p class="mt-2 text-base text-foreground" data-testid="dictation-text-fallback">
+						<GlossText text={exercise.audioText} {lexicon} />
+					</p>
+				{/if}
+			</div>
 		{/if}
 	{:else}
 		<p class="rounded-lg bg-subtle px-3 py-2 text-foreground">
