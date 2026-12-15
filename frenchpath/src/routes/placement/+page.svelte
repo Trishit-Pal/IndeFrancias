@@ -15,10 +15,12 @@
 		type PlacementOutcome,
 		type PlacementQuestion
 	} from '$lib/assessment/placement';
+	import PlacementResultCard from '$lib/assessment/PlacementResultCard.svelte';
 	import { gradeExercise, type ExerciseResponse } from '$lib/lesson/engine';
 	import { settingsRepo } from '$lib/db';
 	import type { CefrLevel } from '$lib/db/schema';
 	import type { Lexicon } from '$lib/content/lexicon';
+	import { logDevError } from '$lib/platform/logger';
 	import Exercise from '$lib/lesson/exercises/Exercise.svelte';
 	import ExitGuard from '$lib/components/ExitGuard.svelte';
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
@@ -54,8 +56,8 @@
 		try {
 			const settings = await settingsRepo.getSettings();
 			currentPlaced = settings.placedLevel;
-		} catch {
-			// Ignore initial read error; intro still renders cleanly.
+		} catch (error) {
+			logDevError('placement', 'initial settings read failed', error);
 		}
 	});
 
@@ -72,7 +74,8 @@
 			submitted = false;
 			isCorrect = false;
 			phase = 'quiz';
-		} catch {
+		} catch (error) {
+			logDevError('placement', 'band load failed', error);
 			phase = 'error';
 		}
 	}
@@ -120,29 +123,25 @@
 		phase = 'result';
 	}
 
-	async function applyAndStart(level: CefrLevel) {
-		if (saving) return;
-		saving = true;
-		saveError = false;
-		try {
-			await applyPlacementLevel(level);
-			const targetUnit = startingUnitIdForLevel(level);
-			await goto(resolve('/learn/[unitId]', { unitId: targetUnit }));
-		} catch {
-			saveError = true;
-		} finally {
-			saving = false;
-		}
+	function handleFormSubmit(event: SubmitEvent) {
+		event.preventDefault();
+		if (submitted) void nextStep();
+		else submitAnswer();
 	}
 
-	async function applyAndGoHome(level: CefrLevel) {
+	async function applyPlacement(level: CefrLevel, destination: 'lesson' | 'home') {
 		if (saving) return;
 		saving = true;
 		saveError = false;
 		try {
 			await applyPlacementLevel(level);
-			await goto(resolve('/'));
-		} catch {
+			if (destination === 'lesson') {
+				await goto(resolve('/learn/[unitId]', { unitId: startingUnitIdForLevel(level) }));
+			} else {
+				await goto(resolve('/'));
+			}
+		} catch (error) {
+			logDevError('placement', 'apply placement failed', error);
 			saveError = true;
 		} finally {
 			saving = false;
@@ -257,7 +256,7 @@
 				<div class="fp-progress-fill" style="width:{progressPct}%"></div>
 			</div>
 
-			<section class="surface-card p-5" data-testid="placement-question">
+			<form class="surface-card p-5" onsubmit={handleFormSubmit} data-testid="placement-question">
 				{#key `${currentBand}-${itemIndex}`}
 					<Exercise
 						exercise={currentItem.exercise}
@@ -283,84 +282,22 @@
 				<div class="mt-5 flex justify-end">
 					{#if !submitted}
 						<button
-							type="button"
+							type="submit"
 							class="btn-primary text-sm"
 							disabled={!response}
-							onclick={submitAnswer}
 							data-testid="placement-submit"
 						>
 							{m.lesson_check()}
 						</button>
 					{:else}
-						<button
-							type="button"
-							class="btn-primary text-sm"
-							onclick={() => void nextStep()}
-							data-testid="placement-next"
-						>
+						<button type="submit" class="btn-primary text-sm" data-testid="placement-next">
 							{m.lesson_continue()}
 						</button>
 					{/if}
 				</div>
-			</section>
+			</form>
 		</div>
 	{:else if phase === 'result' && outcome}
-		<div class="surface-card space-y-5 p-6" data-testid="placement-result">
-			<div>
-				<span
-					class="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary"
-				>
-					{m.placement_result_eyebrow()}
-				</span>
-				<h1 class="fp-display-md mt-2 text-foreground" data-testid="placement-recommended-level">
-					{m.placement_result_heading({ level: outcome.placedLevel })}
-				</h1>
-				<p class="mt-1.5 text-sm text-muted">
-					{outcome.placedLevel === 'A1'
-						? m.placement_result_a1_desc()
-						: m.placement_result_unlock_desc({ level: outcome.placedLevel })}
-				</p>
-			</div>
-
-			<ul class="divide-y divide-border rounded-lg border border-border bg-subtle">
-				{#each outcome.bandScores as row (row.band)}
-					<li class="flex items-center justify-between px-4 py-2.5 text-sm">
-						<span class="font-semibold text-foreground">{row.band}</span>
-						<span
-							class="fp-figure text-xs font-semibold {row.passed ? 'text-sage-text' : 'text-muted'}"
-						>
-							{row.correct} / {row.total}
-						</span>
-					</li>
-				{/each}
-			</ul>
-
-			{#if saveError}
-				<InfoBanner variant="error" role="alert">
-					{m.save_failed_banner()}
-				</InfoBanner>
-			{/if}
-
-			<div class="flex flex-wrap gap-3">
-				<button
-					type="button"
-					class="btn-primary text-sm"
-					disabled={saving}
-					onclick={() => void applyAndStart(outcome!.placedLevel)}
-					data-testid="placement-apply-start"
-				>
-					{m.placement_apply_start({ level: outcome.placedLevel })}
-				</button>
-				<button
-					type="button"
-					class="btn-secondary text-sm"
-					disabled={saving}
-					onclick={() => void applyAndGoHome(outcome!.placedLevel)}
-					data-testid="placement-apply-home"
-				>
-					{m.placement_apply_home()}
-				</button>
-			</div>
-		</div>
+		<PlacementResultCard {outcome} {saving} {saveError} onApply={applyPlacement} />
 	{/if}
 </main>

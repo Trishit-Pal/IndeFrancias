@@ -1,4 +1,5 @@
 import { isDesktopPlatform, isNativePlatform } from '$lib/platform';
+import { logDevError } from '$lib/platform/logger';
 import {
 	readInstallDismissed,
 	resolveInstallMode,
@@ -78,7 +79,8 @@ class InstallState {
 			}
 			this.refresh();
 			return outcome === 'accepted';
-		} catch {
+		} catch (error) {
+			logDevError('install', 'prompt failed', error);
 			return false;
 		} finally {
 			this.installing = false;

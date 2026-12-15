@@ -59,6 +59,7 @@
 	import InstallAppBanner from '$lib/components/InstallAppBanner.svelte';
 	import { suggestUnitForWeakSkill } from '$lib/gamification/adaptiveSuggestions';
 	import { homeSubtitleForGoal } from '$lib/profile/goalCopy';
+	import { logDevError } from '$lib/platform/logger';
 	import * as m from '$lib/paraglide/messages';
 
 	const units = listUnitSummaries();
@@ -167,7 +168,7 @@
 			await loadHome();
 		} catch (error) {
 			// IndexedDB unavailable or corrupt read: show a recoverable error, never a blank page.
-			console.error('[home] load failed', error);
+			logDevError('home', 'load failed', error);
 			loadError = true;
 		} finally {
 			loaded = true;

@@ -23,6 +23,7 @@
 	import CharacterMira from '$lib/components/CharacterMira.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import { isNativePlatform } from '$lib/platform';
+	import { logDevError } from '$lib/platform/logger';
 	import { tapHaptic } from '$lib/platform/haptics';
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import type { NativeLanguage } from '$lib/db/schema';
@@ -157,7 +158,7 @@
 			cardStartedAt = Date.now();
 		} catch (error) {
 			// A failed IndexedDB read or content load must not leave the page on "Loading…" forever.
-			console.error('[review] load failed', error);
+			logDevError('review', 'load failed', error);
 			phase = 'error';
 		}
 	}

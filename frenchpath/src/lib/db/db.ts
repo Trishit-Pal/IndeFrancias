@@ -9,6 +9,7 @@ import {
 } from 'idb';
 import { DB_NAME, DB_VERSION, type FrenchPathDB } from './schema';
 import { isStorageQuotaError, isStorageUnavailableError } from './errors';
+import { logDevWarn } from '../platform/logger';
 
 let dbPromise: Promise<IDBPDatabase<FrenchPathDB>> | null = null;
 
@@ -70,6 +71,7 @@ function isVersionError(error: unknown): boolean {
  */
 export function getDB(): Promise<IDBPDatabase<FrenchPathDB>> {
 	if (typeof indexedDB === 'undefined') {
+		logDevWarn('db', 'storage unavailable', 'indexedDB global missing');
 		notify('unavailable');
 		throw new Error('IndexedDB is not available in this environment.');
 	}
@@ -131,8 +133,10 @@ export function getDB(): Promise<IDBPDatabase<FrenchPathDB>> {
 					throw new DatabaseNewerError();
 				}
 				if (isStorageQuotaError(error)) {
+					logDevWarn('db', 'storage quota exceeded', 'openDB');
 					notify('quota');
 				} else if (isStorageUnavailableError(error)) {
+					logDevWarn('db', 'storage unavailable', 'openDB');
 					notify('unavailable');
 				}
 				throw error;
@@ -189,6 +193,7 @@ export async function writeAtomically<Name extends StoreNames<FrenchPathDB>, T>(
 			// Already finished (committed or aborted by the browser) — nothing to undo.
 		}
 		if (isStorageQuotaError(error)) {
+			logDevWarn('db', 'storage quota exceeded', 'writeAtomically');
 			notify('quota');
 		}
 		throw error;
