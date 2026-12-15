@@ -78,15 +78,18 @@ describe('applyPlacementLevel', () => {
 		await resetDatabase();
 	});
 
-	it('stores placedLevel without creating fake progress or SRS cards, and clears on A1', async () => {
+	it('stores placedLevel and onboarded without creating fake progress or SRS cards, and clears on A1', async () => {
 		const saved = await applyPlacementLevel('B1');
 		expect(saved.placedLevel).toBe('B1');
+		expect(saved.onboarded).toBe(true);
 		expect(await progressRepo.getAllProgress()).toHaveLength(0);
 		expect(await srsRepo.getAllCards()).toHaveLength(0);
 
 		const cleared = await applyPlacementLevel('A1');
 		expect(cleared.placedLevel).toBeUndefined();
+		expect(cleared.onboarded).toBe(true);
 		const reloaded = await settingsRepo.getSettings();
 		expect(reloaded.placedLevel).toBeUndefined();
+		expect(reloaded.onboarded).toBe(true);
 	});
 });

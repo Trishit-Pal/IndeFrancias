@@ -315,14 +315,16 @@
 				</button>
 			{/if}
 			<div class="mt-4">
-				<ExerciseView
-					exercise={current}
-					bind:response
-					{submitted}
-					{hintText}
-					hiddenMcqIndices={hiddenMcq}
-					{lexicon}
-				/>
+				{#key `${index}:${current.id}`}
+					<ExerciseView
+						exercise={current}
+						bind:response
+						{submitted}
+						{hintText}
+						hiddenMcqIndices={hiddenMcq}
+						{lexicon}
+					/>
+				{/key}
 			</div>
 			{#if !submitted}
 				<button

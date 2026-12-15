@@ -3,7 +3,7 @@
 // "All syllabus" loads all 58 packs lazily on demand and caches them in memory.
 import type { Card, Unit } from './schema';
 import { getGloss } from './gloss';
-import { listUnitSummaries, loadUnit } from './loader';
+import * as contentLoader from './loader';
 import type { CefrLevel, NativeLanguage, SrsCard } from '$lib/db/schema';
 import { classifyMemoryStage, type MemoryStage } from '$lib/gamification/learningAnalytics';
 
@@ -110,21 +110,32 @@ export async function loadLearnedLexicon(
 		...new Set(srsCards.map((c) => unitIdFromSrsCardId(c.cardId)).filter(Boolean))
 	] as string[];
 	if (unitIds.length === 0) return [];
-	const loaded = await Promise.all(unitIds.map((id) => loadUnit(id).catch(() => null)));
+	const loaded = await Promise.all(unitIds.map((id) => contentLoader.loadUnit(id).catch(() => null)));
 	const units = loaded.filter((u): u is Unit => u !== null);
 	return buildLexiconEntries(units, nativeLanguage, srsCards, true);
 }
 
 let allUnitsPromise: Promise<Unit[]> | null = null;
 
-/** Lazily loads all 58 syllabus units on demand (memoised for the session). */
+/** Clears the session syllabus cache (test helper). */
+export function resetSyllabusCacheForTest(): void {
+	allUnitsPromise = null;
+}
+
+/** Lazily loads all 58 syllabus units on demand (memoised for the session, cleared on failure). */
 export async function loadAllSyllabusLexicon(
 	srsCards: readonly SrsCard[],
 	nativeLanguage: NativeLanguage
 ): Promise<LexiconEntry[]> {
 	if (!allUnitsPromise) {
-		const summaries = listUnitSummaries();
-		allUnitsPromise = Promise.all(summaries.map((s) => loadUnit(s.id)));
+		const summaries = contentLoader.listUnitSummaries();
+		const pending = Promise.all(summaries.map((s) => contentLoader.loadUnit(s.id))).catch(
+			(err: unknown) => {
+				if (allUnitsPromise === pending) allUnitsPromise = null;
+				throw err;
+			}
+		);
+		allUnitsPromise = pending;
 	}
 	const units = await allUnitsPromise;
 	return buildLexiconEntries(units, nativeLanguage, srsCards, false);

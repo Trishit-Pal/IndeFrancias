@@ -108,6 +108,11 @@
 	async function rerunSetupTour() {
 		try {
 			await settingsRepo.saveSettings({ onboarded: false });
+			try {
+				localStorage.removeItem('fp-onb-done');
+			} catch {
+				// Ignore restricted storage.
+			}
 			await goto(resolve('/'));
 		} catch {
 			onMessage(m.save_failed_banner());

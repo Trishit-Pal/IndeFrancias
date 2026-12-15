@@ -106,10 +106,20 @@ export function startingUnitIdForLevel(level: CefrLevel): string {
 
 /**
  * Persists the learner's starting level without writing fake progress, XP, or SRS cards.
+ * Marks onboarding complete so direct `/placement` visitors land on their unlocked path.
  * Placing at A1 clears `placedLevel` so the standard beginner sequence applies.
  */
-export function applyPlacementLevel(level: CefrLevel): Promise<Settings> {
-	return settingsRepo.saveSettings({
+export async function applyPlacementLevel(level: CefrLevel): Promise<Settings> {
+	const saved = await settingsRepo.saveSettings({
+		onboarded: true,
 		placedLevel: level === 'A1' ? undefined : level
 	});
+	try {
+		if (typeof localStorage !== 'undefined') {
+			localStorage.setItem('fp-onb-done', '1');
+		}
+	} catch {
+		// Private mode or restricted storage — IndexedDB remains the source of truth.
+	}
+	return saved;
 }

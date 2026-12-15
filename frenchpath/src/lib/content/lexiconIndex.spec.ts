@@ -1,12 +1,14 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import {
 	buildLexiconEntries,
 	filterLexiconEntries,
+	loadAllSyllabusLexicon,
 	loadLearnedLexicon,
 	normalizeLexiconQuery,
+	resetSyllabusCacheForTest,
 	unitIdFromSrsCardId
 } from './lexiconIndex';
-import { loadUnit } from './loader';
+import * as contentLoader from './loader';
 import type { SrsCard } from '$lib/db/schema';
 
 function makeSrsCard(
@@ -48,8 +50,13 @@ describe('normalizeLexiconQuery & unitIdFromSrsCardId', () => {
 });
 
 describe('lexiconIndex', () => {
+	afterEach(() => {
+		vi.restoreAllMocks();
+		resetSyllabusCacheForTest();
+	});
+
 	it('builds learned entries with maturity stages and filters diacritic-insensitively', async () => {
-		const unit = await loadUnit('a1-unit-01');
+		const unit = await contentLoader.loadUnit('a1-unit-01');
 		const firstCard = unit.cards[0]!;
 		const srs = [makeSrsCard(unit.id, firstCard.id, 30, 2, 6)];
 
@@ -67,5 +74,27 @@ describe('lexiconIndex', () => {
 
 		const wrongLevel = filterLexiconEntries(allInUnit, { query: asciiQuery, cefrLevel: 'B2' });
 		expect(wrongLevel).toHaveLength(0);
+	});
+
+	it('clears the syllabus cache on failure so a subsequent retry succeeds', async () => {
+		const unit = await contentLoader.loadUnit('a1-unit-01');
+		vi.spyOn(contentLoader, 'listUnitSummaries').mockReturnValue([
+			{
+				id: unit.id,
+				cefrLevel: unit.cefrLevel,
+				order: unit.order,
+				title: unit.title,
+				objective: unit.objective
+			}
+		]);
+		const loadSpy = vi
+			.spyOn(contentLoader, 'loadUnit')
+			.mockRejectedValueOnce(new Error('offline chunk missing'))
+			.mockResolvedValueOnce(unit);
+
+		await expect(loadAllSyllabusLexicon([], 'en')).rejects.toThrow('offline chunk missing');
+		const recovered = await loadAllSyllabusLexicon([], 'en');
+		expect(recovered.length).toBe(unit.cards.length);
+		expect(loadSpy).toHaveBeenCalledTimes(2);
 	});
 });
