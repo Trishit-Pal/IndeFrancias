@@ -594,5 +594,22 @@
 	"queue_next_under_hour": "1 గంటలోపు",
 	"queue_next_hours": "{hours} గం",
 	"lesson_start_checkpoint": "చెక్‌పాయింట్ ప్రారంభించు: {label}",
-	"settings_difficulty_hint": "చెక్‌పాయింట్ పాస్ స్కోర్, రివ్యూ వ్యవధి మరియు కఠిన మోడ్ కార్డు సూచనలను మారుస్తుంది."
+	"settings_difficulty_hint": "చెక్‌పాయింట్ పాస్ స్కోర్, రివ్యూ వ్యవధి మరియు కఠిన మోడ్ కార్డు సూచనలను మారుస్తుంది.",
+	"progress_forecast_title": "7 రోజుల పునశ్చరణ అంచనా",
+	"progress_forecast_total": "{count} కార్డులు షెడ్యూల్ అయ్యాయి",
+	"progress_forecast_today": "ఈరోజు",
+	"progress_forecast_day_readout": "{date} · {count} బాకీ",
+	"progress_memory_title": "జ్ఞాపకశక్తి పరిపక్వత",
+	"progress_memory_new": "కొత్తవి",
+	"progress_memory_learning": "నేర్చుకుంటున్నవి",
+	"progress_memory_young": "తాజావి",
+	"progress_memory_mature": "స్థిరమైనవి",
+	"progress_memory_empty": "దీర్ఘకాల జ్ఞాపకశక్తి కోసం మీ మొదటి పాఠాన్ని పూర్తి చేయండి.",
+	"progress_memory_leeches": "{count} కష్టమైన కార్డులకు అదనపు అభ్యాసం అవసరం",
+	"progress_recall_label": "30 రోజుల జ్ఞాపకం",
+	"progress_recall_target": "లక్ష్యం {percent}%",
+	"progress_recall_pace": "సగటు వేగం: {seconds} సె.",
+	"progress_cefr_title": "సిలబస్ పురోగతి",
+	"progress_cefr_units": "{done} / {total} యూనిట్లు",
+	"progress_active_minutes": "{minutes} నిమిషాల అభ్యాసం"
 }

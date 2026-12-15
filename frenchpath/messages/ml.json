@@ -594,5 +594,22 @@
 	"queue_next_under_hour": "1 മണിക്കൂറിൽ താഴെ",
 	"queue_next_hours": "{hours} മണി",
 	"lesson_start_checkpoint": "ചെക്ക്പോയിന്റ് തുടങ്ങുക: {label}",
-	"settings_difficulty_hint": "ചെക്ക്പോയിന്റ് പാസ് മാർക്ക്, റിവ്യൂ ഇടവേള, ഹാർഡ് മോഡ് കാർഡ് സൂചനകൾ എന്നിവ മാറ്റുന്നു."
+	"settings_difficulty_hint": "ചെക്ക്പോയിന്റ് പാസ് മാർക്ക്, റിവ്യൂ ഇടവേള, ഹാർഡ് മോഡ് കാർഡ് സൂചനകൾ എന്നിവ മാറ്റുന്നു.",
+	"progress_forecast_title": "7 ദിവസത്തെ പുനരവലോകന പ്രവചനം",
+	"progress_forecast_total": "{count} കാർഡുകൾ നിശ്ചയിച്ചു",
+	"progress_forecast_today": "ഇന്ന്",
+	"progress_forecast_day_readout": "{date} · {count} ബാക്കി",
+	"progress_memory_title": "ഓർമ്മയുടെ പക്വത",
+	"progress_memory_new": "പുതിയവ",
+	"progress_memory_learning": "പഠിക്കുന്നു",
+	"progress_memory_young": "പുതുമയുള്ളവ",
+	"progress_memory_mature": "ഉറച്ചവ",
+	"progress_memory_empty": "ദീർഘകാല ഓർമ്മ വളർത്താൻ നിങ്ങളുടെ ആദ്യ പാഠം പൂർത്തിയാക്കുക.",
+	"progress_memory_leeches": "{count} ബുദ്ധിമുട്ടുള്ള കാർഡുകൾക്ക് അധിക പരിശീലനം വേണം",
+	"progress_recall_label": "30 ദിവസത്തെ ഓർമ്മ",
+	"progress_recall_target": "ലക്ഷ്യം {percent}%",
+	"progress_recall_pace": "ശരാശരി വേഗം: {seconds} സെ.",
+	"progress_cefr_title": "പാഠ്യപദ്ധതി പുരോഗതി",
+	"progress_cefr_units": "{done} / {total} യൂണിറ്റുകൾ",
+	"progress_active_minutes": "{minutes} മിനിറ്റ് പഠനം"
 }

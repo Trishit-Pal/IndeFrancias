@@ -594,5 +594,22 @@
 	"queue_next_under_hour": "1 ଘଣ୍ଟାରୁ କମ୍",
 	"queue_next_hours": "{hours} ଘଣ୍ଟା",
 	"lesson_start_checkpoint": "ଚେକ୍‌ପଏଣ୍ଟ ଆରମ୍ଭ କରନ୍ତୁ: {label}",
-	"settings_difficulty_hint": "ଚେକ୍‌ପଏଣ୍ଟ ପାସ୍ ସ୍କୋର, ସମୀକ୍ଷା ବ୍ୟବଧାନ ଏବଂ କଠିନ ମୋଡ୍ କାର୍ଡ ସଙ୍କେତ ବଦଳାଏ।"
+	"settings_difficulty_hint": "ଚେକ୍‌ପଏଣ୍ଟ ପାସ୍ ସ୍କୋର, ସମୀକ୍ଷା ବ୍ୟବଧାନ ଏବଂ କଠିନ ମୋଡ୍ କାର୍ଡ ସଙ୍କେତ ବଦଳାଏ।",
+	"progress_forecast_title": "୭-ଦିନର ପୁନରାବୃତ୍ତି ପୂର୍ବାନୁମାନ",
+	"progress_forecast_total": "{count}ଟି କାର୍ଡ ନିର୍ଦ୍ଧାରିତ",
+	"progress_forecast_today": "ଆଜି",
+	"progress_forecast_day_readout": "{date} · {count}ଟି ବାକି",
+	"progress_memory_title": "ସ୍ମୃତି ପରିପକ୍ୱତା",
+	"progress_memory_new": "ନୂଆ",
+	"progress_memory_learning": "ଶିଖୁଛନ୍ତି",
+	"progress_memory_young": "ସତେଜ",
+	"progress_memory_mature": "ଦୃଢ଼",
+	"progress_memory_empty": "ଦୀର୍ଘକାଳୀନ ସ୍ମୃତି ଗଢ଼ିବା ପାଇଁ ଆପଣଙ୍କର ପ୍ରଥମ ପାଠ ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ।",
+	"progress_memory_leeches": "{count}ଟି କଠିନ କାର୍ଡ ପାଇଁ ଅତିରିକ୍ତ ଅଭ୍ୟାସ ଆବଶ୍ୟକ",
+	"progress_recall_label": "୩୦-ଦିନର ସ୍ମରଣ",
+	"progress_recall_target": "ଲକ୍ଷ୍ୟ {percent}%",
+	"progress_recall_pace": "ମଧ୍ୟମ ଗତି: {seconds} ସେ.",
+	"progress_cefr_title": "ପାଠ୍ୟକ୍ରମ ଦକ୍ଷତା",
+	"progress_cefr_units": "{done} / {total} ଏକକ",
+	"progress_active_minutes": "{minutes} ମିନିଟ୍ ଅଧ୍ୟୟନ"
 }

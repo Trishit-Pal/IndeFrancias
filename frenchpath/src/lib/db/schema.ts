@@ -187,6 +187,14 @@ export interface SkillProfileRecord {
 	updatedAt: number;
 }
 
+/** Per-épreuve DELF/DALF scores (each /25, minimum 5/25 to avoid elimination). */
+export interface ExamSkillScores {
+	listening: number;
+	reading: number;
+	writing: number;
+	speaking: number;
+}
+
 /** One-time assessment completion (checkpoints, milestones, exams). */
 export interface AssessmentRecord {
 	assessmentId: string;
@@ -198,6 +206,8 @@ export interface AssessmentRecord {
 	completedAt: number;
 	/** Epoch ms of most recent failed attempt (cooldown gate). */
 	lastFailedAt?: number;
+	/** Optional 4-épreuve DELF/DALF breakdown (/25 each). */
+	skillScores?: ExamSkillScores;
 }
 
 export interface FrenchPathDB extends DBSchema {

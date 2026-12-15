@@ -594,5 +594,22 @@
 	"queue_next_under_hour": "1 ਘੰਟੇ ਤੋਂ ਘੱਟ",
 	"queue_next_hours": "{hours} ਘੰਟੇ",
 	"lesson_start_checkpoint": "ਚੈੱਕਪੁਆਇੰਟ ਸ਼ੁਰੂ ਕਰੋ: {label}",
-	"settings_difficulty_hint": "ਚੈੱਕਪੁਆਇੰਟ ਪਾਸ ਅੰਕ, ਦੁਹਰਾਈ ਅੰਤਰਾਲ ਅਤੇ ਔਖੇ ਮੋਡ ਦੇ ਕਾਰਡ ਸੰਕੇਤ ਬਦਲਦਾ ਹੈ।"
+	"settings_difficulty_hint": "ਚੈੱਕਪੁਆਇੰਟ ਪਾਸ ਅੰਕ, ਦੁਹਰਾਈ ਅੰਤਰਾਲ ਅਤੇ ਔਖੇ ਮੋਡ ਦੇ ਕਾਰਡ ਸੰਕੇਤ ਬਦਲਦਾ ਹੈ।",
+	"progress_forecast_title": "7 ਦਿਨਾਂ ਦੀ ਦੁਹਰਾਈ ਦਾ ਅੰਦਾਜ਼ਾ",
+	"progress_forecast_total": "{count} ਕਾਰਡ ਤੈਅ ਹਨ",
+	"progress_forecast_today": "ਅੱਜ",
+	"progress_forecast_day_readout": "{date} · {count} ਬਾਕੀ",
+	"progress_memory_title": "ਯਾਦਦਾਸ਼ਤ ਦੀ ਪਕਿਆਈ",
+	"progress_memory_new": "ਨਵੇਂ",
+	"progress_memory_learning": "ਸਿੱਖ ਰਹੇ",
+	"progress_memory_young": "ਤਾਜ਼ਾ",
+	"progress_memory_mature": "ਪੱਕੇ",
+	"progress_memory_empty": "ਲੰਬੇ ਸਮੇਂ ਦੀ ਯਾਦਦਾਸ਼ਤ ਬਣਾਉਣ ਲਈ ਆਪਣਾ ਪਹਿਲਾ ਪਾਠ ਪੂਰਾ ਕਰੋ।",
+	"progress_memory_leeches": "{count} ਔਖੇ ਕਾਰਡਾਂ ਨੂੰ ਹੋਰ ਅਭਿਆਸ ਚਾਹੀਦਾ ਹੈ",
+	"progress_recall_label": "30 ਦਿਨਾਂ ਦੀ ਯਾਦ",
+	"progress_recall_target": "ਟੀਚਾ {percent}%",
+	"progress_recall_pace": "ਔਸਤ ਰਫ਼ਤਾਰ: {seconds} ਸਕਿੰਟ",
+	"progress_cefr_title": "ਪਾਠਕ੍ਰਮ ਪ੍ਰਗਤੀ",
+	"progress_cefr_units": "{done} / {total} ਇਕਾਈਆਂ",
+	"progress_active_minutes": "{minutes} ਮਿੰਟ ਅਭਿਆਸ"
 }

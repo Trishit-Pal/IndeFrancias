@@ -142,6 +142,20 @@ export type WritableStore<Name extends StoreNames<FrenchPathDB>> = IDBPObjectSto
 >;
 
 /**
+ * Runs `body` in ONE readonly transaction over `stores`, guaranteeing a
+ * point-in-time consistent snapshot across multiple stores with a single tx.
+ */
+export async function readAtomically<Name extends StoreNames<FrenchPathDB>, T>(
+	stores: Name[],
+	body: (tx: IDBPTransaction<FrenchPathDB, Name[], 'readonly'>) => Promise<T>
+): Promise<T> {
+	const tx = (await getDB()).transaction(stores, 'readonly');
+	const result = await body(tx);
+	await tx.done;
+	return result;
+}
+
+/**
  * Runs `body` in ONE readwrite transaction over `stores`, resolving once it has
  * committed. All-or-nothing: if `body` throws or the browser aborts the
  * transaction (quota, tab kill), none of its writes are kept.

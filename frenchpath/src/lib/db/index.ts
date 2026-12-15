@@ -7,6 +7,7 @@ export {
 	DatabaseNewerError,
 	onDatabaseNotice,
 	type DatabaseNoticeKind,
+	readAtomically,
 	writeAtomically,
 	type WritableStore
 } from './db';

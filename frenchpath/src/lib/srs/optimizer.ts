@@ -15,6 +15,11 @@ export interface FsrsOptimizerResult {
 	optimizedAt: number | null;
 }
 
+// Monotonic generation invalidates any in-flight worker run if the learner resets FSRS weights
+// while training is active. `inFlight` deduplicates concurrent calls inside the same tab.
+let generation = 0;
+let inFlight: Promise<void> | null = null;
+
 export function shouldRunOptimizer(
 	reviewCount: number,
 	lastOptimizedAt: number | null,
@@ -53,23 +58,62 @@ export async function runFsrsOptimizer(): Promise<FsrsOptimizerResult> {
 	}
 }
 
-/** Runs the optimizer when due and persists tuned weights to settings. */
-export async function maybeRunFsrsOptimizer(
-	onResult?: (result: FsrsOptimizerResult) => void | Promise<void>
-): Promise<void> {
-	try {
-		const settings = await settingsRepo.getSettings();
-		const reviewCount = await reviewLogRepo.countReviews();
-		if (!shouldRunOptimizer(reviewCount, settings.fsrsOptimizedAt, Date.now())) return;
-		const result = await runFsrsOptimizer();
-		if (!result.weights) return;
-		await settingsRepo.saveSettings({
-			fsrsWeights: result.weights,
-			fsrsOptimizedAt: result.optimizedAt,
-			fsrsOptimizedReviewCount: result.reviewCount
+/**
+ * Single domain owner for resetting personalized FSRS weights to defaults.
+ * Bumps the generation counter so any background training already in flight
+ * discards its result instead of overwriting the reset.
+ */
+export async function resetFsrsWeights(): Promise<void> {
+	generation += 1;
+	await settingsRepo.saveSettings({
+		fsrsWeights: null,
+		fsrsOptimizedAt: null,
+		fsrsOptimizedReviewCount: 0
+	});
+}
+
+async function withCrossTabLock(fn: () => Promise<void>): Promise<void> {
+	const locks =
+		typeof navigator !== 'undefined' && 'locks' in navigator ? navigator.locks : undefined;
+	if (locks && typeof locks.request === 'function') {
+		await locks.request('frenchpath-fsrs-optimizer', { ifAvailable: true }, async (lock) => {
+			if (!lock) return;
+			await fn();
 		});
-		if (onResult) await onResult(result);
-	} catch {
-		// Optimizer failure must never disturb the learner; defaults keep working.
+		return;
 	}
+	await fn();
+}
+
+/** Runs the optimizer when due and persists tuned weights to settings. */
+export function maybeRunFsrsOptimizer(
+	onResult?: (result: FsrsOptimizerResult) => void | Promise<void>,
+	trainer: () => Promise<FsrsOptimizerResult> = runFsrsOptimizer
+): Promise<void> {
+	if (inFlight) return inFlight;
+
+	const run = withCrossTabLock(async () => {
+		const startGen = generation;
+		try {
+			const settings = await settingsRepo.getSettings();
+			const reviewCount = await reviewLogRepo.countReviews();
+			if (!shouldRunOptimizer(reviewCount, settings.fsrsOptimizedAt, Date.now())) return;
+			const result = await trainer();
+			// Discard stale output if the learner reset FSRS weights mid-flight.
+			if (generation !== startGen || !result.weights) return;
+			await settingsRepo.saveSettings({
+				fsrsWeights: result.weights,
+				fsrsOptimizedAt: result.optimizedAt,
+				fsrsOptimizedReviewCount: result.reviewCount
+			});
+			if (onResult) await onResult(result);
+		} catch {
+			// Optimizer failure must never disturb the learner; defaults keep working.
+		}
+	}).finally(() => {
+		if (inFlight === run) inFlight = null;
+	});
+
+	inFlight = run;
+	return run;
 }

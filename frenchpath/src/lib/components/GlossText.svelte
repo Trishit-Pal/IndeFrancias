@@ -5,7 +5,7 @@
 		tokenizeFrench,
 		type Lexicon
 	} from '$lib/content/lexicon';
-	import { readSafeAreaInsets, viewport } from '$lib/platform/viewport.svelte';
+	import { viewport } from '$lib/platform/viewport.svelte';
 	import { computePopoverPosition } from '$lib/platform/viewportGeometry';
 	import GlossPopover from './GlossPopover.svelte';
 
@@ -30,7 +30,6 @@
 	let triggerEl = $state<HTMLElement | null>(null);
 	let popoverWrapEl = $state<HTMLElement | null>(null);
 	let popoverSize = $state({ width: 288, height: 210 });
-	let safeInsets = $state({ top: 0, right: 0, bottom: 0, left: 0 });
 
 	const tokens = $derived(tokenizeFrench(text));
 
@@ -50,7 +49,6 @@
 		activeWord = word;
 		triggerEl = el;
 		anchorRect = el.getBoundingClientRect();
-		safeInsets = readSafeAreaInsets();
 	}
 
 	function closePopover() {
@@ -76,7 +74,7 @@
 				offsetTop: viewport.visualOffsetTop,
 				offsetLeft: viewport.visualOffsetLeft
 			},
-			safeInsets
+			viewport.safeInsets
 		);
 		return `left:${pos.left}px;top:${pos.top}px;max-width:${pos.maxWidth}px;max-height:${pos.maxHeight}px`;
 	});
@@ -95,7 +93,6 @@
 				return;
 			}
 			anchorRect = rect;
-			safeInsets = readSafeAreaInsets();
 			if (popoverWrapEl) {
 				const box = popoverWrapEl.getBoundingClientRect();
 				if (box.width > 0 && box.height > 0) {
@@ -106,15 +103,24 @@
 
 		// Re-measure when the viewport rotates, resizes, or the soft keyboard changes visualViewport.
 		void viewport.revision;
-		const raf = window.requestAnimationFrame(measure);
+		let raf: number | null = window.requestAnimationFrame(() => {
+			raf = null;
+			measure();
+		});
 		const onKey = (e: KeyboardEvent) => {
 			if (e.key === 'Escape') closePopover();
 		};
-		const onScroll = () => measure();
+		const onScroll = () => {
+			if (raf !== null) return;
+			raf = window.requestAnimationFrame(() => {
+				raf = null;
+				measure();
+			});
+		};
 		window.addEventListener('keydown', onKey);
 		window.addEventListener('scroll', onScroll, { capture: true, passive: true });
 		return () => {
-			window.cancelAnimationFrame(raf);
+			if (raf !== null) window.cancelAnimationFrame(raf);
 			window.removeEventListener('keydown', onKey);
 			window.removeEventListener('scroll', onScroll, { capture: true });
 		};

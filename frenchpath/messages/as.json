@@ -594,5 +594,22 @@
 	"queue_next_under_hour": "১ ঘণ্টাৰ কম",
 	"queue_next_hours": "{hours} ঘণ্টা",
 	"lesson_start_checkpoint": "চেকপইণ্ট আৰম্ভ কৰক: {label}",
-	"settings_difficulty_hint": "চেকপইণ্ট উত্তীৰ্ণ নম্বৰ, পুনৰালোচনা ব্যৱধান আৰু কঠিন ম’ডৰ কাৰ্ড সংকেত সলনি কৰে।"
+	"settings_difficulty_hint": "চেকপইণ্ট উত্তীৰ্ণ নম্বৰ, পুনৰালোচনা ব্যৱধান আৰু কঠিন ম’ডৰ কাৰ্ড সংকেত সলনি কৰে।",
+	"progress_forecast_title": "৭-দিনৰ পুনৰালোচনাৰ পূৰ্বাভাস",
+	"progress_forecast_total": "{count}টা কাৰ্ড নিৰ্ধাৰিত",
+	"progress_forecast_today": "আজি",
+	"progress_forecast_day_readout": "{date} · {count}টা বাকী",
+	"progress_memory_title": "স্মৃতিৰ পৰিপক্বতা",
+	"progress_memory_new": "নতুন",
+	"progress_memory_learning": "শিকি থকা",
+	"progress_memory_young": "সতেজ",
+	"progress_memory_mature": "পৈণত",
+	"progress_memory_empty": "দীৰ্ঘম্যাদী স্মৃতি গঢ়িবলৈ আপোনাৰ প্ৰথম পাঠ সম্পূৰ্ণ কৰক।",
+	"progress_memory_leeches": "{count}টা কঠিন কাৰ্ডৰ অতিৰিক্ত অনুশীলন প্ৰয়োজন",
+	"progress_recall_label": "৩০-দিনৰ স্মৰণ",
+	"progress_recall_target": "লক্ষ্য {percent}%",
+	"progress_recall_pace": "মধ্যম গতি: {seconds} ছে.",
+	"progress_cefr_title": "পাঠ্যক্ৰমৰ দক্ষতা",
+	"progress_cefr_units": "{done} / {total} অধ্যায়",
+	"progress_active_minutes": "{minutes} মিনিট অধ্যয়ন"
 }

@@ -3,7 +3,7 @@
 // commit the new best score without the XP it earned.
 import type { Unit } from '../content/schema';
 import { writeAtomically, type SrsCard, type WritableStore } from '../db';
-import { addStatsInTx } from '../db/repositories/stats';
+import { addStatsInTx, clampedMinutes } from '../db/repositories/stats';
 import { createSrsCard } from '../srs/fsrs';
 import { recordDailyActivityInTx } from '../gamification/activity';
 import { updateSkillProfilesFromLesson } from '../gamification/skillProfileUpdate';
@@ -38,10 +38,11 @@ export function srsCardId(unitId: string, contentId: string): string {
 export async function completeLesson(
 	unit: Unit,
 	result: LessonResult,
-	opts: { now?: Date } = {}
+	opts: { now?: Date; durationMs?: number } = {}
 ): Promise<CompleteOutcome> {
 	const now = opts.now ?? new Date();
 	const day = todayKey(now);
+	const minutes = clampedMinutes(opts.durationMs, 45);
 	// Built before the transaction opens: only IDB requests may be awaited inside it.
 	const candidates = unit.cards.map((card) =>
 		createSrsCard({
@@ -79,10 +80,10 @@ export async function completeLesson(
 
 			const stats = tx.objectStore('stats');
 			if (goalXp > 0) {
-				await addStatsInTx(stats, day, { xp: goalXp, lessonsCompleted: 1 });
+				await addStatsInTx(stats, day, { xp: goalXp, lessonsCompleted: 1, minutes });
 				await recordDailyActivityInTx(tx.objectStore('streak'), day);
 			} else {
-				await addStatsInTx(stats, day, { lessonsCompleted: 1 });
+				await addStatsInTx(stats, day, { lessonsCompleted: 1, minutes });
 			}
 
 			await updateSkillProfilesFromLesson(tx.objectStore('skillProfile'), unit, bestScore, now);

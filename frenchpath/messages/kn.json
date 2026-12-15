@@ -594,5 +594,22 @@
 	"queue_next_under_hour": "1 ಗಂಟೆಯೊಳಗೆ",
 	"queue_next_hours": "{hours} ಗಂ",
 	"lesson_start_checkpoint": "ಚೆಕ್‌ಪಾಯಿಂಟ್ ಪ್ರಾರಂಭಿಸಿ: {label}",
-	"settings_difficulty_hint": "ಚೆಕ್‌ಪಾಯಿಂಟ್ ತೇರ್ಗಡೆ ಅಂಕ, ಪರಿಶೀಲನಾ ಅಂತರ ಮತ್ತು ಕಠಿಣ ಮೋಡ್ ಕಾರ್ಡ್ ಸೂಚನೆಗಳನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ."
+	"settings_difficulty_hint": "ಚೆಕ್‌ಪಾಯಿಂಟ್ ತೇರ್ಗಡೆ ಅಂಕ, ಪರಿಶೀಲನಾ ಅಂತರ ಮತ್ತು ಕಠಿಣ ಮೋಡ್ ಕಾರ್ಡ್ ಸೂಚನೆಗಳನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ.",
+	"progress_forecast_title": "7 ದಿನಗಳ ಪುನರಾವರ್ತನೆ ಮುನ್ಸೂಚನೆ",
+	"progress_forecast_total": "{count} ಕಾರ್ಡ್‌ಗಳು ನಿಗದಿಯಾಗಿವೆ",
+	"progress_forecast_today": "ಇಂದು",
+	"progress_forecast_day_readout": "{date} · {count} ಬಾಕಿ",
+	"progress_memory_title": "ಸ್ಮರಣಶಕ್ತಿ ಪಕ್ವತೆ",
+	"progress_memory_new": "ಹೊಸದು",
+	"progress_memory_learning": "ಕಲಿಯುತ್ತಿರುವುದು",
+	"progress_memory_young": "ತಾಜಾ",
+	"progress_memory_mature": "ದೃಢ",
+	"progress_memory_empty": "ದೀರ್ಘಕಾಲದ ನೆನಪು ಬೆಳೆಸಲು ನಿಮ್ಮ ಮೊದಲ ಪಾಠವನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ.",
+	"progress_memory_leeches": "{count} ಕಷ್ಟದ ಕಾರ್ಡ್‌ಗಳಿಗೆ ಹೆಚ್ಚುವರಿ ಅಭ್ಯಾಸ ಬೇಕು",
+	"progress_recall_label": "30 ದಿನಗಳ ಸ್ಮರಣೆ",
+	"progress_recall_target": "ಗುರಿ {percent}%",
+	"progress_recall_pace": "ಮಧ್ಯಮ ವೇಗ: {seconds} ಸೆ.",
+	"progress_cefr_title": "ಪಠ್ಯಕ್ರಮ ಪ್ರಗತಿ",
+	"progress_cefr_units": "{done} / {total} ಘಟಕಗಳು",
+	"progress_active_minutes": "{minutes} ನಿಮಿಷ ಅಭ್ಯಾಸ"
 }

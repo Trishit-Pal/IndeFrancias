@@ -6,7 +6,8 @@
 	import type { LessonStatus } from '$lib/db/schema';
 	import { buildUnitLegGroups } from './legGroups';
 	import VoyageHero from './VoyageHero.svelte';
-	import VoyageRouteRail, { type CefrLevel, type RouteBand } from './VoyageRouteRail.svelte';
+	import VoyageRouteRail from './VoyageRouteRail.svelte';
+	import type { CefrLevel, RouteBand } from './routePath';
 	import VoyageLegList from './VoyageLegList.svelte';
 
 	let {

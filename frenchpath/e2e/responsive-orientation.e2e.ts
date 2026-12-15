@@ -137,21 +137,20 @@ test('live orientation flip repositions nav, VoyageMap SVG route, and open Gloss
 	await page.goto('/learn/a1-unit-01');
 	const word = page.getByTestId('gloss-word').first();
 	await expect(word).toBeVisible();
+	await word.scrollIntoViewIfNeeded();
 	await word.click();
 	const popover = page.getByTestId('gloss-popover');
 	await expect(popover).toBeVisible();
 
 	await page.setViewportSize({ width: 844, height: 390 });
-	// Wait briefly for orientation settle timer and rAF re-clamp.
-	await page.waitForTimeout(260);
-	if (await popover.isVisible()) {
-		const pBox = await popover.boundingBox();
-		expect(pBox).not.toBeNull();
-		expect(pBox!.x).toBeGreaterThanOrEqual(0);
-		expect(pBox!.y).toBeGreaterThanOrEqual(0);
-		expect(pBox!.x + pBox!.width).toBeLessThanOrEqual(845);
-		expect(pBox!.y + pBox!.height).toBeLessThanOrEqual(391);
-	}
+	await expect(popover).toBeVisible();
+	await expect
+		.poll(async () => {
+			const box = await popover.boundingBox();
+			if (!box) return false;
+			return box.x >= 0 && box.y >= 0 && box.x + box.width <= 845 && box.y + box.height <= 391;
+		})
+		.toBe(true);
 });
 
 test('short landscape phone (667x375): modal scrolls & Continue button stays reachable', async ({
@@ -163,7 +162,7 @@ test('short landscape phone (667x375): modal scrolls & Continue button stays rea
 	const today = new Date().toISOString().slice(0, 10);
 	await page.evaluate(async (todayKey) => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath');
 			req.onerror = () => reject(req.error);
 			req.onsuccess = () => resolve(req.result);
 		});

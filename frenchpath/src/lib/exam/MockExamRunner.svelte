@@ -10,12 +10,8 @@
 		productiveSkillScore,
 		type ExamResult
 	} from '$lib/exam/score';
-	import { recordDailyActivity } from '$lib/gamification/activity';
-	import {
-		awardAssessmentXp,
-		DELF_XP_BY_TIER,
-		passedAssessmentIds
-	} from '$lib/assessment/checkpoint';
+	import { completeMockExam } from '$lib/exam/completeExam';
+	import { passedAssessmentIds } from '$lib/assessment/checkpoint';
 	import { examRequiredLevel, isExamSlugUnlocked } from '$lib/lesson/gates';
 	import { settingsRepo } from '$lib/db';
 	import CelebrationOverlay from '$lib/celebration/CelebrationOverlay.svelte';
@@ -67,6 +63,7 @@
 	let celebrationLevel = $state<'full' | 'minimal'>('full');
 	let xpAwarded = $state(0);
 	let saveError = $state(false);
+	let examStartedAt = 0;
 
 	let itemIndex = $state(0);
 	let response = $state<ExerciseResponse | null>(null);
@@ -148,22 +145,19 @@
 	}
 
 	// The result is shown at once; saving it can fail (disk full) and is safe to retry:
-	// the streak is once-per-day and awardAssessmentXp never awards the same exam twice.
+	// completeMockExam runs in one atomic transaction and never awards the same exam twice.
 	async function saveResult() {
 		const scored = result;
 		if (!scored) return;
 		saveError = false;
 		try {
-			await recordDailyActivity();
-			if (!scored.passed) return;
-			const settings = await settingsRepo.getSettings();
-			const outcome = await awardAssessmentXp(
+			const durationMs = examStartedAt > 0 ? Date.now() - examStartedAt : 0;
+			const outcome = await completeMockExam({
 				assessmentId,
-				'delf_mock',
 				assessmentSlug,
-				scored.total,
-				DELF_XP_BY_TIER[settings.difficultyTier]
-			);
+				result: scored,
+				durationMs
+			});
 			xpAwarded = outcome.xp;
 			if (outcome.awarded) {
 				celebration = {
@@ -262,7 +256,10 @@
 				type="button"
 				class="btn-primary mt-6 w-full"
 				data-testid="start-exam"
-				onclick={() => (phase = 'section')}
+				onclick={() => {
+					examStartedAt = Date.now();
+					phase = 'section';
+				}}
 			>
 				{m.exam_start()}
 			</button>

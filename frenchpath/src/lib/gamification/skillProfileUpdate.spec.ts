@@ -28,4 +28,38 @@ describe('skillsForUnit', () => {
 		expect(skillsForUnit(baseUnit)).toContain('listening');
 		expect(skillsForUnit(baseUnit)).toContain('reading');
 	});
+
+	it('maps listening, speak, and productive exercises to their true skills', () => {
+		const unit: Unit = {
+			...baseUnit,
+			cards: [],
+			exercises: [
+				{
+					type: 'listening',
+					id: 'e-listen',
+					audioText: 'Bonjour',
+					answer: 'Bonjour',
+					accept: []
+				},
+				{
+					type: 'speak',
+					id: 'e-speak',
+					phrase: 'Bonjour'
+				},
+				{
+					type: 'productive',
+					id: 'e-prod',
+					prompt: 'Introduce yourself',
+					modelAnswer: 'Je m appelle Aanya.',
+					rubric: ['Greeting'],
+					minChecks: 1
+				}
+			]
+		};
+		const skills = skillsForUnit(unit);
+		expect(skills).toContain('listening');
+		expect(skills).toContain('spokenProduction');
+		expect(skills).toContain('writing');
+		expect(skills).not.toContain('reading');
+	});
 });

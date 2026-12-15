@@ -8,17 +8,9 @@
 	import { resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { listUnitSummaries } from '$lib/content/loader';
-	import {
-		progressRepo,
-		streakRepo,
-		settingsRepo,
-		skillProfileRepo,
-		srsRepo,
-		statsRepo
-	} from '$lib/db';
+	import { settingsRepo } from '$lib/db';
 	import type { LearningGoal, ProgressRecord, Settings, SkillProfileRecord } from '$lib/db/schema';
-	import { countDue } from '$lib/srs/queue';
-	import { passedAssessmentIds } from '$lib/assessment/checkpoint';
+	import { loadHomeSnapshot } from '$lib/path/homeSnapshot';
 	import {
 		availableGates,
 		computeUnitStates,
@@ -45,7 +37,6 @@
 	import Icon from '$lib/components/Icon.svelte';
 	import CelebrationOverlay from '$lib/celebration/CelebrationOverlay.svelte';
 	import type { CelebrationRequest } from '$lib/celebration/orchestrator';
-	import { getNextDueMs } from '$lib/srs/queue';
 	import { dailyGoalProgress, type DailyGoal } from '$lib/gamification/activity';
 	import {
 		ensurePersistence,
@@ -177,49 +168,28 @@
 	});
 
 	async function loadHome() {
-		const [
-			s,
-			all,
-			dueCount,
-			streakRecord,
-			goalProgress,
-			passed,
-			profiles,
-			nextDue,
-			cardCount,
-			allStats
-		] = await Promise.all([
-			settingsRepo.getSettings().then(migrateLegacyLastExport),
-			progressRepo.getAllProgress(),
-			countDue(),
-			streakRepo.getStreak(),
-			dailyGoalProgress(),
-			passedAssessmentIds(),
-			skillProfileRepo.getAllSkillProfiles(),
-			getNextDueMs(),
-			srsRepo.countCards(),
-			statsRepo.getAllStats()
-		]);
-		totalXp = allStats.reduce((sum, day) => sum + (day.xp ?? 0), 0);
+		const snap = await loadHomeSnapshot();
+		const s = await migrateLegacyLastExport(snap.settings);
+		totalXp = snap.totalXp;
 
 		loadedSettings = s;
-		hasExistingProgress = cardCount > 0 || all.some((p) => p.status === 'completed');
+		hasExistingProgress = snap.cardCount > 0 || snap.progress.some((p) => p.status === 'completed');
 		onboarded = s.onboarded;
 		learningGoal = s.learningGoal;
 		targetExamDate = s.targetExamDate;
 		reduceMotion = s.reduceMotion;
 		celebrationLevel = s.celebrationLevel;
-		progressById = Object.fromEntries(all.map((p) => [p.lessonId, p]));
-		due = dueCount;
-		shellChrome.dueCount = dueCount;
+		progressById = Object.fromEntries(snap.progress.map((p) => [p.lessonId, p]));
+		due = snap.dueCount;
+		shellChrome.dueCount = snap.dueCount;
 		// Shown value is recomputed for today; the stored record is untouched.
-		const shownStreak = effectiveStreak(streakRecord, todayKey());
+		const shownStreak = effectiveStreak(snap.streak, todayKey());
 		streak = shownStreak;
-		freezesAvailable = streakRecord.freezesAvailable;
-		goal = goalProgress;
-		passedIds = passed;
-		skillProfiles = profiles;
-		nextReviewIn = formatNextDueLabel(nextDue);
+		freezesAvailable = snap.streak.freezesAvailable;
+		goal = snap.goal;
+		passedIds = snap.passedIds;
+		skillProfiles = snap.skillProfiles;
+		nextReviewIn = formatNextDueLabel(snap.nextDue);
 		await checkStreakMilestones(shownStreak, s.celebratedMilestones ?? []);
 		showBackupNudge =
 			!backupNudgeDismissed &&

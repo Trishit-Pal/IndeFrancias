@@ -17,19 +17,29 @@ export function skillsForUnit(unit: Unit): Skill[] {
 	for (const ex of unit.exercises) {
 		switch (ex.type) {
 			case 'dictation':
+			case 'listening':
 				skills.add('listening');
+				break;
+			case 'speak':
+				skills.add('spokenProduction');
 				break;
 			case 'translation':
 			case 'cloze':
 			case 'reorder':
+			case 'productive':
 				skills.add('writing');
 				break;
+			case 'mcq':
+			case 'matching':
 			case 'gender':
 			case 'conjugation':
+			case 'reading':
 				skills.add('reading');
 				break;
-			default:
-				skills.add('reading');
+			default: {
+				const _exhaustive: never = ex;
+				return _exhaustive;
+			}
 		}
 	}
 	if (skills.size === 0) skills.add('reading');

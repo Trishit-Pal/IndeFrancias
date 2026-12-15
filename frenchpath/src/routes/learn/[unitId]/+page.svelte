@@ -85,6 +85,7 @@
 	const COMPACT_VOCAB_LIMIT = 8;
 	let vocabExpanded = $state(false);
 	let loadSeq = 0;
+	let lessonStartedAt = 0;
 
 	const visibleCards = $derived(
 		unit
@@ -149,6 +150,7 @@
 			confidenceAnswered = false;
 			showConfidencePulse = false;
 			pendingAdvance = false;
+			lessonStartedAt = Date.now();
 			phase = 'intro';
 		} catch {
 			if (seq !== loadSeq) return;
@@ -302,7 +304,8 @@
 			rubricHints = [];
 			focusCurrentExercise();
 		} else {
-			outcome = await completeLesson(unit, { correct: correctCount, total, score });
+			const durationMs = lessonStartedAt > 0 ? Date.now() - lessonStartedAt : 0;
+			outcome = await completeLesson(unit, { correct: correctCount, total, score }, { durationMs });
 			// Best-effort: the lesson is already saved, so this must not fail the finish (or a retry re-awards).
 			await ensurePersistence().catch(() => false);
 			void refreshDueCount();

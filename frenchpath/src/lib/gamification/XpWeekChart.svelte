@@ -66,13 +66,15 @@
 						>
 							{day.xp}
 						</span>
-						<span
-							class="fp-progress-fill block w-full max-w-10 rounded-t bg-saffron {active
-								? 'ring-2 ring-[var(--fp-ink)]'
-								: ''}"
-							style="height: {pct}%"
-							aria-hidden="true"
-						></span>
+						<span class="flex w-full flex-1 items-end justify-center">
+							<span
+								class="fp-progress-fill block w-full max-w-10 rounded-t bg-saffron {active
+									? 'ring-2 ring-[var(--fp-ink)]'
+									: ''}"
+								style="height: {pct}%"
+								aria-hidden="true"
+							></span>
+						</span>
 					</span>
 					<span class="fp-figure shrink-0 text-[11px] whitespace-nowrap text-muted md:text-xs">
 						{day.label}

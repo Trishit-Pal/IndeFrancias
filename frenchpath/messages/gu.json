@@ -594,5 +594,22 @@
 	"queue_next_under_hour": "1 કલાકથી ઓછું",
 	"queue_next_hours": "{hours} કલાક",
 	"lesson_start_checkpoint": "ચેકપોઇન્ટ શરૂ કરો: {label}",
-	"settings_difficulty_hint": "ચેકપોઇન્ટ પાસ ગુણ, પુનરાવર્તન અંતર અને કઠિન મોડ કાર્ડ સંકેત બદલે છે."
+	"settings_difficulty_hint": "ચેકપોઇન્ટ પાસ ગુણ, પુનરાવર્તન અંતર અને કઠિન મોડ કાર્ડ સંકેત બદલે છે.",
+	"progress_forecast_title": "૭ દિવસનું પુનરાવર્તન અનુમાન",
+	"progress_forecast_total": "{count} કાર્ડ નિર્ધારિત",
+	"progress_forecast_today": "આજે",
+	"progress_forecast_day_readout": "{date} · {count} બાકી",
+	"progress_memory_title": "યાદશક્તિ પરિપક્વતા",
+	"progress_memory_new": "નવા",
+	"progress_memory_learning": "શીખી રહ્યા",
+	"progress_memory_young": "તાજા",
+	"progress_memory_mature": "પાકા",
+	"progress_memory_empty": "લાંબા ગાળાની યાદશક્તિ બનાવવા માટે તમારો પહેલો પાઠ પૂરો કરો.",
+	"progress_memory_leeches": "{count} અઘરા કાર્ડને વધુ મહાવરાની જરૂર છે",
+	"progress_recall_label": "૩૦ દિવસની યાદશક્તિ",
+	"progress_recall_target": "લક્ષ્ય {percent}%",
+	"progress_recall_pace": "મધ્યમ ઝડપ: {seconds} સે.",
+	"progress_cefr_title": "અભ્યાસક્રમ પ્રગતિ",
+	"progress_cefr_units": "{done} / {total} એકમો",
+	"progress_active_minutes": "{minutes} મિનિટ અભ્યાસ"
 }

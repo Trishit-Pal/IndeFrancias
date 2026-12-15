@@ -4,6 +4,13 @@ import {
 	type ViewportTier
 } from './viewportGeometry';
 
+export interface SafeAreaInsetsPx {
+	top: number;
+	right: number;
+	bottom: number;
+	left: number;
+}
+
 export interface ReactiveViewportState {
 	width: number;
 	height: number;
@@ -11,6 +18,7 @@ export interface ReactiveViewportState {
 	visualHeight: number;
 	visualOffsetTop: number;
 	visualOffsetLeft: number;
+	safeInsets: SafeAreaInsetsPx;
 	orientation: ScreenOrientationKind;
 	compactLandscape: boolean;
 	keyboardOpen: boolean;
@@ -27,6 +35,7 @@ export const viewport = $state<ReactiveViewportState>({
 	visualHeight: 0,
 	visualOffsetTop: 0,
 	visualOffsetLeft: 0,
+	safeInsets: { top: 0, right: 0, bottom: 0, left: 0 },
 	orientation: 'portrait',
 	compactLandscape: false,
 	keyboardOpen: false,
@@ -100,6 +109,11 @@ export function initViewportObserver(): () => void {
 		});
 
 		const prevKeyboard = viewport.keyboardOpen;
+		const geometryChanged =
+			width !== viewport.width ||
+			height !== viewport.height ||
+			next.orientation !== viewport.orientation ||
+			!bumpRevision;
 
 		viewport.width = width;
 		viewport.height = height;
@@ -107,6 +121,7 @@ export function initViewportObserver(): () => void {
 		viewport.visualHeight = visualHeight;
 		viewport.visualOffsetTop = visualOffsetTop;
 		viewport.visualOffsetLeft = visualOffsetLeft;
+		if (geometryChanged) viewport.safeInsets = readSafeAreaInsets();
 		viewport.orientation = next.orientation;
 		viewport.compactLandscape = next.compactLandscape;
 		viewport.keyboardOpen = next.keyboardOpen;
@@ -126,7 +141,10 @@ export function initViewportObserver(): () => void {
 				active instanceof HTMLTextAreaElement ||
 				active instanceof HTMLSelectElement
 			) {
-				active.scrollIntoView({ block: 'center', behavior: 'smooth' });
+				const reduced =
+					document.documentElement.classList.contains('reduce-motion') ||
+					Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+				active.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
 			}
 		}
 	}

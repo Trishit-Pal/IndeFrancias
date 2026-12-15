@@ -594,5 +594,22 @@
 	"queue_next_under_hour": "১ ঘণ্টার কম",
 	"queue_next_hours": "{hours} ঘণ্টা",
 	"lesson_start_checkpoint": "চেকপয়েন্ট শুরু করুন: {label}",
-	"settings_difficulty_hint": "চেকপয়েন্ট পাস স্কোর, রিভিউ ব্যবধান এবং কঠিন মোডের ফ্ল্যাশকার্ড ইঙ্গিত বদলায়।"
+	"settings_difficulty_hint": "চেকপয়েন্ট পাস স্কোর, রিভিউ ব্যবধান এবং কঠিন মোডের ফ্ল্যাশকার্ড ইঙ্গিত বদলায়।",
+	"progress_forecast_title": "৭-দিনের পুনরালোচনার পূর্বাভাস",
+	"progress_forecast_total": "{count}টি কার্ড নির্ধারিত",
+	"progress_forecast_today": "আজ",
+	"progress_forecast_day_readout": "{date} · {count}টি বাকি",
+	"progress_memory_title": "স্মৃতির পরিপক্বতা",
+	"progress_memory_new": "নতুন",
+	"progress_memory_learning": "শেখা হচ্ছে",
+	"progress_memory_young": "নবীন",
+	"progress_memory_mature": "দৃঢ়",
+	"progress_memory_empty": "দীর্ঘমেয়াদী স্মৃতি গড়তে আপনার প্রথম পাঠ সম্পূর্ণ করুন।",
+	"progress_memory_leeches": "{count}টি কঠিন কার্ডের অতিরিক্ত অনুশীলন প্রয়োজন",
+	"progress_recall_label": "৩০-দিনের স্মরণ",
+	"progress_recall_target": "লক্ষ্য {percent}%",
+	"progress_recall_pace": "মধ্যম গতি: {seconds} সে.",
+	"progress_cefr_title": "পাঠ্যক্রম দক্ষতা",
+	"progress_cefr_units": "{done} / {total} অধ্যায়",
+	"progress_active_minutes": "{minutes} মিনিট অনুশীলন"
 }

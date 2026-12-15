@@ -2,27 +2,18 @@
 	import { onMount } from 'svelte';
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import { resolve } from '$app/paths';
-	import {
-		progressRepo,
-		statsRepo,
-		streakRepo,
-		srsRepo,
-		skillProfileRepo,
-		assessmentsRepo,
-		settingsRepo
-	} from '$lib/db';
 	import type {
 		AssessmentRecord,
-		DailyStats,
 		ProgressRecord,
+		ReviewLogRecord,
 		Skill,
-		SkillProfileRecord
+		SkillProfileRecord,
+		SrsCard
 	} from '$lib/db/schema';
-	import { countDue } from '$lib/srs/queue';
+	import type { ExamSkill } from '$lib/exam/types';
 	import { listUnitSummaries } from '$lib/content/loader';
-	import { passedAssessmentIds } from '$lib/assessment/checkpoint';
 	import { computeUnitStates } from '$lib/lesson/progression';
-	import { dailyGoalProgress, type DailyGoal } from '$lib/gamification/activity';
+	import type { DailyGoal } from '$lib/gamification/activity';
 	import {
 		buildTodayPlan,
 		focusMode,
@@ -30,17 +21,27 @@
 	} from '$lib/gamification/todayPlan';
 	import type { Caps } from '$lib/gamification/todayPlan';
 	import { ttsAvailable } from '$lib/audio/tts';
-	import { cocoProgress, formatSkillName } from '$lib/i18n/formatters';
+	import { cocoProgress, formatExamSkill, formatSkillName } from '$lib/i18n/formatters';
 	import TodayCard from '$lib/gamification/TodayCard.svelte';
 	import WeeklyPostcard from '$lib/gamification/WeeklyPostcard.svelte';
 	import PassportStamps from '$lib/gamification/PassportStamps.svelte';
 	import XpWeekChart from '$lib/gamification/XpWeekChart.svelte';
 	import ActivityHeatmap from '$lib/gamification/ActivityHeatmap.svelte';
+	import ReviewForecastChart from '$lib/gamification/ReviewForecastChart.svelte';
+	import MemoryHealthCard from '$lib/gamification/MemoryHealthCard.svelte';
+	import CefrMasteryCard from '$lib/gamification/CefrMasteryCard.svelte';
 	import { evaluatePassportStamps } from '$lib/gamification/stamps';
-	import { buildWeeklyRecap, weekStartMs, type WeeklyRecap } from '$lib/gamification/weeklyRecap';
-	import { getLogsSince } from '$lib/db/repositories/reviewLog';
+	import { buildWeeklyRecap, type WeeklyRecap } from '$lib/gamification/weeklyRecap';
+	import { loadProgressSnapshot } from '$lib/gamification/progressSnapshot';
+	import {
+		buildCefrMastery,
+		buildMemoryMaturity,
+		buildRecallSummary,
+		buildReviewForecast
+	} from '$lib/gamification/learningAnalytics';
+	import { resetFsrsWeights as resetFsrsWeightsCommand } from '$lib/srs/optimizer';
 	import { loadCaps } from '$lib/srs/caps';
-	import { todayKey, lastNDayKeys } from '$lib/utils/date';
+	import { daysUntilDate, lastNDayKeys, todayKey } from '$lib/utils/date';
 	import { effectiveStreak } from '$lib/gamification/streak';
 	import { shareProgress } from '$lib/share/shareCard';
 	import { shellChrome } from '$lib/shell/chrome.svelte';
@@ -48,13 +49,17 @@
 	import Icon from '$lib/components/Icon.svelte';
 	import * as m from '$lib/paraglide/messages';
 
+	const EXAM_SKILLS: readonly ExamSkill[] = ['listening', 'reading', 'writing', 'speaking'];
+
 	let loadError = $state(false);
 	let streak = $state(0);
 	let longestStreak = $state(0);
 	let todayXp = $state(0);
 	let completed = $state(0);
 	let progressRecords = $state<ProgressRecord[]>([]);
-	let totalCards = $state(0);
+	let srsCards = $state<SrsCard[]>([]);
+	let recentLogs30d = $state<ReviewLogRecord[]>([]);
+	let targetRetention = $state(0.9);
 	let due = $state(0);
 	const unitSummaries = listUnitSummaries();
 	let weekXp = $state<{ date: string; label: string; xp: number }[]>([]);
@@ -67,7 +72,7 @@
 	let reduceMotion = $state(false);
 	let weekReviewed = $state(0);
 	let totalXp = $state(0);
-	let heatmap = $state<{ date: string; xp: number }[]>([]);
+	let heatmap = $state<{ date: string; xp: number; minutes: number }[]>([]);
 
 	function skillLabel(skill: Skill): string {
 		if (skill === 'listening') return m.weak_skill_listening();
@@ -85,11 +90,16 @@
 		writing: 'var(--fp-ochre)'
 	};
 
-	// Coco companion grows with cumulative XP (laurel crown at Level 5, caps at 100% on Level 10).
+	const totalCards = $derived(srsCards.length);
 	const coco = $derived(cocoProgress(totalXp));
 	const cocoLevel = $derived(coco.level);
 	const cocoXpPercent = $derived(coco.percent);
 	const xpToNextLevel = $derived(cocoLevel >= 10 ? 0 : 250 - (totalXp % 250));
+
+	const reviewForecast = $derived(buildReviewForecast(srsCards));
+	const memoryMaturity = $derived(buildMemoryMaturity(srsCards));
+	const recallSummary = $derived(buildRecallSummary(recentLogs30d, targetRetention));
+	const cefrMastery = $derived(buildCefrMastery(unitSummaries, progressRecords, assessments));
 
 	const passportStamps = $derived(
 		evaluatePassportStamps({
@@ -123,43 +133,7 @@
 
 	let recap = $state<WeeklyRecap | null>(null);
 
-	async function loadRecap(
-		allStats: DailyStats[],
-		progress: ProgressRecord[],
-		streakNow: number
-	): Promise<void> {
-		const unitIds = new Set(unitSummaries.map((u) => u.id));
-		const logs = await getLogsSince(weekStartMs());
-		const weekKeys = new Set(lastNDayKeys(7));
-		recap = buildWeeklyRecap({
-			logs,
-			stats: allStats.filter((s) => weekKeys.has(s.date)),
-			streak: streakNow,
-			unitsDone: progress.filter((p) => p.status === 'completed' && unitIds.has(p.lessonId)).length,
-			unitsTotal: unitSummaries.length
-		});
-	}
-
-	async function loadTodayInputs(progress: ProgressRecord[]): Promise<void> {
-		const [goal, passed] = await Promise.all([dailyGoalProgress(), passedAssessmentIds()]);
-		const states = computeUnitStates(
-			unitSummaries,
-			Object.fromEntries(progress.map((p) => [p.lessonId, p])),
-			passed
-		);
-		todayInputs = {
-			goal,
-			nextUnitId: unitSummaries.find((u) => states.get(u.id) === 'available')?.id ?? null
-		};
-	}
-
-	const examCountdown = $derived.by(() => {
-		if (!targetExamDate) return null;
-		const days = Math.ceil(
-			(new Date(targetExamDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24)
-		);
-		return days > 0 ? days : 0;
-	});
+	const examCountdown = $derived(daysUntilDate(targetExamDate));
 
 	const weakestReviewMode = $derived.by(
 		() => focusMode(weakestSkill?.skill ?? null, caps ?? { tts: ttsAvailable(), asr: false }).mode
@@ -167,43 +141,28 @@
 
 	onMount(async () => {
 		try {
-			const [
-				settings,
-				streakRecord,
-				todayStat,
-				progress,
-				cardsCount,
-				dueNow,
-				rawAssessments,
-				allStats,
-				profiles
-			] = await Promise.all([
-				settingsRepo.getSettings(),
-				streakRepo.getStreak(),
-				statsRepo.getStats(todayKey()),
-				progressRepo.getAllProgress(),
-				srsRepo.countCards(),
-				countDue(),
-				assessmentsRepo.listAssessments(),
-				statsRepo.getAllStats(),
-				skillProfileRepo.getAllSkillProfiles()
-			]);
+			const snap = await loadProgressSnapshot(unitSummaries);
 
-			targetExamDate = settings.targetExamDate;
-			fsrsWeights = settings.fsrsWeights;
-			fsrsOptimizedReviewCount = settings.fsrsOptimizedReviewCount;
-			reduceMotion = settings.reduceMotion;
-			streak = effectiveStreak(streakRecord, todayKey());
-			longestStreak = streakRecord.longestStreak;
-			todayXp = todayStat.xp;
-			progressRecords = progress;
-			completed = progress.filter((p) => p.status === 'completed').length;
-			totalCards = cardsCount;
-			due = dueNow;
-			shellChrome.dueCount = dueNow;
-			assessments = [...rawAssessments].sort((a, b) => b.completedAt - a.completedAt);
+			targetExamDate = snap.settings.targetExamDate;
+			targetRetention = snap.settings.targetRetention;
+			fsrsWeights = snap.settings.fsrsWeights;
+			fsrsOptimizedReviewCount = snap.settings.fsrsOptimizedReviewCount;
+			reduceMotion = snap.settings.reduceMotion;
 
-			const statsByDate = new Map(allStats.map((s) => [s.date, s] as const));
+			streak = effectiveStreak(snap.streak, todayKey());
+			longestStreak = snap.streak.longestStreak;
+			todayXp = snap.todayStat.xp;
+			progressRecords = snap.progress;
+			completed = snap.completedUnits;
+			srsCards = snap.srsCards;
+			recentLogs30d = snap.recentLogs30d;
+			due = snap.dueCount;
+			shellChrome.dueCount = snap.dueCount;
+			assessments = snap.assessments;
+			totalXp = snap.totalXp;
+			skillProfiles = snap.skillProfiles;
+
+			const statsByDate = new Map(snap.allStats.map((s) => [s.date, s] as const));
 			const keys = lastNDayKeys(7);
 			weekXp = keys.map((date) => ({
 				date,
@@ -211,19 +170,31 @@
 				xp: statsByDate.get(date)?.xp ?? 0
 			}));
 			weekReviewed = keys.reduce((sum, date) => sum + (statsByDate.get(date)?.reviewsDone ?? 0), 0);
-			totalXp = allStats.reduce((sum, s) => sum + (s.xp ?? 0), 0);
-			heatmap = lastNDayKeys(84).map((date) => ({ date, xp: statsByDate.get(date)?.xp ?? 0 }));
-			skillProfiles = profiles;
-			try {
-				await loadTodayInputs(progress);
-			} catch (err) {
-				console.error('Today card unavailable', err); // card stays hidden
-			}
-			try {
-				await loadRecap(allStats, progress, streak);
-			} catch (err) {
-				console.error('Weekly postcard unavailable', err); // postcard stays hidden
-			}
+			heatmap = lastNDayKeys(84).map((date) => ({
+				date,
+				xp: statsByDate.get(date)?.xp ?? 0,
+				minutes: statsByDate.get(date)?.minutes ?? 0
+			}));
+
+			const states = computeUnitStates(
+				unitSummaries,
+				Object.fromEntries(snap.progress.map((p) => [p.lessonId, p])),
+				snap.passedIds
+			);
+			todayInputs = {
+				goal: snap.goal,
+				nextUnitId: unitSummaries.find((u) => states.get(u.id) === 'available')?.id ?? null
+			};
+
+			const weekKeySet = new Set(keys);
+			recap = buildWeeklyRecap({
+				logs: snap.weekLogs,
+				stats: snap.allStats.filter((s) => weekKeySet.has(s.date)),
+				streak,
+				unitsDone: snap.completedUnits,
+				unitsTotal: unitSummaries.length
+			});
+
 			void loadCaps().then((c) => (caps = c));
 		} catch {
 			// IndexedDB unavailable or a read failed: say so instead of showing a blank, zeroed page.
@@ -252,11 +223,7 @@
 		if (resettingFsrs) return;
 		resettingFsrs = true;
 		try {
-			await settingsRepo.saveSettings({
-				fsrsWeights: null,
-				fsrsOptimizedAt: null,
-				fsrsOptimizedReviewCount: 0
-			});
+			await resetFsrsWeightsCommand();
 			fsrsWeights = null;
 			fsrsOptimizedReviewCount = 0;
 		} catch {
@@ -416,53 +383,63 @@
 				</p>
 			</div>
 		</div>
+
+		<div class="grid gap-4 lg:grid-cols-2">
+			<ReviewForecastChart days={reviewForecast} />
+			<CefrMasteryCard bands={cefrMastery} />
+		</div>
 	</section>
 
 	<section id="skills" class="fp-anchor-section mt-5 grid gap-4 lg:grid-cols-3">
-		{#if skillProfiles.length > 0}
-			<div class="surface-card p-4 lg:col-span-2" data-testid="skill-profile">
-				<h2 class="fp-serif text-lg text-balance text-foreground">{m.progress_skills()}</h2>
-				{#if weakestSkill}
-					<p class="mt-1 text-xs text-muted" data-testid="weak-skill">
-						{m.progress_focus_area()}: {formatSkillName(weakestSkill.skill)} ({weakestSkill.estimatedLevel})
-						<a
-							class="ml-1 inline-flex min-h-11 items-center text-primary underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
-							href="{resolve('/review')}?mode={weakestReviewMode}"
-						>
-							{m.nav_review()} →
-						</a>
-					</p>
-				{/if}
-				<ul class="mt-3 space-y-3">
-					{#each skillProfiles as profile (profile.skill)}
-						{@const pct = (['A1', 'A2', 'B1', 'B2', 'C1'].indexOf(profile.estimatedLevel) + 1) * 20}
-						<li>
-							<div class="flex justify-between text-sm">
-								<span class="text-foreground">{skillLabel(profile.skill)}</span>
-								<span class="fp-figure font-medium text-primary">{profile.estimatedLevel}</span>
-							</div>
-							<div
-								class="mt-1 h-2.5 overflow-hidden rounded-full"
-								style="border: 1px solid var(--fp-border); background: var(--fp-paper-warm)"
-							>
-								<div
-									class="fp-progress-fill h-full rounded-full"
-									role="progressbar"
-									aria-label={skillLabel(profile.skill)}
-									aria-valuetext={profile.estimatedLevel}
-									aria-valuenow={pct}
-									aria-valuemin={0}
-									aria-valuemax={100}
-									style="width: {pct}%; background: {SKILL_COLORS[profile.skill]}"
-								></div>
-							</div>
-						</li>
-					{/each}
-				</ul>
-			</div>
-		{/if}
+		<div class="space-y-4 lg:col-span-2">
+			<MemoryHealthCard maturity={memoryMaturity} recall={recallSummary} />
 
-		<div class="space-y-4 {skillProfiles.length > 0 ? 'lg:col-span-1' : 'lg:col-span-3'}">
+			{#if skillProfiles.length > 0}
+				<div class="surface-card p-4" data-testid="skill-profile">
+					<h2 class="fp-serif text-lg text-balance text-foreground">{m.progress_skills()}</h2>
+					{#if weakestSkill}
+						<p class="mt-1 text-xs text-muted" data-testid="weak-skill">
+							{m.progress_focus_area()}: {formatSkillName(weakestSkill.skill)} ({weakestSkill.estimatedLevel})
+							<a
+								class="ml-1 inline-flex min-h-11 items-center text-primary underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]"
+								href="{resolve('/review')}?mode={weakestReviewMode}"
+							>
+								{m.nav_review()} →
+							</a>
+						</p>
+					{/if}
+					<ul class="mt-3 space-y-3">
+						{#each skillProfiles as profile (profile.skill)}
+							{@const pct =
+								(['A1', 'A2', 'B1', 'B2', 'C1'].indexOf(profile.estimatedLevel) + 1) * 20}
+							<li>
+								<div class="flex justify-between text-sm">
+									<span class="text-foreground">{skillLabel(profile.skill)}</span>
+									<span class="fp-figure font-medium text-primary">{profile.estimatedLevel}</span>
+								</div>
+								<div
+									class="mt-1 h-2.5 overflow-hidden rounded-full"
+									style="border: 1px solid var(--fp-border); background: var(--fp-paper-warm)"
+								>
+									<div
+										class="fp-progress-fill h-full rounded-full"
+										role="progressbar"
+										aria-label={skillLabel(profile.skill)}
+										aria-valuetext={profile.estimatedLevel}
+										aria-valuenow={pct}
+										aria-valuemin={0}
+										aria-valuemax={100}
+										style="width: {pct}%; background: {SKILL_COLORS[profile.skill]}"
+									></div>
+								</div>
+							</li>
+						{/each}
+					</ul>
+				</div>
+			{/if}
+		</div>
+
+		<div class="space-y-4 lg:col-span-1">
 			<div class="surface-card p-4" data-testid="fsrs-status" aria-live="polite">
 				<h2 class="fp-serif text-lg text-balance text-foreground">
 					{m.fsrs_personalized_title()}
@@ -492,9 +469,47 @@
 					</h2>
 					<ul class="mt-3 divide-y divide-border text-sm">
 						{#each assessments as a (a.assessmentId)}
-							<li class="flex justify-between gap-2 py-2">
-								<span class="text-foreground">{assessmentLabel(a)}</span>
-								<span class="fp-figure shrink-0 text-muted">{a.score}% · +{a.xpAwarded} XP</span>
+							<li class="py-2.5">
+								<div class="flex justify-between gap-2">
+									<span class="text-foreground">{assessmentLabel(a)}</span>
+									<span class="fp-figure shrink-0 text-muted">
+										{a.kind === 'delf_mock' ? `${a.score}/100` : `${a.score}%`}{#if a.xpAwarded > 0}
+											· +{a.xpAwarded} XP
+										{/if}
+									</span>
+								</div>
+								{#if a.skillScores}
+									<ul
+										class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs"
+										data-testid="exam-skill-breakdown"
+									>
+										{#each EXAM_SKILLS as sk (sk)}
+											{@const s = a.skillScores[sk]}
+											<li>
+												<div class="flex justify-between gap-1">
+													<span class="truncate text-muted">{formatExamSkill(sk)}</span>
+													<span
+														class="fp-figure font-medium"
+														style="color: {s < 5 ? 'var(--fp-error-text)' : 'var(--fp-ink)'}"
+													>
+														{s}/25
+													</span>
+												</div>
+												<div
+													class="mt-0.5 h-1.5 overflow-hidden rounded-full"
+													style="background: var(--fp-paper-warm)"
+												>
+													<div
+														class="h-full rounded-full"
+														style="width: {(s / 25) * 100}%; background: {s < 5
+															? 'var(--fp-error)'
+															: 'var(--fp-primary)'}"
+													></div>
+												</div>
+											</li>
+										{/each}
+									</ul>
+								{/if}
 							</li>
 						{/each}
 					</ul>

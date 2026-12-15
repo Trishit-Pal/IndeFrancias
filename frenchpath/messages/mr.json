@@ -594,5 +594,22 @@
 	"queue_next_under_hour": "1 तासापेक्षा कमी",
 	"queue_next_hours": "{hours} तास",
 	"lesson_start_checkpoint": "चेकपॉइंट सुरू करा: {label}",
-	"settings_difficulty_hint": "चेकपॉइंट उत्तीर्ण गुण, पुनरावृत्ती अंतर आणि कठीण मोड कार्ड सूचना बदलते."
+	"settings_difficulty_hint": "चेकपॉइंट उत्तीर्ण गुण, पुनरावृत्ती अंतर आणि कठीण मोड कार्ड सूचना बदलते.",
+	"progress_forecast_title": "७ दिवसांचा उजळणी अंदाज",
+	"progress_forecast_total": "{count} कार्डे नियोजित",
+	"progress_forecast_today": "आज",
+	"progress_forecast_day_readout": "{date} · {count} बाकी",
+	"progress_memory_title": "स्मृती परिपक्वता",
+	"progress_memory_new": "नवीन",
+	"progress_memory_learning": "शिकत आहात",
+	"progress_memory_young": "ताजे",
+	"progress_memory_mature": "पक्के",
+	"progress_memory_empty": "दीर्घकालीन स्मृती तयार करण्यासाठी तुमचा पहिला धडा पूर्ण करा.",
+	"progress_memory_leeches": "{count} अवघड कार्डांना अतिरिक्त सराव हवा",
+	"progress_recall_label": "३० दिवसांची आठवण",
+	"progress_recall_target": "लक्ष्य {percent}%",
+	"progress_recall_pace": "सरासरी वेग: {seconds} से.",
+	"progress_cefr_title": "अभ्यासक्रम प्रगती",
+	"progress_cefr_units": "{done} / {total} घटक",
+	"progress_active_minutes": "{minutes} मिनिटे अभ्यास"
 }

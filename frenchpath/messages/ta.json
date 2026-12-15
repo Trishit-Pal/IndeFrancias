@@ -594,5 +594,22 @@
 	"queue_next_under_hour": "1 மணிக்குக் கீழ்",
 	"queue_next_hours": "{hours} மணி",
 	"lesson_start_checkpoint": "சோதனையைத் தொடங்கு: {label}",
-	"settings_difficulty_hint": "சோதனை தேர்ச்சி மதிப்பெண், மீள்பார்வை இடைவெளி மற்றும் கடின நிலை அட்டை குறிப்புகளை மாற்றும்."
+	"settings_difficulty_hint": "சோதனை தேர்ச்சி மதிப்பெண், மீள்பார்வை இடைவெளி மற்றும் கடின நிலை அட்டை குறிப்புகளை மாற்றும்.",
+	"progress_forecast_title": "7-நாள் மீள்பார்வை முன்னறிவிப்பு",
+	"progress_forecast_total": "{count} அட்டைகள் திட்டமிடப்பட்டன",
+	"progress_forecast_today": "இன்று",
+	"progress_forecast_day_readout": "{date} · {count} நிலுவையில்",
+	"progress_memory_title": "நினைவக முதிர்ச்சி",
+	"progress_memory_new": "புதியவை",
+	"progress_memory_learning": "கற்கிறவை",
+	"progress_memory_young": "இளையவை",
+	"progress_memory_mature": "உறுதியானவை",
+	"progress_memory_empty": "நீண்டகால நினைவகத்தை உருவாக்க உங்கள் முதல் பாடத்தை முடிக்கவும்.",
+	"progress_memory_leeches": "{count} கடினமான அட்டைகளுக்கு கூடுதல் பயிற்சி தேவை",
+	"progress_recall_label": "30-நாள் நினைவு",
+	"progress_recall_target": "இலக்கு {percent}%",
+	"progress_recall_pace": "நடுத்தர வேகம்: {seconds} வி.",
+	"progress_cefr_title": "பாடத்திட்ட முன்னேற்றம்",
+	"progress_cefr_units": "{done} / {total} அலகுகள்",
+	"progress_active_minutes": "{minutes} நிமிடம் பயிற்சி"
 }

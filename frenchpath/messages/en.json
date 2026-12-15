@@ -594,5 +594,22 @@
 	"queue_next_under_hour": "under 1h",
 	"queue_next_hours": "{hours}h",
 	"lesson_start_checkpoint": "Start checkpoint: {label}",
-	"settings_difficulty_hint": "Adjusts checkpoint pass score, review spacing, and hard-mode flashcard prompts."
+	"settings_difficulty_hint": "Adjusts checkpoint pass score, review spacing, and hard-mode flashcard prompts.",
+	"progress_forecast_title": "7-day review forecast",
+	"progress_forecast_total": "{count} cards scheduled",
+	"progress_forecast_today": "Today",
+	"progress_forecast_day_readout": "{date} · {count} due",
+	"progress_memory_title": "Memory maturity",
+	"progress_memory_new": "New",
+	"progress_memory_learning": "Learning",
+	"progress_memory_young": "Young",
+	"progress_memory_mature": "Mature",
+	"progress_memory_empty": "Finish your first lesson to start building long-term memory.",
+	"progress_memory_leeches": "{count} tricky cards need extra practice",
+	"progress_recall_label": "30-day recall",
+	"progress_recall_target": "Target {percent}%",
+	"progress_recall_pace": "Median pace: {seconds}s",
+	"progress_cefr_title": "Syllabus mastery",
+	"progress_cefr_units": "{done} / {total} units",
+	"progress_active_minutes": "{minutes} min studied"
 }

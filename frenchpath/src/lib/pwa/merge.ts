@@ -215,6 +215,9 @@ const hasPassed = (a: AssessmentT): boolean => a.xpAwarded > 0;
 
 function assessmentWinner(local: AssessmentT, remote: AssessmentT): AssessmentT {
 	if (hasPassed(local) !== hasPassed(remote)) return hasPassed(remote) ? remote : local;
+	if (hasPassed(local) && remote.score !== local.score) {
+		return remote.score > local.score ? remote : local;
+	}
 	return remote.completedAt > local.completedAt ? remote : local;
 }
 

@@ -4,6 +4,7 @@
 	export interface HeatmapCell {
 		date: string;
 		xp: number;
+		minutes?: number;
 	}
 
 	let { cells }: { cells: readonly HeatmapCell[] } = $props();
@@ -33,6 +34,9 @@
 			: Math.max(0, cells.length - 1)
 	);
 	const totalXp = $derived(cells.reduce((sum, cell) => sum + cell.xp, 0));
+	const totalMinutes = $derived(
+		Math.round(cells.reduce((sum, cell) => sum + (cell.minutes ?? 0), 0))
+	);
 	const selectedCell = $derived(selectedIndex !== null ? (cells[selectedIndex] ?? null) : null);
 
 	function onKeydown(event: KeyboardEvent, index: number) {
@@ -106,9 +110,15 @@
 			data-testid="heatmap-readout"
 		>
 			{#if selectedCell}
-				{selectedCell.date} · {m.settings_goal_xp({ xp: selectedCell.xp })}
+				{selectedCell.date} · {m.settings_goal_xp({
+					xp: selectedCell.xp
+				})}{#if selectedCell.minutes && selectedCell.minutes >= 0.5}
+					· {m.progress_active_minutes({ minutes: String(Math.round(selectedCell.minutes)) })}
+				{/if}
 			{:else}
-				{m.progress_heatmap_total({ xp: String(totalXp) })}
+				{m.progress_heatmap_total({ xp: String(totalXp) })}{#if totalMinutes > 0}
+					· {m.progress_active_minutes({ minutes: String(totalMinutes) })}
+				{/if}
 			{/if}
 		</p>
 	</div>

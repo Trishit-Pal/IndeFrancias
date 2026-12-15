@@ -594,5 +594,22 @@
 	"queue_next_under_hour": "1 ghante se kam",
 	"queue_next_hours": "{hours} ghante",
 	"lesson_start_checkpoint": "Checkpoint shuru karein: {label}",
-	"settings_difficulty_hint": "Checkpoint pass score, review gap aur hard-mode flashcard prompts badalta hai."
+	"settings_difficulty_hint": "Checkpoint pass score, review gap aur hard-mode flashcard prompts badalta hai.",
+	"progress_forecast_title": "Agle 7 din ka review plan",
+	"progress_forecast_total": "{count} cards scheduled hain",
+	"progress_forecast_today": "Aaj",
+	"progress_forecast_day_readout": "{date} · {count} baaki",
+	"progress_memory_title": "Memory maturity",
+	"progress_memory_new": "Naye",
+	"progress_memory_learning": "Seekh rahe",
+	"progress_memory_young": "Taaza",
+	"progress_memory_mature": "Pakke",
+	"progress_memory_empty": "Long-term memory shuru karne ke liye apna pehla lesson poora karein.",
+	"progress_memory_leeches": "{count} mushkil cards ko aur practice chahiye",
+	"progress_recall_label": "30 din ka recall",
+	"progress_recall_target": "Target {percent}%",
+	"progress_recall_pace": "Median pace: {seconds}s",
+	"progress_cefr_title": "Syllabus progress",
+	"progress_cefr_units": "{done} / {total} units poore",
+	"progress_active_minutes": "{minutes} min padhai"
 }
