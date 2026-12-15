@@ -19,6 +19,10 @@ export default defineConfig({
 	timeout: 60_000,
 	use: {
 		launchOptions: {
+			// Optional local browser override (e.g. pre-approved binary on managed Windows); unset in CI.
+			...(process.env.PLAYWRIGHT_CHROME_PATH
+				? { executablePath: process.env.PLAYWRIGHT_CHROME_PATH }
+				: {}),
 			// Let getUserMedia() succeed headlessly (no real mic in CI/automated runs).
 			args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream']
 		}

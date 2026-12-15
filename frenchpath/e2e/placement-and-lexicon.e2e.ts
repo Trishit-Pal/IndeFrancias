@@ -154,7 +154,31 @@ test('offline lexicon searches diacritic-insensitively across all syllabus and s
 	await expect(page.getByTestId('lexicon-entry').first()).toBeVisible();
 });
 
-test('missing French TTS voice surfaces Settings install guide and exercise readable text fallback', async ({
+test('direct /placement visitor without prior onboarding lands directly on the voyage path after applying', async ({
+	page
+}) => {
+	await page.goto('/placement');
+	await expect(page.getByTestId('placement-page')).toBeVisible();
+	await page.getByTestId('placement-start').click();
+
+	const a1Items = ['a1/unit-02.json', 'a1/unit-06.json', 'a1/unit-10.json'].map(
+		loadPlacementExercise
+	);
+	for (const ex of a1Items) {
+		await answerPlacementItem(page, ex, false);
+		// Exercise Enter-to-submit / Enter-to-continue keyboard rhythm on placement form.
+		await page.getByTestId('placement-submit').click();
+		await page.getByTestId('placement-next').click();
+	}
+
+	await expect(page.getByTestId('placement-result')).toBeVisible();
+	await page.getByTestId('placement-apply-home').click();
+	await expect(page).toHaveURL(/\/$/);
+	await expect(page.getByTestId('path-scene')).toBeVisible();
+	await expect(page.getByTestId('onboarding-wizard')).toHaveCount(0);
+});
+
+test('missing French TTS voice surfaces Settings install guide and Dictation readable text fallback', async ({
 	page
 }) => {
 	await page.addInitScript(() => {
@@ -166,9 +190,33 @@ test('missing French TTS voice surfaces Settings install guide and exercise read
 		}
 	});
 
-	await gotoHome(page);
+	await gotoHome(page, { placedLevel: 'A2' });
 	await page.goto('/settings');
 	await expect(page.getByTestId('tts-missing-voice-guide')).toBeVisible();
+
+	// a1-unit-03 starts with a dictation exercise ("dix"); placedLevel A2 keeps it open immediately.
+	await page.goto('/learn/a1-unit-03');
+	await page.getByTestId('start-lesson').click();
+	const bridgeContinue = page.getByTestId('bridge-quiz-continue');
+	if (await bridgeContinue.isVisible().catch(() => false)) {
+		const options = page.getByTestId('bridge-quiz-option');
+		const count = await options.count();
+		for (let i = 0; i < count; i++) {
+			await options.nth(i).click();
+			if (await bridgeContinue.isEnabled().catch(() => false)) break;
+		}
+		await bridgeContinue.click();
+	}
+
+	await expect(page.getByTestId('dictation-no-voice-notice')).toBeVisible();
+	await expect(page.getByTestId('dictation-text-fallback')).toHaveCount(0);
+	await page.getByTestId('dictation-text-fallback-toggle').click();
+	await expect(page.getByTestId('dictation-text-fallback')).toBeVisible();
+	await expect(page.getByTestId('dictation-text-fallback')).toContainText(/dix/i);
+
+	await page.getByTestId('text-answer').fill('dix');
+	await page.getByTestId('check').click();
+	await expect(page.getByTestId('feedback')).toContainText(/correct/i);
 });
 
 test('release metadata, OG/Twitter tags, sitemap.xml, og-card.png, and version.json are served cleanly', async ({
