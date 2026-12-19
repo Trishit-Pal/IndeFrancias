@@ -12,7 +12,8 @@ export type DataFileErrorCode =
 	| 'sync_not_json'
 	| 'sync_import_busy'
 	| 'sync_merge_failed'
-	| 'sync_not_a_sync_file';
+	| 'sync_not_a_sync_file'
+	| 'sync_passphrase_too_short';
 
 export type DataFileErrorParams = { kb?: number; maxMb?: number };
 

@@ -6,7 +6,7 @@ vi.mock('../platform', () => ({
 	isDesktopPlatform: () => false
 }));
 
-import { getModelStatus, downloadModel, MAX_MODEL_BYTES } from './modelSource';
+import { getModelStatus, downloadModel, releaseModelUrl, MAX_MODEL_BYTES } from './modelSource';
 import { MODEL_SHA256 } from './modelManifest';
 
 const bytes = new TextEncoder().encode('fake-model');
@@ -91,5 +91,13 @@ describe('modelSource (web)', () => {
 		await expect(p1).rejects.toThrow(/integrity|hash/i);
 		await expect(p2).rejects.toThrow(/integrity|hash/i);
 		expect(fetchSpy).toHaveBeenCalledTimes(1);
+	});
+
+	it('releaseModelUrl revokes blob: URLs and ignores plain paths', () => {
+		const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+		releaseModelUrl('/models/vosk-model-small-fr-0.22.zip');
+		expect(revoke).not.toHaveBeenCalled();
+		releaseModelUrl('blob:http://localhost/1234');
+		expect(revoke).toHaveBeenCalledExactlyOnceWith('blob:http://localhost/1234');
 	});
 });

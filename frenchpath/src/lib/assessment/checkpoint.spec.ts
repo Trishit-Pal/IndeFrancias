@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
-import { resetDatabase } from '$lib/db';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { getDB, resetDatabase } from '$lib/db';
 import { getStats } from '$lib/db/repositories/stats';
 import { todayKey } from '$lib/utils/date';
 import {
@@ -9,8 +9,10 @@ import {
 	xpForGate,
 	gateById,
 	MILESTONE_XP_BY_TIER,
-	awardAssessmentXp
+	awardAssessmentXp,
+	completeGateAssessment
 } from './checkpoint';
+import { assessmentsRepo } from '$lib/db';
 import type { Unit } from '$lib/content/schema';
 
 const unitFixture = (n: number): Unit => ({
@@ -109,5 +111,65 @@ describe('awardAssessmentXp', () => {
 		]);
 		expect(results.filter((r) => r.awarded)).toHaveLength(1);
 		expect((await getStats(todayKey())).xp).toBe(80);
+	});
+});
+
+describe('completeGateAssessment atomicity', () => {
+	beforeEach(async () => {
+		await resetDatabase();
+	});
+
+	it('does not let a concurrent failed attempt overwrite a passed record', async () => {
+		const gate = gateById('g1')!;
+		const assessmentId = 'checkpoint:g1';
+		await assessmentsRepo.saveAssessment({
+			assessmentId,
+			kind: 'unit_checkpoint',
+			refId: 'g1',
+			score: 40,
+			xpAwarded: 0,
+			completedAt: 1000
+		});
+
+		// Fire pass and fail concurrently: IDB serialises transactions, so a pass
+		// committed before the fail's transaction must never be overwritten with xpAwarded=0.
+		const passCall = completeGateAssessment(gate, 'regular', 9, 10);
+		const failCall = completeGateAssessment(gate, 'regular', 2, 10);
+		await Promise.all([passCall, failCall]);
+
+		const saved = await assessmentsRepo.getAssessment(assessmentId);
+		expect(saved?.xpAwarded).toBe(80);
+		expect(saved?.lastFailedAt).toBeUndefined();
+	});
+
+	it('checks and writes failed attempts inside a single readwrite transaction', async () => {
+		const gate = gateById('g1')!;
+		const db = await getDB();
+		const txSpy = vi.spyOn(db, 'transaction');
+		try {
+			await completeGateAssessment(gate, 'regular', 1, 10);
+			expect(txSpy).toHaveBeenCalledTimes(1);
+			expect(txSpy).toHaveBeenCalledWith(['assessments'], 'readwrite');
+		} finally {
+			txSpy.mockRestore();
+		}
+	});
+
+	it('never overwrites an already-passed gate on a subsequent failed attempt', async () => {
+		const gate = gateById('g1')!;
+		const assessmentId = 'checkpoint:g1';
+		await assessmentsRepo.saveAssessment({
+			assessmentId,
+			kind: 'unit_checkpoint',
+			refId: 'g1',
+			score: 92,
+			xpAwarded: 80,
+			completedAt: 5000
+		});
+		await completeGateAssessment(gate, 'regular', 1, 10);
+		const saved = await assessmentsRepo.getAssessment(assessmentId);
+		expect(saved?.xpAwarded).toBe(80);
+		expect(saved?.score).toBe(92);
+		expect(saved?.lastFailedAt).toBeUndefined();
 	});
 });

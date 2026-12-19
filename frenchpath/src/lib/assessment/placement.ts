@@ -5,6 +5,7 @@ import type { Exercise, Unit } from '$lib/content/schema';
 import { loadUnit } from '$lib/content/loader';
 import { settingsRepo } from '$lib/db';
 import type { CefrLevel, Settings } from '$lib/db/schema';
+import { setOnboardedHint } from '$lib/pwa/settingsMirrors';
 
 export const PLACEMENT_BANDS = ['A1', 'A2', 'B1', 'B2'] as const;
 export type PlacementBand = (typeof PLACEMENT_BANDS)[number];
@@ -114,12 +115,6 @@ export async function applyPlacementLevel(level: CefrLevel): Promise<Settings> {
 		onboarded: true,
 		placedLevel: level === 'A1' ? undefined : level
 	});
-	try {
-		if (typeof localStorage !== 'undefined') {
-			localStorage.setItem('fp-onb-done', '1');
-		}
-	} catch {
-		// Private mode or restricted storage — IndexedDB remains the source of truth.
-	}
+	setOnboardedHint(true);
 	return saved;
 }

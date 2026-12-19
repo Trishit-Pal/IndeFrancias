@@ -13,6 +13,7 @@
 	import { goalLabel } from '$lib/profile/goalCopy';
 	import { revisionNotificationBody, showLocalNotification } from '$lib/pwa/revisionNotify';
 	import { resetFsrsWeights } from '$lib/srs/optimizer';
+	import { setOnboardedHint } from '$lib/pwa/settingsMirrors';
 	import * as m from '$lib/paraglide/messages';
 
 	let {
@@ -108,11 +109,7 @@
 	async function rerunSetupTour() {
 		try {
 			await settingsRepo.saveSettings({ onboarded: false });
-			try {
-				localStorage.removeItem('fp-onb-done');
-			} catch {
-				// Ignore restricted storage.
-			}
+			setOnboardedHint(false);
 			await goto(resolve('/'));
 		} catch {
 			onMessage(m.save_failed_banner());

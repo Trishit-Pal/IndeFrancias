@@ -13,30 +13,66 @@ const REQUIRED_HEADERS = [
 	'Strict-Transport-Security'
 ] as const;
 
-function parseVercelHeaders(): Map<string, string> {
+type HeaderRule = { match: (path: string) => boolean; headers: Map<string, string> };
+
+/** Every rule in vercel.json, in file order. `/(.*)` is the catch-all; other sources are literal paths or `/dir/(.*)`. */
+function vercelRules(): HeaderRule[] {
 	const raw = readFileSync(resolve(ROOT, 'vercel.json'), 'utf8');
 	const config = JSON.parse(raw) as {
 		headers?: { source: string; headers: { key: string; value: string }[] }[];
 	};
-	const entry = config.headers?.find((h) => h.source === '/(.*)');
-	const map = new Map<string, string>();
-	for (const h of entry?.headers ?? []) {
-		map.set(h.key, h.value);
-	}
-	return map;
+	return (config.headers ?? []).map((entry) => ({
+		match: (path) => {
+			// Match Vercel path-to-regexp segments: escape literal dots outside (...) groups.
+			const pattern = entry.source.replace(/\([^)]*\)|\./g, (m) => (m === '.' ? '\\.' : m));
+			return new RegExp(`^${pattern}$`).test(path);
+		},
+		headers: new Map(entry.headers.map((h) => [h.key, h.value]))
+	}));
 }
 
-function parseNetlifyHeaders(): Map<string, string> {
+/** Every block in static/_headers: a path line followed by indented `Key: value` lines. */
+function netlifyRules(): HeaderRule[] {
 	const raw = readFileSync(resolve(ROOT, 'static/_headers'), 'utf8');
-	const map = new Map<string, string>();
-	for (const line of raw.split('\n')) {
-		const trimmed = line.trim();
-		if (!trimmed || trimmed.startsWith('/*') || trimmed.startsWith('#')) continue;
-		const idx = trimmed.indexOf(':');
+	const rules: HeaderRule[] = [];
+	for (const line of raw.split(/\r?\n/)) {
+		if (!line.trim() || line.trim().startsWith('#')) continue;
+		if (!/^\s/.test(line)) {
+			const pattern = line.trim();
+			const regexSrc = pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+			const matcher = new RegExp(`^${regexSrc}$`);
+			rules.push({
+				match: (path) => matcher.test(path),
+				headers: new Map()
+			});
+			continue;
+		}
+		const idx = line.indexOf(':');
 		if (idx === -1) continue;
-		const key = trimmed.slice(0, idx).trim();
-		const value = trimmed.slice(idx + 1).trim();
-		map.set(key, value);
+		rules.at(-1)?.headers.set(line.slice(0, idx).trim(), line.slice(idx + 1).trim());
+	}
+	return rules;
+}
+
+/** The headers a host sends for `path`: later matching rules win a key clash (Vercel's behaviour). */
+function headersFor(rules: HeaderRule[], path: string): Map<string, string> {
+	const merged = new Map<string, string>();
+	for (const rule of rules) {
+		if (!rule.match(path)) continue;
+		for (const [k, v] of rule.headers) merged.set(k, v);
+	}
+	return merged;
+}
+
+const parseVercelHeaders = () => headersFor(vercelRules(), '/');
+const parseNetlifyHeaders = () => headersFor(netlifyRules(), '/');
+
+/** Directives of one CSP string, keyed by name. */
+function directivesOf(csp: string | undefined): Map<string, string> {
+	const map = new Map<string, string>();
+	for (const part of (csp ?? '').split(';')) {
+		const [name, ...rest] = part.trim().split(/\s+/).filter(Boolean);
+		if (name) map.set(name, rest.join(' '));
 	}
 	return map;
 }
@@ -48,6 +84,7 @@ function assertSecurityHeaders(map: Map<string, string>, label: string): void {
 	expect(map.get('X-Content-Type-Options')).toBe('nosniff');
 	expect(map.get('Permissions-Policy')).toMatch(/microphone=\(self\)/);
 	expect(map.get('Strict-Transport-Security')).toMatch(/max-age=/);
+	expect(map.get('X-Frame-Options'), `${label} X-Frame-Options`).toBe('DENY');
 }
 
 describe('security headers', () => {
@@ -57,6 +94,97 @@ describe('security headers', () => {
 
 	it('static/_headers defines the same required headers', () => {
 		assertSecurityHeaders(parseNetlifyHeaders(), 'static/_headers');
+	});
+
+	// HTML routes must NOT carry a bare default-src/script-src at the HTTP layer: SvelteKit emits a
+	// per-page <meta> CSP with script hashes, and two policies intersect, so a second script-src
+	// would block hydration. The HTTP layer covers everything else.
+	const HTTP_BASELINE: Record<string, string> = {
+		'object-src': "'none'",
+		'base-uri': "'self'",
+		'frame-ancestors': "'none'",
+		'frame-src': "'none'",
+		'form-action': "'self'",
+		'connect-src': "'self' blob:",
+		'img-src': "'self' data:",
+		'media-src': "'self' blob:",
+		'worker-src': "'self' blob:",
+		'manifest-src': "'self'",
+		'style-src': "'self' 'unsafe-inline'"
+	};
+
+	const hosts = [
+		['vercel.json', vercelRules()],
+		['static/_headers', netlifyRules()]
+	] as const;
+
+	for (const [label, rules] of hosts) {
+		for (const path of ['/', '/learn/a1-unit-01', '/og-card.png']) {
+			it(`${label} sends the HTTP CSP baseline on ${path}`, () => {
+				const csp = directivesOf(headersFor(rules, path).get('Content-Security-Policy'));
+				for (const [name, value] of Object.entries(HTTP_BASELINE)) {
+					expect(csp.get(name), `${label} ${path} ${name}`).toBe(value);
+				}
+				expect(csp.has('upgrade-insecure-requests'), `${label} ${path} upgrade`).toBe(true);
+				expect(csp.has('default-src'), `${label} ${path} default-src`).toBe(false);
+				expect(csp.has('script-src'), `${label} ${path} script-src`).toBe(false);
+			});
+		}
+
+		it(`${label} locks /icon.svg down to default-src 'none'`, () => {
+			const headers = headersFor(rules, '/icon.svg');
+			const csp = directivesOf(headers.get('Content-Security-Policy'));
+			expect(csp.get('default-src')).toBe("'none'");
+			expect(csp.get('style-src')).toBe("'unsafe-inline'");
+			expect(csp.get('frame-ancestors')).toBe("'none'");
+			expect(csp.has('script-src')).toBe(false);
+			// The path rule must not drop the other security headers.
+			expect(headers.get('X-Content-Type-Options')).toBe('nosniff');
+			expect(headers.get('X-Frame-Options')).toBe('DENY');
+		});
+	}
+
+	it('both hosts publish the same CSP on every checked path', () => {
+		for (const path of ['/', '/og-card.png', '/icon.svg']) {
+			expect(
+				headersFor(vercelRules(), path).get('Content-Security-Policy'),
+				`CSP drift on ${path}`
+			).toBe(headersFor(netlifyRules(), path).get('Content-Security-Policy'));
+		}
+	});
+
+	it('both hosts publish identical CORP and Cache-Control rules for static and immutable assets', () => {
+		const expectedCache: [string, string][] = [
+			['/_app/immutable/chunks/app.js', 'public, max-age=31536000, immutable'],
+			['/models/vosk-model-small-fr-0.22.zip', 'public, max-age=31536000, immutable'],
+			['/workbox-8ff3b771.js', 'public, max-age=31536000, immutable'],
+			['/theme-init.js', 'public, max-age=3600, stale-while-revalidate=86400'],
+			['/og-card.png', 'public, max-age=86400, stale-while-revalidate=604800'],
+			['/icon.svg', 'public, max-age=86400, stale-while-revalidate=604800'],
+			['/pwa-192x192.png', 'public, max-age=86400, stale-while-revalidate=604800'],
+			['/apple-touch-icon-180x180.png', 'public, max-age=86400, stale-while-revalidate=604800'],
+			['/maskable-icon-512x512.png', 'public, max-age=86400, stale-while-revalidate=604800']
+		];
+		for (const [label, rules] of hosts) {
+			expect(
+				headersFor(rules, '/og-card.png').get('Cross-Origin-Resource-Policy'),
+				`${label} /og-card.png CORP`
+			).toBe('cross-origin');
+			expect(headersFor(rules, '/').get('Cross-Origin-Resource-Policy'), `${label} / CORP`).toBe(
+				'same-origin'
+			);
+			for (const [path, cc] of expectedCache) {
+				expect(headersFor(rules, path).get('Cache-Control'), `${label} ${path} Cache-Control`).toBe(
+					cc
+				);
+			}
+			for (const dynamicPath of ['/', '/sw.js', '/version.json', '/manifest.webmanifest']) {
+				expect(
+					headersFor(rules, dynamicPath).has('Cache-Control'),
+					`${label} ${dynamicPath} must keep default revalidate`
+				).toBe(false);
+			}
+		}
 	});
 
 	// Missing hashed chunks / audio / speaking-pack models must 404, not get the 200.html shell with a 200 (which the
@@ -94,6 +222,9 @@ describe('security headers', () => {
 		'object-src': ["'none'"],
 		'base-uri': ["'self'"],
 		'frame-ancestors': ["'none'"],
+		// No iframes or form posts anywhere; neither falls back to default-src.
+		'frame-src': ["'none'"],
+		'form-action': ["'self'"],
 		// blob: needed for vosk-browser (Task 10 ASR), which spawns its worker
 		// from a blob: URL rather than a same-origin module URL.
 		'worker-src': ["'self'", 'blob:'],

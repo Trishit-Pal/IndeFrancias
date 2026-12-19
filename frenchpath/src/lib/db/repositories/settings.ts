@@ -19,12 +19,18 @@ export async function getSettings(): Promise<Settings> {
 	return normalizeSettings(stored);
 }
 
-/** Immutably merges `patch` into the stored settings and returns the result. */
-export function saveSettings(patch: Partial<Settings>): Promise<Settings> {
-	// Read and write in one transaction so concurrent patches cannot overwrite each other.
+/**
+ * Atomically reads current settings, applies `updater`, merges the resulting
+ * patch, and persists in ONE readwrite transaction so concurrent updates cannot
+ * overwrite each other's changes (e.g. array fields).
+ */
+export function updateSettings(
+	updater: (current: Settings) => Partial<Settings>
+): Promise<Settings> {
 	return writeAtomically(['settings'], async (tx) => {
 		const store = tx.objectStore('settings');
 		const current = normalizeSettings(await store.get(SETTINGS_KEY));
+		const patch = updater(current);
 		const next: Settings = normalizeSettings({ ...current, ...patch });
 		if (patch.dailyGoalPreset !== undefined && patch.dailyGoalXp === undefined) {
 			next.dailyGoalXp = xpFromPreset(patch.dailyGoalPreset);
@@ -32,4 +38,9 @@ export function saveSettings(patch: Partial<Settings>): Promise<Settings> {
 		await store.put(next, SETTINGS_KEY);
 		return next;
 	});
+}
+
+/** Immutably merges `patch` into the stored settings and returns the result. */
+export function saveSettings(patch: Partial<Settings>): Promise<Settings> {
+	return updateSettings(() => patch);
 }

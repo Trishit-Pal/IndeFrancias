@@ -84,6 +84,20 @@ describe('settings repository', () => {
 		expect(updated.theme).toBe('dark');
 		expect(updated.uiLanguage).toBe('en');
 	});
+
+	it('merges concurrent updateSettings calls atomically without losing array entries', async () => {
+		await Promise.all([
+			settingsRepo.updateSettings((cur) => ({
+				celebratedMilestones: [...(cur.celebratedMilestones ?? []), 7]
+			})),
+			settingsRepo.updateSettings((cur) => ({
+				celebratedMilestones: [...(cur.celebratedMilestones ?? []), 30]
+			}))
+		]);
+		const saved = await settingsRepo.getSettings();
+		expect(saved.celebratedMilestones).toEqual(expect.arrayContaining([7, 30]));
+		expect(saved.celebratedMilestones).toHaveLength(2);
+	});
 });
 
 describe('srs repository', () => {

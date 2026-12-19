@@ -2,8 +2,9 @@
 // Build-time only (invariant 2): downloads the pinned Vosk French model into
 // static/models/ (gitignored). Verifies SHA-256; refuses a mismatched artifact.
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
+import { mkdir, readFile, stat, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
+import { MAX_MODEL_BYTES, downloadCapped } from './lib/modelDownload.mjs';
 
 const MODEL_FILENAME = 'vosk-model-small-fr-0.22.zip';
 const UPSTREAM = `https://alphacephei.com/vosk/models/${MODEL_FILENAME}`;
@@ -12,8 +13,11 @@ const DEST = path.join(DEST_DIR, MODEL_FILENAME);
 const printHash = process.argv.includes('--print-hash');
 
 const manifest = await readFile('src/lib/speech/modelManifest.ts', 'utf8');
-const pinned = manifest.match(/MODEL_SHA256 = '([a-f0-9]{64}|FILL_ME_IN_STEP_3)'/)?.[1];
-if (!pinned) throw new Error('modelManifest.ts missing MODEL_SHA256');
+const pinned = manifest.match(/MODEL_SHA256 = '([a-f0-9]{64})'/)?.[1];
+// --print-hash exists to produce the value for a new pin, so it needs no existing one.
+if (!pinned && !printHash) {
+	throw new Error('modelManifest.ts MODEL_SHA256 must be a 64-character lowercase hex SHA-256');
+}
 
 const exists = await access(DEST).then(
 	() => true,
@@ -23,12 +27,16 @@ let bytes;
 let wasDownloaded = false;
 
 if (exists) {
+	const { size } = await stat(DEST);
+	if (size > MAX_MODEL_BYTES) {
+		throw new Error(
+			`Cached model at ${DEST} is ${size} bytes (limit ${MAX_MODEL_BYTES}). Delete it and retry.`
+		);
+	}
 	bytes = await readFile(DEST);
 } else {
 	console.error(`Downloading ${UPSTREAM} ...`);
-	const res = await fetch(UPSTREAM);
-	if (!res.ok) throw new Error(`Model download failed: HTTP ${res.status}`);
-	bytes = Buffer.from(await res.arrayBuffer());
+	bytes = await downloadCapped(UPSTREAM);
 	wasDownloaded = true;
 }
 

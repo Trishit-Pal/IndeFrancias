@@ -167,8 +167,7 @@
 	let finishing = $state(false); // mirrors the gate for the disabled attribute
 
 	// A failed save leaves the answered exam on screen; retrying goes through the same gate.
-	// A pass awards XP in one IndexedDB transaction, so a failed save wrote nothing. A failed
-	// attempt is not one transaction (a read, then one write of the same record); a retry rewrites it.
+	// Both pass and failed-attempt writes run in one IndexedDB transaction, so a failed save wrote nothing.
 	async function finishNow() {
 		try {
 			await finishGate.run(async () => {

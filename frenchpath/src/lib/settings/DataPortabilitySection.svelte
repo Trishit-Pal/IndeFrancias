@@ -15,6 +15,7 @@
 		importSyncMerge,
 		MAX_SYNC_BYTES
 	} from '$lib/sync/mergeFile';
+	import { MIN_SYNC_PASSPHRASE_LENGTH } from '$lib/sync/crypto';
 	import { dataFileMessage } from '$lib/pwa/dataFileMessage';
 	import type { MergeSummary } from '$lib/pwa/merge';
 	import { ensurePersistence } from '$lib/pwa/persist';
@@ -26,7 +27,6 @@
 	import * as m from '$lib/paraglide/messages';
 
 	const REVOKE_URL_DELAY_MS = 10_000;
-	const MIN_SYNC_PASSPHRASE_LENGTH = 8;
 
 	let {
 		settings,

@@ -17,6 +17,9 @@ import {
 } from './backup';
 import { sha256Hex } from './checksum';
 import { CURRENT_BACKUP_VERSION } from './backupSchema';
+import { ONBOARDED_HINT_KEY } from './settingsMirrors';
+import { THEME_STORAGE_KEY } from '../theme/apply';
+import { localStorageKey as PARAGLIDE_LOCALE_KEY } from '../paraglide/runtime';
 
 beforeEach(async () => {
 	await resetDatabase();
@@ -470,5 +473,183 @@ describe('backup export/import', () => {
 		file.checksum = await sha256Hex(JSON.stringify(file.payload));
 		await expect(importBackup(JSON.stringify(file))).rejects.toThrow(/invalid/i);
 		expect((await settingsRepo.getSettings()).dailyGoalXp).toBe(42);
+	});
+});
+
+describe('untrusted file hardening', () => {
+	async function seedProgress() {
+		await progressRepo.putProgress({
+			lessonId: 'keep-me',
+			status: 'completed',
+			score: 77,
+			attempts: 1,
+			lastVisited: 5,
+			cefrLevel: 'A1'
+		});
+	}
+
+	async function expectIdbUntouched() {
+		expect((await progressRepo.getProgress('keep-me'))?.score).toBe(77);
+	}
+
+	/** A v3 file whose payload was edited and re-checksummed, so only the schema can stop it. */
+	async function editedFile(edit: (payload: Record<string, unknown>) => void): Promise<string> {
+		const file = JSON.parse(await exportBackup());
+		edit(file.payload);
+		file.checksum = await sha256Hex(JSON.stringify(file.payload));
+		return JSON.stringify(file);
+	}
+
+	it('strips __proto__ and constructor keys instead of letting them reach the merge', async () => {
+		await seedProgress();
+		const json = await exportBackup();
+		const poisoned = json
+			.replace('"payload":{', '"payload":{"__proto__":{"polluted":true},"constructor":{"x":1},')
+			.replace('{"schemaVersion"', '{"__proto__":{"polluted":true},"schemaVersion"');
+		expect(poisoned).toContain('__proto__');
+
+		await importBackup(poisoned);
+
+		expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+		expect(Object.prototype.hasOwnProperty.call(Object.prototype, 'polluted')).toBe(false);
+		await expectIdbUntouched();
+	});
+
+	it('does not pollute Object.prototype while migrating a poisoned v2 file', async () => {
+		const payload = {
+			settings: null,
+			progress: [],
+			srsCards: [],
+			reviewLog: [],
+			streak: [],
+			stats: [],
+			skillProfile: []
+		};
+		const body = JSON.stringify(payload);
+		const checksum = await sha256Hex(body);
+		const poisoned = `{"schemaVersion":2,"exportedAt":"2026-01-01T00:00:00.000Z","checksum":"${checksum}","payload":${body.replace('{', '{"__proto__":{"polluted":true},')}}`;
+		const { payload: migrated } = await validateAndParseBackup(poisoned);
+		expect(migrated.progress).toEqual([]);
+		expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+	});
+
+	it.each([
+		['null', null],
+		['an array', []],
+		['a string', 'oops']
+	])(
+		'rejects a v2 file whose payload is %s as backup_invalid and keeps the database',
+		async (_n, bad) => {
+			await seedProgress();
+			const checksum = await sha256Hex(JSON.stringify(bad));
+			const file = JSON.stringify({
+				schemaVersion: 2,
+				exportedAt: '2026-01-01T00:00:00.000Z',
+				checksum,
+				payload: bad
+			});
+			await expect(importBackup(file)).rejects.toMatchObject({
+				name: 'DataFileError',
+				code: 'backup_invalid'
+			});
+			await expectIdbUntouched();
+		}
+	);
+
+	it('wraps a malformed legacy v1 file in a DataFileError', async () => {
+		await seedProgress();
+		const file = JSON.stringify({ version: 1, settings: 5, progress: 'nope' });
+		await expect(importBackup(file)).rejects.toMatchObject({
+			name: 'DataFileError',
+			code: 'backup_invalid'
+		});
+		await expectIdbUntouched();
+	});
+
+	it.each([
+		[
+			'ttsVoice over 256 characters',
+			(p: Record<string, unknown>) => patchSettings(p, { ttsVoice: 'v'.repeat(257) })
+		],
+		[
+			'confidenceSnapshots over 100',
+			(p: Record<string, unknown>) =>
+				patchSettings(p, {
+					confidenceSnapshots: Array.from({ length: 101 }, (_, i) => ({
+						unitId: 'u',
+						index: i,
+						choice: 'ok'
+					}))
+				})
+		],
+		[
+			'skillProfile over 10',
+			(p: Record<string, unknown>) => {
+				p.skillProfile = Array.from({ length: 11 }, () => ({
+					skill: 'reading',
+					estimatedLevel: 'A1',
+					updatedAt: 1
+				}));
+			}
+		],
+		[
+			'a lessonId over 128 characters',
+			(p: Record<string, unknown>) => {
+				p.progress = [
+					{
+						lessonId: 'l'.repeat(129),
+						status: 'available',
+						score: 0,
+						attempts: 0,
+						lastVisited: 0,
+						cefrLevel: 'A1'
+					}
+				];
+			}
+		]
+	])('refuses %s before any database write', async (_name, edit) => {
+		await settingsRepo.saveSettings({ dailyGoalXp: 42 });
+		await seedProgress();
+		const json = await editedFile(edit);
+		await expect(importBackup(json)).rejects.toMatchObject({
+			name: 'DataFileError',
+			code: 'backup_invalid'
+		});
+		await expectIdbUntouched();
+		expect((await settingsRepo.getSettings()).dailyGoalXp).toBe(42);
+	});
+
+	function patchSettings(payload: Record<string, unknown>, patch: Record<string, unknown>) {
+		payload.settings = { ...(payload.settings as Record<string, unknown>), ...patch };
+	}
+
+	it('syncs localStorage boot mirrors after a successful restore and leaves them untouched on refusal', async () => {
+		const data = new Map<string, string>([
+			[THEME_STORAGE_KEY, 'light'],
+			[ONBOARDED_HINT_KEY, '1'],
+			[PARAGLIDE_LOCALE_KEY, 'en']
+		]);
+		vi.stubGlobal('localStorage', {
+			getItem: vi.fn((k: string) => data.get(k) ?? null),
+			setItem: vi.fn((k: string, v: string) => data.set(k, v)),
+			removeItem: vi.fn((k: string) => data.delete(k))
+		});
+		try {
+			await settingsRepo.saveSettings({ theme: 'dark', onboarded: false, uiLanguage: 'ta' });
+			const validJson = await exportBackup();
+
+			await expect(importBackup('{bad json')).rejects.toMatchObject({ code: 'backup_not_json' });
+			expect(data.get(THEME_STORAGE_KEY)).toBe('light');
+			expect(data.get(ONBOARDED_HINT_KEY)).toBe('1');
+			expect(data.get(PARAGLIDE_LOCALE_KEY)).toBe('en');
+
+			await resetDatabase();
+			await importBackup(validJson);
+			expect(data.get(THEME_STORAGE_KEY)).toBe('dark');
+			expect(data.has(ONBOARDED_HINT_KEY)).toBe(false);
+			expect(data.get(PARAGLIDE_LOCALE_KEY)).toBe('ta');
+		} finally {
+			vi.unstubAllGlobals();
+		}
 	});
 });

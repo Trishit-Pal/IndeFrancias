@@ -1,6 +1,6 @@
 // Thin service over vosk-browser (which runs its own Web Worker internally).
 // One model instance per session, lazily created and memoized once it has loaded.
-import { getModelUrl } from './modelSource';
+import { getModelUrl, releaseModelUrl } from './modelSource';
 import type { VoskWord } from './score';
 import type { Model, KaldiRecognizer } from 'vosk-browser';
 
@@ -19,7 +19,14 @@ async function getModel(): Promise<Model> {
 	if (!modelPromise) {
 		const loading: Promise<Model> = (async () => {
 			const { createModel } = await import('vosk-browser');
-			return createModel(await getModelUrl());
+			const url = await getModelUrl();
+			try {
+				// createModel settles only after the worker has read the pack, so the blob: URL
+				// (which pins the ~42 MB archive in memory) is safe to revoke right after, pass or fail.
+				return await createModel(url);
+			} finally {
+				releaseModelUrl(url);
+			}
 		})();
 		// A failed load must not be cached: the next call retries (e.g. once the pack is downloaded).
 		loading.catch(() => {

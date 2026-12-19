@@ -111,18 +111,21 @@ export async function completeGateAssessment(
 		gate.kind === 'milestone' ? 'cefr_milestone' : 'unit_checkpoint';
 
 	if (!passed) {
-		const existing = await assessmentsRepo.getAssessment(assessmentId);
-		if (existing?.xpAwarded && existing.xpAwarded > 0) {
-			return { passed: false, percent, xpAwarded: 0 };
-		}
-		await assessmentsRepo.saveAssessment({
-			assessmentId,
-			kind,
-			refId: gate.id,
-			score: percent,
-			xpAwarded: 0,
-			completedAt: Date.now(),
-			lastFailedAt: Date.now()
+		// Check-then-write in one readwrite transaction so a concurrent pass cannot be overwritten.
+		await writeAtomically(['assessments'], async (tx) => {
+			const assessments = tx.objectStore('assessments');
+			const existing = await assessments.get(assessmentId);
+			if (existing?.xpAwarded && existing.xpAwarded > 0) return;
+			const now = Date.now();
+			await assessments.put({
+				assessmentId,
+				kind,
+				refId: gate.id,
+				score: percent,
+				xpAwarded: 0,
+				completedAt: now,
+				lastFailedAt: now
+			});
 		});
 		return { passed: false, percent, xpAwarded: 0 };
 	}

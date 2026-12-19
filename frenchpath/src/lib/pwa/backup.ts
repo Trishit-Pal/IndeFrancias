@@ -20,6 +20,8 @@ import {
 import { backupFileSchema, CURRENT_BACKUP_VERSION, type BackupPayload } from './backupSchema';
 import { sha256Hex } from './checksum';
 import { migrateBackup } from './migrations';
+import { parseUntrustedJson } from './safeJson';
+import { syncSettingsMirrors } from './settingsMirrors';
 
 /**
  * Reject imports larger than this before JSON.parse (DoS guard on a file the user
@@ -92,7 +94,14 @@ export async function validateAndParseBackup(json: string): Promise<ValidatedBac
 			);
 		}
 	}
-	const migrated = await migrateBackup(raw);
+	const migrated = await migrateBackup(raw).catch((err: unknown) => {
+		// A malformed older file must surface as a refused file, never a raw TypeError.
+		throw err instanceof DataFileError
+			? err
+			: new DataFileError('backup_invalid', 'Invalid backup file: it could not be upgraded.', {
+					cause: err
+				});
+	});
 	const parsed = backupFileSchema.safeParse(migrated);
 	if (!parsed.success) {
 		throw new DataFileError(
@@ -128,7 +137,7 @@ export function parseBackupJson(json: string): {
 	}
 	let parsed: unknown;
 	try {
-		parsed = JSON.parse(json);
+		parsed = parseUntrustedJson(json);
 	} catch {
 		throw new DataFileError('backup_not_json', 'Backup file is not valid JSON.');
 	}
@@ -214,6 +223,7 @@ async function importBackupInner(json: string): Promise<void> {
 			{ cause: err }
 		);
 	}
+	syncSettingsMirrors(p.settings);
 }
 
 /**

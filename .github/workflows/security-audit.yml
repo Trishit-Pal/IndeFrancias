@@ -1,0 +1,138 @@
+name: Security audit
+
+# Weekly read-only posture check. It reports findings in the run summary and fails the job
+# so the owner is notified; it never commits, pushes or opens pull requests.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      # sha256 of gitleaks_8.30.1_linux_x64.tar.gz, from the release's gitleaks_8.30.1_checksums.txt
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install gitleaks (pinned, checksum-verified)
+        run: |
+          set -euo pipefail
+          curl -fsSL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          sudo install -m 0755 gitleaks /usr/local/bin/gitleaks
+
+      - name: Scan full history
+        run: |
+          set -o pipefail
+          gitleaks git --redact --no-banner --exit-code 1 . 2>&1 | tee gitleaks.log
+          {
+            echo '### gitleaks (full history)'
+            echo 'No secrets found.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Report findings
+        if: failure()
+        run: |
+          {
+            echo '### gitleaks (full history)'
+            echo '```'
+            cat gitleaks.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  npm-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frenchpath
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frenchpath/package-lock.json
+
+      # Install scripts are not needed to read the lockfile's advisories.
+      - name: Install
+        run: npm ci --ignore-scripts
+
+      - name: Full-tree audit (report)
+        run: |
+          {
+            echo '### npm audit, all packages (advisory)'
+            echo '```'
+            npm audit --audit-level=high || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Same gate as ci.yml: what ships to the learner's browser must have no high or critical advisory.
+      - name: Shipped packages audit (blocking)
+        run: npm audit --omit=dev --audit-level=high
+
+  cargo-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CARGO_AUDIT_VERSION: 0.23.0
+    defaults:
+      run:
+        working-directory: frenchpath/src-tauri
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install cargo-audit (pinned)
+        run: cargo install cargo-audit --version "${CARGO_AUDIT_VERSION}" --locked
+
+      # Cargo.lock is not committed for the desktop shell, so resolve one from Cargo.toml.
+      # That audits what a fresh build would pull in; commit a lockfile to audit exactly what ships.
+      - name: Resolve dependencies when there is no lockfile
+        run: test -f Cargo.lock || cargo generate-lockfile
+
+      - name: Audit crates against the RustSec advisory database
+        run: |
+          set -o pipefail
+          status=0
+          cargo audit 2>&1 | tee cargo-audit.log || status=$?
+          {
+            echo '### cargo audit (src-tauri)'
+            echo '```'
+            cat cargo-audit.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+  action-pins:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: frenchpath
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      - name: Verify every action is pinned to a commit SHA
+        run: node scripts/verify-action-pins.mjs
