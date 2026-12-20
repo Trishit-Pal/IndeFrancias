@@ -6,15 +6,16 @@
 	"objective": "Shop, ask quantities, and compare items (A2: can handle shopping and make simple comparisons).",
 	"bridge": {
 		"title": "Bridge from Hindi / English: plus / moins / aussi … que",
-		"body": "Compare with **plus … que** (more … than), **moins … que** (less … than), **aussi … que** (as … as): *Les mangues sont plus chères que les pommes.* The adjective still agrees (chère/chères). Hindi uses से ज़्यादा / से कम (… than) — same idea, different position. For quantities use **de**: *un kilo **de** légumes*, *beaucoup **de** thé*.",
+		"body": "Compare with **plus … que** (more … than), **moins … que** (less … than), and **aussi … que** (as … as): *Les mangues sont plus chères que les pommes.* The adjective still agrees with the noun (cher / chère / chers / chères). Watch irregular **meilleur** (better) instead of *plus bon*. Hindi expresses the same idea with से ज़्यादा / से कम / जितना, and Marathi with पेक्षा जास्त / पेक्षा कमी. After quantities use bare **de** (never *des*): *un kilo **de** légumes*, *beaucoup **de** thé*.",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"Faire les courses — Shopping & comparatives\"?",
+			"prompt": "How do you say \"Mangoes are more expensive than apples\" in French?",
 			"options": [
-				"Focus on: plus / moins / aussi … que",
-				"Ignore grammar gender entirely",
-				"Only practise numbers, never verbs"
+				"Les mangues sont plus cher des pommes.",
+				"Les mangues sont aussi chères des pommes.",
+				"Les mangues sont plus chères que les pommes.",
+				"Les mangues sont meilleure que les pommes."
 			],
-			"answerIndex": 0
+			"answerIndex": 2
 		}
 	},
 	"cards": [
@@ -28,33 +29,34 @@
 			"glosses": {
 				"hi": "दुकान",
 				"en": "the shop / store",
-				"bn": "দুকান",
+				"bn": "দোকান",
 				"mr": "दुकान",
 				"gu": "દુકાન",
 				"pa": "ਦੁਕਾਨ",
 				"ta": "கடை",
-				"te": "దుకాణం / షాప్",
-				"kn": "ಅಂಗಡಿ / ಶಾಪ್",
+				"te": "దుకాణం",
+				"kn": "ಅಂಗಡಿ",
 				"ml": "കട",
 				"or": "ଦୋକାନ",
 				"as": "দোকান"
 			},
+			"forms": ["magasin", "magasins"],
 			"example": {
-				"french": "Le magasin ouvre à neuf heures.",
-				"englishGloss": "The shop opens at nine.",
+				"french": "Le magasin ouvre à neuf heures près de la gare.",
+				"englishGloss": "The shop opens at nine o'clock near the station.",
 				"glosses": {
-					"hi": "दुकान",
-					"en": "The shop opens at nine.",
-					"bn": "দুকান",
-					"mr": "दुकान",
-					"gu": "દુકાન",
-					"pa": "ਦੁਕਾਨ",
-					"ta": "கடை ஒன்பது மணிக்கு திறக்கிறது.",
-					"te": "షాప్ తొమ్మిది గంటలకు తెరుచుకుంటుంది.",
-					"kn": "ಅಂಗಡಿ ಒಂಬತ್ತು ಗಂಟೆಗೆ ತೆರೆಯುತ್ತದೆ.",
-					"ml": "കട ഒമ്പത് മണിക്ക് തുറക്കും.",
-					"or": "ଦୋକାନ ନଅଟାରେ ଖୋଲେ।",
-					"as": "দোকানখন ন বজাত খোলে।"
+					"hi": "दुकान स्टेशन के पास नौ बजे खुलती है।",
+					"en": "The shop opens at nine o'clock near the station.",
+					"bn": "দোকানটি স্টেশনের কাছে সকাল নয়টায় খোলে.",
+					"mr": "दुकान स्थानकाजवळ नऊ वाजता उघडते.",
+					"gu": "દુકાન સ્ટેશન પાસે નવ વાગ્યે ખૂલે છે.",
+					"pa": "ਦੁਕਾਨ ਸਟੇਸ਼ਨ ਦੇ ਨੇੜੇ ਨੌਂ ਵਜੇ ਖੁੱਲ੍ਹਦੀ ਹੈ.",
+					"ta": "கடை நிலையத்தின் அருகே ஒன்பது மணிக்குத் திறக்கிறது.",
+					"te": "దుకాణం స్టేషన్ దగ్గర తొమ్మిది గంటలకు తెరుచుకుంటుంది.",
+					"kn": "ಅಂಗಡಿ ನಿಲ್ದಾಣದ ಹತ್ತಿರ ಒಂಬತ್ತು ಗಂಟೆಗೆ ತೆರೆಯುತ್ತದೆ.",
+					"ml": "സ്റ്റേഷന് സമീപമുള്ള കട ഒമ്പത് മണിക്ക് തുറക്കും.",
+					"or": "ଦୋକାନଟି ଷ୍ଟେସନ ପାଖରେ ନଅଟାରେ ଖୋଲେ.",
+					"as": "ষ্টেচনৰ ওচৰৰ দোকানখন ন বজাত খোলে."
 				}
 			},
 			"fauxAmi": false,
@@ -71,10 +73,10 @@
 			"glosses": {
 				"hi": "एक किलो",
 				"en": "a kilo",
-				"bn": "এক কিলো",
+				"bn": "এক কেজি",
 				"mr": "एक किलो",
 				"gu": "એક કિલો",
-				"pa": "ਏਕ ਕਿਲੋ",
+				"pa": "ਇੱਕ ਕਿੱਲੋ",
 				"ta": "ஒரு கிலோ",
 				"te": "ఒక కిలో",
 				"kn": "ಒಂದು ಕಿಲೋ",
@@ -82,22 +84,23 @@
 				"or": "ଏକ କିଲୋ",
 				"as": "এক কিলো"
 			},
+			"forms": ["kilo", "kilos"],
 			"example": {
-				"french": "Je voudrais un kilo de tomates.",
-				"englishGloss": "I'd like a kilo of tomatoes.",
+				"french": "Je voudrais un kilo de tomates mûres.",
+				"englishGloss": "I would like a kilo of ripe tomatoes.",
 				"glosses": {
-					"hi": "एक किलो",
-					"en": "I'd like a kilo of tomatoes.",
-					"bn": "এক কিলো",
-					"mr": "एक किलो",
-					"gu": "એક કિલો",
-					"pa": "ਏਕ ਕਿਲੋ",
-					"ta": "நான் ஒரு கிலோ தக்காளி வேண்டும்.",
-					"te": "నాకు ఒక కిలో టమాటాలు కావాలి.",
-					"kn": "ನನಗೆ ಒಂದು ಕಿಲೋ ಟೊಮಾಟೊ ಬೇಕು.",
-					"ml": "എനിക്ക് ഒരു കിലോ തക്കാളി വേണം.",
-					"or": "ମୁଁ ଏକ କିଲୋ ଟମାଟୋ ଚାହେଁ।",
-					"as": "মোক এক কিলো বিলাহী লাগে।"
+					"hi": "मुझे एक किलो पके टमाटर चाहिए।",
+					"en": "I would like a kilo of ripe tomatoes.",
+					"bn": "আমি এক কেজি পাকা টমেটো চাই.",
+					"mr": "मला एक किलो पिकलेले टोमॅटो हवे आहेत.",
+					"gu": "મને એક કિલો પાકાં ટામેટાં જોઈએ છે.",
+					"pa": "ਮੈਨੂੰ ਇੱਕ ਕਿੱਲੋ ਪੱਕੇ ਟਮਾਟਰ ਚਾਹੀਦੇ ਹਨ.",
+					"ta": "எனக்கு ஒரு கிலோ பழுத்த தக்காளி வேண்டும்.",
+					"te": "నాకు ఒక కిలో పండిన టమాటాలు కావాలి.",
+					"kn": "ನನಗೆ ಒಂದು ಕಿಲೋ ಹಣ್ಣಾದ ಟೊಮಾಟೊ ಬೇಕು.",
+					"ml": "എനിക്ക് ഒരു കിലോ പഴുത്ത തക്കാളി വേണം.",
+					"or": "ମୋତେ ଏକ କିଲୋ ପାଚିଲା ଟମାଟୋ ଦରକାର.",
+					"as": "মোক এক কিলো পকা বিলাহী লাগে."
 				}
 			},
 			"fauxAmi": false,
@@ -114,33 +117,34 @@
 			"glosses": {
 				"hi": "महँगा",
 				"en": "expensive (fem: chère)",
-				"bn": "মহঁগা",
-				"mr": "महँगा",
-				"gu": "મહઁગા",
-				"pa": "ਮਹँਗਾ",
-				"ta": "விலை உயர்ந்த (பெண்: chère)",
-				"te": "ఖరీదు (స్త్రీ: chère)",
-				"kn": "ದುಬಾರಿ (ಸ್ತ್ರೀ: chère)",
-				"ml": "വിലകൂടിയ (സ്ത്രീലിംഗം: chère)",
-				"or": "ମହଙ୍ଗା (ସ୍ତ୍ରୀଲିଙ୍ଗ: chère)",
-				"as": "দামী (স্ত্ৰীলিংগ: chère)"
+				"bn": "দামি",
+				"mr": "महाग",
+				"gu": "મોંઘું",
+				"pa": "ਮਹਿੰਗਾ",
+				"ta": "விலை உயர்ந்த",
+				"te": "ఖరీదైన",
+				"kn": "ದುಬಾರಿ",
+				"ml": "വിലകൂടിയ",
+				"or": "ମହଙ୍ଗା",
+				"as": "দামী"
 			},
+			"forms": ["cher", "chère", "chers", "chères"],
 			"example": {
-				"french": "Les épices ne sont pas chères ici.",
-				"englishGloss": "Spices are not expensive here.",
+				"french": "Les épices ne sont pas chères dans ce quartier.",
+				"englishGloss": "Spices are not expensive in this neighbourhood.",
 				"glosses": {
-					"hi": "महँगा",
-					"en": "Spices are not expensive here.",
-					"bn": "মহঁগা",
-					"mr": "महँगा",
-					"gu": "મહઁગા",
-					"pa": "ਮਹँਗਾ",
-					"ta": "இங்கே மசாலாக்கள் விலை உயர்ந்ததில்லை.",
-					"te": "ఇక్కడ మసాలాలు ఖరీదు కావు.",
-					"kn": "ಇಲ್ಲಿ ಮಸಾಲೆಗಳು ದುಬಾರಿ ಅಲ್ಲ.",
-					"ml": "ഇവിടെ സുഗന്ധവ്യഞ്ജനങ്ങൾക്ക് വില കൂടുതലല്ല.",
-					"or": "ଏଠାରେ ମସଲା ମହଙ୍ଗା ନୁହେଁ।",
-					"as": "ইয়াত মছলাবোৰ দামী নহয়।"
+					"hi": "इस इलाके में मसाले महँगे नहीं हैं।",
+					"en": "Spices are not expensive in this neighbourhood.",
+					"bn": "এই এলাকায় মশলা দামি নয়.",
+					"mr": "या भागात मसाले महाग नाहीत.",
+					"gu": "આ વિસ્તારમાં મસાલા મોંઘા નથી.",
+					"pa": "ਇਸ ਇਲਾਕੇ ਵਿੱਚ ਮਸਾਲੇ ਮਹਿੰਗੇ ਨਹੀਂ ਹਨ.",
+					"ta": "இந்தப் பகுதியில் மசாலாப் பொருட்கள் விலை அதிகமில்லை.",
+					"te": "ఈ ప్రాంతంలో మసాలాలు ఖరీదైనవి కావు.",
+					"kn": "ಈ ಪ್ರದೇಶದಲ್ಲಿ ಮಸಾಲೆಗಳು ದುಬಾರಿಯಲ್ಲ.",
+					"ml": "ഈ പ്രദേശത്ത് സുഗന്ധവ്യഞ്ജനങ്ങൾക്ക് വില കൂടുതലല്ല.",
+					"or": "ଏହି ଅଞ୍ଚଳରେ ମସଲା ମହଙ୍ଗା ନୁହେଁ.",
+					"as": "এই এলেকাত মছলাবোৰ দামী নহয়."
 				}
 			},
 			"fauxAmi": false,
@@ -157,10 +161,10 @@
 			"glosses": {
 				"hi": "सब्ज़ियाँ",
 				"en": "vegetables",
-				"bn": "সব্জ়িযাঁ",
-				"mr": "सब्ज़ियाँ",
-				"gu": "સબ્જ઼િયાઁ",
-				"pa": "ਸਬ੍ਜ़ਿਯਾँ",
+				"bn": "সবজি",
+				"mr": "भाज्या",
+				"gu": "શાકભાજી",
+				"pa": "ਸਬਜ਼ੀਆਂ",
 				"ta": "காய்கறிகள்",
 				"te": "కూరగాయలు",
 				"kn": "ತರಕಾರಿಗಳು",
@@ -168,22 +172,23 @@
 				"or": "ପରିବା",
 				"as": "শাক-পাচলি"
 			},
+			"forms": ["légume", "légumes"],
 			"example": {
-				"french": "J'achète les légumes au marché.",
-				"englishGloss": "I buy vegetables at the market.",
+				"french": "J'achète des légumes frais chaque samedi matin.",
+				"englishGloss": "I buy fresh vegetables every Saturday morning.",
 				"glosses": {
-					"hi": "सब्ज़ियाँ",
-					"en": "I buy vegetables at the market.",
-					"bn": "সব্জ়িযাঁ",
-					"mr": "सब्ज़ियाँ",
-					"gu": "સબ્જ઼િયાઁ",
-					"pa": "ਸਬ੍ਜ़ਿਯਾँ",
-					"ta": "நான் சந்தையில் காய்கறிகள் வாங்குகிறேன்.",
-					"te": "నేను మార్కెట్‌లో కూరగాయలు కొనుగోలు చేస్తాను.",
-					"kn": "ನಾನು ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ತರಕಾರಿಗಳು ಕೊಳ್ಳುತ್ತೇನೆ.",
-					"ml": "ഞാൻ ചന്തയിൽ നിന്ന് പച്ചക്കറികൾ വാങ്ങുന്നു.",
-					"or": "ମୁଁ ବଜାରରୁ ପରିବା କିଣେ।",
-					"as": "মই বজাৰত শাক-পাচলি কিনোঁ।"
+					"hi": "मैं हर शनिवार सुबह ताज़ी सब्ज़ियाँ खरीदता हूँ।",
+					"en": "I buy fresh vegetables every Saturday morning.",
+					"bn": "আমি প্রতি শনিবার সকালে তাজা সবজি কিনি.",
+					"mr": "मी दर शनिवारी सकाळी ताज्या भाज्या विकत घेतो.",
+					"gu": "હું દર શનિવારે સવારે તાજાં શાકભાજી ખરીદું છું.",
+					"pa": "ਮੈਂ ਹਰ ਸ਼ਨੀਵਾਰ ਸਵੇਰੇ ਤਾਜ਼ੀਆਂ ਸਬਜ਼ੀਆਂ ਖਰੀਦਦਾ ਹਾਂ.",
+					"ta": "நான் ஒவ்வொரு சனிக்கிழமை காலையும் புதிய காய்கறிகள் வாங்குகிறேன்.",
+					"te": "నేను ప్రతి శనివారం ఉదయం తాజా కూరగాయలు కొంటాను.",
+					"kn": "ನಾನು ಪ್ರತಿ ಶನಿವಾರ ಬೆಳಿಗ್ಗೆ ತಾಜಾ ತರಕಾರಿಗಳನ್ನು ಕೊಳ್ಳುತ್ತೇನೆ.",
+					"ml": "ഞാൻ എല്ലാ ശനിയാഴ്ച രാവിലെയും പുതിയ പച്ചക്കറികൾ വാങ്ങാറുണ്ട്.",
+					"or": "ମୁଁ ପ୍ରତି ଶନିବାର ସକାଳେ ତାଜା ପରିବା କିଣେ.",
+					"as": "মই প্ৰতি শনিবাৰে ৰাতিপুৱা সতেজ শাক-পাচলি কিনোঁ."
 				}
 			},
 			"fauxAmi": false,
@@ -200,33 +205,34 @@
 			"glosses": {
 				"hi": "मसाले",
 				"en": "spices",
-				"bn": "মসালে",
+				"bn": "মশলা",
 				"mr": "मसाले",
-				"gu": "મસાલે",
+				"gu": "મસાલા",
 				"pa": "ਮਸਾਲੇ",
-				"ta": "மசாலா / கறிப்பொருட்கள்",
+				"ta": "மசாலாப் பொருட்கள்",
 				"te": "మసాలాలు",
 				"kn": "ಮಸಾಲೆಗಳು",
-				"ml": "സുഗന്ധവ്യഞ്ജനങ്ങൾ / മസാലകൾ",
+				"ml": "സുഗന്ധവ്യഞ്ജനങ്ങൾ",
 				"or": "ମସଲା",
 				"as": "মছলা"
 			},
+			"forms": ["épice", "épices"],
 			"example": {
-				"french": "Les épices indiennes sont parfumées.",
-				"englishGloss": "Indian spices are fragrant.",
+				"french": "Les épices du Kerala sont très parfumées.",
+				"englishGloss": "Spices from Kerala are very fragrant.",
 				"glosses": {
-					"hi": "मसाले",
-					"en": "Indian spices are fragrant.",
-					"bn": "মসালে",
-					"mr": "मसाले",
-					"gu": "મસાલે",
-					"pa": "ਮਸਾਲੇ",
-					"ta": "இந்திய மசாலாக்கள் நறுமணமானவை.",
-					"te": "భారతీయ మసాలాలు సువాసనగా ఉంటాయి.",
-					"kn": "ಭಾರತೀಯ ಮಸಾಲೆಗಳು ಸುಗಂಧವಾಗಿವೆ.",
-					"ml": "ഇന്ത്യൻ സുഗന്ധവ്യഞ്ജനങ്ങൾക്ക് നല്ല മണമാണ്.",
-					"or": "ଭାରତୀୟ ମସଲା ସୁଗନ୍ଧିତ।",
-					"as": "ভাৰতীয় মছলাবোৰ সুগন্ধি।"
+					"hi": "केरल के मसाले बहुत खुशबूदार होते हैं।",
+					"en": "Spices from Kerala are very fragrant.",
+					"bn": "কেরালার মশলা খুব সুগন্ধি.",
+					"mr": "केरळचे मसाले खूप सुगंधी असतात.",
+					"gu": "કેરળના મસાલા ખૂબ સુગંધિત હોય છે.",
+					"pa": "ਕੇਰਲ ਦੇ ਮਸਾਲੇ ਬਹੁਤ ਖੁਸ਼ਬੂਦਾਰ ਹੁੰਦੇ ਹਨ.",
+					"ta": "கேரள மசாலாப் பொருட்கள் மிகவும் நறுமணமானவை.",
+					"te": "కేరళ మసాలాలు చాలా సువాసనగా ఉంటాయి.",
+					"kn": "ಕೇರಳದ ಮಸಾಲೆಗಳು ತುಂಬಾ ಸುಗಂಧವಾಗಿರುತ್ತವೆ.",
+					"ml": "കേരളത്തിലെ സുഗന്ധവ്യഞ്ജനങ്ങൾക്ക് നല്ല മണമാണ്.",
+					"or": "କେରଳର ମସଲା ବହୁତ ସୁଗନ୍ଧିତ.",
+					"as": "কেৰালাৰ মছলাবোৰ অতি সুগন্ধি."
 				}
 			},
 			"fauxAmi": false,
@@ -238,94 +244,456 @@
 			"french": "l'argent",
 			"gender": "masculine",
 			"ipa": "laʁ.ʒɑ̃",
-			"hindiGloss": "पैसा",
+			"hindiGloss": "पैसा / चाँदी",
 			"englishGloss": "money (also: silver)",
 			"glosses": {
-				"hi": "पैसा",
+				"hi": "पैसा / चाँदी",
 				"en": "money (also: silver)",
-				"bn": "পৈসা",
-				"mr": "पैसा",
-				"gu": "પૈસા",
-				"pa": "ਪੈਸਾ",
-				"ta": "பணம் (வெள்ளியும்)",
-				"te": "డబ్బు (వెండి కూడా)",
-				"kn": "ಹಣ (ಬೆಳ್ಳಿ ಕೂಡ)",
-				"ml": "പണം (കൂടാതെ: വെള്ളി)",
-				"or": "ଟଙ୍କାପଇସା (ଏହା ମଧ୍ୟ: ରୂପା)",
-				"as": "টকা-পইচা (ৰূপ অৰ্থতো)"
+				"bn": "টাকা / রূপা",
+				"mr": "पैसे / चांदी",
+				"gu": "પૈસા / ચાંદી",
+				"pa": "ਪੈਸਾ / ਚਾਂਦੀ",
+				"ta": "பணம் / வெள்ளி",
+				"te": "డబ్బు / వెండి",
+				"kn": "ಹಣ / ಬೆಳ್ಳಿ",
+				"ml": "പണം / വെള്ളി",
+				"or": "ଟଙ୍କା / ରୂପା",
+				"as": "টকা / ৰূপ"
 			},
+			"forms": ["argent"],
 			"example": {
-				"french": "Je n'ai pas beaucoup d'argent.",
-				"englishGloss": "I don't have much money.",
+				"french": "Je n'ai pas assez d'argent liquide sur moi.",
+				"englishGloss": "I don't have enough cash on me.",
 				"glosses": {
-					"hi": "पैसा",
-					"en": "I don't have much money.",
-					"bn": "পৈসা",
-					"mr": "पैसा",
-					"gu": "પૈસા",
-					"pa": "ਪੈਸਾ",
-					"ta": "என்னிடம் பணம் அதிகம் இல்லை.",
-					"te": "నా దగ్గర డబ్బు ఎక్కువ లేదు.",
-					"kn": "ನನ್ನ ಬಳಿ ಹಣ ಹೆಚ್ಚು ಇಲ್ಲ.",
-					"ml": "എന്റെ കയ്യിൽ അധികം പണമില്ല.",
-					"or": "ମୋ ପାଖରେ ବେଶି ଟଙ୍କା ନାହିଁ।",
-					"as": "মোৰ বেছি টকা-পইচা নাই।"
+					"hi": "मेरे पास पर्याप्त नकद पैसे नहीं हैं।",
+					"en": "I don't have enough cash on me.",
+					"bn": "আমার কাছে যথেষ্ট নগদ টাকা নেই.",
+					"mr": "माझ्याकडे पुरेसे रोख पैसे नाहीत.",
+					"gu": "મારી પાસે પૂરતા રોકડા પૈસા નથી.",
+					"pa": "ਮੇਰੇ ਕੋਲ ਕਾਫ਼ੀ ਨਕਦ ਪੈਸੇ ਨਹੀਂ ਹਨ.",
+					"ta": "என்னிடம் போதுமான ரொக்கப் பணம் இல்லை.",
+					"te": "నా దగ్గర తగినంత నగదు లేదు.",
+					"kn": "ನನ್ನ ಬಳಿ ಸಾಕಷ್ಟು ನಗದು ಹಣ ಇಲ್ಲ.",
+					"ml": "എന്റെ കയ്യിൽ ആവശ്യത്തിന് പണമില്ല.",
+					"or": "ମୋ ପାଖରେ ଯଥେଷ୍ଟ ନଗଦ ଟଙ୍କା ନାହିଁ.",
+					"as": "মোৰ হাতত পৰ্যাপ্ত নগদ টকা নাই."
 				}
 			},
 			"fauxAmi": true,
 			"cefrLevel": "A2",
 			"skills": ["reading"]
+		},
+		{
+			"id": "a2-shop-marche",
+			"french": "le marché",
+			"gender": "masculine",
+			"ipa": "lə maʁ.ʃe",
+			"hindiGloss": "बाज़ार",
+			"englishGloss": "the market",
+			"glosses": {
+				"hi": "बाज़ार",
+				"en": "the market",
+				"bn": "বাজার",
+				"mr": "बाजार",
+				"gu": "બજાર",
+				"pa": "ਬਾਜ਼ਾਰ",
+				"ta": "சந்தை",
+				"te": "మార్కెట్",
+				"kn": "ಮಾರುಕಟ್ಟೆ",
+				"ml": "ചന്ത",
+				"or": "ବଜାର",
+				"as": "বজাৰ"
+			},
+			"forms": ["marché", "marchés"],
+			"example": {
+				"french": "Le marché est moins cher que le supermarché.",
+				"englishGloss": "The market is cheaper than the supermarket.",
+				"glosses": {
+					"hi": "बाज़ार सुपरमार्केट से सस्ता है।",
+					"en": "The market is cheaper than the supermarket.",
+					"bn": "বাজার সুপারমার্কেটের চেয়ে সস্তা.",
+					"mr": "बाजार सुपरमार्केटपेक्षा स्वस्त आहे.",
+					"gu": "બજાર સુપરમાર્કેટ કરતાં સસ્તું છે.",
+					"pa": "ਬਾਜ਼ਾਰ ਸੁਪਰਮਾਰਕੀਟ ਨਾਲੋਂ ਸਸਤਾ ਹੈ.",
+					"ta": "சூப்பர்மார்க்கெட்டை விடச் சந்தை விலை குறைவு.",
+					"te": "సూపర్ మార్కెట్ కంటే మార్కెట్ చౌక.",
+					"kn": "ಸೂಪರ್‌ಮಾರ್ಕೆಟ್‌ಗಿಂತ ಮಾರುಕಟ್ಟೆ ಅಗ್ಗವಾಗಿದೆ.",
+					"ml": "സൂപ്പർമാർക്കറ്റിനെക്കാൾ വിലക്കുറവ് ചന്തയിലാണ്.",
+					"or": "ସୁପରମାର୍କେଟ ଅପେକ୍ଷା ବଜାର ଶସ୍ତା.",
+					"as": "ছুপাৰমাৰ্কেটতকৈ বজাৰ সস্তা."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "spokenInteraction"]
+		},
+		{
+			"id": "a2-shop-prix",
+			"french": "le prix",
+			"gender": "masculine",
+			"ipa": "lə pʁi",
+			"hindiGloss": "कीमत / दाम",
+			"englishGloss": "the price",
+			"glosses": {
+				"hi": "कीमत / दाम",
+				"en": "the price",
+				"bn": "দাম",
+				"mr": "किंमत",
+				"gu": "કિંમત",
+				"pa": "ਕੀਮਤ",
+				"ta": "விலை",
+				"te": "ధర",
+				"kn": "ಬೆಲೆ",
+				"ml": "വില",
+				"or": "ଦାମ",
+				"as": "দাম"
+			},
+			"forms": ["prix"],
+			"example": {
+				"french": "Pouvez-vous me dire le prix de ce sac ?",
+				"englishGloss": "Can you tell me the price of this bag?",
+				"glosses": {
+					"hi": "क्या आप मुझे इस बैग की कीमत बता सकते हैं?",
+					"en": "Can you tell me the price of this bag?",
+					"bn": "আপনি কি আমাকে এই ব্যাগটির দাম বলতে পারবেন?",
+					"mr": "तुम्ही मला या पिशवीची किंमत सांगू शकता का?",
+					"gu": "શું તમે મને આ થેલીની કિંમત કહી શકો છો?",
+					"pa": "ਕੀ ਤੁਸੀਂ ਮੈਨੂੰ ਇਸ ਥੈਲੇ ਦੀ ਕੀਮਤ ਦੱਸ ਸਕਦੇ ਹੋ?",
+					"ta": "இந்தப் பையின் விலையை எனக்குச் சொல்ல முடியுமா?",
+					"te": "ఈ సంచి ధర ఎంత అని నాకు చెప్పగలరా?",
+					"kn": "ಈ ಚೀಲದ ಬೆಲೆಯನ್ನು ನನಗೆ ಹೇಳಬಲ್ಲಿರಾ?",
+					"ml": "ഈ ബാഗിന്റെ വില എനിക്ക് പറയാമോ?",
+					"or": "ଆପଣ ମୋତେ ଏହି ବ୍ୟାଗର ଦାମ କହିପାରିବେ କି?",
+					"as": "আপুনি মোক এই মোনাটোৰ দাম ক'ব পাৰিবনে?"
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenInteraction"]
+		},
+		{
+			"id": "a2-shop-bonmarche",
+			"french": "bon marché",
+			"gender": "none",
+			"ipa": "bɔ̃ maʁ.ʃe",
+			"hindiGloss": "सस्ता",
+			"englishGloss": "cheap / inexpensive",
+			"glosses": {
+				"hi": "सस्ता",
+				"en": "cheap / inexpensive",
+				"bn": "সস্তা",
+				"mr": "स्वस्त",
+				"gu": "સસ્તું",
+				"pa": "ਸਸਤਾ",
+				"ta": "மலிவான",
+				"te": "చౌకైన",
+				"kn": "ಅಗ್ಗದ",
+				"ml": "വിലകുറഞ്ഞ",
+				"or": "ଶସ୍ତା",
+				"as": "সস্তীয়া"
+			},
+			"forms": ["bon marché"],
+			"example": {
+				"french": "Les fruits de saison sont bon marché ici.",
+				"englishGloss": "Seasonal fruits are inexpensive here.",
+				"glosses": {
+					"hi": "यहाँ मौसमी फल सस्ते हैं।",
+					"en": "Seasonal fruits are inexpensive here.",
+					"bn": "এখানে মৌসুমি ফল সস্তা.",
+					"mr": "येथे हंगामी फळे स्वस्त आहेत.",
+					"gu": "અહીં મોસમી ફળો સસ્તાં મળે છે.",
+					"pa": "ਇੱਥੇ ਮੌਸਮੀ ਫਲ ਸਸਤੇ ਹਨ.",
+					"ta": "இங்கே பருவகாலப் பழங்கள் மலிவாகக் கிடைக்கின்றன.",
+					"te": "ఇక్కడ సీజనల్ పండ్లు చౌకగా ఉంటాయి.",
+					"kn": "ಇಲ್ಲಿ ಋತುಮಾನದ ಹಣ್ಣುಗಳು ಅಗ್ಗವಾಗಿವೆ.",
+					"ml": "ഇവിടെ സീസണൽ പഴങ്ങൾക്ക് വില കുറവാണ്.",
+					"or": "ଏଠାରେ ଋତୁକାଳୀନ ଫଳ ଶସ୍ତା.",
+					"as": "ইয়াত বতৰৰ ফলমূল সস্তীয়া."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading"]
+		},
+		{
+			"id": "a2-shop-monnaie",
+			"french": "la monnaie",
+			"gender": "feminine",
+			"ipa": "la mɔ.nɛ",
+			"hindiGloss": "छुट्टे पैसे / मुद्रा",
+			"englishGloss": "small change / currency",
+			"glosses": {
+				"hi": "छुट्टे पैसे / मुद्रा",
+				"en": "small change / currency",
+				"bn": "খুচরো টাকা / মুদ্রা",
+				"mr": "सुट्टे पैसे / चलन",
+				"gu": "છૂટા પૈસા / ચલણ",
+				"pa": "ਖੁੱਲ੍ਹੇ ਪੈਸੇ / ਮੁਦਰਾ",
+				"ta": "சில்லறை / நாணயம்",
+				"te": "చిల్లర / కరెన్సీ",
+				"kn": "ಚಿಲ್ಲರೆ / ಕರೆನ್ಸಿ",
+				"ml": "ചില്ലറ / നാണയം",
+				"or": "ଖୁଚୁରା ଟଙ୍କା / ମୁଦ୍ରା",
+				"as": "খুচুৰা পইচা / মুদ্ৰা"
+			},
+			"forms": ["monnaie", "monnaies"],
+			"example": {
+				"french": "Avez-vous de la monnaie sur vingt euros ?",
+				"englishGloss": "Do you have change for twenty euros?",
+				"glosses": {
+					"hi": "क्या आपके पास बीस यूरो के छुट्टे हैं?",
+					"en": "Do you have change for twenty euros?",
+					"bn": "আপনার কাছে বিশ ইউরোর খুচরো আছে কি?",
+					"mr": "तुमच्याकडे वीस युरोंचे सुट्टे पैसे आहेत का?",
+					"gu": "શું તમારી પાસે વીસ યુરોના છૂટા છે?",
+					"pa": "ਕੀ ਤੁਹਾਡੇ ਕੋਲ ਵੀਹ ਯੂਰੋ ਦੇ ਖੁੱਲ੍ਹੇ ਪੈਸੇ ਹਨ?",
+					"ta": "இருபது யூரோவுக்கு உங்களிடம் சில்லறை உள்ளதா?",
+					"te": "ఇరవై యూరోలకు మీ దగ్గర చిల్లర ఉందా?",
+					"kn": "ಇಪ್ಪತ್ತು ಯೂರೋಗೆ ನಿಮ್ಮ ಬಳಿ ಚಿಲ್ಲರೆ ಇದೆಯೇ?",
+					"ml": "ഇരുപത് യൂറോയ്ക്ക് നിങ്ങളുടെ കയ്യിൽ ചില്ലറയുണ്ടോ?",
+					"or": "ଆପଣଙ୍କ ପାଖରେ କୋଡ଼ିଏ ୟୁରୋର ଖୁଚୁରା ଅଛି କି?",
+					"as": "আপোনাৰ হাতত বিশ ইউৰোৰ খুচুৰা আছেনে?"
+				}
+			},
+			"fauxAmi": true,
+			"cefrLevel": "A2",
+			"skills": ["spokenInteraction"]
+		},
+		{
+			"id": "a2-shop-ticket",
+			"french": "le ticket de caisse",
+			"gender": "masculine",
+			"ipa": "lə ti.kɛ də kɛs",
+			"hindiGloss": "रसीद / बिल",
+			"englishGloss": "the receipt",
+			"glosses": {
+				"hi": "रसीद / बिल",
+				"en": "the receipt",
+				"bn": "রসিদ / বিল",
+				"mr": "पावती / बिल",
+				"gu": "રસીદ / બિલ",
+				"pa": "ਰਸੀਦ / ਬਿੱਲ",
+				"ta": "ரசீது",
+				"te": "రసీదు",
+				"kn": "ರಶೀದಿ",
+				"ml": "രസീത്",
+				"or": "ରସିଦ",
+				"as": "ৰচিদ"
+			},
+			"forms": ["ticket", "tickets de caisse"],
+			"example": {
+				"french": "Je garde toujours le ticket de caisse après mes achats.",
+				"englishGloss": "I always keep the receipt after shopping.",
+				"glosses": {
+					"hi": "मैं खरीदारी के बाद हमेशा रसीद सँभालकर रखता हूँ।",
+					"en": "I always keep the receipt after shopping.",
+					"bn": "কেনাকাটার পর আমি সবসময় রসিদটি রেখে দিই.",
+					"mr": "खरेदी केल्यानंतर मी नेहमी पावती जपून ठेवतो.",
+					"gu": "ખરીદી કર્યા પછી હું હંમેશાં રસીદ સાચવી રાખું છું.",
+					"pa": "ਖਰੀਦਦਾਰੀ ਤੋਂ ਬਾਅਦ ਮੈਂ ਹਮੇਸ਼ਾ ਰਸੀਦ ਸੰਭਾਲ ਕੇ ਰੱਖਦਾ ਹਾਂ.",
+					"ta": "பொருட்கள் வாங்கிய பிறகு நான் எப்போதும் ரசீதை வைத்துக்கொள்வேன்.",
+					"te": "షాపింగ్ తర్వాత నేను ఎప్పుడూ రసీదును ఉంచుకుంటాను.",
+					"kn": "ಖರೀದಿಯ ನಂತರ ನಾನು ಯಾವಾಗಲೂ ರಶೀದಿಯನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತೇನೆ.",
+					"ml": "സാധനങ്ങൾ വാങ്ങിയ ശേഷം ഞാൻ എപ്പോഴും രസീത് സൂക്ഷിക്കാറുണ്ട്.",
+					"or": "କିଣାକିଣି ପରେ ମୁଁ ସବୁବେଳେ ରସିଦ ରଖେ.",
+					"as": "বজাৰ কৰাৰ পাছত মই সদায় ৰচিদখন সাঁচি ৰাখোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading"]
+		},
+		{
+			"id": "a2-shop-panier",
+			"french": "le panier",
+			"gender": "masculine",
+			"ipa": "lə pa.nje",
+			"hindiGloss": "टोकरी",
+			"englishGloss": "the basket",
+			"glosses": {
+				"hi": "टोकरी",
+				"en": "the basket",
+				"bn": "ঝুড়ি",
+				"mr": "टोपली",
+				"gu": "ટોપલી",
+				"pa": "ਟੋਕਰੀ",
+				"ta": "கூடை",
+				"te": "బుట్ట",
+				"kn": "ಬುಟ್ಟಿ",
+				"ml": "കൊട്ട",
+				"or": "ଝୁଡ଼ି",
+				"as": "পাচি"
+			},
+			"forms": ["panier", "paniers"],
+			"example": {
+				"french": "Mon panier est rempli de pommes et de carottes.",
+				"englishGloss": "My basket is full of apples and carrots.",
+				"glosses": {
+					"hi": "मेरी टोकरी सेब और गाजर से भरी है।",
+					"en": "My basket is full of apples and carrots.",
+					"bn": "আমার ঝুড়িটি আপেল আর গাজরে ভরা.",
+					"mr": "माझी टोपली सफरचंद आणि गाजरांनी भरलेली आहे.",
+					"gu": "મારી ટોપલી સફરજન અને ગાજરથી ભરેલી છે.",
+					"pa": "ਮੇਰੀ ਟੋਕਰੀ ਸੇਬਾਂ ਅਤੇ ਗਾਜਰਾਂ ਨਾਲ ਭਰੀ ਹੋਈ ਹੈ.",
+					"ta": "என் கூடை ஆப்பிள் மற்றும் கேரட்டுகளால் நிரம்பியுள்ளது.",
+					"te": "నా బుట్ట ఆపిల్స్ మరియు క్యారెట్లతో నిండి ఉంది.",
+					"kn": "ನನ್ನ ಬುಟ್ಟಿ ಸೇಬು ಮತ್ತು ಕ್ಯಾರೆಟ್‌ಗಳಿಂದ ತುಂಬಿದೆ.",
+					"ml": "എന്റെ കൊട്ട ആപ്പിളുകളും കാരറ്റുകളും കൊണ്ട് നിറഞ്ഞിരിക്കുന്നു.",
+					"or": "ମୋ ଝୁଡ଼ିଟି ସେଓ ଓ ଗାଜରରେ ଭରି ରହିଛି.",
+					"as": "মোৰ পাচিটো আপেল আৰু গাজৰেৰে ভৰি আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading"]
+		},
+		{
+			"id": "a2-shop-payer",
+			"french": "payer",
+			"gender": "none",
+			"ipa": "pɛ.je",
+			"hindiGloss": "भुगतान करना",
+			"englishGloss": "to pay",
+			"glosses": {
+				"hi": "भुगतान करना",
+				"en": "to pay",
+				"bn": "টাকা দেওয়া",
+				"mr": "पैसे देणे",
+				"gu": "ચૂકવવું",
+				"pa": "ਭੁਗਤਾਨ ਕਰਨਾ",
+				"ta": "பணம் செலுத்துதல்",
+				"te": "చెల్లించడం",
+				"kn": "ಪಾವತಿಸುವುದು",
+				"ml": "പണം നൽകുക",
+				"or": "ଟଙ୍କା ଦେବା",
+				"as": "পইচা দিয়া"
+			},
+			"forms": ["paie", "paye", "paies", "payons", "payez", "paient", "payé"],
+			"example": {
+				"french": "Nous payons par carte à la caisse.",
+				"englishGloss": "We pay by card at the checkout.",
+				"glosses": {
+					"hi": "हम काउंटर पर कार्ड से भुगतान करते हैं।",
+					"en": "We pay by card at the checkout.",
+					"bn": "আমরা কাউন্টারে কার্ডে টাকা দিই.",
+					"mr": "आम्ही काउंटरवर कार्डने पैसे देतो.",
+					"gu": "અમે કાઉન્ટર પર કાર્ડથી ચૂકવણી કરીએ છીએ.",
+					"pa": "ਅਸੀਂ ਕਾਊਂਟਰ ਉੱਤੇ ਕਾਰਡ ਨਾਲ ਭੁਗਤਾਨ ਕਰਦੇ ਹਾਂ.",
+					"ta": "நாங்கள் காசாளர் மேசையில் அட்டை மூலம் பணம் செலுத்துகிறோம்.",
+					"te": "మేము కౌంటర్ వద్ద కార్డుతో చెల్లిస్తాము.",
+					"kn": "ನಾವು ಕೌಂಟರ್‌ನಲ್ಲಿ ಕಾರ್ಡ್ ಮೂಲಕ ಪಾವತಿಸುತ್ತೇವೆ.",
+					"ml": "ഞങ്ങൾ കൗണ്ടറിൽ കാർഡ് ഉപയോഗിച്ചാണ് പണം നൽകുന്നത്.",
+					"or": "ଆମେ କାଉଣ୍ଟରରେ କାର୍ଡରେ ଟଙ୍କା ଦେଉ.",
+					"as": "আমি কাউণ্টাৰত কাৰ্ডেৰে পইচা দিওঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenInteraction", "writing"]
+		},
+		{
+			"id": "a2-shop-meilleur",
+			"french": "meilleur",
+			"gender": "none",
+			"ipa": "mɛ.jœʁ",
+			"hindiGloss": "बेहतर",
+			"englishGloss": "better (comparative of bon)",
+			"glosses": {
+				"hi": "बेहतर",
+				"en": "better (comparative of bon)",
+				"bn": "আরও ভালো",
+				"mr": "अधिक चांगले",
+				"gu": "વધુ સારું",
+				"pa": "ਵਧੀਆ",
+				"ta": "சிறந்த",
+				"te": "మెరుగైన",
+				"kn": "ಉತ್ತಮ",
+				"ml": "മികച്ച",
+				"or": "ଅଧିକ ଭଲ",
+				"as": "অধিক ভাল"
+			},
+			"forms": ["meilleur", "meilleure", "meilleurs", "meilleures"],
+			"example": {
+				"french": "La qualité de ce tissu est meilleure que l'autre.",
+				"englishGloss": "The quality of this fabric is better than the other one.",
+				"glosses": {
+					"hi": "इस कपड़े की गुणवत्ता दूसरे वाले से बेहतर है।",
+					"en": "The quality of this fabric is better than the other one.",
+					"bn": "এই কাপড়ের মান অন্যটির চেয়ে ভালো.",
+					"mr": "या कापडाचा दर्जा दुसऱ्यापेक्षा चांगला आहे.",
+					"gu": "આ કાપડની ગુણવત્તા બીજા કરતાં વધુ સારી છે.",
+					"pa": "ਇਸ ਕੱਪੜੇ ਦੀ ਗੁਣਵੱਤਾ ਦੂਜੇ ਨਾਲੋਂ ਬਿਹਤਰ ਹੈ.",
+					"ta": "இந்தத் துணியின் தரம் மற்றதை விடச் சிறந்தது.",
+					"te": "ఈ వస్త్రం నాణ్యత మరొక దానికంటే మెరుగ్గా ఉంది.",
+					"kn": "ಈ ಬಟ್ಟೆಯ ಗುಣಮಟ್ಟ ಇನ್ನೊಂದಕ್ಕಿಂತ ಉತ್ತಮವಾಗಿದೆ.",
+					"ml": "ഈ തുണിയുടെ ഗുണമേന്മ മറ്റേതിനെക്കാൾ മികച്ചതാണ്.",
+					"or": "ଏହି କପଡ଼ାର ମାନ ଅନ୍ୟଟି ଅପେକ୍ଷା ଭଲ.",
+					"as": "এই কাপোৰখনৰ গুণমান আনখনতকৈ ভাল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "spokenProduction"]
 		}
 	],
 	"exercises": [
 		{
 			"type": "cloze",
 			"id": "a2-u5-ex1",
-			"hint": "“more … than” = plus … que.",
-			"coachNote": "Shop, ask quantities, and compare items (A2: can handle shopping and make simple comparisons).",
-			"text": "Comparison (more … than): « Les mangues sont {{}} chères que les pommes. »",
+			"cardId": "a2-shop-cher",
+			"hint": "Use « plus » before the adjective for \"more … than\".",
+			"coachNote": "Place plus/moins/aussi before the adjective and que after it; chères agrees with feminine plural mangues.",
+			"text": "« Les mangues sont {{}} chères que les pommes. » (more expensive than)",
 			"answer": "plus",
 			"accept": ["plus"]
 		},
 		{
 			"type": "mcq",
 			"id": "a2-u5-ex2",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Shop, ask quantities, and compare items (A2: can handle shopping and make simple comparisons).",
+			"cardId": "a2-shop-cher",
+			"hint": "Contrast moins (less) with plus (more) and aussi (as).",
+			"coachNote": "In « moins cher que », the adjective cher stays masculine singular to match le thé.",
 			"prompt": "« Le thé est moins cher que le café » means…",
 			"options": [
-				"Tea is less expensive than coffee",
 				"Tea is more expensive than coffee",
+				"Tea is less expensive than coffee",
 				"Tea is as expensive as coffee",
-				"Coffee is cheap"
+				"Coffee is less expensive than tea"
 			],
-			"answerIndex": 0,
-			"explanation": "moins … que = less … than."
+			"answerIndex": 1,
+			"explanation": "moins … que translates to \"less … than\"."
 		},
 		{
 			"type": "translation",
 			"id": "a2-u5-ex3",
 			"cardId": "a2-shop-kilo",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Shop, ask quantities, and compare items (A2: can handle shopping and make simple comparisons).",
+			"hint": "After a quantity like un kilo, use bare « de » before the noun.",
+			"coachNote": "French drops plural articles after quantities: say un kilo de légumes, never un kilo des légumes.",
 			"prompt": "a kilo of vegetables",
 			"direction": "en-fr",
 			"answer": "un kilo de légumes",
-			"accept": ["un kilo de legumes"]
+			"accept": [
+				"un kilo de légumes",
+				"un kilo de legumes",
+				"1 kilo de légumes",
+				"1 kilo de legumes"
+			]
 		},
 		{
 			"type": "reorder",
 			"id": "a2-u5-ex4",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Shop, ask quantities, and compare items (A2: can handle shopping and make simple comparisons).",
-			"prompt": "Build: “Tea is less expensive than coffee.”",
+			"cardId": "a2-shop-cher",
+			"hint": "Start with the subject « Le thé », then « est », then the comparison frame.",
+			"coachNote": "Keep « moins cher que » tightly around the adjective right after the verb être.",
+			"prompt": "Build: \"Tea is less expensive than coffee.\"",
 			"words": ["Le", "thé", "est", "moins", "cher", "que", "le", "café"]
 		},
 		{
 			"type": "matching",
 			"id": "a2-u5-ex5",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Shop, ask quantities, and compare items (A2: can handle shopping and make simple comparisons).",
+			"cardId": "a2-shop-meilleur",
+			"hint": "Match each comparison pattern with its English equivalent.",
+			"coachNote": "Remember that « meilleur » replaces « plus bon » when comparing quality.",
 			"prompt": "Match the comparison words to English.",
 			"pairs": [
 				{
@@ -339,6 +707,10 @@
 				{
 					"left": "aussi … que",
 					"right": "as … as"
+				},
+				{
+					"left": "meilleur … que",
+					"right": "better … than"
 				}
 			]
 		},
@@ -346,11 +718,122 @@
 			"type": "gender",
 			"id": "a2-u5-ex6",
 			"cardId": "a2-shop-magasin",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Shop, ask quantities, and compare items (A2: can handle shopping and make simple comparisons).",
+			"hint": "Nouns ending in -in are usually masculine.",
+			"coachNote": "Say le magasin / un magasin; notice the final -n nasalizes the vowel.",
 			"noun": "magasin",
 			"answer": "masculine",
 			"articleStyle": "definite"
+		},
+		{
+			"type": "conjugation",
+			"id": "a2-u5-ex7",
+			"cardId": "a2-shop-payer",
+			"hint": "Verbs ending in -yer keep the « y » before -ons and -ez.",
+			"coachNote": "For payer, both je paie / je paye exist in singular, but nous always takes payons.",
+			"verb": "payer",
+			"pronoun": "nous",
+			"prompt": "Conjugate in the present tense: nous ___ par carte.",
+			"answer": "payons",
+			"accept": ["payons", "nous payons"]
+		},
+		{
+			"type": "gender",
+			"id": "a2-u5-ex8",
+			"cardId": "a2-shop-monnaie",
+			"hint": "Nouns ending in -aie are feminine.",
+			"coachNote": "Watch the false friend: la monnaie means small change or currency, while l'argent means money in general.",
+			"noun": "monnaie",
+			"answer": "feminine",
+			"articleStyle": "indefinite"
+		},
+		{
+			"type": "dictation",
+			"id": "a2-u5-ex9",
+			"cardId": "a2-shop-kilo",
+			"hint": "Listen for the price question followed by « un kilo de ».",
+			"coachNote": "In French questions, put a space before the question mark in formal typing; the circumflex sits on û in coûte.",
+			"audioText": "Combien coûte un kilo de mangues ?",
+			"answer": "Combien coûte un kilo de mangues ?",
+			"accept": [
+				"Combien coûte un kilo de mangues ?",
+				"Combien coute un kilo de mangues ?",
+				"combien coute un kilo de mangues"
+			]
+		},
+		{
+			"type": "listening",
+			"id": "a2-u5-ex10",
+			"cardId": "a2-shop-ticket",
+			"hint": "Catch both verbs: je paie (I pay) and je garde (I keep).",
+			"coachNote": "Notice the liaison-free rhythm of par carte and the masculine compound noun le ticket de caisse.",
+			"audioText": "Je paie par carte et je garde le ticket de caisse.",
+			"answer": "Je paie par carte et je garde le ticket de caisse.",
+			"accept": [
+				"Je paie par carte et je garde le ticket de caisse.",
+				"Je paye par carte et je garde le ticket de caisse.",
+				"je paie par carte et je garde le ticket de caisse",
+				"je paye par carte et je garde le ticket de caisse"
+			]
+		},
+		{
+			"type": "reading",
+			"id": "a2-u5-ex11",
+			"cardId": "a2-shop-marche",
+			"hint": "Compare the prices and quantities mentioned by Rohan and the vendor.",
+			"coachNote": "Market dialogues combine polite requests (je voudrais) with exact quantities (un kilo de, cinq cents grammes de).",
+			"passage": "Samedi matin, Rohan va au marché de Lyon avec son panier. Il demande : « Bonjour, quel est le prix des mangues ? » La vendeuse répond : « Elles sont à six euros le kilo, mais les pommes sont bon marché : deux euros cinquante. » Rohan goûte une mangue et sourit : « Les mangues sont plus chères, mais elles sont meilleures que les pommes ! Je prends un kilo de mangues et deux kilos de pommes. Je peux payer par carte ? » La vendeuse accepte et lui donne le ticket de caisse.",
+			"questions": [
+				{
+					"prompt": "Why does Rohan choose to buy mangoes even though they cost more?",
+					"options": [
+						"Because apples are sold out at the stall",
+						"Because mangoes are cheaper per kilo",
+						"Because he thinks they taste better than the apples",
+						"Because the vendor refuses cash payments"
+					],
+					"answerIndex": 2
+				},
+				{
+					"prompt": "How does Rohan pay for his fruit?",
+					"options": [
+						"With twenty euros in cash",
+						"By card",
+						"With small change from his pocket",
+						"He pays the next Saturday"
+					],
+					"answerIndex": 1
+				}
+			]
+		},
+		{
+			"type": "cloze",
+			"id": "a2-u5-ex12",
+			"cardId": "a2-shop-meilleur",
+			"hint": "Never say « plus bonne » — use the feminine form of meilleur.",
+			"coachNote": "Meilleur agrees with the feminine singular noun mangue, giving meilleure.",
+			"text": "« Cette mangue est {{}} que la pomme verte. » (better)",
+			"answer": "meilleure",
+			"accept": ["meilleure"]
+		},
+		{
+			"type": "translation",
+			"id": "a2-u5-ex13",
+			"cardId": "a2-shop-payer",
+			"hint": "« Je voudrais » is the polite way to say \"I would like\".",
+			"coachNote": "Use payer par carte for card payment and payer en espèces for cash.",
+			"prompt": "Je voudrais payer par carte",
+			"direction": "fr-en",
+			"answer": "I would like to pay by card",
+			"accept": ["I would like to pay by card", "I'd like to pay by card", "I want to pay by card"]
+		},
+		{
+			"type": "speak",
+			"id": "a2-u5-ex14",
+			"cardId": "a2-shop-epices",
+			"hint": "Pronounce the final -s in moins silently and open the vowel in chères.",
+			"coachNote": "Say « au marché » as a single smooth phrase; au contracts à + le.",
+			"phrase": "Ces épices sont moins chères au marché.",
+			"audioText": "Ces épices sont moins chères au marché."
 		}
 	]
 }

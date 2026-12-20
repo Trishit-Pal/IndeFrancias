@@ -6,15 +6,16 @@
 	"objective": "Replace nouns with object pronouns to avoid repetition (A2: can use pronouns in connected speech).",
 	"bridge": {
 		"title": "Bridge from Hindi / English: the object pronoun comes BEFORE the verb",
-		"body": "Direct objects use **le / la / les** (him/her/it/them); indirect objects (with **à**) use **lui** (to him/her) / **leur** (to them). Unlike English (“I see **him**” — after), French puts them **before** the verb: *Je **le** vois.* *Je **lui** parle.* Hindi word order actually helps — the object usually comes before the verb there too (मैं उसे देखता हूँ).",
+		"body": "Direct objects (no preposition) use **le / la / l' / les** (him / her / it / them); indirect objects (after **à + person**) use **lui** (to him / to her) and **leur** (to them). Unlike English (\"I see **him**\" — after the verb), French puts object pronouns **before** the verb: *Je **le** vois.* *Je **lui** parle.* Indian languages help here: Hindi (मैं उसे देखता हूँ) and Marathi (मी त्याला पाहतो) also place the object before the verb.",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"Les pronoms COD/COI — Object pronouns\"?",
+			"prompt": "Which sentence correctly says \"I speak to them in French\"?",
 			"options": [
-				"Focus on: the object pronoun comes BEFORE the verb",
-				"Ignore grammar gender entirely",
-				"Only practise numbers, never verbs"
+				"Je parle leur en français.",
+				"Je leur parle en français.",
+				"Je les parle en français.",
+				"Je lui parle en français."
 			],
-			"answerIndex": 0
+			"answerIndex": 1
 		}
 	},
 	"cards": [
@@ -24,37 +25,38 @@
 			"gender": "none",
 			"ipa": "vwaʁ",
 			"hindiGloss": "देखना",
-			"englishGloss": "to see (je le/la vois)",
+			"englishGloss": "to see",
 			"glosses": {
 				"hi": "देखना",
-				"en": "to see (je le/la vois)",
-				"bn": "দেখনা",
-				"mr": "देखना",
-				"gu": "દેખના",
-				"pa": "ਦੇਖਨਾ",
+				"en": "to see",
+				"bn": "দেখা",
+				"mr": "पाहणे",
+				"gu": "જોવું",
+				"pa": "ਵੇਖਣਾ",
 				"ta": "பார்த்தல்",
 				"te": "చూడడం",
 				"kn": "ನೋಡುವುದು",
-				"ml": "കാണുക (je le/la vois)",
-				"or": "ଦେଖିବା (je le/la vois)",
-				"as": "দেখা (je le/la vois)"
+				"ml": "കാണുക",
+				"or": "ଦେଖିବା",
+				"as": "দেখা"
 			},
+			"forms": ["vois", "voit", "voyons", "voyez", "voient", "vu"],
 			"example": {
 				"french": "Je le vois souvent au bureau.",
 				"englishGloss": "I see him often at the office.",
 				"glosses": {
-					"hi": "देखना",
+					"hi": "मैं उसे अक्सर दफ़्तर में देखता हूँ।",
 					"en": "I see him often at the office.",
-					"bn": "দেখনা",
-					"mr": "देखना",
-					"gu": "દેખના",
-					"pa": "ਦੇਖਨਾ",
+					"bn": "আমি তাকে প্রায়ই অফিসে দেখি.",
+					"mr": "मी त्याला अनेकदा कार्यालयात पाहतो.",
+					"gu": "હું તેને વારંવાર ઓફિસમાં જોઉં છું.",
+					"pa": "ਮੈਂ ਉਸ ਨੂੰ ਅਕਸਰ ਦਫ਼ਤਰ ਵਿੱਚ ਵੇਖਦਾ ਹਾਂ.",
 					"ta": "நான் அவனை அடிக்கடி அலுவலகத்தில் பார்க்கிறேன்.",
-					"te": "నేను అతన్ని తరచుగా ఆఫీస్‌లో చూస్తాను.",
-					"kn": "ನಾನು ಅವನನ್ನು ಆಗಾಗ್ಗೆ ಆಫೀಸಿನಲ್ಲಿ ನೋಡುತ್ತೇನೆ.",
+					"te": "నేను అతన్ని తరచుగా ఆఫీసులో చూస్తాను.",
+					"kn": "ನಾನು ಅವನನ್ನು ಆಗಾಗ್ಗೆ ಕಚೇರಿಯಲ್ಲಿ ನೋಡುತ್ತೇನೆ.",
 					"ml": "ഞാൻ അവനെ ഓഫീസിൽ പലപ്പോഴും കാണാറുണ്ട്.",
-					"or": "ମୁଁ ତାକୁ ଅଫିସରେ ପ୍ରାୟତଃ ଦେଖେ।",
-					"as": "মই তেওঁক প্ৰায়ে অফিচত দেখোঁ।"
+					"or": "ମୁଁ ତାକୁ ଅଫିସରେ ପ୍ରାୟତଃ ଦେଖେ.",
+					"as": "মই তেওঁক প্ৰায়ে অফিচত দেখোঁ."
 				}
 			},
 			"fauxAmi": false,
@@ -67,42 +69,43 @@
 			"gender": "none",
 			"ipa": "a.ple",
 			"hindiGloss": "बुलाना / फ़ोन करना",
-			"englishGloss": "to call (je les appelle)",
+			"englishGloss": "to call",
 			"glosses": {
 				"hi": "बुलाना / फ़ोन करना",
-				"en": "to call (je les appelle)",
-				"bn": "বুলানা / ফ়োন করনা",
-				"mr": "बुलाना / फ़ोन करना",
-				"gu": "બુલાના / ફ઼ોન કરના",
-				"pa": "ਬੁਲਾਨਾ / ਫ़ੋਨ ਕਰਨਾ",
-				"ta": "அழைத்தல் / போனில் பேசுதல்",
-				"te": "ఫోన్ చేయడం / పిలవడం",
-				"kn": "ಫೋನ್ ಮಾಡುವುದು / ಕರೆಯುವುದು",
-				"ml": "വിളിക്കുക (je les appelle)",
-				"or": "ଡାକିବା / ଫୋନ କରିବା (je les appelle)",
-				"as": "মাতা / ফোন কৰা (je les appelle)"
+				"en": "to call",
+				"bn": "ডাকা / ফোন করা",
+				"mr": "बोलवणे / फोन करणे",
+				"gu": "બોલાવવું / ફોન કરવો",
+				"pa": "ਬੁਲਾਉਣਾ / ਫ਼ੋਨ ਕਰਨਾ",
+				"ta": "அழைத்தல் / தொலைபேசியில் பேசுதல்",
+				"te": "పిలవడం / ఫోన్ చేయడం",
+				"kn": "ಕರೆಯುವುದು / ಫೋನ್ ಮಾಡುವುದು",
+				"ml": "വിളിക്കുക",
+				"or": "ଡାକିବା / ଫୋନ କରିବା",
+				"as": "মাতা / ফোন কৰা"
 			},
+			"forms": ["appelle", "appelles", "appelons", "appelez", "appellent", "appelé"],
 			"example": {
-				"french": "Je les appelle le dimanche.",
-				"englishGloss": "I call them on Sundays.",
+				"french": "Je les appelle chaque dimanche soir.",
+				"englishGloss": "I call them every Sunday evening.",
 				"glosses": {
-					"hi": "बुलाना / फ़ोन करना",
-					"en": "I call them on Sundays.",
-					"bn": "বুলানা / ফ়োন করনা",
-					"mr": "बुलाना / फ़ोन करना",
-					"gu": "બુલાના / ફ઼ોન કરના",
-					"pa": "ਬੁਲਾਨਾ / ਫ़ੋਨ ਕਰਨਾ",
-					"ta": "ஞாயிற்றுக்கிழமைகளில் நான் அவர்களை அழைக்கிறேன்.",
-					"te": "ఆదివారాల్లో నేను వారికి ఫోన్ చేస్తాను.",
-					"kn": "ಭಾನುವಾರಗಳಲ್ಲಿ ನಾನು ಅವರಿಗೆ ಫೋನ್ ಮಾಡುತ್ತೇನೆ.",
-					"ml": "ഞാൻ ഞായറാഴ്ചകളിൽ അവരെ വിളിക്കും.",
-					"or": "ମୁଁ ସେମାନଙ୍କୁ ରବିବାର ଦିନ ଫୋନ କରେ।",
-					"as": "মই দেওবাৰে তেওঁলোকক ফোন কৰোঁ।"
+					"hi": "मैं उन्हें हर रविवार शाम को फ़ोन करता हूँ।",
+					"en": "I call them every Sunday evening.",
+					"bn": "আমি প্রতি রবিবার সন্ধ্যায় তাদের ফোন করি.",
+					"mr": "मी त्यांना दर रविवारी संध्याकाळी फोन करतो.",
+					"gu": "હું તેમને દર રવિવારે સાંજે ફોન કરું છું.",
+					"pa": "ਮੈਂ ਉਨ੍ਹਾਂ ਨੂੰ ਹਰ ਐਤਵਾਰ ਸ਼ਾਮ ਨੂੰ ਫ਼ੋਨ ਕਰਦਾ ਹਾਂ.",
+					"ta": "ஒவ்வொரு ஞாயிற்றுக்கிழமை மாலையும் நான் அவர்களை அழைக்கிறேன்.",
+					"te": "నేను ప్రతి ఆదివారం సాయంత్రం వారికి ఫోన్ చేస్తాను.",
+					"kn": "ನಾನು ಪ್ರತಿ ಭಾನುವಾರ ಸಂಜೆ ಅವರಿಗೆ ಫೋನ್ ಮಾಡುತ್ತೇನೆ.",
+					"ml": "ഞാൻ എല്ലാ ഞായറാഴ്ച വൈകുന്നേരവും അവരെ വിളിക്കും.",
+					"or": "ମୁଁ ପ୍ରତି ରବିବାର ସନ୍ଧ୍ୟାରେ ସେମାନଙ୍କୁ ଫୋନ କରେ.",
+					"as": "মই প্ৰতি দেওবাৰে গধূলি তেওঁলোকক ফোন কৰোঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenInteraction"]
 		},
 		{
 			"id": "a2-pron-donner",
@@ -110,37 +113,38 @@
 			"gender": "none",
 			"ipa": "dɔ.ne",
 			"hindiGloss": "देना",
-			"englishGloss": "to give (je lui donne)",
+			"englishGloss": "to give",
 			"glosses": {
 				"hi": "देना",
-				"en": "to give (je lui donne)",
-				"bn": "দেনা",
-				"mr": "देना",
-				"gu": "દેના",
-				"pa": "ਦੇਨਾ",
+				"en": "to give",
+				"bn": "দেওয়া",
+				"mr": "देणे",
+				"gu": "આપવું",
+				"pa": "ਦੇਣਾ",
 				"ta": "கொடுத்தல்",
 				"te": "ఇవ్వడం",
 				"kn": "ನೀಡುವುದು",
-				"ml": "കൊടുക്കുക (je lui donne)",
-				"or": "ଦେବା (je lui donne)",
-				"as": "দিয়া (je lui donne)"
+				"ml": "കൊടുക്കുക",
+				"or": "ଦେବା",
+				"as": "দিয়া"
 			},
+			"forms": ["donne", "donnes", "donnons", "donnez", "donnent", "donné"],
 			"example": {
 				"french": "Je lui donne un cadeau pour Diwali.",
 				"englishGloss": "I give her a gift for Diwali.",
 				"glosses": {
-					"hi": "देना",
+					"hi": "मैं उसे दिवाली पर एक उपहार देता हूँ।",
 					"en": "I give her a gift for Diwali.",
-					"bn": "দেনা",
-					"mr": "देना",
-					"gu": "દેના",
-					"pa": "ਦੇਨਾ",
-					"ta": "தீபாவளிக்காக நான் அவளுக்கு பரிசு கொடுக்கிறேன்.",
-					"te": "దీపావళి కోసం నేను ఆమెకు బహుమతి ఇస్తాను.",
-					"kn": "ದೀಪಾವಳಿಗೆ ನಾನು ಅವಳಿಗೆ ಉಡುಗೊರೆ ನೀಡುತ್ತೇನೆ.",
+					"bn": "আমি দীপাবলিতে তাকে একটি উপহার দিই.",
+					"mr": "मी तिला दिवाळीसाठी एक भेट देते.",
+					"gu": "હું તેને દિવાળી માટે એક ભેટ આપું છું.",
+					"pa": "ਮੈਂ ਉਸ ਨੂੰ ਦੀਵਾਲੀ ਉੱਤੇ ਇੱਕ ਤੋਹਫ਼ਾ ਦਿੰਦਾ ਹਾਂ.",
+					"ta": "தீபாவளிக்காக நான் அவளுக்கு ஒரு பரிசு கொடுக்கிறேன்.",
+					"te": "దీపావళి కోసం నేను ఆమెకు ఒక బహుమతి ఇస్తాను.",
+					"kn": "ದೀಪಾವಳಿಗೆ ನಾನು ಅವಳಿಗೆ ಒಂದು ಉಡುಗೊರೆ ನೀಡುತ್ತೇನೆ.",
 					"ml": "ദീപാവലിക്ക് ഞാൻ അവൾക്ക് ഒരു സമ്മാനം കൊടുക്കുന്നു.",
-					"or": "ମୁଁ ତାକୁ ଦୀପାବଳି ପାଇଁ ଗୋଟିଏ ଉପହାର ଦିଏ।",
-					"as": "মই দেৱালীৰ বাবে তেওঁক এটা উপহাৰ দিওঁ।"
+					"or": "ଦୀପାବଳି ପାଇଁ ମୁଁ ତାକୁ ଗୋଟିଏ ଉପହାର ଦିଏ.",
+					"as": "দেৱালীৰ বাবে মই তেওঁক এটা উপহাৰ দিওঁ."
 				}
 			},
 			"fauxAmi": false,
@@ -153,57 +157,58 @@
 			"gender": "none",
 			"ipa": "paʁ.le a",
 			"hindiGloss": "किसी से बात करना",
-			"englishGloss": "to talk to (je lui/leur parle)",
+			"englishGloss": "to talk to",
 			"glosses": {
 				"hi": "किसी से बात करना",
-				"en": "to talk to (je lui/leur parle)",
-				"bn": "কিসী সে বাত করনা",
-				"mr": "किसी से बात करना",
-				"gu": "કિસી સે બાત કરના",
-				"pa": "ਕਿਸੀ ਸੇ ਬਾਤ ਕਰਨਾ",
-				"ta": "பேசுதல்",
-				"te": "మాట్లాడడం",
-				"kn": "ಮಾತನಾಡುವುದು",
-				"ml": "ഒരാളോട് സംസാരിക്കുക (je lui/leur parle)",
-				"or": "କାହା ସହ କଥା ହେବା (je lui/leur parle)",
-				"as": "কাৰোবাৰ সৈতে কথা কোৱা (je lui/leur parle)"
+				"en": "to talk to",
+				"bn": "কারো সাথে কথা বলা",
+				"mr": "कोणाशी तरी बोलणे",
+				"gu": "કોઈની સાથે વાત કરવી",
+				"pa": "ਕਿਸੇ ਨਾਲ ਗੱਲ ਕਰਨੀ",
+				"ta": "ஒருவரிடம் பேசுதல்",
+				"te": "ఎవరితోనైనా మాట్లాడడం",
+				"kn": "ಒಬ್ಬರೊಂದಿಗೆ ಮಾತನಾಡುವುದು",
+				"ml": "ഒരാളോട് സംസാരിക്കുക",
+				"or": "କାହା ସହ କଥା ହେବା",
+				"as": "কাৰোবাৰ সৈতে কথা পতা"
 			},
+			"forms": ["parle", "parles", "parlons", "parlez", "parlent", "parlé"],
 			"example": {
-				"french": "Je leur parle en français.",
-				"englishGloss": "I talk to them in French.",
+				"french": "Je leur parle souvent en français.",
+				"englishGloss": "I often talk to them in French.",
 				"glosses": {
-					"hi": "किसी से बात करना",
-					"en": "I talk to them in French.",
-					"bn": "কিসী সে বাত করনা",
-					"mr": "किसी से बात करना",
-					"gu": "કિસી સે બાત કરના",
-					"pa": "ਕਿਸੀ ਸੇ ਬਾਤ ਕਰਨਾ",
-					"ta": "நான் அவர்களிடம் பிரெஞ்சில் பேசுகிறேன்.",
-					"te": "నేను వారితో ఫ్రెంచ్‌లో మాట్లాడతాను.",
-					"kn": "ನಾನು ಅವರೊಂದಿಗೆ ಫ್ರೆಂಚ್‌ನಲ್ಲಿ ಮಾತನಾಡುತ್ತೇನೆ.",
-					"ml": "ഞാൻ അവരോട് ഫ്രഞ്ചിൽ സംസാരിക്കുന്നു.",
-					"or": "ମୁଁ ସେମାନଙ୍କ ସହ ଫରାସୀରେ କଥା ହୁଏ।",
-					"as": "মই তেওঁলোকৰ সৈতে ফৰাচীত কথা কওঁ।"
+					"hi": "मैं उनसे अक्सर फ़्रेंच में बात करता हूँ।",
+					"en": "I often talk to them in French.",
+					"bn": "আমি তাদের সাথে প্রায়ই ফরাসিতে কথা বলি.",
+					"mr": "मी त्यांच्याशी अनेकदा फ्रेंचमध्ये बोलतो.",
+					"gu": "હું તેમની સાથે વારંવાર ફ્રેંચમાં વાત કરું છું.",
+					"pa": "ਮੈਂ ਉਨ੍ਹਾਂ ਨਾਲ ਅਕਸਰ ਫ਼ਰੈਂਚ ਵਿੱਚ ਗੱਲ ਕਰਦਾ ਹਾਂ.",
+					"ta": "நான் அவர்களிடம் அடிக்கடி பிரெஞ்சில் பேசுகிறேன்.",
+					"te": "నేను వారితో తరచుగా ఫ్రెంచ్‌లో మాట్లాడతాను.",
+					"kn": "ನಾನು ಅವರೊಂದಿಗೆ ಆಗಾಗ್ಗೆ ಫ್ರೆಂಚ್‌ನಲ್ಲಿ ಮಾತನಾಡುತ್ತೇನೆ.",
+					"ml": "ഞാൻ അവരോട് പലപ്പോഴും ഫ്രഞ്ചിൽ സംസാരിക്കുന്നു.",
+					"or": "ମୁଁ ସେମାନଙ୍କ ସହ ପ୍ରାୟତଃ ଫରାସୀରେ କଥା ହୁଏ.",
+					"as": "মই তেওঁলোকৰ সৈতে প্ৰায়ে ফৰাচীত কথা পাতোঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["spokenInteraction"]
 		},
 		{
 			"id": "a2-pron-cadeau",
 			"french": "le cadeau",
 			"gender": "masculine",
 			"ipa": "lə ka.do",
-			"hindiGloss": "उपहार / तोहफ़ा",
+			"hindiGloss": "उपहार",
 			"englishGloss": "the gift",
 			"glosses": {
-				"hi": "उपहार / तोहफ़ा",
+				"hi": "उपहार",
 				"en": "the gift",
-				"bn": "উপহার / তোহফ়া",
-				"mr": "उपहार / तोहफ़ा",
-				"gu": "ઉપહાર / તોહફ઼ા",
-				"pa": "ਉਪਹਾਰ / ਤੋਹਫ़ਾ",
+				"bn": "উপহার",
+				"mr": "भेटवस्तू",
+				"gu": "ભેટ",
+				"pa": "ਤੋਹਫ਼ਾ",
 				"ta": "பரிசு",
 				"te": "బహుమతి",
 				"kn": "ಉಡುಗೊರೆ",
@@ -211,22 +216,23 @@
 				"or": "ଉପହାର",
 				"as": "উপহাৰ"
 			},
+			"forms": ["cadeau", "cadeaux"],
 			"example": {
-				"french": "Le cadeau est pour ma sœur.",
-				"englishGloss": "The gift is for my sister.",
+				"french": "Le cadeau est pour ma sœur cadette.",
+				"englishGloss": "The gift is for my younger sister.",
 				"glosses": {
-					"hi": "उपहार / तोहफ़ा",
-					"en": "The gift is for my sister.",
-					"bn": "উপহার / তোহফ়া",
-					"mr": "उपहार / तोहफ़ा",
-					"gu": "ઉપહાર / તોહફ઼ા",
-					"pa": "ਉਪਹਾਰ / ਤੋਹਫ़ਾ",
-					"ta": "பரிசு என் சகோதரிக்கு.",
-					"te": "బహుమతి నా సోదరికి.",
-					"kn": "ಉಡುಗೊರೆ ನನ್ನ ಸಹೋದರಿಗೆ.",
-					"ml": "സമ്മാനം എന്റെ സഹോദരിക്കുള്ളതാണ്.",
-					"or": "ଉପହାରଟି ମୋ ଭଉଣୀ ପାଇଁ।",
-					"as": "উপহাৰটো মোৰ ভনীৰ বাবে।"
+					"hi": "यह उपहार मेरी छोटी बहन के लिए है।",
+					"en": "The gift is for my younger sister.",
+					"bn": "উপহারটি আমার ছোট বোনের জন্য.",
+					"mr": "ही भेटवस्तू माझ्या लहान बहिणीसाठी आहे.",
+					"gu": "આ ભેટ મારી નાની બહેન માટે છે.",
+					"pa": "ਇਹ ਤੋਹਫ਼ਾ ਮੇਰੀ ਛੋਟੀ ਭੈਣ ਲਈ ਹੈ.",
+					"ta": "இந்தப் பரிசு என் தங்கைக்குரியது.",
+					"te": "ఈ బహుమతి నా చెల్లెలి కోసం.",
+					"kn": "ಈ ಉಡುಗೊರೆ ನನ್ನ ತಂಗಿಗಾಗಿ.",
+					"ml": "ഈ സമ്മാനം എന്റെ അനിയത്തിക്കുള്ളതാണ്.",
+					"or": "ଏହି ଉପହାରଟି ମୋ ସାନ ଭଉଣୀ ପାଇଁ.",
+					"as": "এই উপহাৰটো মোৰ ভনীৰ বাবে."
 				}
 			},
 			"fauxAmi": false,
@@ -243,10 +249,10 @@
 			"glosses": {
 				"hi": "पत्र / चिट्ठी",
 				"en": "the letter",
-				"bn": "পত্র / চিট্ঠী",
-				"mr": "पत्र / चिट्ठी",
-				"gu": "પત્ર / ચિટ્ઠી",
-				"pa": "ਪਤ੍ਰ / ਚਿਟ੍ਠੀ",
+				"bn": "চিঠি",
+				"mr": "पत्र",
+				"gu": "પત્ર",
+				"pa": "ਚਿੱਠੀ",
 				"ta": "கடிதம்",
 				"te": "లేఖ",
 				"kn": "ಪತ್ರ",
@@ -254,27 +260,380 @@
 				"or": "ଚିଠି",
 				"as": "চিঠি"
 			},
+			"forms": ["lettre", "lettres"],
 			"example": {
-				"french": "J'écris une lettre à mon ami.",
-				"englishGloss": "I write a letter to my friend.",
+				"french": "J'écris une lettre à mon ami d'enfance.",
+				"englishGloss": "I am writing a letter to my childhood friend.",
 				"glosses": {
-					"hi": "पत्र / चिट्ठी",
-					"en": "I write a letter to my friend.",
-					"bn": "পত্র / চিট্ঠী",
-					"mr": "पत्र / चिट्ठी",
-					"gu": "પત્ર / ચિટ્ઠી",
-					"pa": "ਪਤ੍ਰ / ਚਿਟ੍ਠੀ",
-					"ta": "நான் என் நண்பனுக்கு கடிதம் எழுதுகிறேன்.",
-					"te": "నేను నా స్నేహితుడికి లేఖ రాస్తాను.",
-					"kn": "ನಾನು ನನ್ನ ಸ್ನೇಹಿತನಿಗೆ ಪತ್ರ ಬರೆಯುತ್ತೇನೆ.",
-					"ml": "ഞാൻ എന്റെ സുഹൃത്തിന് ഒരു കത്ത് എഴുതുന്നു.",
-					"or": "ମୁଁ ମୋ ବନ୍ଧୁକୁ ଗୋଟିଏ ଚିଠି ଲେଖେ।",
-					"as": "মই মোৰ বন্ধুলৈ এখন চিঠি লিখোঁ।"
+					"hi": "मैं अपने बचपन के दोस्त को एक पत्र लिख रहा हूँ।",
+					"en": "I am writing a letter to my childhood friend.",
+					"bn": "আমি আমার ছোটবেলার বন্ধুকে একটি চিঠি লিখছি.",
+					"mr": "मी माझ्या बालपणीच्या मित्राला पत्र लिहीत आहे.",
+					"gu": "હું મારા બાળપણના મિત્રને એક પત્ર લખી રહ્યો છું.",
+					"pa": "ਮੈਂ ਆਪਣੇ ਬਚਪਨ ਦੇ ਦੋਸਤ ਨੂੰ ਇੱਕ ਚਿੱਠੀ ਲਿਖ ਰਿਹਾ ਹਾਂ.",
+					"ta": "நான் என் சிறுவயது நண்பனுக்கு ஒரு கடிதம் எழுதுகிறேன்.",
+					"te": "నేను నా చిన్ననాటి స్నేహితుడికి ఒక లేఖ రాస్తున్నాను.",
+					"kn": "ನಾನು ನನ್ನ ಬಾಲ್ಯದ ಸ್ನೇಹಿತನಿಗೆ ಪತ್ರ ಬರೆಯುತ್ತಿದ್ದೇನೆ.",
+					"ml": "ഞാൻ എന്റെ ബാല്യകാല സുഹൃത്തിന് ഒരു കത്ത് എഴുതുകയാണ്.",
+					"or": "ମୁଁ ମୋ ପିଲାଦିନର ବନ୍ଧୁକୁ ଗୋଟିଏ ଚିଠି ଲେଖୁଛି.",
+					"as": "মই মোৰ সৰুকালৰ বন্ধুলৈ এখন চিঠি লিখি আছোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a2-pron-envoyer",
+			"french": "envoyer",
+			"gender": "none",
+			"ipa": "ɑ̃.vwa.je",
+			"hindiGloss": "भेजना",
+			"englishGloss": "to send",
+			"glosses": {
+				"hi": "भेजना",
+				"en": "to send",
+				"bn": "পাঠানো",
+				"mr": "पाठवणे",
+				"gu": "મોકલવું",
+				"pa": "ਭੇਜਣਾ",
+				"ta": "அனுப்புதல்",
+				"te": "పంపడం",
+				"kn": "ಕಳುಹಿಸುವುದು",
+				"ml": "അയക്കുക",
+				"or": "ପଠାଇବା",
+				"as": "পঠিওৱা"
+			},
+			"forms": ["envoie", "envoies", "envoyons", "envoyez", "envoient", "envoyé"],
+			"example": {
+				"french": "Nous lui envoyons le dossier ce matin.",
+				"englishGloss": "We are sending him the file this morning.",
+				"glosses": {
+					"hi": "हम आज सुबह उसे फ़ाइल भेज रहे हैं।",
+					"en": "We are sending him the file this morning.",
+					"bn": "আমরা আজ সকালে তাকে ফাইলটি পাঠাচ্ছি.",
+					"mr": "आम्ही आज सकाळी त्याला फाईल पाठवत आहोत.",
+					"gu": "અમે આજે સવારે તેને ફાઈલ મોકલી રહ્યા છીએ.",
+					"pa": "ਅਸੀਂ ਅੱਜ ਸਵੇਰੇ ਉਸ ਨੂੰ ਫ਼ਾਈਲ ਭੇਜ ਰਹੇ ਹਾਂ.",
+					"ta": "நாங்கள் இன்று காலை அவருக்குக் கோப்பை அனுப்புகிறோம்.",
+					"te": "మేము ఈరోజు ఉదయం అతనికి ఫైల్ పంపుతున్నాము.",
+					"kn": "ನಾವು ಇಂದು ಬೆಳಿಗ್ಗೆ ಅವನಿಗೆ ಕಡತವನ್ನು ಕಳುಹಿಸುತ್ತಿದ್ದೇವೆ.",
+					"ml": "ഞങ്ങൾ ഇന്ന് രാവിലെ അവന് ഫയൽ അയക്കുകയാണ്.",
+					"or": "ଆମେ ଆଜି ସକାଳେ ତାଙ୍କୁ ଫାଇଲ ପଠାଉଛୁ.",
+					"as": "আমি আজি ৰাতিপুৱা তেওঁক ফাইলটো পঠিয়াই আছোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["writing"]
+		},
+		{
+			"id": "a2-pron-repondre",
+			"french": "répondre à",
+			"gender": "none",
+			"ipa": "ʁe.pɔ̃dʁ a",
+			"hindiGloss": "जवाब देना",
+			"englishGloss": "to reply to",
+			"glosses": {
+				"hi": "जवाब देना",
+				"en": "to reply to",
+				"bn": "উত্তর দেওয়া",
+				"mr": "उत्तर देणे",
+				"gu": "જવાબ આપવો",
+				"pa": "ਜਵਾਬ ਦੇਣਾ",
+				"ta": "பதிலளித்தல்",
+				"te": "సమాధానం ఇవ్వడం",
+				"kn": "ಉತ್ತರಿಸುವುದು",
+				"ml": "മറുപടി നൽകുക",
+				"or": "ଉତ୍ତର ଦେବା",
+				"as": "উত্তৰ দিয়া"
+			},
+			"forms": ["réponds", "répond", "répondons", "répondez", "répondent", "répondu"],
+			"example": {
+				"french": "Elle leur répond toujours très vite.",
+				"englishGloss": "She always replies to them very quickly.",
+				"glosses": {
+					"hi": "वह उन्हें हमेशा बहुत जल्दी जवाब देती है।",
+					"en": "She always replies to them very quickly.",
+					"bn": "সে তাদের সবসময় খুব দ্রুত উত্তর দেয়.",
+					"mr": "ती त्यांना नेहमी खूप लवकर उत्तर देते.",
+					"gu": "તે તેમને હંમેશાં ખૂબ જલદી જવાબ આપે છે.",
+					"pa": "ਉਹ ਉਨ੍ਹਾਂ ਨੂੰ ਹਮੇਸ਼ਾ ਬਹੁਤ ਜਲਦੀ ਜਵਾਬ ਦਿੰਦੀ ਹੈ.",
+					"ta": "அவள் எப்போதும் அவர்களுக்கு மிக விரைவாகப் பதிலளிக்கிறாள்.",
+					"te": "ఆమె వారికి ఎప్పుడూ చాలా త్వరగా సమాధానం ఇస్తుంది.",
+					"kn": "ಅವಳು ಅವರಿಗೆ ಯಾವಾಗಲೂ ತುಂಬಾ ಬೇಗನೆ ಉತ್ತರಿಸುತ್ತಾಳೆ.",
+					"ml": "അവൾ അവർക്ക് എപ്പോഴും വേഗത്തിൽ മറുപടി നൽകുന്നു.",
+					"or": "ସେ ସେମାନଙ୍କୁ ସବୁବେଳେ ବହୁତ ଶୀଘ୍ର ଉତ୍ତର ଦିଏ.",
+					"as": "তেওঁ তেওঁলোকক সদায় বৰ সোনকালে উত্তৰ দিয়ে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenInteraction", "writing"]
+		},
+		{
+			"id": "a2-pron-ecouter",
+			"french": "écouter",
+			"gender": "none",
+			"ipa": "e.ku.te",
+			"hindiGloss": "सुनना",
+			"englishGloss": "to listen to",
+			"glosses": {
+				"hi": "सुनना",
+				"en": "to listen to",
+				"bn": "শোনা",
+				"mr": "ऐकणे",
+				"gu": "સાંભળવું",
+				"pa": "ਸੁਣਨਾ",
+				"ta": "கேட்டல்",
+				"te": "వినడం",
+				"kn": "ಕೇಳುವುದು",
+				"ml": "കേൾക്കുക",
+				"or": "ଶୁଣିବା",
+				"as": "শুনা"
+			},
+			"forms": ["écoute", "écoutes", "écoutons", "écoutez", "écoutent", "écouté"],
+			"example": {
+				"french": "Nous l'écoutons dans le métro chaque jour.",
+				"englishGloss": "We listen to it on the metro every day.",
+				"glosses": {
+					"hi": "हम इसे हर दिन मेट्रो में सुनते हैं।",
+					"en": "We listen to it on the metro every day.",
+					"bn": "আমরা প্রতিদিন মেট্রোতে এটি শুনি.",
+					"mr": "आम्ही दररोज मेट्रोमध्ये हे ऐकतो.",
+					"gu": "અમે દરરોજ મેટ્રોમાં તે સાંભળીએ છીએ.",
+					"pa": "ਅਸੀਂ ਹਰ ਰੋਜ਼ ਮੈਟਰੋ ਵਿੱਚ ਇਸ ਨੂੰ ਸੁਣਦੇ ਹਾਂ.",
+					"ta": "நாங்கள் தினமும் மெட்ரோவில் இதைக் கேட்கிறோம்.",
+					"te": "మేము ప్రతిరోజూ మెట్రోలో దీనిని వింటాము.",
+					"kn": "ನಾವು ಪ್ರತಿದಿನ ಮೆಟ್ರೋದಲ್ಲಿ ಇದನ್ನು ಕೇಳುತ್ತೇವೆ.",
+					"ml": "ഞങ്ങൾ എല്ലാ ദിവസവും മെട്രോയിൽ അത് കേൾക്കാറുണ്ട്.",
+					"or": "ଆମେ ପ୍ରତିଦିନ ମେଟ୍ରୋରେ ଏହାକୁ ଶୁଣୁ.",
+					"as": "আমি প্ৰতিদিনে মেট্ৰ'ত ইয়াক শুনোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["listening"]
+		},
+		{
+			"id": "a2-pron-aider",
+			"french": "aider",
+			"gender": "none",
+			"ipa": "e.de",
+			"hindiGloss": "मदद करना",
+			"englishGloss": "to help",
+			"glosses": {
+				"hi": "मदद करना",
+				"en": "to help",
+				"bn": "সাহায্য করা",
+				"mr": "मदत करणे",
+				"gu": "મદદ કરવી",
+				"pa": "ਮਦਦ ਕਰਨੀ",
+				"ta": "உதவுதல்",
+				"te": "సహాయం చేయడం",
+				"kn": "ಸಹಾಯ ಮಾಡುವುದು",
+				"ml": "സഹായിക്കുക",
+				"or": "ସାହାଯ୍ୟ କରିବା",
+				"as": "সহায় কৰা"
+			},
+			"forms": ["aide", "aides", "aidons", "aidez", "aident", "aidé"],
+			"example": {
+				"french": "Mon frère m'aide à préparer le dîner.",
+				"englishGloss": "My brother helps me prepare dinner.",
+				"glosses": {
+					"hi": "मेरा भाई रात का खाना बनाने में मेरी मदद करता है।",
+					"en": "My brother helps me prepare dinner.",
+					"bn": "আমার ভাই রাতের খাবার তৈরি করতে আমাকে সাহায্য করে.",
+					"mr": "माझा भाऊ रात्रीचे जेवण बनवायला मला मदत करतो.",
+					"gu": "મારો ભાઈ રાતનું જમવાનું બનાવવામાં મને મદદ કરે છે.",
+					"pa": "ਮੇਰਾ ਭਰਾ ਰਾਤ ਦਾ ਖਾਣਾ ਬਣਾਉਣ ਵਿੱਚ ਮੇਰੀ ਮਦਦ ਕਰਦਾ ਹੈ.",
+					"ta": "இரவு உணவு தயாரிக்க என் சகோதரன் எனக்கு உதவுகிறான்.",
+					"te": "రాత్రి భోజనం సిద్ధం చేయడంలో మా అన్న నాకు సహాయం చేస్తాడు.",
+					"kn": "ರಾತ್ರಿ ಊಟ ತಯಾರಿಸಲು ನನ್ನ ಸಹೋದರ ನನಗೆ ಸಹಾಯ ಮಾಡುತ್ತಾನೆ.",
+					"ml": "അത്താഴം തയ്യാറാക്കാൻ എന്റെ സഹോദരൻ എന്നെ സഹായിക്കുന്നു.",
+					"or": "ମୋ ଭାଇ ରାତିର ଖାଇବା ପ୍ରସ୍ତୁତ କରିବାରେ ମୋତେ ସାହାଯ୍ୟ କରେ.",
+					"as": "ৰাতিৰ আহাৰ প্ৰস্তুত কৰাত মোৰ ভাইটিয়ে মোক সহায় কৰে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenInteraction"]
+		},
+		{
+			"id": "a2-pron-montrer",
+			"french": "montrer",
+			"gender": "none",
+			"ipa": "mɔ̃.tʁe",
+			"hindiGloss": "दिखाना",
+			"englishGloss": "to show",
+			"glosses": {
+				"hi": "दिखाना",
+				"en": "to show",
+				"bn": "দেখানো",
+				"mr": "दाखवणे",
+				"gu": "બતાવવું",
+				"pa": "ਦਿਖਾਉਣਾ",
+				"ta": "காட்டுதல்",
+				"te": "చూపించడం",
+				"kn": "ತೋರಿಸುವುದು",
+				"ml": "കാണിക്കുക",
+				"or": "ଦେଖାଇବା",
+				"as": "দেখুওৱা"
+			},
+			"forms": ["montre", "montres", "montrons", "montrez", "montrent", "montré"],
+			"example": {
+				"french": "Je leur montre les photos de Jaipur.",
+				"englishGloss": "I show them the photos of Jaipur.",
+				"glosses": {
+					"hi": "मैं उन्हें जयपुर की तस्वीरें दिखाता हूँ।",
+					"en": "I show them the photos of Jaipur.",
+					"bn": "আমি তাদের জয়পুরের ছবি দেখাই.",
+					"mr": "मी त्यांना जयपूरचे फोटो दाखवतो.",
+					"gu": "હું તેમને જયપુરના ફોટા બતાવું છું.",
+					"pa": "ਮੈਂ ਉਨ੍ਹਾਂ ਨੂੰ ਜੈਪੁਰ ਦੀਆਂ ਤਸਵੀਰਾਂ ਦਿਖਾਉਂਦਾ ਹਾਂ.",
+					"ta": "நான் அவர்களுக்கு ஜெய்ப்பூர் புகைப்படங்களைக் காட்டுகிறேன்.",
+					"te": "నేను వారికి జైపూర్ ఫోటోలను చూపిస్తాను.",
+					"kn": "ನಾನು ಅವರಿಗೆ ಜೈಪುರದ ಫೋಟೋಗಳನ್ನು ತೋರಿಸುತ್ತೇನೆ.",
+					"ml": "ഞാൻ അവർക്ക് ജയ്പൂരിലെ ചിത്രങ്ങൾ കാണിക്കുന്നു.",
+					"or": "ମୁଁ ସେମାନଙ୍କୁ ଜୟପୁରର ଫଟୋ ଦେଖାଏ.",
+					"as": "মই তেওঁলোকক জয়পুৰৰ ফটোবোৰ দেখুৱাওঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenProduction"]
+		},
+		{
+			"id": "a2-pron-message",
+			"french": "le message",
+			"gender": "masculine",
+			"ipa": "lə me.saʒ",
+			"hindiGloss": "संदेश",
+			"englishGloss": "the message",
+			"glosses": {
+				"hi": "संदेश",
+				"en": "the message",
+				"bn": "বার্তা",
+				"mr": "संदेश",
+				"gu": "સંદેશો",
+				"pa": "ਸੁਨੇਹਾ",
+				"ta": "செய்தி",
+				"te": "సందేశం",
+				"kn": "ಸಂದೇಶ",
+				"ml": "സന്ദേശം",
+				"or": "ବାର୍ତ୍ତା",
+				"as": "বাৰ্তা"
+			},
+			"forms": ["message", "messages"],
+			"example": {
+				"french": "Tu as reçu mon message hier soir ?",
+				"englishGloss": "Did you receive my message last night?",
+				"glosses": {
+					"hi": "क्या तुम्हें कल रात मेरा संदेश मिला?",
+					"en": "Did you receive my message last night?",
+					"bn": "তুমি কি গত রাতে আমার বার্তা পেয়েছ?",
+					"mr": "तुला काल रात्री माझा संदेश मिळाला का?",
+					"gu": "શું તને ગઈ રાતે મારો સંદેશો મળ્યો?",
+					"pa": "ਕੀ ਤੈਨੂੰ ਕੱਲ੍ਹ ਰਾਤ ਮੇਰਾ ਸੁਨੇਹਾ ਮਿਲਿਆ?",
+					"ta": "நேற்று இரவு என் செய்தி உனக்குக் கிடைத்ததா?",
+					"te": "నిన్న రాత్రి నా సందేశం నీకు అందిందా?",
+					"kn": "ನಿನ್ನೆ ರಾತ್ರಿ ನನ್ನ ಸಂದೇಶ ನಿನಗೆ ಸಿಕ್ಕಿತೇ?",
+					"ml": "ഇന്നലെ രാത്രി എന്റെ സന്ദേശം നിനക്ക് ലഭിച്ചോ?",
+					"or": "ଗତ ରାତିରେ ତୁମକୁ ମୋ ବାର୍ତ୍ତା ମିଳିଥିଲା କି?",
+					"as": "যোৱা ৰাতি তুমি মোৰ বাৰ্তা পাইছিলানে?"
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a2-pron-colleague",
+			"french": "le collègue",
+			"gender": "masculine",
+			"ipa": "lə kɔ.lɛɡ",
+			"hindiGloss": "सहकर्मी",
+			"englishGloss": "the colleague",
+			"glosses": {
+				"hi": "सहकर्मी",
+				"en": "the colleague",
+				"bn": "সহকর্মী",
+				"mr": "सहकारी",
+				"gu": "સહકર્મી",
+				"pa": "ਸਹਿਕਰਮੀ",
+				"ta": "சக ஊழியர்",
+				"te": "సహోద్యోగి",
+				"kn": "ಸಹೋದ್ಯೋಗಿ",
+				"ml": "സഹപ്രവർത്തകൻ",
+				"or": "ସହକର୍ମୀ",
+				"as": "সহকৰ্মী"
+			},
+			"forms": ["collègue", "collègues"],
+			"example": {
+				"french": "Je retrouve mes collègues à la cantine.",
+				"englishGloss": "I meet my colleagues at the canteen.",
+				"glosses": {
+					"hi": "मैं कैंटीन में अपने सहकर्मियों से मिलता हूँ।",
+					"en": "I meet my colleagues at the canteen.",
+					"bn": "আমি ক্যান্টিনে আমার সহকর্মীদের সাথে দেখা করি.",
+					"mr": "मी कॅन्टीनमध्ये माझ्या सहकाऱ्यांना भेटतो.",
+					"gu": "હું કેન્ટીનમાં મારા સહકર્મીઓને મળું છું.",
+					"pa": "ਮੈਂ ਕੰਟੀਨ ਵਿੱਚ ਆਪਣੇ ਸਹਿਕਰਮੀਆਂ ਨੂੰ ਮਿਲਦਾ ਹਾਂ.",
+					"ta": "நான் உணவகத்தில் என் சக ஊழியர்களைச் சந்திக்கிறேன்.",
+					"te": "నేను క్యాంటీన్‌లో నా సహోద్యోగులను కలుస్తాను.",
+					"kn": "ನಾನು ಕ್ಯಾಂಟೀನ್‌ನಲ್ಲಿ ನನ್ನ ಸಹೋದ್ಯೋಗಿಗಳನ್ನು ಭೇಟಿಯಾಗುತ್ತೇನೆ.",
+					"ml": "ഞാൻ കാന്റീനിൽ വെച്ച് എന്റെ സഹപ്രവർത്തകരെ കാണുന്നു.",
+					"or": "ମୁଁ କ୍ୟାଣ୍ଟିନରେ ମୋ ସହକର୍ମୀମାନଙ୍କୁ ଭେଟେ.",
+					"as": "মই কেণ্টিনত মোৰ সহকৰ্মীসকলক লগ পাওঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
 			"skills": ["reading"]
+		},
+		{
+			"id": "a2-pron-telephone",
+			"french": "téléphoner à",
+			"gender": "none",
+			"ipa": "te.le.fɔ.ne a",
+			"hindiGloss": "फ़ोन करना",
+			"englishGloss": "to phone / ring",
+			"glosses": {
+				"hi": "फ़ोन करना",
+				"en": "to phone / ring",
+				"bn": "ফোন করা",
+				"mr": "फोन करणे",
+				"gu": "ફોન કરવો",
+				"pa": "ਫ਼ੋਨ ਕਰਨਾ",
+				"ta": "தொலைபேசியில் அழைத்தல்",
+				"te": "ఫోన్ చేయడం",
+				"kn": "ಫೋನ್ ಮಾಡುವುದು",
+				"ml": "ഫോൺ ചെയ്യുക",
+				"or": "ଫୋନ କରିବା",
+				"as": "ফোন কৰা"
+			},
+			"forms": ["téléphone", "téléphones", "téléphonons", "téléphonez", "téléphonent", "téléphoné"],
+			"example": {
+				"french": "Nous leur téléphonons avant de partir.",
+				"englishGloss": "We phone them before leaving.",
+				"glosses": {
+					"hi": "निकलने से पहले हम उन्हें फ़ोन करते हैं।",
+					"en": "We phone them before leaving.",
+					"bn": "বেরোনোর আগে আমরা তাদের ফোন করি.",
+					"mr": "निघण्यापूर्वी आम्ही त्यांना फोन करतो.",
+					"gu": "નીકળતા પહેલાં અમે તેમને ફોન કરીએ છીએ.",
+					"pa": "ਨਿਕਲਣ ਤੋਂ ਪਹਿਲਾਂ ਅਸੀਂ ਉਨ੍ਹਾਂ ਨੂੰ ਫ਼ੋਨ ਕਰਦੇ ਹਾਂ.",
+					"ta": "கிளம்புவதற்கு முன் நாங்கள் அவர்களுக்குப் போன் செய்கிறோம்.",
+					"te": "బయలుదేరే ముందు మేము వారికి ఫోన్ చేస్తాము.",
+					"kn": "ಹೊರಡುವ ಮೊದಲು ನಾವು ಅವರಿಗೆ ಫೋನ್ ಮಾಡುತ್ತೇವೆ.",
+					"ml": "പുറപ്പെടുന്നതിന് മുമ്പ് ഞങ്ങൾ അവർക്ക് ഫോൺ ചെയ്യാറുണ്ട്.",
+					"or": "ବାହାରିବା ପୂର୍ବରୁ ଆମେ ସେମାନଙ୍କୁ ଫୋନ କରୁ.",
+					"as": "ওলাই যোৱাৰ আগতে আমি তেওঁলোকক ফোন কৰোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenInteraction"]
 		}
 	],
 	"exercises": [
@@ -282,62 +641,184 @@
 			"type": "mcq",
 			"id": "a2-u6-ex1",
 			"cardId": "a2-pron-voir",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Replace nouns with object pronouns to avoid repetition (A2: can use pronouns in connected speech).",
-			"prompt": "“I see him often.” → « Je ___ vois souvent. »",
-			"options": ["le", "lui", "leur", "la"],
-			"answerIndex": 0,
-			"explanation": "Direct object “him” = le, placed before the verb."
+			"hint": "Check whether voir takes a preposition or a direct object.",
+			"coachNote": "Voir takes a direct object (voir quelqu'un), so \"him\" becomes le right before the verb.",
+			"prompt": "\"I see him often.\" -> « Je ___ vois souvent. »",
+			"options": ["lui", "leur", "le", "la"],
+			"answerIndex": 2,
+			"explanation": "Direct object \"him\" = le, placed immediately before the conjugated verb."
 		},
 		{
 			"type": "cloze",
 			"id": "a2-u6-ex2",
 			"cardId": "a2-pron-donner",
-			"hint": "Indirect object (à + person), singular = lui.",
-			"coachNote": "Replace nouns with object pronouns to avoid repetition (A2: can use pronouns in connected speech).",
-			"text": "“I give a gift to Priya.” → « Je {{}} donne un cadeau. » (to her)",
+			"hint": "Use the singular indirect object pronoun for « à + person ».",
+			"coachNote": "Donner quelque chose à quelqu'un uses lui for both \"to him\" and \"to her\".",
+			"text": "\"I give a gift to Ananya.\" -> « Je {{}} donne un cadeau. » (to her)",
 			"answer": "lui",
 			"accept": ["lui"]
 		},
 		{
 			"type": "reorder",
 			"id": "a2-u6-ex3",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Replace nouns with object pronouns to avoid repetition (A2: can use pronouns in connected speech).",
-			"prompt": "Build: “I see him often.”",
+			"cardId": "a2-pron-voir",
+			"hint": "Put the object pronoun right between the subject and the verb.",
+			"coachNote": "Adverbs of frequency like souvent typically follow the conjugated verb in French.",
+			"prompt": "Build: \"I see him often.\"",
 			"words": ["Je", "le", "vois", "souvent"]
 		},
 		{
 			"type": "translation",
 			"id": "a2-u6-ex4",
 			"cardId": "a2-pron-appeler",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Replace nouns with object pronouns to avoid repetition (A2: can use pronouns in connected speech).",
+			"hint": "Appeler takes a direct object (no à), so use les before appelle.",
+			"coachNote": "Unlike téléphoner à (which uses leur), appeler takes the direct plural pronoun les.",
 			"prompt": "I call them.",
 			"direction": "en-fr",
 			"answer": "Je les appelle",
-			"accept": ["je les appelle"]
+			"accept": ["Je les appelle", "je les appelle", "Je les appelle."]
 		},
 		{
 			"type": "mcq",
 			"id": "a2-u6-ex5",
 			"cardId": "a2-pron-parler",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Replace nouns with object pronouns to avoid repetition (A2: can use pronouns in connected speech).",
-			"prompt": "« parler à quelqu'un » takes which pronoun for “to them”?",
-			"options": ["leur", "les", "le", "la"],
-			"answerIndex": 0,
-			"explanation": "“parler à” is indirect → lui (singular) / leur (plural)."
+			"hint": "Look for the preposition « à » after parler.",
+			"coachNote": "Parler à + plural people always uses leur (never leurs — the pronoun never takes -s).",
+			"prompt": "« parler à quelqu'un » takes which pronoun for \"to them\"?",
+			"options": ["les", "le", "la", "leur"],
+			"answerIndex": 3,
+			"explanation": "parler à is indirect: lui (singular) and leur (plural)."
 		},
 		{
 			"type": "gender",
 			"id": "a2-u6-ex6",
 			"cardId": "a2-pron-cadeau",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Replace nouns with object pronouns to avoid repetition (A2: can use pronouns in connected speech).",
+			"hint": "Most nouns ending in -eau are masculine.",
+			"coachNote": "Form the plural by adding -x: un cadeau -> des cadeaux.",
 			"noun": "cadeau",
 			"answer": "masculine",
 			"articleStyle": "definite"
+		},
+		{
+			"type": "conjugation",
+			"id": "a2-u6-ex7",
+			"cardId": "a2-pron-envoyer",
+			"hint": "Keep the « y » before -ons in the nous form.",
+			"coachNote": "Envoyer changes y to i in je/tu/il/ils (envoie), while nous/vous keep y (envoyons/envoyez).",
+			"verb": "envoyer",
+			"pronoun": "nous",
+			"prompt": "Conjugate in the present tense: nous lui ___ une lettre.",
+			"answer": "envoyons",
+			"accept": ["envoyons", "nous envoyons"]
+		},
+		{
+			"type": "matching",
+			"id": "a2-u6-ex8",
+			"cardId": "a2-pron-parler",
+			"hint": "Separate direct pronouns (no à) from indirect ones (with à).",
+			"coachNote": "Memorize the verb pattern: voir / appeler / écouter take COD; parler à / répondre à / téléphoner à take COI.",
+			"prompt": "Match each object pronoun to its role.",
+			"pairs": [
+				{
+					"left": "le / la",
+					"right": "him / her / it (direct)"
+				},
+				{
+					"left": "les",
+					"right": "them (direct)"
+				},
+				{
+					"left": "lui",
+					"right": "to him / to her (indirect)"
+				},
+				{
+					"left": "leur",
+					"right": "to them (indirect)"
+				}
+			]
+		},
+		{
+			"type": "gender",
+			"id": "a2-u6-ex9",
+			"cardId": "a2-pron-lettre",
+			"hint": "Check the article in « une lettre à mon ami ».",
+			"coachNote": "La lettre can mean both a written letter and a letter of the alphabet.",
+			"noun": "lettre",
+			"answer": "feminine",
+			"articleStyle": "indefinite"
+		},
+		{
+			"type": "dictation",
+			"id": "a2-u6-ex10",
+			"cardId": "a2-pron-message",
+			"hint": "Listen for the indirect pronoun lui between je and envoie.",
+			"coachNote": "Note the elision isn't used on lui: say « Je lui envoie » distinctly without merging lui and envoie.",
+			"audioText": "Je lui envoie un message ce soir.",
+			"answer": "Je lui envoie un message ce soir.",
+			"accept": ["Je lui envoie un message ce soir.", "je lui envoie un message ce soir"]
+		},
+		{
+			"type": "listening",
+			"id": "a2-u6-ex11",
+			"cardId": "a2-pron-repondre",
+			"hint": "Notice the contrast: direct les before écoutons, indirect leur before répondons.",
+			"coachNote": "Écouter takes a direct object (les), while répondre à requires an indirect pronoun (leur).",
+			"audioText": "Nous les écoutons et nous leur répondons vite.",
+			"answer": "Nous les écoutons et nous leur répondons vite.",
+			"accept": [
+				"Nous les écoutons et nous leur répondons vite.",
+				"Nous les ecoutons et nous leur repondons vite.",
+				"nous les ecoutons et nous leur repondons vite"
+			]
+		},
+		{
+			"type": "reading",
+			"id": "a2-u6-ex12",
+			"cardId": "a2-pron-colleague",
+			"hint": "Track who each pronoun (les, leur, lui) refers back to in the note.",
+			"coachNote": "Replacing repeated nouns with COD and COI pronouns makes short workplace emails flow naturally.",
+			"passage": "Kavya travaille dans un studio à Bengaluru. Aujourd'hui, elle prépare des cadeaux pour deux collègues français qui arrivent lundi. Elle appelle ses collègues ? Non, elle leur envoie un message parce qu'ils sont dans l'avion. Ensuite, elle retrouve son directeur, Vikram, et elle lui montre le programme de la semaine. Elle le voit très content du résultat.",
+			"questions": [
+				{
+					"prompt": "Why does Kavya send a message instead of calling her two colleagues?",
+					"options": [
+						"Because she forgot their phone numbers",
+						"Because they are on the plane",
+						"Because Vikram asked her not to call",
+						"Because she prefers writing letters"
+					],
+					"answerIndex": 1
+				},
+				{
+					"prompt": "In « elle lui montre le programme », who does « lui » refer to?",
+					"options": [
+						"Her two French colleagues",
+						"Her sister in Jaipur",
+						"Her director, Vikram",
+						"The canteen staff"
+					],
+					"answerIndex": 2
+				}
+			]
+		},
+		{
+			"type": "cloze",
+			"id": "a2-u6-ex13",
+			"cardId": "a2-pron-telephone",
+			"hint": "Téléphoner takes « à » + plural people, so choose the plural indirect pronoun.",
+			"coachNote": "Never add an -s to the indirect pronoun leur; write nous leur téléphonons.",
+			"text": "Nous appelons nos parents : nous {{}} téléphonons ce soir.",
+			"answer": "leur",
+			"accept": ["leur"]
+		},
+		{
+			"type": "speak",
+			"id": "a2-u6-ex14",
+			"cardId": "a2-pron-montrer",
+			"hint": "Say « Je leur montre » smoothly with the stress on montre.",
+			"coachNote": "Pronounce Jaipur in French style (/ʒɛ.puʁ/) while keeping the silent -s on photos.",
+			"phrase": "Je leur montre les photos de Jaipur.",
+			"audioText": "Je leur montre les photos de Jaipur."
 		}
 	]
 }

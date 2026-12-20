@@ -6,13 +6,14 @@
 	"objective": "Narrate past events involving movement, with correct agreement (A2: can recount a journey or trip).",
 	"bridge": {
 		"title": "Bridge from Hindi / English: with être, the participle agrees with the subject",
-		"body": "A small set of movement/state verbs (aller, venir, partir, rester…) form the passé composé with **être**, and the past participle then **agrees** with the subject: *il est allé*, *elle est allé**e***, *ils sont allé**s***, *elles sont allé**es***. English has no such agreement, but Hindi does — वह गया (he went) vs वह गई (she went). Lean on that instinct; just add -e (feminine) and -s (plural) to the participle.",
+		"body": "A small set of movement and change-of-state verbs (aller, venir, partir, arriver, entrer, sortir, monter, descendre, rentrer, rester, tomber, naître…) form the passé composé with **être**, and the past participle **agrees** with the subject: *il est allé*, *elle est allé**e***, *ils sont allé**s***, *elles sont allé**es***. English has no such agreement, but Hindi does — वह गया (he went) vs वह गई (she went). Lean on that instinct and add **-e** (feminine) and **-s** (plural) to the participle.",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"Le passé composé (être) — Movement verbs\"?",
+			"prompt": "Why does « elle est venue » end in -e whereas « il est venu » does not?",
 			"options": [
-				"Focus on: with être, the participle agrees with the subject",
-				"Ignore grammar gender entirely",
-				"Only practise numbers, never verbs"
+				"With être, the past participle agrees with the gender and number of the subject",
+				"Venir always ends in -e in every French sentence regardless of subject",
+				"Only verbs starting with v add -e in the past tense",
+				"The -e marks a polite question directed at a stranger"
 			],
 			"answerIndex": 0
 		}
@@ -28,38 +29,39 @@
 			"glosses": {
 				"hi": "जाना",
 				"en": "to go (past participle: allé)",
-				"bn": "জানা",
-				"mr": "जाना",
-				"gu": "જાના",
-				"pa": "ਜਾਨਾ",
-				"ta": "போவுதல்",
+				"bn": "যাওয়া",
+				"mr": "जाणे",
+				"gu": "જવું",
+				"pa": "ਜਾਣਾ",
+				"ta": "செல்லுதல் / போதல்",
 				"te": "వెళ్ళడం",
 				"kn": "ಹೋಗುವುದು",
-				"ml": "പോകുക (ഭൂതകാല രൂപം: allé)",
-				"or": "ଯିବା (ଅତୀତ କୃଦନ୍ତ: allé)",
-				"as": "যোৱা (অতীত কৃদন্ত: allé)"
+				"ml": "പോകുക",
+				"or": "ଯିବା",
+				"as": "যোৱা"
 			},
+			"forms": ["allé", "allée", "allés", "allées", "vais", "vas", "va", "allons", "allez", "vont"],
 			"example": {
-				"french": "Je suis allé à Goa en train.",
-				"englishGloss": "I went to Goa by train.",
+				"french": "Je suis allé à Goa en train de nuit.",
+				"englishGloss": "I went to Goa by overnight train.",
 				"glosses": {
-					"hi": "जाना",
-					"en": "I went to Goa by train.",
-					"bn": "জানা",
-					"mr": "जाना",
-					"gu": "જાના",
-					"pa": "ਜਾਨਾ",
-					"ta": "நான் ரயிலில் Goa சென்றேன்.",
-					"te": "నేను రైలులో Goa వెళ్ళాను.",
-					"kn": "ನಾನು ರೈಲಿನಲ್ಲಿ Goa ಹೋದೆ.",
-					"ml": "ഞാൻ ട്രെയിനിൽ ഗോവയിലേക്ക് പോയി.",
-					"or": "ମୁଁ ଟ୍ରେନରେ ଗୋଆ ଗଲି।",
-					"as": "মই ৰেলেৰে গোৱালৈ গৈছিলোঁ।"
+					"hi": "मैं रात की ट्रेन से गोवा गया।",
+					"en": "I went to Goa by overnight train.",
+					"bn": "আমি রাতের ট্রেনে গোয়ায় গিয়েছি.",
+					"mr": "मी रात्रीच्या रेल्वेने गोव्याला गेलो।",
+					"gu": "હું રાતની ટ્રેનમાં ગોવા ગયો.",
+					"pa": "ਮੈਂ ਰਾਤ ਦੀ ਰੇਲਗੱਡੀ ਰਾਹੀਂ ਗੋਆ ਗਿਆ.",
+					"ta": "நான் இரவு ரயிலில் கோவாவிற்குச் சென்றேன்.",
+					"te": "నేను రాత్రి రైలులో గోవాకు వెళ్ళాను.",
+					"kn": "ನಾನು ರಾತ್ರಿ ರೈಲಿನಲ್ಲಿ ಗೋವಾಗೆ ಹೋದೆನು.",
+					"ml": "ഞാൻ രാത്രി ട്രെയിനിൽ ഗോവയിലേക്ക് പോയി.",
+					"or": "ମୁଁ ରାତି ଟ୍ରେନରେ ଗୋଆ ଗଲି.",
+					"as": "মই ৰাতিৰ ৰে'লেৰে গোৱালৈ গৈছিলোঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["spokenProduction"]
+			"skills": ["spokenProduction", "reading"]
 		},
 		{
 			"id": "a2-pce-venir",
@@ -71,81 +73,103 @@
 			"glosses": {
 				"hi": "आना",
 				"en": "to come (past participle: venu)",
-				"bn": "আনা",
-				"mr": "आना",
-				"gu": "આના",
-				"pa": "ਆਨਾ",
+				"bn": "আসা",
+				"mr": "येणे",
+				"gu": "આવવું",
+				"pa": "ਆਉਣਾ",
 				"ta": "வருதல்",
 				"te": "రావడం",
 				"kn": "ಬರುವುದು",
-				"ml": "വരിക (ഭൂതകാല രൂപം: venu)",
-				"or": "ଆସିବା (ଅତୀତ କୃଦନ୍ତ: venu)",
-				"as": "অহা (অতীত কৃদন্ত: venu)"
+				"ml": "വരിക",
+				"or": "ଆସିବା",
+				"as": "অহা"
 			},
+			"forms": [
+				"venu",
+				"venue",
+				"venus",
+				"venues",
+				"viens",
+				"vient",
+				"venons",
+				"venez",
+				"viennent"
+			],
 			"example": {
-				"french": "Elle est venue de Chennai.",
-				"englishGloss": "She came from Chennai.",
+				"french": "Meera est venue de Chennai pour le mariage.",
+				"englishGloss": "Meera came from Chennai for the wedding.",
 				"glosses": {
-					"hi": "आना",
-					"en": "She came from Chennai.",
-					"bn": "আনা",
-					"mr": "आना",
-					"gu": "આના",
-					"pa": "ਆਨਾ",
-					"ta": "அவள் Chennai-இல் இருந்து வந்தாள்.",
-					"te": "ఆమె Chennai నుండి వచ్చింది.",
-					"kn": "ಅವಳು Chennai-ನಿಂದ ಬಂದಿದ್ದಾಳೆ.",
-					"ml": "അവൾ ചെന്നൈയിൽ നിന്ന് വന്നു.",
-					"or": "ସେ ଚେନ୍ନାଇରୁ ଆସିଲା।",
-					"as": "তেওঁ চেন্নাইৰ পৰা আহিছিল।"
+					"hi": "मीरा शादी के लिए चेन्नई से आई।",
+					"en": "Meera came from Chennai for the wedding.",
+					"bn": "মীরা বিয়ের জন্য চেন্নাই থেকে এসেছে.",
+					"mr": "मीरा लग्नासाठी चेन्नईहून आली।",
+					"gu": "મીરા લગ્ન માટે ચેન્નાઈથી આવી.",
+					"pa": "ਮੀਰਾ ਵਿਆਹ ਲਈ ਚੇਨਈ ਤੋਂ ਆਈ.",
+					"ta": "திருமணத்திற்காக மீரா சென்னையிலிருந்து வந்தாள்.",
+					"te": "పెళ్ళి కోసం మీరా చెన్నై నుండి వచ్చింది.",
+					"kn": "ಮದುವೆಗಾಗಿ ಮೀರಾ ಚೆನ್ನೈನಿಂದ ಬಂದಳು.",
+					"ml": "കല്യാണത്തിനായി മീര ചെന്നൈയിൽ നിന്ന് വന്നു.",
+					"or": "ବିବାହ ପାଇଁ ମୀରା ଚେନ୍ନାଇରୁ ଆସିଲେ.",
+					"as": "বিয়াৰ বাবে মীৰা চেন্নাইৰ পৰা আহিছিল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "listening"]
 		},
 		{
 			"id": "a2-pce-partir",
 			"french": "partir",
 			"gender": "none",
 			"ipa": "paʁ.tiʁ",
-			"hindiGloss": "रवाना होना",
+			"hindiGloss": "रवाना होना / निकलना",
 			"englishGloss": "to leave (past participle: parti)",
 			"glosses": {
-				"hi": "रवाना होना",
+				"hi": "रवाना होना / निकलना",
 				"en": "to leave (past participle: parti)",
-				"bn": "র঵ানা হোনা",
-				"mr": "रवाना होना",
-				"gu": "રવાના હોના",
-				"pa": "ਰਵਾਨਾ ਹੋਨਾ",
+				"bn": "রওনা হওয়া / বের হওয়া",
+				"mr": "निघणे / रवाना होणे",
+				"gu": "રવાના થવું / નીકળવું",
+				"pa": "ਰਵਾਨਾ ਹੋਣਾ / ਤੁਰ ਪੈਣਾ",
 				"ta": "புறப்படுதல்",
 				"te": "బయలుదేరడం",
-				"kn": "ಹೊರಟುವುದು",
-				"ml": "പുറപ്പെടുക (ഭൂതകാല രൂപം: parti)",
-				"or": "ଚାଲିଯିବା / ବାହାରିବା (ଅତୀତ କୃଦନ୍ତ: parti)",
-				"as": "ওলাই যোৱা (অতীত কৃদন্ত: parti)"
+				"kn": "ಹೊರಡುವುದು",
+				"ml": "പുറപ്പെടുക",
+				"or": "ବାହାରିବା / ପ୍ରସ୍ଥାନ କରିବା",
+				"as": "ৰাওনা হোৱা / ওলাই যোৱা"
 			},
+			"forms": [
+				"parti",
+				"partie",
+				"partis",
+				"parties",
+				"pars",
+				"part",
+				"partons",
+				"partez",
+				"partent"
+			],
 			"example": {
-				"french": "Ils sont partis à six heures.",
-				"englishGloss": "They left at six o'clock.",
+				"french": "Ils sont partis à six heures précises.",
+				"englishGloss": "They left at six o'clock sharp.",
 				"glosses": {
-					"hi": "रवाना होना",
-					"en": "They left at six o'clock.",
-					"bn": "র঵ানা হোনা",
-					"mr": "रवाना होना",
-					"gu": "રવાના હોના",
-					"pa": "ਰਵਾਨਾ ਹੋਨਾ",
-					"ta": "அவர்கள் ஆறு மணிக்கு புறப்பட்டார்கள்.",
-					"te": "వారు ఆరు గంటలకు బయలుదేరారు.",
-					"kn": "ಅವರು ಆರು ಗಂಟೆಗೆ ಹೊರಟರು.",
-					"ml": "അവർ ആറ് മണിക്ക് പുറപ്പെട്ടു.",
-					"or": "ସେମାନେ ଛଅଟାରେ ବାହାରିଗଲେ।",
-					"as": "তেওঁলোক ছয় বজাত ওলাই গ'ল।"
+					"hi": "वे ठीक छह बजे रवाना हुए।",
+					"en": "They left at six o'clock sharp.",
+					"bn": "তারা ঠিক ছয়টায় রওনা হয়েছে.",
+					"mr": "ते बरोबर सहा वाजता निघाले।",
+					"gu": "તેઓ બરાબર છ વાગ્યે રવાના થયા.",
+					"pa": "ਉਹ ਠੀਕ ਛੇ ਵਜੇ ਰਵਾਨਾ ਹੋਏ.",
+					"ta": "அவர்கள் சரியாக ஆறு மணிக்குப் புறப்பட்டார்கள்.",
+					"te": "వారు సరిగ్గా ఆరు గంటలకు బయలుదేరారు.",
+					"kn": "ಅವರು ಸರಿಯಾಗಿ ಆರು ಗಂಟೆಗೆ ಹೊರಟರು.",
+					"ml": "അവർ കൃത്യം ആറ് മണിക്ക് പുറപ്പെട്ടു.",
+					"or": "ସେମାନେ ଠିକ ଛଅଟାରେ ବାହାରିଲେ.",
+					"as": "তেওঁলোক ঠিক ছয় বজাত ৰাওনা হ'ল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenInteraction"]
 		},
 		{
 			"id": "a2-pce-rentrer",
@@ -157,38 +181,48 @@
 			"glosses": {
 				"hi": "घर लौटना",
 				"en": "to return home (past participle: rentré)",
-				"bn": "ঘর লৌটনা",
-				"mr": "घर लौटना",
-				"gu": "ઘર લૌટના",
-				"pa": "ਘਰ ਲੌਟਨਾ",
+				"bn": "বাড়ি ফেরা",
+				"mr": "घरी परतणे",
+				"gu": "ઘરે પાછા ફરવું",
+				"pa": "ਘਰ ਮੁੜਨਾ",
 				"ta": "வீடு திரும்புதல்",
-				"te": "ఇంటికి తిరిగి వెళ్ళడం",
+				"te": "ఇంటికి తిరిగి రావడం",
 				"kn": "ಮನೆಗೆ ಹಿಂತಿರುಗುವುದು",
-				"ml": "വീട്ടിലേക്ക് മടങ്ങുക (ഭൂതകാല രൂപം: rentré)",
-				"or": "ଘରକୁ ଫେରିବା (ଅତୀତ କୃଦନ୍ତ: rentré)",
-				"as": "ঘৰলৈ উভতা (অতীত কৃদন্ত: rentré)"
+				"ml": "വീട്ടിലേക്ക് മടങ്ങുക",
+				"or": "ଘରକୁ ଫେରିବା",
+				"as": "ঘৰলৈ উভতা"
 			},
+			"forms": [
+				"rentré",
+				"rentrée",
+				"rentrés",
+				"rentrées",
+				"rentre",
+				"rentrons",
+				"rentrez",
+				"rentrent"
+			],
 			"example": {
-				"french": "Pour Diwali, Arjun est rentré à Jaipur.",
-				"englishGloss": "For Diwali, Arjun returned home to Jaipur.",
+				"french": "Pour Diwali, Vikram est rentré à Jaipur.",
+				"englishGloss": "For Diwali, Vikram returned home to Jaipur.",
 				"glosses": {
-					"hi": "घर लौटना",
-					"en": "For Diwali, Arjun returned home to Jaipur.",
-					"bn": "ঘর লৌটনা",
-					"mr": "घर लौटना",
-					"gu": "ઘર લૌટના",
-					"pa": "ਘਰ ਲੌਟਨਾ",
-					"ta": "தீபாவளிக்காக, அர்ஜுன் Jaipur வீடு திரும்பினான்.",
-					"te": "దీపావళి కోసం, Arjun Jaipur ఇంటికి తిరిగి వచ్చాడు.",
-					"kn": "ದೀಪಾವಳಿಗೆ, Arjun Jaipur ಮನೆಗೆ ಹಿಂತಿರುಗಿದ.",
-					"ml": "ദീപാവലിക്ക് അർജുൻ ജയ്പൂരിലെ വീട്ടിലേക്ക് മടങ്ങി.",
-					"or": "ଦୀପାବଳି ପାଇଁ ଅର୍ଜୁନ ଜୟପୁରରେ ଘରକୁ ଫେରିଲା।",
-					"as": "দেৱালীৰ বাবে অৰ্জুন জয়পুৰৰ ঘৰলৈ উভতি গ'ল।"
+					"hi": "दीवाली के लिए विक्रम जयपुर अपने घर लौटा।",
+					"en": "For Diwali, Vikram returned home to Jaipur.",
+					"bn": "দীপাবলির জন্য বিক্রম জয়পুরে বাড়ি ফিরেছে.",
+					"mr": "दिवाळीसाठी विक्रम जयपूरला घरी परतला।",
+					"gu": "દિવાળી માટે વિક્રમ જયપુર ઘરે પાછો ફર્યો.",
+					"pa": "ਦੀਵਾਲੀ ਲਈ ਵਿਕਰਮ ਜੈਪੁਰ ਘਰ ਵਾਪਸ ਆਇਆ.",
+					"ta": "தீபாவளிக்காக விக்ரம் ஜெய்ப்பூருக்கு வீடு திரும்பினான்.",
+					"te": "దీపావళి కోసం విక్రమ్ జైపూర్‌లోని ఇంటికి తిరిగి వచ్చాడు.",
+					"kn": "ದೀಪಾವಳಿಗಾಗಿ ವಿಕ್ರಮ್ ಜೈಪುರದ ಮನೆಗೆ ಹಿಂತಿರುಗಿದನು.",
+					"ml": "ദീപാവലിക്ക് വിക്രം ജയ്പൂരിലെ വീട്ടിലേക്ക് മടങ്ങി.",
+					"or": "ଦୀପାବଳି ପାଇଁ ବିକ୍ରମ ଜୟପୁର ଘରକୁ ଫେରିଲେ.",
+					"as": "দীপাৱলীৰ বাবে বিক্ৰম জয়পুৰৰ ঘৰলৈ উভতি গ'ল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenProduction"]
 		},
 		{
 			"id": "a2-pce-rester",
@@ -200,38 +234,39 @@
 			"glosses": {
 				"hi": "रुकना / ठहरना",
 				"en": "to stay (NOT to rest) — past participle: resté",
-				"bn": "রুকনা / ঠহরনা",
-				"mr": "रुकना / ठहरना",
-				"gu": "રુકના / ઠહરના",
-				"pa": "ਰੁਕਨਾ / ਠਹਰਨਾ",
-				"ta": "தங்குதல் (ஓய்வு அல்ல)",
-				"te": "ఉండడం (విశ్రాంతి కాదు)",
-				"kn": "ತಂಗುವುದು (ವಿಶ್ರಾಂತಿ ಅಲ್ಲ)",
-				"ml": "താമസിക്കുക / തങ്ങുക (വിശ്രമിക്കുക എന്നല്ല) — ഭൂതകാല രൂപം: resté",
-				"or": "ରହିବା (ବିଶ୍ରାମ କରିବା ନୁହେଁ) — ଅତୀତ କୃଦନ୍ତ: resté",
-				"as": "থকা (জিৰণি লোৱা নহয়) — অতীত কৃদন্ত: resté"
+				"bn": "থাকা / অপেক্ষা করা (বিশ্রাম নয়)",
+				"mr": "थांबणे / राहणे (विश्रांती घेणे नव्हे)",
+				"gu": "રહેવું / રોકાવું (આરામ કરવો નહીં)",
+				"pa": "ਠਹਿਰਣਾ / ਰੁਕਣਾ (ਆਰਾਮ ਕਰਨਾ ਨਹੀਂ)",
+				"ta": "தங்குதல் (ஓய்வெடுத்தல் அல்ல)",
+				"te": "ఉండడం / బస చేయడం (విశ్రాంతి కాదు)",
+				"kn": "ತಂಗುವುದು / ಉಳಿಯುವುದು (ವಿಶ್ರಾಂತಿ ಅಲ್ಲ)",
+				"ml": "താമസിക്കുക / തങ്ങുക (വിശ്രമിക്കുക എന്നല്ല)",
+				"or": "ରହିବା / ଅଟକିବା (ବିଶ୍ରାମ କରିବା ନୁହେଁ)",
+				"as": "থকা / ৰোৱা (জিৰণি লোৱা নহয়)"
 			},
+			"forms": ["resté", "restée", "restés", "restées", "reste", "restons", "restez", "restent"],
 			"example": {
-				"french": "Nous sommes restés à l'hôtel.",
-				"englishGloss": "We stayed at the hotel.",
+				"french": "Nous sommes restés trois nuits dans un petit hôtel.",
+				"englishGloss": "We stayed three nights in a small hotel.",
 				"glosses": {
-					"hi": "रुकना / ठहरना",
-					"en": "We stayed at the hotel.",
-					"bn": "রুকনা / ঠহরনা",
-					"mr": "रुकना / ठहरना",
-					"gu": "રુકના / ઠહરના",
-					"pa": "ਰੁਕਨਾ / ਠਹਰਨਾ",
-					"ta": "நாங்கள் ஹோட்டலில் தங்கினோம்.",
-					"te": "మేము హోటల్‌లో ఉండాం.",
-					"kn": "ನಾವು ಹೋಟೆಲ್‌ನಲ್ಲಿ ತಂಗಿದ್ದೆವು.",
-					"ml": "ഞങ്ങൾ ഹോട്ടലിൽ താമസിച്ചു.",
-					"or": "ଆମେ ହୋଟେଲରେ ରହିଲୁ।",
-					"as": "আমি হোটেলত থাকিলোঁ।"
+					"hi": "हम एक छोटे होटल में तीन रात ठहरे।",
+					"en": "We stayed three nights in a small hotel.",
+					"bn": "আমরা একটি ছোট হোটেলে তিন রাত ছিলাম.",
+					"mr": "आम्ही एका छोट्या हॉटेलमध्ये तीन रात्री राहिलो।",
+					"gu": "અમે એક નાની હોટલમાં ત્રણ રાત રોકાયા.",
+					"pa": "ਅਸੀਂ ਇੱਕ ਛੋਟੇ ਹੋਟਲ ਵਿੱਚ ਤਿੰਨ ਰਾਤਾਂ ਠਹਿਰੇ.",
+					"ta": "நாங்கள் ஒரு சிறிய விடுதியில் மூன்று இரவுகள் தங்கினோம்.",
+					"te": "మేము ఒక చిన్న హోటల్‌లో మూడు రాత్రులు బస చేశాము.",
+					"kn": "ನಾವು ಒಂದು ಚಿಕ್ಕ ಹೋಟೆಲ್‌ನಲ್ಲಿ ಮೂರು ರಾತ್ರಿ ತಂಗಿದ್ದೆವು.",
+					"ml": "ഞങ്ങൾ ഒരു ചെറിയ ഹോട്ടലിൽ മൂന്ന് രാത്രി താമസിച്ചു.",
+					"or": "ଆମେ ଗୋଟିଏ ଛୋଟ ହୋଟେଲରେ ତିନି ରାତି ରହିଲୁ.",
+					"as": "আমি এখন সৰু হোটেলত তিনি ৰাতি থাকিলোঁ."
 				}
 			},
 			"fauxAmi": true,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "writing"]
 		},
 		{
 			"id": "a2-pce-voyage",
@@ -243,77 +278,461 @@
 			"glosses": {
 				"hi": "यात्रा / सफ़र",
 				"en": "the trip / journey",
-				"bn": "যাত্রা / সফ়র",
-				"mr": "यात्रा / सफ़र",
-				"gu": "યાત્રા / સફ઼ર",
-				"pa": "ਯਾਤ੍ਰਾ / ਸਫ़ਰ",
+				"bn": "ভ্রমণ / যাত্রা",
+				"mr": "प्रवास",
+				"gu": "પ્રવાસ / મુસાફરી",
+				"pa": "ਯਾਤਰਾ / ਸਫ਼ਰ",
 				"ta": "பயணம்",
-				"te": "ప్రయాణం / యాత్ర",
-				"kn": "ಪ್ರಯಾಣ / ಯಾತ್ರೆ",
-				"ml": "യാത്ര / സഞ്ചാരം",
+				"te": "ప్రయాణం",
+				"kn": "ಪ್ರಯಾಣ",
+				"ml": "യാത്ര",
 				"or": "ଯାତ୍ରା / ଭ୍ରମଣ",
-				"as": "ভ্ৰমণ / যাত্ৰা"
+				"as": "যাত্ৰা / ভ্ৰমণ"
 			},
+			"forms": ["les voyages", "un bon voyage"],
 			"example": {
-				"french": "Le voyage à Goa était long.",
-				"englishGloss": "The trip to Goa was long.",
+				"french": "Le voyage entre Mumbai et Kochi a été agréable.",
+				"englishGloss": "The journey between Mumbai and Kochi was pleasant.",
 				"glosses": {
-					"hi": "यात्रा / सफ़र",
-					"en": "The trip to Goa was long.",
-					"bn": "যাত্রা / সফ়র",
-					"mr": "यात्रा / सफ़र",
-					"gu": "યાત્રા / સફ઼ર",
-					"pa": "ਯਾਤ੍ਰਾ / ਸਫ़ਰ",
-					"ta": "Goa பயணம் நீளமாக இருந்தது.",
-					"te": "Goa ప్రయాణం పొడవుగా ఉంది.",
-					"kn": "Goa ಪ್ರಯಾಣ ದೀರ್ಘವಾಗಿತ್ತು.",
-					"ml": "ഗോവയിലേക്കുള്ള യാത്ര ദൈർഘ്യമേറിയതായിരുന്നു.",
-					"or": "ଗୋଆ ଯାତ୍ରା ଲମ୍ବା ଥିଲା।",
-					"as": "গোৱালৈ যাত্ৰাটো দীঘলীয়া আছিল।"
+					"hi": "मुंबई और कोच्चि के बीच की यात्रा सुखद रही।",
+					"en": "The journey between Mumbai and Kochi was pleasant.",
+					"bn": "মুম্বাই ও কোচির মধ্যে যাত্রাটি আনন্দদায়ক ছিল.",
+					"mr": "मुंबई आणि कोची दरम्यानचा प्रवास सुखद झाला।",
+					"gu": "મુંબઈ અને કોચી વચ્ચેનો પ્રવાસ સુખદ રહ્યો.",
+					"pa": "ਮੁੰਬਈ ਅਤੇ ਕੋਚੀ ਵਿਚਕਾਰ ਸਫ਼ਰ ਸੁਖਦ ਰਿਹਾ.",
+					"ta": "மும்பைக்கும் கொச்சிக்கும் இடையிலான பயணம் இனிமையாக இருந்தது.",
+					"te": "ముంబై మరియు కొచ్చి మధ్య ప్రయాణం ఆహ్లాదకరంగా ఉంది.",
+					"kn": "ಮುಂಬೈ ಮತ್ತು ಕೊಚ್ಚಿ ನಡುವಿನ ಪ್ರಯಾಣ ಸಂತೋಷಕರವಾಗಿತ್ತು.",
+					"ml": "മുംബൈയ്ക്കും കൊച്ചിക്കും ഇടയിലുള്ള യാത്ര സുഖകരമായിരുന്നു.",
+					"or": "ମୁମ୍ବାଇ ଓ କୋଚି ମଧ୍ୟରେ ଯାତ୍ରା ସୁଖଦ ଥିଲା.",
+					"as": "মুম্বাই আৰু কোচিৰ মাজৰ যাত্ৰা আনন্দদায়ক আছিল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a2-pce-arriver",
+			"french": "arriver",
+			"gender": "none",
+			"ipa": "a.ʁi.ve",
+			"hindiGloss": "पहुँचना",
+			"englishGloss": "to arrive (past participle: arrivé)",
+			"glosses": {
+				"hi": "पहुँचना",
+				"en": "to arrive (past participle: arrivé)",
+				"bn": "পৌঁছানো",
+				"mr": "पोहोचणे",
+				"gu": "પહોંચવું",
+				"pa": "ਪਹੁੰਚਣਾ",
+				"ta": "வந்தடைதல்",
+				"te": "చేరుకోవడం",
+				"kn": "ತಲುಪುವುದು",
+				"ml": "എത്തിച്ചേരുക",
+				"or": "ପହଞ୍ଚିବା",
+				"as": "উপস্থিত হোৱা / পোৱা"
+			},
+			"forms": [
+				"arrivé",
+				"arrivée",
+				"arrivés",
+				"arrivées",
+				"arrive",
+				"arrivons",
+				"arrivez",
+				"arrivent"
+			],
+			"example": {
+				"french": "Les cousins sont arrivés à l'aéroport vers minuit.",
+				"englishGloss": "The cousins arrived at the airport around midnight.",
+				"glosses": {
+					"hi": "चचेरे भाई-बहन आधी रात के आसपास हवाई अड्डे पहुँचे।",
+					"en": "The cousins arrived at the airport around midnight.",
+					"bn": "খুড়তুতো ভাইবোনেরা মাঝরাতের দিকে বিমানবন্দরে পৌঁছেছে.",
+					"mr": "चुलत भावंडे मध्यरात्रीच्या सुमारास विमानतळावर पोहोचली।",
+					"gu": "પિતરાઈ ભાઈ-બહેનો મધરાતે વિમાનમથકે પહોંચ્યા.",
+					"pa": "ਚਚੇਰੇ ਭਰਾ-ਭੈਣ ਅੱਧੀ ਰਾਤ ਦੇ ਕਰੀਬ ਹਵਾਈ ਅੱਡੇ ਪਹੁੰਚੇ.",
+					"ta": "உறவினர்கள் நள்ளிரவில் விமான நிலையத்திற்கு வந்தடைந்தார்கள்.",
+					"te": "బంధువులు అర్ధరాత్రి సమయంలో విమానాశ్రయానికి చేరుకున్నారు.",
+					"kn": "ಸಂಬಂಧಿಕರು ಮಧ್ಯರಾತ್ರಿ ವಿಮಾನ ನಿಲ್ದಾಣಕ್ಕೆ ತಲುಪಿದರು.",
+					"ml": "ബന്ധുക്കൾ അർദ്ധരാത്രിയോടെ വിമാനത്താവളത്തിൽ എത്തിച്ചേർന്നു.",
+					"or": "ସମ୍ପର୍କୀୟ ଭାଇଭଉଣୀମାନେ ମଧ୍ୟରାତ୍ରିରେ ବିମାନବନ୍ଦରରେ ପହଞ୍ଚିଲେ.",
+					"as": "সম্বন্ধীয় ভাই-ভনীসকল মাজনিশা বিমানবন্দৰত উপস্থিত হ'ল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["listening", "spokenProduction"]
+		},
+		{
+			"id": "a2-pce-entrer",
+			"french": "entrer",
+			"gender": "none",
+			"ipa": "ɑ̃.tʁe",
+			"hindiGloss": "अंदर आना / प्रवेश करना",
+			"englishGloss": "to enter / go in (past participle: entré)",
+			"glosses": {
+				"hi": "अंदर आना / प्रवेश करना",
+				"en": "to enter / go in (past participle: entré)",
+				"bn": "ভেতরে ঢোকা / প্রবেশ করা",
+				"mr": "आत येणे / प्रवेश करणे",
+				"gu": "અંદર આવવું / પ્રવેશ કરવો",
+				"pa": "ਅੰਦਰ ਆਉਣਾ / ਦਾਖ਼ਲ ਹੋਣਾ",
+				"ta": "உள்ளே நுழைதல்",
+				"te": "లోపలికి ప్రవేశించడం",
+				"kn": "ಒಳಗೆ ಪ್ರವೇಶಿಸುವುದು",
+				"ml": "അകത്തേക്ക് കടക്കുക",
+				"or": "ଭିତରକୁ ପ୍ରବେଶ କରିବା",
+				"as": "ভিতৰলৈ সোমোৱা"
+			},
+			"forms": ["entré", "entrée", "entrés", "entrées", "entre", "entrons", "entrez", "entrent"],
+			"example": {
+				"french": "Nous sommes entrés dans la salle en silence.",
+				"englishGloss": "We entered the hall quietly.",
+				"glosses": {
+					"hi": "हम चुपचाप हॉल में दाखिल हुए।",
+					"en": "We entered the hall quietly.",
+					"bn": "আমরা নীরবে হলঘরে প্রবেশ করলাম.",
+					"mr": "आम्ही शांतपणे सभागृहात प्रवेश केला।",
+					"gu": "અમે શાંતિથી સભાખંડમાં પ્રવેશ્યા.",
+					"pa": "ਅਸੀਂ ਚੁੱਪਚਾਪ ਹਾਲ ਵਿੱਚ ਦਾਖ਼ਲ ਹੋਏ.",
+					"ta": "நாங்கள் அமைதியாக அரங்கிற்குள் நுழைந்தோம்.",
+					"te": "మేము నిశ్శబ్దంగా హాలులోకి ప్రవేశించాము.",
+					"kn": "ನಾವು ಮೌನವಾಗಿ ಸಭಾಂಗಣದೊಳಗೆ ಪ್ರವೇಶಿಸಿದೆವು.",
+					"ml": "ഞങ്ങൾ നിശ്ശബ്ദമായി ഹാളിലേക്ക് പ്രവേശിച്ചു.",
+					"or": "ଆମେ ନିରବରେ ସଭାଘର ଭିତରକୁ ପଶିଲୁ.",
+					"as": "আমি মনে মনে প্ৰেক্ষাগৃহৰ ভিতৰলৈ সোমালোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a2-pce-sortir",
+			"french": "sortir",
+			"gender": "none",
+			"ipa": "sɔʁ.tiʁ",
+			"hindiGloss": "बाहर निकलना",
+			"englishGloss": "to go out (past participle: sorti)",
+			"glosses": {
+				"hi": "बाहर निकलना",
+				"en": "to go out (past participle: sorti)",
+				"bn": "বাইরে বেরোনো",
+				"mr": "बाहेर जाणे / निघणे",
+				"gu": "બહાર જવું / નીકળવું",
+				"pa": "ਬਾਹਰ ਨਿਕਲਣਾ",
+				"ta": "வெளியே செல்லுதல்",
+				"te": "బయటకు వెళ్ళడం",
+				"kn": "ಹೊರಗೆ ಹೋಗುವುದು",
+				"ml": "പുറത്തേക്ക് പോകുക",
+				"or": "ବାହାରକୁ ଯିବା",
+				"as": "বাহিৰলৈ যোৱা"
+			},
+			"forms": [
+				"sorti",
+				"sortie",
+				"sortis",
+				"sorties",
+				"sors",
+				"sort",
+				"sortons",
+				"sortez",
+				"sortent"
+			],
+			"example": {
+				"french": "Samedi soir, mes sœurs sont sorties avec des amies.",
+				"englishGloss": "On Saturday evening, my sisters went out with friends.",
+				"glosses": {
+					"hi": "शनिवार शाम को मेरी बहनें सहेलियों के साथ बाहर गईं।",
+					"en": "On Saturday evening, my sisters went out with friends.",
+					"bn": "শনিবার সন্ধ্যায় আমার বোনেরা বান্ধবীদের সাথে বাইরে বেরিয়েছে.",
+					"mr": "शनिवारी संध्याकाळी माझ्या बहिणी मैत्रिणींसोबत बाहेर गेल्या।",
+					"gu": "શનિવારે સાંજે મારી બહેનો બહેનપણીઓ સાથે બહાર ગઈ.",
+					"pa": "ਸ਼ਨੀਵਾਰ ਸ਼ਾਮ ਨੂੰ ਮੇਰੀਆਂ ਭੈਣਾਂ ਸਹੇਲੀਆਂ ਨਾਲ ਬਾਹਰ ਗਈਆਂ.",
+					"ta": "சனிக்கிழமை மாலை என் சகோதரிகள் தோழிகளுடன் வெளியே சென்றார்கள்.",
+					"te": "శనివారం సాయంత్రం నా సోదరీమణులు స్నేహితురాళ్ళతో బయటకు వెళ్ళారు.",
+					"kn": "ಶನಿವಾರ ಸಂಜೆ ನನ್ನ ಸಹೋದರಿಯರು ಸ್ನೇಹಿತೆಯರೊಂದಿಗೆ ಹೊರಗೆ ಹೋದರು.",
+					"ml": "ശനിയാഴ്ച വൈകുന്നേരം എന്റെ സഹോദരിമാർ കൂട്ടുകാരികളോടൊപ്പം പുറത്ത് പോയി.",
+					"or": "ଶନିବାର ସନ୍ଧ୍ୟାରେ ମୋ ଭଉଣୀମାନେ ସାଙ୍ଗମାନଙ୍କ ସହିତ ବାହାରକୁ ଗଲେ.",
+					"as": "শনিবাৰ সন্ধিয়া মোৰ ভনীহঁত বান্ধৱীসকলৰ সৈতে বাহিৰলৈ গ'ল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenInteraction", "reading"]
+		},
+		{
+			"id": "a2-pce-monter",
+			"french": "monter",
+			"gender": "none",
+			"ipa": "mɔ̃.te",
+			"hindiGloss": "ऊपर चढ़ना",
+			"englishGloss": "to go up / climb (past participle: monté)",
+			"glosses": {
+				"hi": "ऊपर चढ़ना",
+				"en": "to go up / climb (past participle: monté)",
+				"bn": "ওপরে ওঠা",
+				"mr": "वर चढणे",
+				"gu": "ઉપર ચડવું",
+				"pa": "ਉੱਪਰ ਚੜ੍ਹਨਾ",
+				"ta": "மேலே ஏறுதல்",
+				"te": "పైకి ఎక్కడం",
+				"kn": "ಮೇಲೆ ಹತ್ತುವುದು",
+				"ml": "മുകളിലേക്ക് കയറുക",
+				"or": "ଉପରକୁ ଚଢ଼ିବା",
+				"as": "ওপৰলৈ উঠা"
+			},
+			"forms": ["monté", "montée", "montés", "montées", "monte", "montons", "montez", "montent"],
+			"example": {
+				"french": "Diya est montée au dernier étage pour voir la ville.",
+				"englishGloss": "Diya went up to the top floor to see the city.",
+				"glosses": {
+					"hi": "दिया शहर देखने के लिए सबसे ऊपर की मंज़िल पर चढ़ी।",
+					"en": "Diya went up to the top floor to see the city.",
+					"bn": "দিয়া শহর দেখতে ওপরের তলায় উঠেছে.",
+					"mr": "दिया शहर पाहण्यासाठी सर्वात वरच्या मजल्यावर चढली।",
+					"gu": "દિયા શહેર જોવા માટે સૌથી ઉપરના માળે ચડી.",
+					"pa": "ਦੀਆ ਸ਼ਹਿਰ ਵੇਖਣ ਲਈ ਸਭ ਤੋਂ ਉੱਪਰਲੀ ਮੰਜ਼ਿਲ ਤੇ ਚੜ੍ਹੀ.",
+					"ta": "தியா நகரத்தைப் பார்க்க மேல் தளத்திற்கு ஏறினாள்.",
+					"te": "దియా నగరాన్ని చూడడానికి పై అంతస్తుకు ఎక్కింది.",
+					"kn": "ದಿಯಾ ನಗರವನ್ನು ನೋಡಲು ಮೇಲಿನ ಮಹಡಿಗೆ ಹತ್ತಿದಳು.",
+					"ml": "നഗരം കാണാനായി ദിയ മുകളിലത്തെ നിലയിലേക്ക് കയറി.",
+					"or": "ଦିୟା ସହର ଦେଖିବା ପାଇଁ ଉପର ମହଲାକୁ ଚଢ଼ିଲେ.",
+					"as": "দিয়াই চহৰখন চাবলৈ ওপৰ মহলালৈ উঠিল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a2-pce-descendre",
+			"french": "descendre",
+			"gender": "none",
+			"ipa": "de.sɑ̃dʁ",
+			"hindiGloss": "नीचे उतरना",
+			"englishGloss": "to go down / get off (past participle: descendu)",
+			"glosses": {
+				"hi": "नीचे उतरना",
+				"en": "to go down / get off (past participle: descendu)",
+				"bn": "নিচে নামা",
+				"mr": "खाली उतरणे",
+				"gu": "નીચે ઊતરવું",
+				"pa": "ਹੇਠਾਂ ਉੱਤਰਨਾ",
+				"ta": "கீழே இறங்குதல்",
+				"te": "కిందికి దిగడం",
+				"kn": "ಕೆಳಗೆ ಇಳಿಯುವುದು",
+				"ml": "താഴേക്ക് ഇറങ്ങുക",
+				"or": "ତଳକୁ ଓହ୍ଲାଇବା",
+				"as": "তললৈ নমা"
+			},
+			"forms": [
+				"descendu",
+				"descendue",
+				"descendus",
+				"descendues",
+				"descends",
+				"descend",
+				"descendons",
+				"descendez",
+				"descendent"
+			],
+			"example": {
+				"french": "Elles sont descendues du bus devant le marché.",
+				"englishGloss": "They got off the bus in front of the market.",
+				"glosses": {
+					"hi": "वे बाज़ार के सामने बस से उतरीं।",
+					"en": "They got off the bus in front of the market.",
+					"bn": "তারা বাজারের সামনে বাস থেকে নেমেছে.",
+					"mr": "त्या बाजारासमोर बसवरून उतरल्या।",
+					"gu": "તેઓ બજાર સામે બસમાંથી ઊતર્યા.",
+					"pa": "ਉਹ ਬਾਜ਼ਾਰ ਦੇ ਸਾਹਮਣੇ ਬੱਸ ਤੋਂ ਉੱਤਰੀਆਂ.",
+					"ta": "அவர்கள் சந்தைக்கு முன்னால் பேருந்திலிருந்து இறங்கினார்கள்.",
+					"te": "వారు బజారు ముందు బస్సు దిగారు.",
+					"kn": "ಅವರು ಮಾರುಕಟ್ಟೆಯ ಮುಂದೆ ಬಸ್ಸಿನಿಂದ ಇಳಿದರು.",
+					"ml": "അവർ ചന്തയ്ക്ക് മുന്നിൽ ബസ്സിൽ നിന്ന് ഇറങ്ങി.",
+					"or": "ସେମାନେ ବଜାର ଆଗରେ ବସରୁ ଓହ୍ଲାଇଲେ.",
+					"as": "তেওঁলোক বজাৰৰ সন্মুখত বাছৰ পৰা নামিল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["listening", "reading"]
+		},
+		{
+			"id": "a2-pce-tomber",
+			"french": "tomber",
+			"gender": "none",
+			"ipa": "tɔ̃.be",
+			"hindiGloss": "गिरना",
+			"englishGloss": "to fall (past participle: tombé)",
+			"glosses": {
+				"hi": "गिरना",
+				"en": "to fall (past participle: tombé)",
+				"bn": "পড়ে যাওয়া",
+				"mr": "पडणे",
+				"gu": "પડી જવું",
+				"pa": "ਡਿੱਗਣਾ",
+				"ta": "விழுதல்",
+				"te": "పడిపోవడం",
+				"kn": "ಬೀಳುವುದು",
+				"ml": "വീഴുക",
+				"or": "ପଡ଼ିଯିବା",
+				"as": "পৰি যোৱা"
+			},
+			"forms": ["tombé", "tombée", "tombés", "tombées", "tombe", "tombons", "tombez", "tombent"],
+			"example": {
+				"french": "Pendant la mousson, Farhan est tombé dans la rue mouillée.",
+				"englishGloss": "During the monsoon, Farhan fell in the wet street.",
+				"glosses": {
+					"hi": "मानसून के दौरान फ़रहान गीली सड़क पर गिर गया।",
+					"en": "During the monsoon, Farhan fell in the wet street.",
+					"bn": "বর্ষাকালে ফারহান ভেজা রাস্তায় পড়ে গিয়েছিল.",
+					"mr": "पावसाळ्यात फरहान ओल्या रस्त्यावर पडला।",
+					"gu": "ચોમાસામાં ફરહાન ભીના રસ્તા પર પડી ગયો.",
+					"pa": "ਮਾਨਸੂਨ ਦੌਰਾਨ ਫ਼ਰਹਾਨ ਗਿੱਲੀ ਸੜਕ ਤੇ ਡਿੱਗ ਪਿਆ.",
+					"ta": "மழைக்காலத்தில் ஃபர்ஹான் ஈரமான சாலையில் விழுந்தான்.",
+					"te": "వర్షాకాలంలో ఫర్హాన్ తడి రోడ్డుపై పడిపోయాడు.",
+					"kn": "ಮಳೆಗಾಲದಲ್ಲಿ ಫರ್ಹಾನ್ ಒದ್ದೆ ರಸ್ತೆಯಲ್ಲಿ ಬಿದ್ದನು.",
+					"ml": "മഴക്കാലത്ത് ഫർഹാൻ നനഞ്ഞ റോഡിൽ വീണു.",
+					"or": "ବର୍ଷାଦିନେ ଫରହାନ ଓଦା ରାସ୍ତାରେ ପଡ଼ିଗଲେ.",
+					"as": "বাৰিষাৰ সময়ত ফাৰহান তিতা ৰাস্তাত পৰি গ'ল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a2-pce-naitre",
+			"french": "naître",
+			"gender": "none",
+			"ipa": "nɛtʁ",
+			"hindiGloss": "जन्म लेना",
+			"englishGloss": "to be born (past participle: né)",
+			"glosses": {
+				"hi": "जन्म लेना",
+				"en": "to be born (past participle: né)",
+				"bn": "জন্ম নেওয়া",
+				"mr": "जन्माला येणे",
+				"gu": "જન્મ લેવો",
+				"pa": "ਜਨਮ ਲੈਣਾ",
+				"ta": "பிறத்தல்",
+				"te": "పుట్టడం",
+				"kn": "ಹುಟ್ಟುವುದು",
+				"ml": "ജനിക്കുക",
+				"or": "ଜନ୍ମ ହେବା",
+				"as": "জন্ম হোৱা"
+			},
+			"forms": ["né", "née", "nés", "nées", "nais", "naît", "naissons", "naissent"],
+			"example": {
+				"french": "Ma grand-mère est née dans un village près de Madurai.",
+				"englishGloss": "My grandmother was born in a village near Madurai.",
+				"glosses": {
+					"hi": "मेरी दादी का जन्म मदुरै के पास एक गाँव में हुआ था।",
+					"en": "My grandmother was born in a village near Madurai.",
+					"bn": "আমার ঠাকুমা মাদুরাইয়ের কাছে একটি গ্রামে জন্মেছিলেন.",
+					"mr": "माझ्या आजीचा जन्म मदुराईजवळच्या एका गावात झाला होता।",
+					"gu": "મારા દાદીનો જન્મ મદુરાઈ પાસેના એક ગામમાં થયો હતો.",
+					"pa": "ਮੇਰੀ ਦਾਦੀ ਦਾ ਜਨਮ ਮਦੁਰਾਈ ਨੇੜੇ ਇੱਕ ਪਿੰਡ ਵਿੱਚ ਹੋਇਆ ਸੀ.",
+					"ta": "என் பாட்டி மதுரைக்கு அருகிலுள்ள ஒரு கிராமத்தில் பிறந்தார்.",
+					"te": "మా అమ్మమ్మ మధురై దగ్గర ఉన్న ఒక గ్రామంలో పుట్టింది.",
+					"kn": "ನನ್ನ ಅಜ್ಜಿ ಮಧುರೈ ಬಳಿಯ ಒಂದು ಗ್ರಾಮದಲ್ಲಿ ಹುಟ್ಟಿದರು.",
+					"ml": "എന്റെ മുത്തശ്ശി മധുരയ്ക്ക് അടുത്തുള്ള ഒരു ഗ്രാമത്തിൽ ജനിച്ചു.",
+					"or": "ମୋ ଜେଜେମାଆ ମଦୁରାଇ ପାଖ ଏକ ଗାଁରେ ଜନ୍ମ ହୋଇଥିଲେ.",
+					"as": "মোৰ আইতা মাদুৰাইৰ ওচৰৰ এখন গাঁৱত জন্মগ্ৰহণ কৰিছিল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "spokenInteraction"]
+		},
+		{
+			"id": "a2-pce-gare",
+			"french": "la gare",
+			"gender": "feminine",
+			"ipa": "la ɡaʁ",
+			"hindiGloss": "रेलवे स्टेशन",
+			"englishGloss": "the railway station",
+			"glosses": {
+				"hi": "रेलवे स्टेशन",
+				"en": "the railway station",
+				"bn": "রেলস্টেশন",
+				"mr": "रेल्वे स्थानक",
+				"gu": "રેલવે સ્ટેશન",
+				"pa": "ਰੇਲਵੇ ਸਟੇਸ਼ਨ",
+				"ta": "ரயில் நிலையம்",
+				"te": "రైల్వే స్టేషన్",
+				"kn": "ರೈಲು ನಿಲ್ದಾಣ",
+				"ml": "റെയിൽവേ സ്റ്റേഷൻ",
+				"or": "ରେଳ ଷ୍ଟେସନ",
+				"as": "ৰে'ল ষ্টেচন"
+			},
+			"forms": ["les gares", "à la gare"],
+			"example": {
+				"french": "Karthik est arrivé à la gare dix minutes en avance.",
+				"englishGloss": "Karthik arrived at the station ten minutes early.",
+				"glosses": {
+					"hi": "कार्तिक दस मिनट पहले रेलवे स्टेशन पहुँच गया।",
+					"en": "Karthik arrived at the station ten minutes early.",
+					"bn": "কার্তিক দশ মিনিট আগে রেলস্টেশনে পৌঁছেছে.",
+					"mr": "कार्तिक दहा मिनिटे आधी रेल्वे स्थानकावर पोहोचला।",
+					"gu": "કાર્તિક દસ મિનિટ વહેલો રેલવે સ્ટેશને પહોંચ્યો.",
+					"pa": "ਕਾਰਤਿਕ ਦਸ ਮਿੰਟ ਪਹਿਲਾਂ ਰੇਲਵੇ ਸਟੇਸ਼ਨ ਪਹੁੰਚ ਗਿਆ.",
+					"ta": "கார்த்திக் பத்து நிமிடங்களுக்கு முன்பே ரயில் நிலையத்திற்கு வந்துவிட்டான்.",
+					"te": "కార్తిక్ పది నిమిషాలు ముందే రైల్వే స్టేషన్‌కు చేరుకున్నాడు.",
+					"kn": "ಕಾರ್ತಿಕ್ ಹತ್ತು ನಿಮಿಷಗಳ ಮುಂಚೆಯೇ ರೈಲು ನಿಲ್ದಾಣಕ್ಕೆ ತಲುಪಿದನು.",
+					"ml": "കാർത്തിക് പത്ത് മിനിറ്റ് നേരത്തെ റെയിൽവേ സ്റ്റേഷനിൽ എത്തി.",
+					"or": "କାର୍ତ୍ତିକ ଦଶ ମିନିଟ ଆଗରୁ ରେଳ ଷ୍ଟେସନରେ ପହଞ୍ଚିଲେ.",
+					"as": "কাৰ্তিক দহ মিনিট আগতেই ৰে'ল ষ্টেচনত উপস্থিত হ'ল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["listening", "reading"]
 		}
 	],
 	"exercises": [
 		{
+			"type": "mcq",
+			"id": "a2-u2-ex2",
+			"hint": "Recall the group of movement verbs highlighted in the bridge note.",
+			"coachNote": "Aller, venir, partir, arriver, rentrer and rester use être as auxiliary in the passé composé.",
+			"prompt": "Which auxiliary do movement verbs like « aller » use in the passé composé?",
+			"options": ["être", "avoir", "aller", "faire"],
+			"answerIndex": 0,
+			"explanation": "Movement and state verbs (aller, venir, partir, arriver…) use être; the participle then agrees with the subject."
+		},
+		{
 			"type": "cloze",
 			"id": "a2-u2-ex1",
 			"cardId": "a2-pce-venir",
-			"hint": "être verb → participle agrees: feminine adds -e.",
-			"coachNote": "Narrate past events involving movement, with correct agreement (A2: can recount a journey or trip).",
-			"text": "Agreement (feminine): « Priya est {{}} de Chennai. » (venir)",
+			"hint": "With être, a feminine singular subject adds -e to venu.",
+			"coachNote": "Match the participle to the speaker or subject: venu (m.) vs venue (f.).",
+			"text": "Agreement (feminine): « Meera est {{}} de Chennai. » (venir)",
 			"answer": "venue",
 			"accept": ["venue"]
 		},
 		{
-			"type": "mcq",
-			"id": "a2-u2-ex2",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Narrate past events involving movement, with correct agreement (A2: can recount a journey or trip).",
-			"prompt": "Which auxiliary do movement verbs like « aller » use in the passé composé?",
-			"options": ["être", "avoir", "aller", "faire"],
-			"answerIndex": 0,
-			"explanation": "Movement/state verbs (aller, venir, partir…) use être; the participle then agrees with the subject."
-		},
-		{
 			"type": "conjugation",
 			"id": "a2-u2-ex3",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Narrate past events involving movement, with correct agreement (A2: can recount a journey or trip).",
+			"cardId": "a2-pce-aller",
+			"hint": "Combine the nous form of être with the plural participle allés.",
+			"coachNote": "For a mixed or masculine group, nous takes -s on the participle: nous sommes allés.",
 			"verb": "aller",
 			"pronoun": "nous",
 			"prompt": "Passé composé of « aller »: Nous ___ à Delhi. (two words)",
 			"answer": "sommes allés",
-			"accept": ["sommes alles"]
+			"accept": ["sommes alles", "sommes allés", "sommes allées", "sommes allees"]
 		},
 		{
 			"type": "reorder",
 			"id": "a2-u2-ex4",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Narrate past events involving movement, with correct agreement (A2: can recount a journey or trip).",
+			"cardId": "a2-pce-partir",
+			"hint": "Order the words as subject + être + agreed participle + time.",
+			"coachNote": "Keep ils sont partis together before the time phrase à six heures.",
 			"prompt": "Build: “They left at six o'clock.”",
 			"words": ["Ils", "sont", "partis", "à", "six", "heures"]
 		},
@@ -321,22 +740,137 @@
 			"type": "translation",
 			"id": "a2-u2-ex5",
 			"cardId": "a2-pce-rester",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Narrate past events involving movement, with correct agreement (A2: can recount a journey or trip).",
+			"hint": "Remember that rester means to stay, and takes être with agreement.",
+			"coachNote": "Rester is a false friend for English speakers: it means to stay, not to rest (se reposer).",
 			"prompt": "We stayed at the hotel.",
 			"direction": "en-fr",
 			"answer": "Nous sommes restés à l'hôtel",
-			"accept": ["nous sommes restes a l'hotel", "nous sommes restés à l'hôtel"]
+			"accept": [
+				"nous sommes restes a l'hotel",
+				"nous sommes restés à l'hôtel",
+				"nous sommes restées à l'hôtel",
+				"nous sommes restees a l'hotel"
+			]
 		},
 		{
 			"type": "gender",
 			"id": "a2-u2-ex6",
 			"cardId": "a2-pce-voyage",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Narrate past events involving movement, with correct agreement (A2: can recount a journey or trip).",
+			"hint": "Nouns ending in -age are almost always masculine.",
+			"coachNote": "Use le voyage and un long voyage; unlike plage, voyage follows the regular -age rule.",
 			"noun": "voyage",
 			"answer": "masculine",
 			"articleStyle": "definite"
+		},
+		{
+			"type": "cloze",
+			"id": "a2-u2-ex7",
+			"cardId": "a2-pce-descendre",
+			"hint": "Elles is feminine plural, so add both -e and -s to descendu.",
+			"coachNote": "Feminine plural subjects always add -es to être past participles: descendues, parties, venues.",
+			"text": "Agreement (feminine plural): « Elles sont {{}} du bus devant le marché. » (descendre)",
+			"answer": "descendues",
+			"accept": ["descendues"]
+		},
+		{
+			"type": "conjugation",
+			"id": "a2-u2-ex8",
+			"cardId": "a2-pce-naitre",
+			"hint": "Naître uses être and the irregular short participle né.",
+			"coachNote": "For a female subject, add -e to né: elle est née.",
+			"verb": "naître",
+			"pronoun": "elle",
+			"prompt": "Passé composé of « naître »: Ma grand-mère ___ à Madurai. (two words)",
+			"answer": "est née",
+			"accept": ["est nee", "est née"]
+		},
+		{
+			"type": "matching",
+			"id": "a2-u2-ex9",
+			"hint": "Match each movement verb to its base masculine singular participle.",
+			"coachNote": "Notice that most être verbs are regular -er (-é), while venir, descendre and naître are irregular.",
+			"prompt": "Match each verb to its past participle.",
+			"pairs": [
+				{ "left": "aller", "right": "allé" },
+				{ "left": "venir", "right": "venu" },
+				{ "left": "descendre", "right": "descendu" },
+				{ "left": "naître", "right": "né" },
+				{ "left": "sortir", "right": "sorti" }
+			]
+		},
+		{
+			"type": "mcq",
+			"id": "a2-u2-ex10",
+			"cardId": "a2-pce-rester",
+			"hint": "Rester takes être, and here the subject refers to a woman.",
+			"coachNote": "Spot the trap: English 'rest' translates as se reposer, whereas rester means to remain or stay.",
+			"prompt": "How do you say “Sneha stayed at home” in French?",
+			"options": [
+				"Sneha est restée à la maison.",
+				"Sneha a resté à la maison.",
+				"Sneha est resté à la maison.",
+				"Sneha a reposé à la maison."
+			],
+			"answerIndex": 0,
+			"explanation": "Rester uses être and agrees with the feminine subject Sneha → est restée."
+		},
+		{
+			"type": "dictation",
+			"id": "a2-u2-ex11",
+			"cardId": "a2-pce-arriver",
+			"hint": "Notice the silent -e and -s in sont arrivés; the liaison sounds like a /z/.",
+			"coachNote": "The liaison in sont arrivés helps you hear that the auxiliary is plural even before vowels.",
+			"audioText": "Ils sont arrivés à la gare.",
+			"answer": "Ils sont arrivés à la gare.",
+			"accept": [
+				"Ils sont arrivés à la gare.",
+				"Ils sont arrives a la gare",
+				"ils sont arrives a la gare",
+				"ils sont arrivés à la gare"
+			]
+		},
+		{
+			"type": "listening",
+			"id": "a2-u2-ex12",
+			"cardId": "a2-pce-rentrer",
+			"hint": "Pay attention to the city name and the feminine agreement on rentrée.",
+			"coachNote": "Written -ée sounds identical to -é; let the feminine subject guide your spelling.",
+			"audioText": "Diya est rentrée à Jaipur dimanche soir.",
+			"answer": "Diya est rentrée à Jaipur dimanche soir.",
+			"accept": [
+				"Diya est rentrée à Jaipur dimanche soir.",
+				"Diya est rentree a Jaipur dimanche soir",
+				"diya est rentree a jaipur dimanche soir",
+				"diya est rentrée à jaipur dimanche soir"
+			]
+		},
+		{
+			"type": "reading",
+			"id": "a2-u2-ex13",
+			"cardId": "a2-pce-voyage",
+			"hint": "Notice which verbs take être and how each participle matches its subject.",
+			"coachNote": "When recounting a trip, chain être verbs cleanly to trace arrival, movement and return.",
+			"passage": "Vendredi soir, Pranav et Aditi sont partis de Bangalore. Samedi matin, ils sont arrivés à Mysore et ils sont montés dans un bus pour le centre-ville. D'abord, Aditi est entrée dans le palais pendant que Pranav est resté dans le jardin avec son appareil photo. Ils sont sortis ensemble à midi et ils sont rentrés dimanche soir.",
+			"questions": [
+				{
+					"prompt": "Where did Pranav stay while Aditi entered the palace?",
+					"options": ["In the garden", "On the bus", "At the railway station", "At the hotel"],
+					"answerIndex": 0
+				},
+				{
+					"prompt": "When did they return home?",
+					"options": ["Friday evening", "Saturday morning", "Saturday at noon", "Sunday evening"],
+					"answerIndex": 3
+				}
+			]
+		},
+		{
+			"type": "speak",
+			"id": "a2-u2-ex14",
+			"cardId": "a2-pce-sortir",
+			"hint": "Make a smooth transition between sommes and sortis; final -s of sortis is silent.",
+			"coachNote": "Speak in one flowing rhythm without pausing between subject, auxiliary and participle.",
+			"phrase": "Nous sommes sortis tôt et nous sommes arrivés à l'heure."
 		}
 	]
 }
