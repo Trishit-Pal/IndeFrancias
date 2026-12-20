@@ -6,14 +6,10 @@
 	"objective": "Locate places and give simple directions (A1: can ask for and give directions using a map or in the street).",
 	"bridge": {
 		"title": "Bridge from Hindi / English: « à + le = au » and « il y a »",
-		"body": "“To/at the” contracts: **à + le → au**, **à + les → aux** (but **à la** and **à l'** stay). So *je vais au marché* (to the market). **Il y a** = “there is / there are” (one phrase for both): *Il y a une gare ici.* Hindi यहाँ एक स्टेशन है works similarly — location word + है. Watch the contraction; learners often wrongly say ✗ *à le marché*.",
+		"body": "When pointing toward a place, **à** and **de** merge with masculine and plural articles: **à + le → au**, **à + les → aux**, **de + le → du**, **de + les → des**. Feminine (**à la**, **de la**) and vowel-initial (**à l'**, **de l'**) forms stay separate. So say *je vais au marché* and *près du parc*, never *à le marché* or *de le parc*. **Il y a** means both “there is” and “there are”, much like Hindi है/हैं after a location phrase.",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"En ville — Places & directions\"?",
-			"options": [
-				"Focus on: « à + le = au » and « il y a »",
-				"Ignore grammar gender entirely",
-				"Only practise numbers, never verbs"
-			],
+			"prompt": "Which phrase correctly means “I am going to the park” (le parc)?",
+			"options": ["Je vais au parc.", "Je vais à le parc.", "Je vais à la parc."],
 			"answerIndex": 0
 		}
 	},
@@ -28,10 +24,10 @@
 			"glosses": {
 				"hi": "रेलवे स्टेशन",
 				"en": "the train station",
-				"bn": "রেল঵ে স্টেশন",
-				"mr": "रेलवे स्टेशन",
+				"bn": "রেল স্টেশন",
+				"mr": "रेल्वे स्थानक",
 				"gu": "રેલવે સ્ટેશન",
-				"pa": "ਰੇਲਵੇ ਸ੍ਟੇਸ਼ਨ",
+				"pa": "ਰੇਲਵੇ ਸਟੇਸ਼ਨ",
 				"ta": "ரயில் நிலையம்",
 				"te": "రైలు స్టేషన్",
 				"kn": "ರೈಲು ನಿಲ್ದಾಣ",
@@ -39,22 +35,23 @@
 				"or": "ରେଳ ଷ୍ଟେସନ",
 				"as": "ৰেলৱে ষ্টেচন"
 			},
+			"forms": ["gares", "à la gare", "de la gare"],
 			"example": {
 				"french": "La gare est près du marché.",
 				"englishGloss": "The station is near the market.",
 				"glosses": {
-					"hi": "रेलवे स्टेशन",
+					"hi": "रेलवे स्टेशन बाज़ार के पास है।",
 					"en": "The station is near the market.",
-					"bn": "রেল঵ে স্টেশন",
-					"mr": "रेलवे स्टेशन",
-					"gu": "રેલવે સ્ટેશન",
-					"pa": "ਰੇਲਵੇ ਸ੍ਟੇਸ਼ਨ",
+					"bn": "রেল স্টেশনটি বাজারের কাছে.",
+					"mr": "रेल्वे स्थानक बाजाराजवळ आहे.",
+					"gu": "રેલવે સ્ટેશન બજારની નજીક છે.",
+					"pa": "ਰੇਲਵੇ ਸਟੇਸ਼ਨ ਬਾਜ਼ਾਰ ਦੇ ਨੇੜੇ ਹੈ.",
 					"ta": "ரயில் நிலையம் சந்தைக்கு அருகில் இருக்கிறது.",
 					"te": "రైలు స్టేషన్ మార్కెట్‌కు దగ్గరలో ఉంది.",
 					"kn": "ರೈಲು ನಿಲ್ದಾಣ ಮಾರುಕಟ್ಟೆಯ ಹತ್ತಿರ ಇದೆ.",
 					"ml": "സ്റ്റേഷൻ ചന്തയുടെ അടുത്താണ്.",
-					"or": "ଷ୍ଟେସନ ବଜାର ପାଖରେ ଅଛି।",
-					"as": "ষ্টেচনটো বজাৰৰ ওচৰত।"
+					"or": "ଷ୍ଟେସନ ବଜାର ପାଖରେ ଅଛି.",
+					"as": "ষ্টেচনটো বজাৰৰ ওচৰত আছে."
 				}
 			},
 			"fauxAmi": false,
@@ -71,10 +68,10 @@
 			"glosses": {
 				"hi": "बाज़ार",
 				"en": "the market",
-				"bn": "বাজ়ার",
-				"mr": "बाज़ार",
-				"gu": "બાજ઼ાર",
-				"pa": "ਬਾਜ़ਾਰ",
+				"bn": "বাজার",
+				"mr": "बाजार",
+				"gu": "બજાર",
+				"pa": "ਬਾਜ਼ਾਰ",
 				"ta": "சந்தை",
 				"te": "మార్కెట్ / సంత",
 				"kn": "ಮಾರುಕಟ್ಟೆ / ಸಂತೆ",
@@ -82,22 +79,23 @@
 				"or": "ବଜାର",
 				"as": "বজাৰ"
 			},
+			"forms": ["marchés", "au marché", "du marché"],
 			"example": {
 				"french": "Je vais au marché à Delhi.",
 				"englishGloss": "I'm going to the market in Delhi.",
 				"glosses": {
-					"hi": "बाज़ार",
+					"hi": "मैं दिल्ली के बाज़ार जा रहा हूँ।",
 					"en": "I'm going to the market in Delhi.",
-					"bn": "বাজ়ার",
-					"mr": "बाज़ार",
-					"gu": "બાજ઼ાર",
-					"pa": "ਬਾਜ़ਾਰ",
-					"ta": "நான் Delhi சந்தைக்குப் போகிறேன்.",
-					"te": "నేను Delhi మార్కెట్‌కు వెళ్తున్నాను.",
-					"kn": "ನಾನು Delhi ಮಾರುಕಟ್ಟೆಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ.",
+					"bn": "আমি দিল্লির বাজারে যাচ্ছি.",
+					"mr": "मी दिल्लीतील बाजारात जात आहे.",
+					"gu": "હું દિલ્હીના બજારમાં જાઉં છું.",
+					"pa": "ਮੈਂ ਦਿੱਲੀ ਦੇ ਬਾਜ਼ਾਰ ਜਾ ਰਿਹਾ ਹਾਂ.",
+					"ta": "நான் டெல்லி சந்தைக்குப் போகிறேன்.",
+					"te": "నేను ఢిల్లీ మార్కెట్‌కు వెళ్తున్నాను.",
+					"kn": "ನಾನು ದೆಹಲಿ ಮಾರುಕಟ್ಟೆಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ.",
 					"ml": "ഞാൻ ഡൽഹിയിലെ ചന്തയിലേക്ക് പോകുന്നു.",
-					"or": "ମୁଁ ଦିଲ୍ଲୀରେ ବଜାରକୁ ଯାଉଛି।",
-					"as": "মই দিল্লীত বজাৰলৈ গৈ আছোঁ।"
+					"or": "ମୁଁ ଦିଲ୍ଲୀରେ ବଜାରକୁ ଯାଉଛି.",
+					"as": "মই দিল্লীৰ বজাৰলৈ গৈ আছোঁ."
 				}
 			},
 			"fauxAmi": false,
@@ -114,10 +112,10 @@
 			"glosses": {
 				"hi": "दाईं ओर",
 				"en": "on/to the right",
-				"bn": "দাঈং ওর",
-				"mr": "दाईं ओर",
-				"gu": "દાઈં ઓર",
-				"pa": "ਦਾਈਂ ਓਰ",
+				"bn": "ডান দিকে",
+				"mr": "उजवीकडे",
+				"gu": "જમણી બાજુ",
+				"pa": "ਸੱਜੇ ਪਾਸੇ",
 				"ta": "வலது பக்கம்",
 				"te": "కుడి వైపు",
 				"kn": "ಬಲ ಬದಿ",
@@ -129,18 +127,18 @@
 				"french": "Tournez à droite.",
 				"englishGloss": "Turn right.",
 				"glosses": {
-					"hi": "दाईं ओर",
+					"hi": "दाईं ओर मुड़िए।",
 					"en": "Turn right.",
-					"bn": "দাঈং ওর",
-					"mr": "दाईं ओर",
-					"gu": "દાઈં ઓર",
-					"pa": "ਦਾਈਂ ਓਰ",
+					"bn": "ডান দিকে ঘুরুন.",
+					"mr": "उजवीकडे वळा.",
+					"gu": "જમણી બાજુ વળો.",
+					"pa": "ਸੱਜੇ ਪਾਸੇ ਮੁੜੋ.",
 					"ta": "வலதுபுறம் திரும்புங்கள்.",
 					"te": "కుడి వైపు తిరగండి.",
 					"kn": "ಬಲ ಬದಿಗೆ ತಿರುಗಿ.",
 					"ml": "വലത്തോട്ട് തിരിയൂ.",
-					"or": "ଡାହାଣକୁ ମୋଡ଼ନ୍ତୁ।",
-					"as": "সোঁফাললৈ ঘূৰক।"
+					"or": "ଡାହାଣକୁ ମୋଡ଼ନ୍ତୁ.",
+					"as": "সোঁফাললৈ ঘূৰক."
 				}
 			},
 			"fauxAmi": false,
@@ -157,10 +155,10 @@
 			"glosses": {
 				"hi": "बाईं ओर",
 				"en": "on/to the left",
-				"bn": "বাঈং ওর",
-				"mr": "बाईं ओर",
-				"gu": "બાઈં ઓર",
-				"pa": "ਬਾਈਂ ਓਰ",
+				"bn": "বাঁ দিকে",
+				"mr": "डावीकडे",
+				"gu": "ડાબી બાજુ",
+				"pa": "ਖੱਬੇ ਪਾਸੇ",
 				"ta": "இடது பக்கம்",
 				"te": "ఎడమ వైపు",
 				"kn": "ಎಡ ಬದಿ",
@@ -172,18 +170,18 @@
 				"french": "Le temple est à gauche.",
 				"englishGloss": "The temple is on the left.",
 				"glosses": {
-					"hi": "बाईं ओर",
+					"hi": "मंदिर बाईं ओर है।",
 					"en": "The temple is on the left.",
-					"bn": "বাঈং ওর",
-					"mr": "बाईं ओर",
-					"gu": "બાઈં ઓર",
-					"pa": "ਬਾਈਂ ਓਰ",
+					"bn": "মন্দিরটি বাঁ দিকে.",
+					"mr": "मंदिर डावीकडे आहे.",
+					"gu": "મંદિર ડાબી બાજુ છે.",
+					"pa": "ਮੰਦਰ ਖੱਬੇ ਪਾਸੇ ਹੈ.",
 					"ta": "கோயில் இடது பக்கத்தில் இருக்கிறது.",
 					"te": "ఆలయం ఎడమ వైపున ఉంది.",
 					"kn": "ದೇವಾಲಯ ಎಡ ಬದಿಯಲ್ಲಿ ಇದೆ.",
 					"ml": "ക്ഷേത്രം ഇടതുവശത്താണ്.",
-					"or": "ମନ୍ଦିରଟି ବାମରେ ଅଛି।",
-					"as": "মন্দিৰটো বাওঁফালে।"
+					"or": "ମନ୍ଦିରଟି ବାମରେ ଅଛି.",
+					"as": "মন্দিৰটো বাওঁফালে আছে."
 				}
 			},
 			"fauxAmi": false,
@@ -200,10 +198,10 @@
 			"glosses": {
 				"hi": "सीधे",
 				"en": "straight ahead",
-				"bn": "সীধে",
-				"mr": "सीधे",
-				"gu": "સીધે",
-				"pa": "ਸੀਧੇ",
+				"bn": "সোজা সামনের দিকে",
+				"mr": "सरळ पुढे",
+				"gu": "સીધા આગળ",
+				"pa": "ਸਿੱਧੇ ਅੱਗੇ",
 				"ta": "நேராக",
 				"te": "నేరుగా",
 				"kn": "ನೇರವಾಗಿ",
@@ -215,18 +213,18 @@
 				"french": "Allez tout droit.",
 				"englishGloss": "Go straight ahead.",
 				"glosses": {
-					"hi": "सीधे",
+					"hi": "सीधे जाइए।",
 					"en": "Go straight ahead.",
-					"bn": "সীধে",
-					"mr": "सीधे",
-					"gu": "સીધે",
-					"pa": "ਸੀਧੇ",
-					"ta": "நேராக போங்கள்.",
+					"bn": "সোজা এগিয়ে যান.",
+					"mr": "सरळ पुढे जा.",
+					"gu": "સીધા આગળ જાઓ.",
+					"pa": "ਸਿੱਧੇ ਅੱਗੇ ਜਾਓ.",
+					"ta": "நேராகச் செல்லுங்கள்.",
 					"te": "నేరుగా వెళ్ళండి.",
 					"kn": "ನೇರವಾಗಿ ಹೋಗಿ.",
 					"ml": "നേരെ മുന്നോട്ട് പോകൂ.",
-					"or": "ସିଧା ଆଗକୁ ଯାଆନ୍ତୁ।",
-					"as": "পোনে পোনে যাওক।"
+					"or": "ସିଧା ଆଗକୁ ଯାଆନ୍ତୁ.",
+					"as": "পোনে পোনে যাওক."
 				}
 			},
 			"fauxAmi": false,
@@ -243,10 +241,10 @@
 			"glosses": {
 				"hi": "है / हैं (मौजूद)",
 				"en": "there is / there are",
-				"bn": "হৈ / হৈং (মৌজূদ)",
-				"mr": "है / हैं (मौजूद)",
-				"gu": "હૈ / હૈં (મૌજૂદ)",
-				"pa": "ਹੈ / ਹੈਂ (ਮੌਜੂਦ)",
+				"bn": "আছে (একটি বা একাধিক)",
+				"mr": "आहे / आहेत",
+				"gu": "છે (એક કે વધુ)",
+				"pa": "ਹੈ / ਹਨ",
 				"ta": "உள்ளது / இருக்கிறது",
 				"te": "ఉంది / ఉన్నాయి",
 				"kn": "ಇದೆ / ಇವೆ",
@@ -258,23 +256,375 @@
 				"french": "Il y a un temple à Jaipur.",
 				"englishGloss": "There is a temple in Jaipur.",
 				"glosses": {
-					"hi": "है / हैं (मौजूद)",
+					"hi": "जयपुर में एक मंदिर है।",
 					"en": "There is a temple in Jaipur.",
-					"bn": "হৈ / হৈং (মৌজূদ)",
-					"mr": "है / हैं (मौजूद)",
-					"gu": "હૈ / હૈં (મૌજૂદ)",
-					"pa": "ਹੈ / ਹੈਂ (ਮੌਜੂਦ)",
-					"ta": "Jaipur-இல் ஒரு கோயில் இருக்கிறது.",
-					"te": "Jaipur-లో ఒక ఆలయం ఉంది.",
-					"kn": "Jaipur-ನಲ್ಲಿ ಒಂದು ದೇವಾಲಯ ಇದೆ.",
+					"bn": "জয়পুরে একটি মন্দির আছে.",
+					"mr": "जयपूरमध्ये एक मंदिर आहे.",
+					"gu": "જયપુરમાં એક મંદિર છે.",
+					"pa": "ਜੈਪੁਰ ਵਿੱਚ ਇੱਕ ਮੰਦਰ ਹੈ.",
+					"ta": "ஜெய்ப்பூரில் ஒரு கோயில் இருக்கிறது.",
+					"te": "జైపూర్‌లో ఒక ఆలయం ఉంది.",
+					"kn": "ಜೈಪುರದಲ್ಲಿ ಒಂದು ದೇವಾಲಯ ಇದೆ.",
 					"ml": "ജയ്പൂരിൽ ഒരു ക്ഷേത്രമുണ്ട്.",
-					"or": "ଜୟପୁରରେ ଗୋଟିଏ ମନ୍ଦିର ଅଛି।",
-					"as": "জয়পুৰত এটা মন্দিৰ আছে।"
+					"or": "ଜୟପୁରରେ ଗୋଟିଏ ମନ୍ଦିର ଅଛି.",
+					"as": "জয়পুৰত এটা মন্দিৰ আছে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
 			"skills": ["reading"]
+		},
+		{
+			"id": "a1-city-pharmacie",
+			"french": "la pharmacie",
+			"gender": "feminine",
+			"ipa": "la faʁ.ma.si",
+			"hindiGloss": "दवा की दुकान / फ़ार्मेसी",
+			"englishGloss": "the pharmacy",
+			"glosses": {
+				"hi": "दवा की दुकान / फ़ार्मेसी",
+				"en": "the pharmacy",
+				"bn": "ওষুধের দোকান",
+				"mr": "औषधाचे दुकान",
+				"gu": "દવાની દુકાન",
+				"pa": "ਦਵਾਈਆਂ ਦੀ ਦੁਕਾਨ",
+				"ta": "மருந்தகம்",
+				"te": "మందుల షాపు",
+				"kn": "ಔಷಧಿ ಅಂಗಡಿ",
+				"ml": "മരുന്നു കട / ഫാർമസി",
+				"or": "ଔଷଧ ଦୋକାନ",
+				"as": "ঔষধৰ দোকান"
+			},
+			"forms": ["pharmacies", "à la pharmacie"],
+			"example": {
+				"french": "La pharmacie est ouverte jusqu'à dix heures.",
+				"englishGloss": "The pharmacy is open until ten o'clock.",
+				"glosses": {
+					"hi": "दवा की दुकान दस बजे तक खुली है।",
+					"en": "The pharmacy is open until ten o'clock.",
+					"bn": "ওষুধের দোকান রাত দশটা পর্যন্ত খোলা থাকে.",
+					"mr": "औषधाचे दुकान दहा वाजेपर्यंत उघडे असते.",
+					"gu": "દવાની દુકાન દસ વાગ્યા સુધી ખુલ્લી છે.",
+					"pa": "ਦਵਾਈਆਂ ਦੀ ਦੁਕਾਨ ਦਸ ਵਜੇ ਤੱਕ ਖੁੱਲ੍ਹੀ ਹੈ.",
+					"ta": "மருந்தகம் பத்து மணி வரை திறந்திருக்கும்.",
+					"te": "మందుల షాపు పది గంటల వరకు తెరిచి ఉంటుంది.",
+					"kn": "ಔಷಧಿ ಅಂಗಡಿ ಹತ್ತು ಗಂಟೆಯವರೆಗೆ ತೆರೆದಿರುತ್ತದೆ.",
+					"ml": "മരുന്നു കട പത്തു മണി വരെ തുറന്നിരിക്കും.",
+					"or": "ଔଷଧ ଦୋକାନ ଦଶଟା ପର୍ଯ୍ୟନ୍ତ ଖୋଲା ଅଛି.",
+					"as": "ঔষধৰ দোকান দহ বজালৈ খোলা থাকে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenInteraction"]
+		},
+		{
+			"id": "a1-city-hopital",
+			"french": "l'hôpital",
+			"gender": "masculine",
+			"ipa": "lo.pi.tal",
+			"hindiGloss": "अस्पताल",
+			"englishGloss": "the hospital",
+			"glosses": {
+				"hi": "अस्पताल",
+				"en": "the hospital",
+				"bn": "হাসপাতাল",
+				"mr": "रुग्णालय",
+				"gu": "હોસ્પિટલ / દવાખાનું",
+				"pa": "ਹਸਪਤਾਲ",
+				"ta": "மருத்துவமனை",
+				"te": "ఆసుపత్రి",
+				"kn": "ಆಸ್ಪತ್ರೆ",
+				"ml": "ആശുപത്രി",
+				"or": "ଡାକ୍ତରଖାନା",
+				"as": "চিকিৎসালয়"
+			},
+			"forms": ["hôpitaux", "à l'hôpital"],
+			"example": {
+				"french": "L'hôpital se trouve derrière le parc.",
+				"englishGloss": "The hospital is behind the park.",
+				"glosses": {
+					"hi": "अस्पताल पार्क के पीछे है।",
+					"en": "The hospital is behind the park.",
+					"bn": "হাসপাতালটি পার্কের পেছনে অবস্থিত.",
+					"mr": "रुग्णालय उद्यानाच्या मागे आहे.",
+					"gu": "હોસ્પિટલ બગીચાની પાછળ છે.",
+					"pa": "ਹਸਪਤਾਲ ਪਾਰਕ ਦੇ ਪਿੱਛੇ ਹੈ.",
+					"ta": "மருத்துவமனை பூங்காவின் பின்னால் உள்ளது.",
+					"te": "ఆసుపత్రి పార్కు వెనుక ఉంది.",
+					"kn": "ಆಸ್ಪತ್ರೆ ಉದ್ಯಾನದ ಹಿಂದೆ ಇದೆ.",
+					"ml": "ആശുപത്രി പാർക്കിന് പിന്നിലാണ്.",
+					"or": "ଡାକ୍ତରଖାନା ପାର୍କ ପଛରେ ଅଛି.",
+					"as": "চিকিৎসালয়খন পাৰ্কৰ পিছফালে আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a1-city-banque",
+			"french": "la banque",
+			"gender": "feminine",
+			"ipa": "la bɑ̃k",
+			"hindiGloss": "बैंक",
+			"englishGloss": "the bank",
+			"glosses": {
+				"hi": "बैंक",
+				"en": "the bank",
+				"bn": "ব্যাংক",
+				"mr": "बँक",
+				"gu": "બેંક",
+				"pa": "ਬੈਂਕ",
+				"ta": "வங்கி",
+				"te": "బ్యాంకు",
+				"kn": "ಬ್ಯಾಂಕ್",
+				"ml": "ബാങ്ക്",
+				"or": "ବ୍ୟାଙ୍କ",
+				"as": "বেংক"
+			},
+			"forms": ["banques", "à la banque"],
+			"example": {
+				"french": "Vikram va à la banque avant le bureau.",
+				"englishGloss": "Vikram goes to the bank before the office.",
+				"glosses": {
+					"hi": "विक्रम दफ़्तर से पहले बैंक जाता है।",
+					"en": "Vikram goes to the bank before the office.",
+					"bn": "বিক্রম অফিসের আগে ব্যাংকে যায়.",
+					"mr": "विक्रम कार्यालयापूर्वी बँकेत जातो.",
+					"gu": "વિક્રમ ઓફિસ પહેલાં બેંકમાં જાય છે.",
+					"pa": "ਵਿਕਰਮ ਦਫ਼ਤਰ ਤੋਂ ਪਹਿਲਾਂ ਬੈਂਕ ਜਾਂਦਾ ਹੈ.",
+					"ta": "விக்ரம் அலுவலகத்திற்கு முன் வங்கிக்குச் செல்கிறார்.",
+					"te": "విక్రమ్ ఆఫీసుకు ముందు బ్యాంకుకు వెళ్తాడు.",
+					"kn": "ವಿಕ್ರಮ್ ಕಚೇರಿಗೆ ಹೋಗುವ ಮೊದಲು ಬ್ಯಾಂಕ್‌ಗೆ ಹೋಗುತ್ತಾನೆ.",
+					"ml": "വിക്രം ഓഫീസിന് മുമ്പ് ബാങ്കിൽ പോകുന്നു.",
+					"or": "ବିକ୍ରମ ଅଫିସ ପୂର୍ବରୁ ବ୍ୟାଙ୍କକୁ ଯାଆନ୍ତି.",
+					"as": "বিক্ৰম অফিচৰ আগতে বেংকলৈ যায়."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenInteraction"]
+		},
+		{
+			"id": "a1-city-rue",
+			"french": "la rue",
+			"gender": "feminine",
+			"ipa": "la ʁy",
+			"hindiGloss": "सड़क / गली",
+			"englishGloss": "the street",
+			"glosses": {
+				"hi": "सड़क / गली",
+				"en": "the street",
+				"bn": "রাস্তা / গলি",
+				"mr": "रस्ता / गल्ली",
+				"gu": "રસ્તો / શેરી",
+				"pa": "ਸੜਕ / ਗਲੀ",
+				"ta": "தெரு / சாலை",
+				"te": "వీధి / రహదారి",
+				"kn": "ರಸ್ತೆ / ಬೀದಿ",
+				"ml": "തെരുവ് / റോഡ്",
+				"or": "ରାସ୍ତା / ଗଳି",
+				"as": "ৰাস্তা / গলি"
+			},
+			"forms": ["rues", "dans la rue"],
+			"example": {
+				"french": "Traversez la rue au feu rouge.",
+				"englishGloss": "Cross the street at the traffic light.",
+				"glosses": {
+					"hi": "लाल बत्ती पर सड़क पार कीजिए।",
+					"en": "Cross the street at the traffic light.",
+					"bn": "ট্রাফিক সিগন্যালে রাস্তা পার হন.",
+					"mr": "ट्रॅफिक सिग्नलवर रस्ता ओलांडा.",
+					"gu": "ટ્રાફિક સિગ્નલ પાસે રસ્તો ઓળંગો.",
+					"pa": "ਟ੍ਰੈਫ਼ਿਕ ਸਿਗਨਲ ਤੇ ਸੜਕ ਪਾਰ ਕਰੋ.",
+					"ta": "போக்குவரத்து விளக்கில் சாலையைக் கடக்கவும்.",
+					"te": "ట్రాఫిక్ సిగ్నల్ వద్ద రోడ్డు దాటండి.",
+					"kn": "ಟ್ರಾಫಿಕ್ ಸಿಗ್ನಲ್ ಬಳಿ ರಸ್ತೆ ದಾಟಿ.",
+					"ml": "ട്രാഫിക് സിഗ്നലിനടുത്ത് റോഡ് മുറിച്ചുകടക്കൂ.",
+					"or": "ଟ୍ରାଫିକ ସିଗନାଲ ପାଖରେ ରାସ୍ତା ପାର ହୁଅନ୍ତୁ.",
+					"as": "ট্ৰেফিক চিগনেলত ৰাস্তাটো পাৰ হওক."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["listening", "spokenInteraction"]
+		},
+		{
+			"id": "a1-city-parc",
+			"french": "le parc",
+			"gender": "masculine",
+			"ipa": "lə paʁk",
+			"hindiGloss": "पार्क / उद्यान",
+			"englishGloss": "the park",
+			"glosses": {
+				"hi": "पार्क / उद्यान",
+				"en": "the park",
+				"bn": "পার্ক / উদ্যান",
+				"mr": "उद्यान / बाग",
+				"gu": "બગીચો / પાર્ક",
+				"pa": "ਪਾਰਕ / ਬਾਗ਼",
+				"ta": "பூங்கா",
+				"te": "పార్కు / ఉద్యానవనం",
+				"kn": "ಉದ್ಯಾನವನ / ಪಾರ್ಕ್",
+				"ml": "പാർക്ക് / ഉദ്യാനം",
+				"or": "ପାର୍କ / ଉଦ୍ୟାନ",
+				"as": "পাৰ্ক / উদ্যান"
+			},
+			"forms": ["parcs", "au parc", "du parc"],
+			"example": {
+				"french": "Le soir, les familles marchent au parc.",
+				"englishGloss": "In the evening, families walk in the park.",
+				"glosses": {
+					"hi": "शाम को परिवार पार्क में टहलते हैं।",
+					"en": "In the evening, families walk in the park.",
+					"bn": "সন্ধ্যায় পরিবারগুলো পার্কে হাঁটাহাঁটি করে.",
+					"mr": "संध्याकाळी कुटुंबे उद्यानात चालतात.",
+					"gu": "સાંજે પરિવારો બગીચામાં ચાલે છે.",
+					"pa": "ਸ਼ਾਮ ਨੂੰ ਪਰਿਵਾਰ ਪਾਰਕ ਵਿੱਚ ਸੈਰ ਕਰਦੇ ਹਨ.",
+					"ta": "மாலையில் குடும்பங்கள் பூங்காவில் நடக்கின்றன.",
+					"te": "సాయంత్రం కుటుంబాలు పార్కులో నడుస్తాయి.",
+					"kn": "ಸಂಜೆ ಕುಟುಂಬಗಳು ಉದ್ಯಾನದಲ್ಲಿ ನಡೆಯುತ್ತವೆ.",
+					"ml": "വൈകുന്നേരങ്ങളിൽ കുടുംബങ്ങൾ പാർക്കിൽ നടക്കുന്നു.",
+					"or": "ସନ୍ଧ୍ୟାରେ ପରିବାରମାନେ ପାର୍କରେ ବୁଲନ୍ତି.",
+					"as": "গধূলি পৰিয়ালবোৰে পাৰ্কত খোজ কাঢ়ে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a1-city-presde",
+			"french": "près de",
+			"gender": "none",
+			"ipa": "pʁɛ də",
+			"hindiGloss": "के पास / नज़दीक",
+			"englishGloss": "near / close to",
+			"glosses": {
+				"hi": "के पास / नज़दीक",
+				"en": "near / close to",
+				"bn": "কাছে / নিকটে",
+				"mr": "जवळ",
+				"gu": "નજીક / પાસે",
+				"pa": "ਨੇੜੇ / ਕੋਲ",
+				"ta": "அருகில்",
+				"te": "దగ్గరలో",
+				"kn": "ಹತ್ತಿರ",
+				"ml": "അടുത്ത്",
+				"or": "ପାଖରେ / ନିକଟରେ",
+				"as": "ওচৰত"
+			},
+			"forms": ["près du", "près de la", "près de l'"],
+			"example": {
+				"french": "Notre hôtel est près du musée.",
+				"englishGloss": "Our hotel is near the museum.",
+				"glosses": {
+					"hi": "हमारा होटल संग्रहालय के पास है।",
+					"en": "Our hotel is near the museum.",
+					"bn": "আমাদের হোটেলটি জাদুঘরের কাছে.",
+					"mr": "आमचे हॉटेल संग्रहालयाजवळ आहे.",
+					"gu": "અમારી હોટેલ સંગ્રહાલયની નજીક છે.",
+					"pa": "ਸਾਡਾ ਹੋਟਲ ਅਜਾਇਬ ਘਰ ਦੇ ਨੇੜੇ ਹੈ.",
+					"ta": "எங்கள் விடுதி அருங்காட்சியகத்திற்கு அருகில் உள்ளது.",
+					"te": "మా హోటల్ మ్యూజియంకు దగ్గరలో ఉంది.",
+					"kn": "ನಮ್ಮ ಹೋಟೆಲ್ ವಸ್ತುಸಂಗ್ರಹಾಲಯದ ಹತ್ತಿರ ಇದೆ.",
+					"ml": "ഞങ്ങളുടെ ഹോട്ടൽ മ്യൂസിയത്തിന് അടുത്താണ്.",
+					"or": "ଆମ ହୋଟେଲ ସଂଗ୍ରହାଳୟ ପାଖରେ ଅଛି.",
+					"as": "আমাৰ হোটেলখন সংগ্ৰহালয়ৰ ওচৰত আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenInteraction"]
+		},
+		{
+			"id": "a1-city-loinde",
+			"french": "loin de",
+			"gender": "none",
+			"ipa": "lwɛ̃ də",
+			"hindiGloss": "से दूर",
+			"englishGloss": "far from",
+			"glosses": {
+				"hi": "से दूर",
+				"en": "far from",
+				"bn": "থেকে দূরে",
+				"mr": "पासून दूर",
+				"gu": "થી દૂર",
+				"pa": "ਤੋਂ ਦੂਰ",
+				"ta": "தொலைவில்",
+				"te": "దూరంగా",
+				"kn": "ದೂರದಲ್ಲಿ",
+				"ml": "അകലെ / ദൂരെ",
+				"or": "ଠାରୁ ଦୂରରେ",
+				"as": "পৰা দূৰত"
+			},
+			"forms": ["loin du", "loin de la", "loin de l'"],
+			"example": {
+				"french": "L'aéroport est loin du centre-ville.",
+				"englishGloss": "The airport is far from the city centre.",
+				"glosses": {
+					"hi": "हवाई अड्डा शहर के केंद्र से दूर है।",
+					"en": "The airport is far from the city centre.",
+					"bn": "বিমানবন্দরটি শহরের কেন্দ্র থেকে দূরে.",
+					"mr": "विमानतळ शहराच्या केंद्रापासून दूर आहे.",
+					"gu": "એરપોર્ટ શહેરના કેન્દ્રથી દૂર છે.",
+					"pa": "ਹਵਾਈ ਅੱਡਾ ਸ਼ਹਿਰ ਦੇ ਕੇਂਦਰ ਤੋਂ ਦੂਰ ਹੈ.",
+					"ta": "விமான நிலையம் நகர மையத்திலிருந்து தொலைவில் உள்ளது.",
+					"te": "విమానాశ్రయం నగర కేంద్రం నుండి దూరంగా ఉంది.",
+					"kn": "ವಿಮಾನ ನಿಲ್ದಾಣ ನಗರ ಕೇಂದ್ರದಿಂದ ದೂರದಲ್ಲಿದೆ.",
+					"ml": "വിമാനത്താവളം നഗരമധ്യത്തിൽ നിന്ന് അകലെയാണ്.",
+					"or": "ବିମାନବନ୍ଦର ସହର କେନ୍ଦ୍ରଠାରୁ ଦୂରରେ ଅଛି.",
+					"as": "বিমানবন্দৰটো চহৰৰ কেন্দ্ৰৰ পৰা দূৰত আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a1-city-enface",
+			"french": "en face de",
+			"gender": "none",
+			"ipa": "ɑ̃ fas də",
+			"hindiGloss": "के ठीक सामने",
+			"englishGloss": "opposite / across from",
+			"glosses": {
+				"hi": "के ठीक सामने",
+				"en": "opposite / across from",
+				"bn": "ঠিক বিপরীত দিকে",
+				"mr": "समोरच / विरुद्ध बाजूस",
+				"gu": "બરાબર સામે",
+				"pa": "ਬਿਲਕੁਲ ਸਾਹਮਣੇ",
+				"ta": "எதிரே / எதிர்ப்பக்கத்தில்",
+				"te": "ఎదురుగా",
+				"kn": "ಎದುರುಗಡೆ",
+				"ml": "എതിർവശത്ത്",
+				"or": "ଠିକ୍ ସମ୍ମୁଖରେ",
+				"as": "ঠিক সন্মুখত"
+			},
+			"forms": ["en face du", "en face de la", "en face de l'"],
+			"example": {
+				"french": "La librairie est en face de la gare.",
+				"englishGloss": "The bookshop is opposite the train station.",
+				"glosses": {
+					"hi": "किताबों की दुकान रेलवे स्टेशन के ठीक सामने है।",
+					"en": "The bookshop is opposite the train station.",
+					"bn": "বইয়ের দোকানটি রেল স্টেশনের ঠিক উল্টো দিকে.",
+					"mr": "पुस्तकांचे दुकान रेल्वे स्थानकाच्या समोरच आहे.",
+					"gu": "પુસ્તકોની દુકાન રેલવે સ્ટેશનની બરાબર સામે છે.",
+					"pa": "ਕਿਤਾਬਾਂ ਦੀ ਦੁਕਾਨ ਰੇਲਵੇ ਸਟੇਸ਼ਨ ਦੇ ਬਿਲਕੁਲ ਸਾਹਮਣੇ ਹੈ.",
+					"ta": "புத்தகக் கடை ரயில் நிலையத்திற்கு எதிரே உள்ளது.",
+					"te": "పుస్తకాల దుకాణం రైలు స్టేషన్‌కు ఎదురుగా ఉంది.",
+					"kn": "ಪುಸ್ತಕದ ಅಂಗಡಿ ರೈಲು ನಿಲ್ದಾಣದ ಎದುರುಗಡೆ ಇದೆ.",
+					"ml": "പുസ്തകക്കട റെയിൽവേ സ്റ്റേഷന് എതിർവശത്താണ്.",
+					"or": "ବହି ଦୋକାନ ରେଳ ଷ୍ଟେସନର ଠିକ୍ ସମ୍ମୁଖରେ ଅଛି.",
+					"as": "কিতাপৰ দোকানখন ৰেলৱে ষ্টেচনৰ ঠিক সন্মুখত আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenInteraction"]
 		}
 	],
 	"exercises": [
@@ -282,8 +632,8 @@
 			"type": "gender",
 			"id": "a1-u8-ex1",
 			"cardId": "a1-city-marche",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Locate places and give simple directions (A1: can ask for and give directions using a map or in the street).",
+			"hint": "Recall the contraction in « Je vais au marché ».",
+			"coachNote": "Most nouns ending in -é that are not -té/-tié are masculine, like le marché and le café.",
 			"noun": "marché",
 			"answer": "masculine",
 			"articleStyle": "definite"
@@ -292,8 +642,8 @@
 			"type": "cloze",
 			"id": "a1-u8-ex2",
 			"cardId": "a1-city-marche",
-			"hint": "à + le contracts to one word.",
-			"coachNote": "Locate places and give simple directions (A1: can ask for and give directions using a map or in the street).",
+			"hint": "à + le always contracts into one short word.",
+			"coachNote": "Never write *à le in French — merge them to au before masculine singular nouns.",
 			"text": "Use the contraction: « Je vais {{}} marché. » (à + le)",
 			"answer": "au",
 			"accept": ["au"]
@@ -302,25 +652,26 @@
 			"type": "dictation",
 			"id": "a1-u8-ex3",
 			"cardId": "a1-city-toutdroit",
-			"hint": "A direction: go straight.",
-			"coachNote": "Locate places and give simple directions (A1: can ask for and give directions using a map or in the street).",
+			"hint": "Notice the silent final -t in both tout and droit.",
+			"coachNote": "Allez is the polite imperative form used when giving directions to strangers.",
 			"audioText": "Allez tout droit.",
 			"answer": "Allez tout droit",
-			"accept": ["allez tout droit"]
+			"accept": ["allez tout droit", "allez tout droit."]
 		},
 		{
 			"type": "reorder",
 			"id": "a1-u8-ex4",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Locate places and give simple directions (A1: can ask for and give directions using a map or in the street).",
+			"cardId": "a1-city-ilya",
+			"hint": "Start with the fixed phrase Il y a, then the noun and place.",
+			"coachNote": "Il y a stays the same for singular and plural nouns: il y a une gare / il y a deux gares.",
 			"prompt": "Build: “There is a station here.”",
 			"words": ["Il", "y", "a", "une", "gare", "ici"]
 		},
 		{
 			"type": "matching",
 			"id": "a1-u8-ex5",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Locate places and give simple directions (A1: can ask for and give directions using a map or in the street).",
+			"hint": "Connect each street direction with its English equivalent.",
+			"coachNote": "Pair these three phrases with verbs like tournez (turn) or allez (go).",
 			"prompt": "Match directions to English.",
 			"pairs": [
 				{
@@ -341,12 +692,115 @@
 			"type": "translation",
 			"id": "a1-u8-ex6",
 			"cardId": "a1-city-gare",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Locate places and give simple directions (A1: can ask for and give directions using a map or in the street).",
-			"prompt": "the train station",
+			"hint": "Note that la gare specifically refers to trains, not buses.",
+			"coachNote": "Keep the definite article in English; a bus station is la gare routière.",
+			"prompt": "la gare",
 			"direction": "fr-en",
 			"answer": "the train station",
-			"accept": ["train station", "the station", "station"]
+			"accept": ["the train station", "train station", "the station", "station"]
+		},
+		{
+			"type": "gender",
+			"id": "a1-u8-ex7",
+			"cardId": "a1-city-pharmacie",
+			"hint": "Words ending in -ie are almost always feminine in French.",
+			"coachNote": "Say une pharmacie or à la pharmacie — no contraction is needed with la.",
+			"noun": "pharmacie",
+			"answer": "feminine",
+			"articleStyle": "indefinite"
+		},
+		{
+			"type": "cloze",
+			"id": "a1-u8-ex8",
+			"cardId": "a1-city-presde",
+			"hint": "Just like à + le = au, de + le contracts into one word.",
+			"coachNote": "Because le parc is masculine singular starting with a consonant, près de le becomes près du.",
+			"text": "La librairie est près {{}} parc. (de + le)",
+			"answer": "du",
+			"accept": ["du"]
+		},
+		{
+			"type": "mcq",
+			"id": "a1-u8-ex9",
+			"cardId": "a1-city-banque",
+			"hint": "Check the gender of banque before picking the preposition.",
+			"coachNote": "Feminine singular nouns starting with a consonant keep à la without contracting.",
+			"prompt": "Complete the sentence: « Vikram va ___ banque. »",
+			"options": ["à la", "au", "aux", "à l'"],
+			"answerIndex": 0,
+			"explanation": "banque is feminine singular, so French uses « à la banque »."
+		},
+		{
+			"type": "conjugation",
+			"id": "a1-u8-ex10",
+			"cardId": "a1-city-toutdroit",
+			"hint": "Use the polite vous form of aller for giving directions.",
+			"coachNote": "The polite imperative Allez ! shares the same spelling as the present tense vous allez.",
+			"verb": "aller",
+			"pronoun": "vous",
+			"prompt": "Conjugate « aller »: Vous ___ tout droit puis à gauche.",
+			"answer": "allez",
+			"accept": ["allez"]
+		},
+		{
+			"type": "reorder",
+			"id": "a1-u8-ex11",
+			"cardId": "a1-city-enface",
+			"hint": "Place the subject first, then est, en face de, and la gare.",
+			"coachNote": "Remember de does not contract before feminine la: en face de la gare.",
+			"prompt": "Build: “The bookshop is opposite the train station.”",
+			"words": ["La", "librairie", "est", "en", "face", "de", "la", "gare"]
+		},
+		{
+			"type": "dictation",
+			"id": "a1-u8-ex12",
+			"cardId": "a1-city-loinde",
+			"hint": "Listen for the circumflex vowel in hôpital and the contraction du.",
+			"coachNote": "Centre-ville is hyphenated in French and masculine, so loin de le becomes loin du.",
+			"audioText": "L'hôpital est loin du centre-ville.",
+			"answer": "L'hôpital est loin du centre-ville",
+			"accept": [
+				"l'hopital est loin du centre-ville",
+				"l'hôpital est loin du centre-ville",
+				"l'hopital est loin du centre ville",
+				"l'hôpital est loin du centre ville",
+				"l'hopital est loin du centre-ville.",
+				"l'hôpital est loin du centre-ville."
+			]
+		},
+		{
+			"type": "matching",
+			"id": "a1-u8-ex13",
+			"hint": "Match each French location expression to its meaning.",
+			"coachNote": "All three de-expressions contract with le/les (du/des) but stay separate with la/l'.",
+			"prompt": "Match each location phrase to English.",
+			"pairs": [
+				{
+					"left": "près de",
+					"right": "near"
+				},
+				{
+					"left": "loin de",
+					"right": "far from"
+				},
+				{
+					"left": "en face de",
+					"right": "opposite"
+				},
+				{
+					"left": "il y a",
+					"right": "there is / there are"
+				}
+			]
+		},
+		{
+			"type": "speak",
+			"id": "a1-u8-ex14",
+			"cardId": "a1-city-pharmacie",
+			"hint": "Start politely with Excusez-moi and pause briefly before où.",
+			"coachNote": "Pronounce pharmacie with a clean /f/ for ph- and stress the final syllable -cie.",
+			"phrase": "Excusez-moi, où est la pharmacie ?",
+			"audioText": "Excusez-moi, où est la pharmacie ?"
 		}
 	]
 }

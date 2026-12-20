@@ -6,14 +6,10 @@
 	"objective": "Describe clothes and colours with correct adjective agreement (A1: can describe everyday objects and clothing with simple adjectives).",
 	"bridge": {
 		"title": "Bridge from Hindi / English: colours change to match the noun",
-		"body": "In French, a colour used as an adjective agrees with its noun: **un pull vert** (masc.), **une robe verte** (fem.), **des robes vertes** (plural). The endings **-e** and **-s** are added just like Hindi adjectives shift — think **अच्छा** → **अच्छी** when the noun turns feminine. Handy analogy, not an exact rule: some French colours never change (**rouge**, **jaune**, **orange**), and Hindi **लाल** never changes either. English adjectives never change at all (“a green dress”, “green dresses”). Also learn **ce pull**, **cette robe**, **ces chaussures** = “this / these”.",
+		"body": "In French, most colour adjectives agree in gender and number with the noun they describe: **un pull vert** (masc.), **une robe verte** (fem.), **des robes vertes** (fem. pl.). It works a bit like Hindi adjectives shifting from **अच्छा** to **अच्छी** with a feminine noun. Colours already ending in **-e** stay unchanged in the singular (**rouge**, **jaune**), just like Hindi **लाल** never changes. Also note the demonstratives **ce pull**, **cette robe**, and **ces chaussures** = \"this / these\".",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"Les vêtements et les couleurs — Clothes & colours\"?",
-			"options": [
-				"Focus on: colours agree in gender and number with the noun",
-				"French adjectives never change form",
-				"Only nouns matter, never colours"
-			],
+			"prompt": "Which phrase shows correct colour adjective agreement in French?",
+			"options": ["une robe verte", "une robe vert", "un pull verte", "des robes verte"],
 			"answerIndex": 0
 		}
 	},
@@ -33,33 +29,34 @@
 				"gu": "સ્વેટર / પુલઓવર",
 				"pa": "ਸਵੈਟਰ / ਪੁਲਓਵਰ",
 				"ta": "ஸ்வெட்டர் / புல்ஓவர்",
-				"te": "స్వెటర్ / పుల్‌ఓవర్",
-				"kn": "ಸ್ವೆಟರ್ / ಪುಲ್‌ಓವರ್",
+				"te": "స్వెటర్",
+				"kn": "ಸ್ವೆಟರ್",
 				"ml": "ഒരു സ്വെറ്റർ / പുൾഓവർ",
 				"or": "ଗୋଟିଏ ସ୍ୱେଟର / ପୁଲଓଭର",
 				"as": "এটা চুৱেটাৰ / পুলঅভাৰ"
 			},
+			"forms": ["pull", "pulls"],
 			"example": {
-				"french": "Arjun porte un pull vert au marché.",
-				"englishGloss": "Arjun is wearing a green sweater at the market.",
+				"french": "Vikram porte un pull vert au marché.",
+				"englishGloss": "Vikram is wearing a green sweater at the market.",
 				"glosses": {
-					"hi": "अर्जुन बाज़ार में हरा स्वेटर पहनता है।",
-					"en": "Arjun is wearing a green sweater at the market.",
-					"bn": "সোয়েটার / পুলওভার",
-					"mr": "अर्जुन बाजारात हिरवा स्वेटर घालतो.",
-					"gu": "અર્જુન બજારમાં લીલો સ્વેટર પહેરે છે.",
-					"pa": "ਅਰਜੁਨ ਬਾਜ਼ਾਰ ਵਿੱਚ ਹਰਾ ਸਵੈਟਰ ਪਹਿਨਦਾ ਹੈ।",
-					"ta": "அர்ஜுன் சந்தையில் பச்சை ஸ்வெட்டர் அணிந்துள்ளான்.",
-					"te": "అర్జున్ మార్కెట్‌లో ఆకుపచ్చ స్వెటర్ ధరించాడు.",
-					"kn": "ಅರ್ಜುನ್ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಹಸಿರು ಸ್ವೆಟರ್ ಧರಿಸಿದ್ದಾನೆ.",
-					"ml": "അർജുൻ ചന്തയിൽ ഒരു പച്ച സ്വെറ്റർ ധരിച്ചിരിക്കുന്നു.",
-					"or": "ଅର୍ଜୁନ ବଜାରରେ ଗୋଟିଏ ସବୁଜ ସ୍ୱେଟର ପିନ୍ଧିଛି।",
-					"as": "অৰ্জুনে বজাৰত এটা সেউজীয়া চুৱেটাৰ পিন্ধি আছে।"
+					"hi": "विक्रम बाज़ार में हरा स्वेटर पहने हुए है।",
+					"en": "Vikram is wearing a green sweater at the market.",
+					"bn": "বিক্রম বাজারে একটি সবুজ সোয়েটার পরে আছে.",
+					"mr": "विक्रमने बाजारात हिरवा स्वेटर घातला आहे.",
+					"gu": "વિક્રમે બજારમાં લીલું સ્વેટર પહેર્યું છે.",
+					"pa": "ਵਿਕਰਮ ਨੇ ਬਾਜ਼ਾਰ ਵਿੱਚ ਹਰਾ ਸਵੈਟਰ ਪਾਇਆ ਹੋਇਆ ਹੈ.",
+					"ta": "விக்ரம் சந்தையில் பச்சை ஸ்வெட்டர் அணிந்துள்ளான்.",
+					"te": "విక్రమ్ మార్కెట్‌లో ఆకుపచ్చ స్వెటర్ ధరించాడు.",
+					"kn": "ವಿಕ್ರಮ್ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಹಸಿರು ಸ್ವೆಟರ್ ಧರಿಸಿದ್ದಾನೆ.",
+					"ml": "വിക്രം ചന്തയിൽ ഒരു പച്ച സ്വെറ്റർ ധരിച്ചിരിക്കുന്നു.",
+					"or": "ବିକ୍ରମ ବଜାରରେ ଗୋଟିଏ ସବୁଜ ସ୍ୱେଟର ପିନ୍ଧିଛନ୍ତି.",
+					"as": "বিক্ৰমে বজাৰত এটা সেউজীয়া চুৱেটাৰ পিন্ধি আছে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenProduction"]
 		},
 		{
 			"id": "a1-cl-chemise",
@@ -82,27 +79,28 @@
 				"or": "ଗୋଟିଏ ସାର୍ଟ",
 				"as": "এটা চোলা / চাৰ্ট"
 			},
+			"forms": ["chemise", "chemises"],
 			"example": {
-				"french": "Priya aime la chemise blanche.",
-				"englishGloss": "Priya likes the white shirt.",
+				"french": "Sneha aime la chemise blanche de cette boutique.",
+				"englishGloss": "Sneha likes the white shirt from this shop.",
 				"glosses": {
-					"hi": "प्रिया को सफ़ेद कमीज़ पसंद है।",
-					"en": "Priya likes the white shirt.",
-					"bn": "শার্ট / জামা",
-					"mr": "प्रियाला पांढरा शर्ट आवडतो.",
-					"gu": "પ્રિયાને સફેદ શર્ટ ગમે છે.",
-					"pa": "ਪ੍ਰਿਯਾ ਨੂੰ ਚਿੱਟੀ ਕਮੀਜ਼ ਪਸੰਦ ਹੈ।",
-					"ta": "பிரியாவுக்கு வெள்ளை சட்டை பிடிக்கும்.",
-					"te": "ప్రియకు తెల్ల చొక్కా ఇష్టం.",
-					"kn": "ಪ್ರಿಯಾಗೆ ಬಿಳಿ ಅಂಗಿ ಇಷ್ಟ.",
-					"ml": "പ്രിയയ്ക്ക് ആ വെള്ള ഷർട്ട് ഇഷ്ടമാണ്.",
-					"or": "ପ୍ରିୟା ଧଳା ସାର୍ଟଟି ପସନ୍ଦ କରେ।",
-					"as": "প্ৰিয়াই বগা চোলাটো ভাল পায়।"
+					"hi": "स्नेहा को इस दुकान की सफ़ेद कमीज़ पसंद है।",
+					"en": "Sneha likes the white shirt from this shop.",
+					"bn": "স্নেহা এই দোকানের সাদা শার্টটি পছন্দ করে.",
+					"mr": "स्नेहाला या दुकानातील पांढरा शर्ट आवडतो.",
+					"gu": "સ્નેહાને આ દુકાનનો સફેદ શર્ટ ગમે છે.",
+					"pa": "ਸਨੇਹਾ ਨੂੰ ਇਸ ਦੁਕਾਨ ਦੀ ਚਿੱਟੀ ਕਮੀਜ਼ ਪਸੰਦ ਹੈ.",
+					"ta": "ஸ்நேஹாவுக்கு இந்தக் கடையின் வெள்ளை சட்டை பிடிக்கும்.",
+					"te": "స్నేహకు ఈ దుకాణంలోని తెల్ల చొక్కా ఇష్టం.",
+					"kn": "ಸ್ನೇಹಾಗೆ ಈ ಅಂಗಡಿಯ ಬಿಳಿ ಅಂಗಿ ಇಷ್ಟ.",
+					"ml": "സ്നേഹയ്ക്ക് ഈ കടയിലെ വെള്ള ഷർട്ട് ഇഷ്ടമാണ്.",
+					"or": "ସ୍ନେହାଙ୍କୁ ଏହି ଦୋକାନର ଧଳା ସାର୍ଟଟି ପସନ୍ଦ.",
+					"as": "স্নেহাই এই দোকানখনৰ বগা চোলাটো ভাল পায়."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenInteraction"]
 		},
 		{
 			"id": "a1-cl-pantalon",
@@ -118,44 +116,45 @@
 				"mr": "पँट / पतलून",
 				"gu": "પેન્ટ / પાટલૂન",
 				"pa": "ਪੈਂਟ / ਪਤਲੂਨ",
-				"ta": "பேண்ட் / கால்சட்டை",
+				"ta": "கால்சட்டை / பேண்ட்",
 				"te": "ప్యాంటు",
-				"kn": "ಪ್ಯಾಂಟ್ / ಪ್ಯಾಂಟು",
+				"kn": "ಪ್ಯಾಂಟ್",
 				"ml": "പാന്റ്സ് / ഒരു ജോഡി പാന്റ്സ്",
 				"or": "ପ୍ୟାଣ୍ଟ / ଗୋଟିଏ ପ୍ୟାଣ୍ଟ",
 				"as": "পেণ্ট / এযোৰ পেণ্ট"
 			},
+			"forms": ["pantalon", "pantalons"],
 			"example": {
 				"french": "Il y a un pantalon noir dans le magasin.",
 				"englishGloss": "There is a black pair of trousers in the shop.",
 				"glosses": {
 					"hi": "दुकान में एक काली पैंट है।",
 					"en": "There is a black pair of trousers in the shop.",
-					"bn": "প্যান্ট / পাতলুন",
+					"bn": "দোকানে একটি কালো প্যান্ট আছে.",
 					"mr": "दुकानात एक काळी पँट आहे.",
 					"gu": "દુકાનમાં એક કાળી પેન્ટ છે.",
-					"pa": "ਦੁਕਾਨ ਵਿੱਚ ਇੱਕ ਕਾਲੀ ਪੈਂਟ ਹੈ।",
-					"ta": "கடையில் ஒரு கருப்பு பேண்ட் உள்ளது.",
+					"pa": "ਦੁਕਾਨ ਵਿੱਚ ਇੱਕ ਕਾਲੀ ਪੈਂਟ ਹੈ.",
+					"ta": "கடையில் ஒரு கருப்பு கால்சட்டை உள்ளது.",
 					"te": "దుకాణంలో ఒక నల్ల ప్యాంటు ఉంది.",
-					"kn": "ಅಂಗಡಿಯಲ್ಲಿ ಒಂದು ಕಪ್ಪು ಪ್ಯಾಂಟು ಇದೆ.",
+					"kn": "ಅಂಗಡಿಯಲ್ಲಿ ಒಂದು ಕಪ್ಪು ಪ್ಯಾಂಟ್ ಇದೆ.",
 					"ml": "കടയിൽ ഒരു കറുത്ത പാന്റ്സ് ഉണ്ട്.",
-					"or": "ଦୋକାନରେ ଗୋଟିଏ କଳା ପ୍ୟାଣ୍ଟ ଅଛି।",
-					"as": "দোকানখনত এযোৰ ক'লা পেণ্ট আছে।"
+					"or": "ଦୋକାନରେ ଗୋଟିଏ କଳା ପ୍ୟାଣ୍ଟ ଅଛି.",
+					"as": "দোকানখনত এযোৰ ক'লা পেণ্ট আছে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "writing"]
 		},
 		{
 			"id": "a1-cl-robe",
 			"french": "une robe",
 			"gender": "feminine",
 			"ipa": "yn ʁɔb",
-			"hindiGloss": "फ़्रॉक / गाउन",
+			"hindiGloss": "फ़्रॉक / गाउन / ड्रेस",
 			"englishGloss": "a dress",
 			"glosses": {
-				"hi": "फ़्रॉक / गाउन",
+				"hi": "फ़्रॉक / गाउन / ड्रेस",
 				"en": "a dress",
 				"bn": "পোশাক / গাউন",
 				"mr": "ड्रेस / झगा",
@@ -168,27 +167,28 @@
 				"or": "ଗୋଟିଏ ଡ୍ରେସ୍ / ଫ୍ରକ୍",
 				"as": "এটা ফ্ৰক"
 			},
+			"forms": ["robe", "robes"],
 			"example": {
 				"french": "Pour le mariage, Ananya porte une robe rouge.",
 				"englishGloss": "For the wedding, Ananya is wearing a red dress.",
 				"glosses": {
 					"hi": "शादी के लिए अनन्या लाल फ़्रॉक पहनती है।",
 					"en": "For the wedding, Ananya is wearing a red dress.",
-					"bn": "পোশাক / গাউন",
+					"bn": "বিয়ের জন্য অনন্যা একটি লাল পোশাক পরেছে.",
 					"mr": "लग्नासाठी अनन्या लाल ड्रेस घालते.",
 					"gu": "લગ્ન માટે અનન્યા લાલ ડ્રેસ પહેરે છે.",
-					"pa": "ਵਿਆਹ ਲਈ ਅਨਨਿਆ ਲਾਲ ਡਰੈੱਸ ਪਹਿਨਦੀ ਹੈ।",
+					"pa": "ਵਿਆਹ ਲਈ ਅਨਨਿਆ ਲਾਲ ਡਰੈੱਸ ਪਹਿਨਦੀ ਹੈ.",
 					"ta": "திருமணத்திற்கு அனன்யா சிவப்பு உடை அணிகிறாள்.",
 					"te": "పెళ్లికి అనన్య ఎర్ర గౌను ధరిస్తుంది.",
 					"kn": "ಮದುವೆಗೆ ಅನನ್ಯ ಕೆಂಪು ಉಡುಗೆ ಧರಿಸುತ್ತಾಳೆ.",
 					"ml": "വിവാഹത്തിന് അനന്യ ഒരു ചുവന്ന ഗൗൺ ധരിക്കുന്നു.",
-					"or": "ବିବାହ ପାଇଁ ଅନନ୍ୟା ଗୋଟିଏ ଲାଲ ଡ୍ରେସ୍ ପିନ୍ଧିଛି।",
-					"as": "বিয়াৰ বাবে অনন্যাই এটা ৰঙা ফ্ৰক পিন্ধিছে।"
+					"or": "ବିବାହ ପାଇଁ ଅନନ୍ୟା ଗୋଟିଏ ଲାଲ ଡ୍ରେସ୍ ପିନ୍ଧିଛନ୍ତି.",
+					"as": "বিয়াৰ বাবে অনন্যাই এটা ৰঙা ফ্ৰক পিন্ধিছে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenProduction"]
 		},
 		{
 			"id": "a1-cl-chaussures",
@@ -200,7 +200,7 @@
 			"glosses": {
 				"hi": "जूते",
 				"en": "shoes",
-				"bn": "জুতা",
+				"bn": "জুতো",
 				"mr": "बूट / जोडे",
 				"gu": "જૂતાં / બૂટ",
 				"pa": "ਜੁੱਤੀਆਂ",
@@ -211,27 +211,28 @@
 				"or": "ଜୋତା",
 				"as": "জোতা"
 			},
+			"forms": ["chaussure", "chaussures"],
 			"example": {
-				"french": "Priya aime les chaussures bleues du bazar.",
-				"englishGloss": "Priya likes the blue shoes from the bazaar.",
+				"french": "Karthik cherche des chaussures bleues confortables.",
+				"englishGloss": "Karthik is looking for comfortable blue shoes.",
 				"glosses": {
-					"hi": "प्रिया को बाज़ार के नीले जूते पसंद हैं।",
-					"en": "Priya likes the blue shoes from the bazaar.",
-					"bn": "জুতা",
-					"mr": "प्रियाला बाजारातील निळे बूट आवडतात.",
-					"gu": "પ્રિયાને બજારના વાદળી બૂટ ગમે છે.",
-					"pa": "ਪ੍ਰਿਯਾ ਨੂੰ ਬਾਜ਼ਾਰ ਦੀਆਂ ਨੀਲੀਆਂ ਜੁੱਤੀਆਂ ਪਸੰਦ ਹਨ।",
-					"ta": "பிரியாவுக்கு சந்தையின் நீல காலணிகள் பிடிக்கும்.",
-					"te": "ప్రియకు బజారులోని నీలి బూట్లు ఇష్టం.",
-					"kn": "ಪ್ರಿಯಾಗೆ ಬಜಾರಿನ ನೀಲಿ ಬೂಟುಗಳು ಇಷ್ಟ.",
-					"ml": "പ്രിയയ്ക്ക് ബസാറിലെ നീല ഷൂസ് ഇഷ്ടമാണ്.",
-					"or": "ପ୍ରିୟା ବଜାରର ନୀଳ ଜୋତା ପସନ୍ଦ କରେ।",
-					"as": "প্ৰিয়াই বজাৰৰ নীলা জোতাযোৰ ভাল পায়।"
+					"hi": "कार्तिक आरामदायक नीले जूते ढूँढ रहा है।",
+					"en": "Karthik is looking for comfortable blue shoes.",
+					"bn": "কার্তিক আরামদায়ক নীল জুতো খুঁজছে.",
+					"mr": "कार्तिक आरामदायी निळे बूट शोधत आहे.",
+					"gu": "કાર્તિક આરામદાયક વાદળી બૂટ શોધી રહ્યો છે.",
+					"pa": "ਕਾਰਤਿਕ ਆਰਾਮਦਾਇਕ ਨੀਲੀਆਂ ਜੁੱਤੀਆਂ ਲੱਭ ਰਿਹਾ ਹੈ.",
+					"ta": "கார்த்திக் வசதியான நீல காலணிகளைத் தேடுகிறான்.",
+					"te": "కార్తీక్ సౌకర్యవంతమైన నీలి బూట్లను వెతుకుతున్నాడు.",
+					"kn": "ಕಾರ್ತಿಕ್ ಆರಾಮದಾಯಕ ನೀಲಿ ಬೂಟುಗಳನ್ನು ಹುಡುಕುತ್ತಿದ್ದಾನೆ.",
+					"ml": "കാർത്തിക് സുഖപ്രദമായ നീല ഷൂസ് തിരയുന്നു.",
+					"or": "କାର୍ତ୍ତିକ ଆରାମଦାୟକ ନୀଳ ଜୋତା ଖୋଜୁଛନ୍ତି.",
+					"as": "কাৰ্তিকে আৰামদায়ক নীলা জোতা বিচাৰি আছে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenInteraction"]
 		},
 		{
 			"id": "a1-cl-rouge",
@@ -254,22 +255,23 @@
 				"or": "ଲାଲ",
 				"as": "ৰঙা"
 			},
+			"forms": ["rouge", "rouges"],
 			"example": {
 				"french": "À Holi, le rouge est partout.",
 				"englishGloss": "At Holi, red is everywhere.",
 				"glosses": {
 					"hi": "होली में लाल रंग हर जगह होता है।",
 					"en": "At Holi, red is everywhere.",
-					"bn": "লাল",
+					"bn": "হোলিতে চারদিকে লাল রঙ দেখা যায়.",
 					"mr": "होळीत लाल रंग सर्वत्र असतो.",
 					"gu": "હોળીમાં લાલ રંગ બધે હોય છે.",
-					"pa": "ਹੋਲੀ ਵਿੱਚ ਲਾਲ ਰੰਗ ਹਰ ਥਾਂ ਹੁੰਦਾ ਹੈ।",
+					"pa": "ਹੋਲੀ ਵਿੱਚ ਲਾਲ ਰੰਗ ਹਰ ਥਾਂ ਹੁੰਦਾ ਹੈ.",
 					"ta": "ஹோலியில் சிவப்பு நிறம் எங்கும் இருக்கும்.",
 					"te": "హోలీలో ఎరుపు రంగు అంతటా ఉంటుంది.",
 					"kn": "ಹೋಳಿಯಲ್ಲಿ ಕೆಂಪು ಬಣ್ಣ ಎಲ್ಲೆಡೆ ಇರುತ್ತದೆ.",
 					"ml": "ഹോളിക്ക് എല്ലായിടത്തും ചുവപ്പാണ്.",
-					"or": "ହୋଲିରେ ସବୁଆଡ଼େ ଲାଲ ରଙ୍ଗ।",
-					"as": "হোলীত সকলোতে ৰঙা ৰং।"
+					"or": "ହୋଲିରେ ସବୁଆଡ଼େ ଲାଲ ରଙ୍ଗ ଥାଏ.",
+					"as": "হোলীত সকলোতে ৰঙা ৰং থাকে."
 				}
 			},
 			"fauxAmi": false,
@@ -295,24 +297,25 @@
 				"kn": "ಹಸಿರು",
 				"ml": "പച്ച (പുല്ലിംഗം / സ്ത്രീലിംഗം)",
 				"or": "ସବୁଜ (ପୁଂଲିଙ୍ଗ / ସ୍ତ୍ରୀଲିଙ୍ଗ)",
-				"as": "সেউজীয়া (পুং. / স্ত্ৰী.)"
+				"as": "সেউজীয়া"
 			},
+			"forms": ["vert", "verte", "verts", "vertes"],
 			"example": {
 				"french": "Un pull vert, une robe verte.",
 				"englishGloss": "A green sweater, a green dress.",
 				"glosses": {
 					"hi": "एक हरा स्वेटर, एक हरी फ़्रॉक।",
 					"en": "A green sweater, a green dress.",
-					"bn": "সবুজ",
+					"bn": "একটি সবুজ সোয়েটার, একটি সবুজ পোশাক.",
 					"mr": "एक हिरवा स्वेटर, एक हिरवी ड्रेस.",
-					"gu": "એક લીલો સ્વેટર, એક લીલી ડ્રેસ.",
-					"pa": "ਇੱਕ ਹਰਾ ਸਵੈਟਰ, ਇੱਕ ਹਰੀ ਡਰੈੱਸ।",
+					"gu": "એક લીલું સ્વેટર, એક લીલો ડ્રેસ.",
+					"pa": "ਇੱਕ ਹਰਾ ਸਵੈਟਰ, ਇੱਕ ਹਰੀ ਡਰੈੱਸ.",
 					"ta": "ஒரு பச்சை ஸ்வெட்டர், ஒரு பச்சை உடை.",
 					"te": "ఒక ఆకుపచ్చ స్వెటర్, ఒక ఆకుపచ్చ గౌను.",
 					"kn": "ಒಂದು ಹಸಿರು ಸ್ವೆಟರ್, ಒಂದು ಹಸಿರು ಉಡುಗೆ.",
 					"ml": "ഒരു പച്ച സ്വെറ്റർ, ഒരു പച്ച ഗൗൺ.",
-					"or": "ଗୋଟିଏ ସବୁଜ ସ୍ୱେଟର, ଗୋଟିଏ ସବୁଜ ଡ୍ରେସ୍।",
-					"as": "এটা সেউজীয়া চুৱেটাৰ, এটা সেউজীয়া ফ্ৰক।"
+					"or": "ଗୋଟିଏ ସବୁଜ ସ୍ୱେଟର, ଗୋଟିଏ ସବୁଜ ଡ୍ରେସ୍.",
+					"as": "এটা সেউজীয়া চুৱেটাৰ, এটা সেউজীয়া ফ্ৰক."
 				}
 			},
 			"fauxAmi": false,
@@ -340,27 +343,292 @@
 				"or": "ପିନ୍ଧିବା",
 				"as": "পিন্ধা"
 			},
+			"forms": ["porte", "portes", "portons", "portez", "portent"],
 			"example": {
 				"french": "Ananya porte un lehenga jaune au mariage.",
 				"englishGloss": "Ananya wears a yellow lehenga at the wedding.",
 				"glosses": {
 					"hi": "अनन्या शादी में पीला लहंगा पहनती है।",
 					"en": "Ananya wears a yellow lehenga at the wedding.",
-					"bn": "পরা",
+					"bn": "অনন্যা বিয়েতে একটি হলুদ লেহেঙ্গা পরে.",
 					"mr": "अनन्या लग्नात पिवळा लेहंगा घालते.",
-					"gu": "અનન્યા લગ્નમાં પીળો લેહંગા પહેરે છે.",
-					"pa": "ਅਨਨਿਆ ਵਿਆਹ ਵਿੱਚ ਪੀਲਾ ਲਹਿੰਗਾ ਪਹਿਨਦੀ ਹੈ।",
+					"gu": "અનન્યા લગ્નમાં પીળો લહેંગો પહેરે છે.",
+					"pa": "ਅਨਨਿਆ ਵਿਆਹ ਵਿੱਚ ਪੀਲਾ ਲਹਿੰਗਾ ਪਹਿਨਦੀ ਹੈ.",
 					"ta": "அனன்யா திருமணத்தில் மஞ்சள் லெஹங்கா அணிகிறாள்.",
 					"te": "అనన్య పెళ్లిలో పసుపు లెహంగా ధరిస్తుంది.",
 					"kn": "ಅನನ್ಯ ಮದುವೆಯಲ್ಲಿ ಹಳದಿ ಲೆಹಂಗಾ ಧರಿಸುತ್ತಾಳೆ.",
 					"ml": "വിവാഹത്തിന് അനന്യ ഒരു മഞ്ഞ ലെഹംഗ ധരിക്കുന്നു.",
-					"or": "ଅନନ୍ୟା ବିବାହରେ ଗୋଟିଏ ହଳଦିଆ ଲେହେଙ୍ଗା ପିନ୍ଧେ।",
-					"as": "অনন্যাই বিয়াত এটা হালধীয়া লেহেংগা পিন্ধে।"
+					"or": "ଅନନ୍ୟା ବିବାହରେ ଗୋଟିଏ ହଳଦିଆ ଲେହେଙ୍ଗା ପିନ୍ଧନ୍ତି.",
+					"as": "অনন্যাই বিয়াত এটা হালধীয়া লেহেংগা পিন্ধে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
 			"skills": ["spokenProduction", "writing"]
+		},
+		{
+			"id": "a1-cl-bleu",
+			"french": "bleu / bleue",
+			"gender": "none",
+			"ipa": "blø",
+			"hindiGloss": "नीला / नीली",
+			"englishGloss": "blue (masc. / fem.)",
+			"glosses": {
+				"hi": "नीला / नीली",
+				"en": "blue (masc. / fem.)",
+				"bn": "নীল",
+				"mr": "निळा / निळी",
+				"gu": "વાદળી",
+				"pa": "ਨੀਲਾ / ਨੀਲੀ",
+				"ta": "நீலம்",
+				"te": "నీలం",
+				"kn": "ನೀಲಿ",
+				"ml": "നീല",
+				"or": "ନୀଳ",
+				"as": "নীলা"
+			},
+			"forms": ["bleu", "bleue", "bleus", "bleues"],
+			"example": {
+				"french": "Ishaan achète une chemise bleue pour l'entretien.",
+				"englishGloss": "Ishaan is buying a blue shirt for the interview.",
+				"glosses": {
+					"hi": "ईशान इंटरव्यू के लिए नीली कमीज़ ख़रीद रहा है।",
+					"en": "Ishaan is buying a blue shirt for the interview.",
+					"bn": "ঈশান ইন্টারভিউয়ের জন্য একটি নীল শার্ট কিনছে.",
+					"mr": "ईशान मुलाखतीसाठी निळा शर्ट खरेदी करत आहे.",
+					"gu": "ઈશાન ઇન્ટરવ્યૂ માટે વાદળી શર્ટ ખરીદી રહ્યો છે.",
+					"pa": "ਈਸ਼ਾਨ ਇੰਟਰਵਿਊ ਲਈ ਨੀਲੀ ਕਮੀਜ਼ ਖ਼ਰੀਦ ਰਿਹਾ ਹੈ.",
+					"ta": "இஷான் நேர்காணலுக்காக நீல சட்டை வாங்குகிறான்.",
+					"te": "ఇషాన్ ఇంటర్వ్యూ కోసం నీలి చొక్కా కొంటున్నాడు.",
+					"kn": "ಇಶಾನ್ ಸಂದರ್ಶನಕ್ಕಾಗಿ ನೀಲಿ ಅಂಗಿ ಖರೀದಿಸುತ್ತಿದ್ದಾನೆ.",
+					"ml": "ഇഷാൻ അഭിമുഖത്തിനായി ഒരു നീല ഷർട്ട് വാങ്ങുന്നു.",
+					"or": "ଈଶାନ ସାକ୍ଷାତକାର ପାଇଁ ଗୋଟିଏ ନୀଳ ସାର୍ଟ କିଣୁଛନ୍ତି.",
+					"as": "ঈশানে সাক্ষাৎকাৰৰ বাবে এটা নীলা চোলা কিনি আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a1-cl-blanc",
+			"french": "blanc / blanche",
+			"gender": "none",
+			"ipa": "blɑ̃ / blɑ̃ʃ",
+			"hindiGloss": "सफ़ेद",
+			"englishGloss": "white (masc. / fem.)",
+			"glosses": {
+				"hi": "सफ़ेद",
+				"en": "white (masc. / fem.)",
+				"bn": "সাদা",
+				"mr": "पांढरा / पांढरी",
+				"gu": "સફેદ",
+				"pa": "ਚਿੱਟਾ / ਚਿੱਟੀ",
+				"ta": "வெள்ளை",
+				"te": "తెలుపు",
+				"kn": "ಬಿಳಿ",
+				"ml": "വെള്ള",
+				"or": "ଧଳା",
+				"as": "বগা"
+			},
+			"forms": ["blanc", "blanche", "blancs", "blanches"],
+			"example": {
+				"french": "Tara porte une écharpe blanche en hiver.",
+				"englishGloss": "Tara wears a white scarf in winter.",
+				"glosses": {
+					"hi": "तारा सर्दियों में सफ़ेद दुपट्टा पहनती है।",
+					"en": "Tara wears a white scarf in winter.",
+					"bn": "তারা শীতকালে একটি সাদা ওড়না পরে.",
+					"mr": "तारा हिवाळ्यात पांढरी शाल घालते.",
+					"gu": "તારા શિયાળામાં સફેદ શાલ પહેરે છે.",
+					"pa": "ਤਾਰਾ ਸਰਦੀਆਂ ਵਿੱਚ ਚਿੱਟਾ ਸਕਾਰਫ਼ ਪਹਿਨਦੀ ਹੈ.",
+					"ta": "தாரா குளிர்காலத்தில் வெள்ளை துப்பட்டா அணிகிறாள்.",
+					"te": "తార శీతాకాలంలో తెల్లటి స్కార్ఫ్ ధరిస్తుంది.",
+					"kn": "ತಾರಾ ಚಳಿಗಾಲದಲ್ಲಿ ಬಿಳಿ ಶಾಲು ಧರಿಸುತ್ತಾಳೆ.",
+					"ml": "താര മഞ്ഞുകാലത്ത് ഒരു വെള്ള ഷാൾ ധരിക്കുന്നു.",
+					"or": "ତାରା ଶୀତଦିନେ ଗୋଟିଏ ଧଳା ଓଢ଼ଣୀ ପିନ୍ଧନ୍ତି.",
+					"as": "তাৰাই শীতকালত এখন বগা স্কাৰ্ফ পিন্ধে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a1-cl-noir",
+			"french": "noir / noire",
+			"gender": "none",
+			"ipa": "nwaʁ",
+			"hindiGloss": "काला / काली",
+			"englishGloss": "black (masc. / fem.)",
+			"glosses": {
+				"hi": "काला / काली",
+				"en": "black (masc. / fem.)",
+				"bn": "কালো",
+				"mr": "काळा / काळी",
+				"gu": "કાળો / કાળી",
+				"pa": "ਕਾਲਾ / ਕਾਲੀ",
+				"ta": "கருப்பு",
+				"te": "నలుపు",
+				"kn": "ಕಪ್ಪು",
+				"ml": "കറുപ്പ്",
+				"or": "କଳା",
+				"as": "ক'লা"
+			},
+			"forms": ["noir", "noire", "noirs", "noires"],
+			"example": {
+				"french": "Ce sac noir va très bien avec mon manteau.",
+				"englishGloss": "This black bag goes very well with my coat.",
+				"glosses": {
+					"hi": "यह काला बैग मेरे कोट के साथ बहुत अच्छा लगता है।",
+					"en": "This black bag goes very well with my coat.",
+					"bn": "এই কালো ব্যাগটি আমার কোটের সঙ্গে খুব মানায়.",
+					"mr": "ही काळी पिशवी माझ्या कोटसोबत खूप छान दिसते.",
+					"gu": "આ કાળી બેગ મારા કોટ સાથે ખૂબ સરસ લાગે છે.",
+					"pa": "ਇਹ ਕਾਲਾ ਬੈਗ ਮੇਰੇ ਕੋਟ ਨਾਲ ਬਹੁਤ ਵਧੀਆ ਲੱਗਦਾ ਹੈ.",
+					"ta": "இந்தக் கருப்புப் பை என் கோட்டுடன் மிகவும் பொருத்தமாக உள்ளது.",
+					"te": "ఈ నల్ల బ్యాగ్ నా కోటుకు చాలా బాగా సరిపోతుంది.",
+					"kn": "ಈ ಕಪ್ಪು ಚೀಲ ನನ್ನ ಕೋಟಿಗೆ ತುಂಬಾ ಚೆನ್ನಾಗಿ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ.",
+					"ml": "ഈ കറുത്ത ബാഗ് എന്റെ കോട്ടിനോട് നന്നായി ചേരുന്നു.",
+					"or": "ଏହି କଳା ବ୍ୟାଗଟି ମୋ କୋଟ୍ ସହିତ ଭଲ ମାନୁଛି.",
+					"as": "এই ক'লা বেগটো মোৰ কোটটোৰ সৈতে বৰ ধুনীয়াকৈ মিলে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a1-cl-jaune",
+			"french": "jaune",
+			"gender": "none",
+			"ipa": "ʒon",
+			"hindiGloss": "पीला / पीली",
+			"englishGloss": "yellow",
+			"glosses": {
+				"hi": "पीला / पीली",
+				"en": "yellow",
+				"bn": "হলুদ",
+				"mr": "पिवळा / पिवळी",
+				"gu": "પીળો / પીળી",
+				"pa": "ਪੀਲਾ / ਪੀਲੀ",
+				"ta": "மஞ்சள்",
+				"te": "పసుపు",
+				"kn": "ಹಳದಿ",
+				"ml": "മഞ്ഞ",
+				"or": "ହଳଦିଆ",
+				"as": "হালধীয়া"
+			},
+			"forms": ["jaune", "jaunes"],
+			"example": {
+				"french": "Les fleurs jaunes décorent la porte pour la fête.",
+				"englishGloss": "The yellow flowers decorate the door for the festival.",
+				"glosses": {
+					"hi": "त्योहार के लिए पीले फूल दरवाज़े को सजाते हैं।",
+					"en": "The yellow flowers decorate the door for the festival.",
+					"bn": "উৎসবের জন্য হলুদ ফুল দরজা সাজায়.",
+					"mr": "सणासाठी पिवळी फुले दार सजवतात.",
+					"gu": "તહેવાર માટે પીળાં ફૂલો દરવાજાને શણગારે છે.",
+					"pa": "ਤਿਉਹਾਰ ਲਈ ਪੀਲੇ ਫੁੱਲ ਦਰਵਾਜ਼ੇ ਨੂੰ ਸਜਾਉਂਦੇ ਹਨ.",
+					"ta": "திருவிழாவிற்காக மஞ்சள் பூக்கள் கதவை அலங்கரிக்கின்றன.",
+					"te": "పండుగ కోసం పసుపు పూలు తలుపును అలంకరిస్తాయి.",
+					"kn": "ಹಬ್ಬಕ್ಕಾಗಿ ಹಳದಿ ಹೂವುಗಳು ಬಾಗಿಲನ್ನು ಅಲಂಕರಿಸುತ್ತವೆ.",
+					"ml": "ഉത്സവത്തിനായി മഞ്ഞ പൂക്കൾ വാതിൽ അലങ്കരിക്കുന്നു.",
+					"or": "ପର୍ବ ପାଇଁ ହଳଦିଆ ଫୁଲ ଦ୍ୱାରକୁ ସଜାଏ.",
+					"as": "উৎসৱৰ বাবে হালধীয়া ফুলে দুৱাৰখন সজাইছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a1-cl-veste",
+			"french": "une veste",
+			"gender": "feminine",
+			"ipa": "yn vɛst",
+			"hindiGloss": "जैकेट / कोट",
+			"englishGloss": "a jacket",
+			"glosses": {
+				"hi": "जैकेट / कोट",
+				"en": "a jacket",
+				"bn": "জ্যাকেট",
+				"mr": "जॅकेट",
+				"gu": "જેકેટ",
+				"pa": "ਜੈਕੇਟ",
+				"ta": "ஜாக்கெட் / மேல்சட்டை",
+				"te": "జాకెట్",
+				"kn": "ಜಾಕೆಟ್",
+				"ml": "ഒരു ജാക്കറ്റ്",
+				"or": "ଗୋଟିଏ ଜ୍ୟାକେଟ୍",
+				"as": "এটা জেকেট"
+			},
+			"forms": ["veste", "vestes"],
+			"example": {
+				"french": "Prends une veste légère, il y a du vent.",
+				"englishGloss": "Take a light jacket, it is windy.",
+				"glosses": {
+					"hi": "एक हल्की जैकेट ले लो, बाहर हवा चल रही है।",
+					"en": "Take a light jacket, it is windy.",
+					"bn": "একটি হালকা জ্যাকেট নিয়ে যাও, বাতাস বইছে.",
+					"mr": "एक हलके जॅकेट घे, वारा सुटला आहे.",
+					"gu": "એક હળવું જેકેટ લઈ લે, પવન છે.",
+					"pa": "ਇੱਕ ਹਲਕੀ ਜੈਕੇਟ ਲੈ ਲਓ, ਹਵਾ ਚੱਲ ਰਹੀ ਹੈ.",
+					"ta": "லேசான ஜாக்கெட் எடுத்துச் செல், காற்று வீசுகிறது.",
+					"te": "తేలికపాటి జాకెట్ తీసుకో, గాలి వీస్తోంది.",
+					"kn": "ಹಗುರವಾದ ಜಾಕೆಟ್ ತೆಗೆದುಕೊಳ್ಳಿ, ಗಾಳಿ ಬೀಸುತ್ತಿದೆ.",
+					"ml": "ഒരു ഭാരം കുറഞ്ഞ ജാക്കറ്റ് എടുക്കൂ, കാറ്റുണ്ട്.",
+					"or": "ଗୋଟିଏ ହାଲୁକା ଜ୍ୟାକେଟ୍ ନିଅ, ପବନ ହେଉଛି.",
+					"as": "এটা পাতল জেকেট লৈ লোৱা, বতাহ বলি আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenInteraction", "reading"]
+		},
+		{
+			"id": "a1-cl-chapeau",
+			"french": "un chapeau",
+			"gender": "masculine",
+			"ipa": "œ̃ ʃa.po",
+			"hindiGloss": "टोपी / हैट",
+			"englishGloss": "a hat",
+			"glosses": {
+				"hi": "टोपी / हैट",
+				"en": "a hat",
+				"bn": "টুপি / হ্যাট",
+				"mr": "टोपी / हॅट",
+				"gu": "ટોપી / હેટ",
+				"pa": "ਟੋਪੀ / ਹੈਟ",
+				"ta": "தொப்பி",
+				"te": "టోపీ",
+				"kn": "ಟೋಪಿ",
+				"ml": "ഒരു തൊപ്പി",
+				"or": "ଗୋଟିଏ ଟୋପି",
+				"as": "এটা টুপী"
+			},
+			"forms": ["chapeau", "chapeaux"],
+			"example": {
+				"french": "En été, mon grand-père porte toujours un chapeau blanc.",
+				"englishGloss": "In summer, my grandfather always wears a white hat.",
+				"glosses": {
+					"hi": "गर्मियों में मेरे दादाजी हमेशा सफ़ेद टोपी पहनते हैं।",
+					"en": "In summer, my grandfather always wears a white hat.",
+					"bn": "গ্রীষ্মকালে আমার দাদু সবসময় একটি সাদা টুপি পরেন.",
+					"mr": "उन्हाळ्यात माझे आजोबा नेहमी पांढरी टोपी घालतात.",
+					"gu": "ઉનાળામાં મારા દાદા હંમેશાં સફેદ ટોપી પહેરે છે.",
+					"pa": "ਗਰਮੀਆਂ ਵਿੱਚ ਮੇਰੇ ਦਾਦਾ ਜੀ ਹਮੇਸ਼ਾ ਚਿੱਟੀ ਟੋਪੀ ਪਹਿਨਦੇ ਹਨ.",
+					"ta": "கோடையில் என் தாத்தா எப்போதும் வெள்ளை தொப்பி அணிவார்.",
+					"te": "వేసవిలో మా తాత ఎప్పుడూ తెల్ల టోపీ ధరిస్తారు.",
+					"kn": "ಬೇಸಿಗೆಯಲ್ಲಿ ನನ್ನ ಅಜ್ಜ ಯಾವಾಗಲೂ ಬಿಳಿ ಟೋಪಿ ಧರಿಸುತ್ತಾರೆ.",
+					"ml": "വേനൽക്കാലത്ത് എന്റെ മുത്തച്ഛൻ എപ്പോഴും ഒരു വെള്ള തൊപ്പി ധരിക്കും.",
+					"or": "ଖରାଦିନେ ମୋ ଜେଜେବାପା ସବୁବେଳେ ଧଳା ଟୋପି ପିନ୍ଧନ୍ତି.",
+					"as": "গ্ৰীষ্মকালত মোৰ ককাই সদায় এটা বগা টুপী পিন্ধে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenProduction"]
 		}
 	],
 	"exercises": [
@@ -368,8 +636,8 @@
 			"type": "gender",
 			"id": "a1-u12-ex1",
 			"cardId": "a1-cl-pull",
-			"hint": "Recall the article used with « pull » in this unit.",
-			"coachNote": "Describe clothes and colours with correct adjective agreement (A1: can describe everyday objects and clothing with simple adjectives).",
+			"hint": "Recall the article used in « un pull vert ».",
+			"coachNote": "Because « pull » is masculine, adjectives stay in their base form: un pull vert, un pull blanc.",
 			"noun": "pull",
 			"answer": "masculine",
 			"articleStyle": "indefinite"
@@ -378,8 +646,8 @@
 			"type": "gender",
 			"id": "a1-u12-ex2",
 			"cardId": "a1-cl-robe",
-			"hint": "Recall the article used with « robe » in this unit.",
-			"coachNote": "Describe clothes and colours with correct adjective agreement (A1: can describe everyday objects and clothing with simple adjectives).",
+			"hint": "Check « une robe rouge ».",
+			"coachNote": "Feminine nouns take « une » and add -e to variable colour adjectives like « verte » or « noire ».",
 			"noun": "robe",
 			"answer": "feminine",
 			"articleStyle": "indefinite"
@@ -388,8 +656,8 @@
 			"type": "cloze",
 			"id": "a1-u12-ex3",
 			"cardId": "a1-cl-vert",
-			"hint": "The noun « robe » is feminine, so add -e to the colour.",
-			"coachNote": "Describe clothes and colours with correct adjective agreement (A1: can describe everyday objects and clothing with simple adjectives).",
+			"hint": "The noun « robe » is feminine singular, so add -e to « vert ».",
+			"coachNote": "When « vert » becomes « verte », the final -t becomes audible: /vɛʁt/.",
 			"text": "Ananya porte une robe {{}} (green).",
 			"answer": "verte",
 			"accept": ["verte"]
@@ -398,9 +666,9 @@
 			"type": "cloze",
 			"id": "a1-u12-ex4",
 			"cardId": "a1-cl-chaussures",
-			"hint": "« chaussures » is feminine plural, so the colour takes -es.",
-			"coachNote": "Describe clothes and colours with correct adjective agreement (A1: can describe everyday objects and clothing with simple adjectives).",
-			"text": "Priya aime les chaussures {{}} (green).",
+			"hint": "« chaussures » is feminine plural, so add -es to « vert ».",
+			"coachNote": "Adjectives follow both gender and number: vert / verte / verts / vertes.",
+			"text": "Tara aime les chaussures {{}} (green).",
 			"answer": "vertes",
 			"accept": ["vertes"]
 		},
@@ -408,29 +676,30 @@
 			"type": "mcq",
 			"id": "a1-u12-ex5",
 			"cardId": "a1-cl-pull",
-			"hint": "« pull » is masculine — the colour stays in its base form.",
-			"coachNote": "Describe clothes and colours with correct adjective agreement (A1: can describe everyday objects and clothing with simple adjectives).",
-			"prompt": "Arjun wears a green sweater. Which is correct?",
+			"hint": "« pull » is masculine singular, so keep the colour in base form.",
+			"coachNote": "Check that the article (« un ») and the adjective (« vert ») match the noun's gender.",
+			"prompt": "Vikram wears a green sweater. Which phrase is correct?",
 			"options": ["un pull vert", "un pull verte", "une pull verte", "un pull vertes"],
 			"answerIndex": 0,
-			"explanation": "« pull » is masculine singular, so the colour stays « vert » with no ending."
+			"explanation": "« pull » is masculine singular, so pair « un » with « vert »."
 		},
 		{
 			"type": "mcq",
 			"id": "a1-u12-ex6",
-			"hint": "Which demonstrative goes with a feminine noun?",
-			"coachNote": "Describe clothes and colours with correct adjective agreement (A1: can describe everyday objects and clothing with simple adjectives).",
-			"prompt": "How do you say “this dress” (une robe)?",
+			"cardId": "a1-cl-robe",
+			"hint": "Choose the feminine singular demonstrative for \"this\".",
+			"coachNote": "Demonstratives: ce (masc.), cet (masc. before vowel), cette (fem.), ces (plural).",
+			"prompt": "How do you say \"this dress\" (une robe)?",
 			"options": ["cette robe", "ce robe", "ces robe", "cet robe"],
 			"answerIndex": 0,
-			"explanation": "« robe » is feminine, so use « cette ». « ce » is masculine and « ces » is plural."
+			"explanation": "« robe » is feminine singular, so use « cette »."
 		},
 		{
 			"type": "translation",
 			"id": "a1-u12-ex7",
 			"cardId": "a1-cl-robe",
-			"hint": "Colour follows the noun and agrees: robe (fem.) → rouge stays the same.",
-			"coachNote": "Describe clothes and colours with correct adjective agreement (A1: can describe everyday objects and clothing with simple adjectives).",
+			"hint": "Place the colour after the noun; « rouge » does not change for feminine singular.",
+			"coachNote": "Colours already ending in -e (rouge, jaune, rose) stay identical in masculine and feminine singular.",
 			"prompt": "a red dress",
 			"direction": "en-fr",
 			"answer": "une robe rouge",
@@ -440,8 +709,8 @@
 			"type": "matching",
 			"id": "a1-u12-ex8",
 			"hint": "Match each French colour to its English meaning.",
-			"coachNote": "Describe clothes and colours with correct adjective agreement (A1: can describe everyday objects and clothing with simple adjectives).",
-			"prompt": "Match the colour to English.",
+			"coachNote": "Memorize the base masculine forms first, then add -e / -s as needed.",
+			"prompt": "Match the colours to English.",
 			"pairs": [
 				{
 					"left": "rouge",
@@ -468,6 +737,69 @@
 					"right": "black"
 				}
 			]
+		},
+		{
+			"type": "cloze",
+			"id": "a1-u12-ex9",
+			"cardId": "a1-cl-blanc",
+			"hint": "Feminine singular form of « blanc ».",
+			"coachNote": "« blanc » is irregular in the feminine: it becomes « blanche » (pronounced /blɑ̃ʃ/).",
+			"text": "Sneha porte une chemise {{}} (white).",
+			"answer": "blanche",
+			"accept": ["blanche"]
+		},
+		{
+			"type": "conjugation",
+			"id": "a1-u12-ex10",
+			"cardId": "a1-cl-porter",
+			"hint": "Regular -er verb ending for « elle ».",
+			"coachNote": "« porter » works both for \"to wear\" (clothes) and \"to carry\" (bags).",
+			"verb": "porter",
+			"pronoun": "elle",
+			"prompt": "She wears a blue jacket: Elle ___ une veste bleue.",
+			"answer": "porte",
+			"accept": ["porte"]
+		},
+		{
+			"type": "gender",
+			"id": "a1-u12-ex11",
+			"cardId": "a1-cl-chapeau",
+			"hint": "Nouns ending in -eau (chapeau, manteau, gâteau) are usually masculine.",
+			"coachNote": "The plural of -eau nouns takes -x: « des chapeaux ».",
+			"noun": "chapeau",
+			"answer": "masculine",
+			"articleStyle": "indefinite"
+		},
+		{
+			"type": "reorder",
+			"id": "a1-u12-ex12",
+			"cardId": "a1-cl-veste",
+			"hint": "Place the colour after the clothing noun.",
+			"coachNote": "In French, colour adjectives normally come right after the noun they describe.",
+			"prompt": "Build: \"I am wearing a black jacket.\"",
+			"words": ["Je", "porte", "une", "veste", "noire"]
+		},
+		{
+			"type": "dictation",
+			"id": "a1-u12-ex13",
+			"cardId": "a1-cl-noir",
+			"hint": "Listen for « Ce pantalon noir » and the accent in « très ».",
+			"coachNote": "Remember « ce » is masculine singular, matching « pantalon ».",
+			"audioText": "Ce pantalon noir est très joli.",
+			"answer": "Ce pantalon noir est très joli.",
+			"accept": [
+				"Ce pantalon noir est très joli.",
+				"Ce pantalon noir est très joli",
+				"ce pantalon noir est tres joli"
+			]
+		},
+		{
+			"type": "speak",
+			"id": "a1-u12-ex14",
+			"cardId": "a1-cl-jaune",
+			"hint": "Keep « blanche » (/blɑ̃ʃ/) and « jaune » (/ʒon/) crisp.",
+			"coachNote": "Watch the silent final -e on « chemise », « blanche », and « jaune » — focus on pronouncing the final consonant sound.",
+			"phrase": "Pour la fête, je porte une chemise blanche et un pull jaune."
 		}
 	]
 }

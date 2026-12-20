@@ -6,13 +6,14 @@
 	"objective": "Say what you are going to do in the near future (A1: can make and describe simple plans).",
 	"bridge": {
 		"title": "Bridge from Hindi / English: « going to » = aller + infinitive",
-		"body": "The near future is easy: **aller** (present) + an **infinitive**. *Je vais manger* = “I’m going to eat”; *Nous allons voyager* = “We’re going to travel.” It mirrors English “going to + verb”. Hindi marks the future with verb endings (मैं खाऊँगा), so focus on the two-word French pattern: a form of *aller* + the base verb.",
+		"body": "The near future uses two words: **aller** conjugated in the present + an **infinitive**. *Je vais manger* = \"I am going to eat\"; *Nous allons voyager* = \"We are going to travel.\" It mirrors English \"going to + verb\". Hindi marks future time on the verb ending (मैं खाऊँगा), so keep the second French verb in its unchanged base form right after *aller*.",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"Le futur proche — Near future & plans\"?",
+			"prompt": "Which sentence correctly uses the futur proche (near future) in French?",
 			"options": [
-				"Focus on: « going to » = aller + infinitive",
-				"Ignore grammar gender entirely",
-				"Only practise numbers, never verbs"
+				"Je vais visiter Jaipur demain.",
+				"Je suis visiter Jaipur demain.",
+				"Je vais visite Jaipur demain.",
+				"Je aller visiter Jaipur demain."
 			],
 			"answerIndex": 0
 		}
@@ -28,10 +29,10 @@
 			"glosses": {
 				"hi": "कल (आने वाला)",
 				"en": "tomorrow",
-				"bn": "কল (আনে ঵ালা)",
-				"mr": "कल (आने वाला)",
-				"gu": "કલ (આને વાલા)",
-				"pa": "ਕਲ (ਆਨੇ ਵਾਲਾ)",
+				"bn": "আগামীকাল",
+				"mr": "उद्या",
+				"gu": "આવતીકાલે",
+				"pa": "ਕੱਲ੍ਹ (ਆਉਣ ਵਾਲਾ)",
 				"ta": "நாளை",
 				"te": "రేపు",
 				"kn": "ನಾಳೆ",
@@ -40,41 +41,41 @@
 				"as": "কাইলৈ"
 			},
 			"example": {
-				"french": "Demain, je vais étudier.",
-				"englishGloss": "Tomorrow, I'm going to study.",
+				"french": "Demain, je vais réviser le français avec Meera.",
+				"englishGloss": "Tomorrow, I am going to revise French with Meera.",
 				"glosses": {
-					"hi": "कल (आने वाला)",
-					"en": "Tomorrow, I'm going to study.",
-					"bn": "কল (আনে ঵ালা)",
-					"mr": "कल (आने वाला)",
-					"gu": "કલ (આને વાલા)",
-					"pa": "ਕਲ (ਆਨੇ ਵਾਲਾ)",
-					"ta": "நாளை, நான் படிக்கப் போகிறேன்.",
-					"te": "రేపు, నేను చదువుతాను.",
-					"kn": "ನಾಳೆ, ನಾನು ಓದುತ್ತೇನೆ.",
-					"ml": "നാളെ ഞാൻ പഠിക്കാൻ പോകുകയാണ്.",
-					"or": "ଆସନ୍ତାକାଲି ମୁଁ ପଢ଼ିବି।",
-					"as": "কাইলৈ মই পঢ়িম।"
+					"hi": "कल मैं मीरा के साथ फ्रेंच दोहराने जा रहा हूँ।",
+					"en": "Tomorrow, I am going to revise French with Meera.",
+					"bn": "আগামীকাল আমি মীরার সঙ্গে ফরাসি ঝালিয়ে নেব.",
+					"mr": "उद्या मी मीरासोबत फ्रेंचची उजळणी करणार आहे.",
+					"gu": "આવતીકાલે હું મીરા સાથે ફ્રેન્ચનું પુનરાવર્તન કરવાનો છું.",
+					"pa": "ਕੱਲ੍ਹ ਮੈਂ ਮੀਰਾ ਨਾਲ ਫਰੈਂਚ ਦੀ ਦੁਹਰਾਈ ਕਰਨ ਜਾ ਰਿਹਾ ਹਾਂ.",
+					"ta": "நாளை நான் மீராவுடன் பிரெஞ்சு பாடத்தை மீள்பார்வை செய்யப் போகிறேன்.",
+					"te": "రేపు నేను మీరాతో ఫ్రెంచ్ పునశ్చరణ చేయబోతున్నాను.",
+					"kn": "ನಾಳೆ ನಾನು ಮೀರಾ ಜೊತೆ ಫ್ರೆಂಚ್ ಪುನರಾವರ್ತನೆ ಮಾಡಲಿದ್ದೇನೆ.",
+					"ml": "നാളെ ഞാൻ മീരയ്ക്കൊപ്പം ഫ്രഞ്ച് ആവർത്തിച്ചു പഠിക്കാൻ പോകുകയാണ്.",
+					"or": "ଆସନ୍ତାକାଲି ମୁଁ ମୀରାଙ୍କ ସହିତ ଫ୍ରେଞ୍ଚ ଅଭ୍ୟାସ କରିବି.",
+					"as": "কাইলৈ মই মীৰাৰ সৈতে ফৰাচী ভাষা পুনৰালোচনা কৰিম."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenProduction"]
 		},
 		{
 			"id": "a1-fut-weekend",
 			"french": "le week-end",
 			"gender": "masculine",
 			"ipa": "lə wi.kɛnd",
-			"hindiGloss": "सप्ताहांत",
+			"hindiGloss": "सप्ताहांत / वीकेंड",
 			"englishGloss": "the weekend",
 			"glosses": {
-				"hi": "सप्ताहांत",
+				"hi": "सप्ताहांत / वीकेंड",
 				"en": "the weekend",
-				"bn": "সপ্তাহাংত",
-				"mr": "सप्ताहांत",
-				"gu": "સપ્તાહાંત",
-				"pa": "ਸਪ੍ਤਾਹਾਂਤ",
+				"bn": "সপ্তাহান্ত / ছুটির দিন",
+				"mr": "आठवड्याचा शेवट / वीकेंड",
+				"gu": "અઠવાડિયાનો અંત / વીકએન્ડ",
+				"pa": "ਹਫ਼ਤੇ ਦਾ ਅੰਤ / ਵੀਕਐਂਡ",
 				"ta": "வார இறுதி",
 				"te": "వారాంతం",
 				"kn": "ವಾರಾಂತ್ಯ",
@@ -82,27 +83,28 @@
 				"or": "ସପ୍ତାହାନ୍ତ",
 				"as": "সপ্তাহান্ত"
 			},
+			"forms": ["week-end", "week-ends"],
 			"example": {
-				"french": "Ce week-end, on va à Goa.",
-				"englishGloss": "This weekend, we're going to Goa.",
+				"french": "Ce week-end, on va à Goa en famille.",
+				"englishGloss": "This weekend, we are going to Goa with the family.",
 				"glosses": {
-					"hi": "सप्ताहांत",
-					"en": "This weekend, we're going to Goa.",
-					"bn": "সপ্তাহাংত",
-					"mr": "सप्ताहांत",
-					"gu": "સપ્તાહાંત",
-					"pa": "ਸਪ੍ਤਾਹਾਂਤ",
-					"ta": "இந்த வார இறுதியில், நாங்கள் Goa போகிறோம்.",
-					"te": "ఈ వారాంతం, మేము Goa వెళ్తున్నాం.",
-					"kn": "ಈ ವಾರಾಂತ್ಯ, ನಾವು Goa ಹೋಗುತ್ತಿದ್ದೇವೆ.",
-					"ml": "ഈ വാരാന്ത്യത്തിൽ ഞങ്ങൾ ഗോവയിലേക്ക് പോകുന്നു.",
-					"or": "ଏହି ସପ୍ତାହାନ୍ତରେ ଆମେ ଗୋଆ ଯାଉଛୁ।",
-					"as": "এই সপ্তাহান্তত আমি গোৱালৈ যাম।"
+					"hi": "इस सप्ताहांत हम परिवार के साथ गोवा जा रहे हैं।",
+					"en": "This weekend, we are going to Goa with the family.",
+					"bn": "এই সপ্তাহান্তে আমরা পরিবারের সঙ্গে গোয়া যাচ্ছি.",
+					"mr": "या वीकेंडला आम्ही कुटुंबासोबत गोव्याला जात आहोत.",
+					"gu": "આ વીકએન્ડમાં અમે પરિવાર સાથે ગોવા જઈ રહ્યા છીએ.",
+					"pa": "ਇਸ ਵੀਕਐਂਡ ਅਸੀਂ ਪਰਿਵਾਰ ਨਾਲ ਗੋਆ ਜਾ ਰਹੇ ਹਾਂ.",
+					"ta": "இந்த வார இறுதியில் நாங்கள் குடும்பத்துடன் கோவாவுக்குச் செல்கிறோம்.",
+					"te": "ఈ వారాంతంలో మేము కుటుంబంతో కలిసి గోవాకు వెళ్తున్నాం.",
+					"kn": "ಈ ವಾರಾಂತ್ಯದಲ್ಲಿ ನಾವು ಕುಟುಂಬದೊಂದಿಗೆ ಗೋವಾಗೆ ಹೋಗುತ್ತಿದ್ದೇವೆ.",
+					"ml": "ഈ വാരാന്ത്യത്തിൽ ഞങ്ങൾ കുടുംബത്തോടൊപ്പം ഗോവയിലേക്ക് പോകുന്നു.",
+					"or": "ଏହି ସପ୍ତାହାନ୍ତରେ ଆମେ ପରିବାର ସହିତ ଗୋଆ ଯାଉଛୁ.",
+					"as": "এই সপ্তাহান্তত আমি পৰিয়ালৰ সৈতে গোৱালৈ যাম."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenInteraction"]
 		},
 		{
 			"id": "a1-fut-bientot",
@@ -114,81 +116,81 @@
 			"glosses": {
 				"hi": "जल्द ही",
 				"en": "soon",
-				"bn": "জল্দ হী",
-				"mr": "जल्द ही",
-				"gu": "જલ્દ હી",
-				"pa": "ਜਲ੍ਦ ਹੀ",
+				"bn": "শীঘ্রই / তাড়াতাড়ি",
+				"mr": "लवकरच",
+				"gu": "જલદી જ",
+				"pa": "ਜਲਦੀ ਹੀ",
 				"ta": "விரைவில்",
 				"te": "త్వరలో",
 				"kn": "ಶೀಘ್ರದಲ್ಲೇ",
-				"ml": "ഉടൻ / വേഗം",
+				"ml": "ഉടൻ",
 				"or": "ଶୀଘ୍ର",
 				"as": "সোনকালে"
 			},
 			"example": {
-				"french": "À bientôt !",
-				"englishGloss": "See you soon!",
+				"french": "À bientôt ! On va se voir lundi.",
+				"englishGloss": "See you soon! We are going to see each other on Monday.",
 				"glosses": {
-					"hi": "जल्द ही",
-					"en": "See you soon!",
-					"bn": "জল্দ হী",
-					"mr": "जल्द ही",
-					"gu": "જલ્દ હી",
-					"pa": "ਜਲ੍ਦ ਹੀ",
-					"ta": "விரைவில் சந்திப்போம்!",
-					"te": "త్వరలో కలుద్దాం!",
-					"kn": "ಶೀಘ್ರದಲ್ಲೇ ಭೇಟಿಯಾಗೋಣ!",
-					"ml": "വീണ്ടും ഉടൻ കാണാം!",
-					"or": "ଶୀଘ୍ର ଦେଖା ହେବ!",
-					"as": "সোনকালে লগ পাম!"
+					"hi": "जल्द मिलते हैं! हम सोमवार को मिलने वाले हैं।",
+					"en": "See you soon! We are going to see each other on Monday.",
+					"bn": "শীঘ্রই দেখা হবে! আমরা সোমবার দেখা করব.",
+					"mr": "लवकरच भेटू! आपण सोमवारी भेटणार आहोत.",
+					"gu": "જલદી મળીશું! આપણે સોમવારે મળવાના છીએ.",
+					"pa": "ਜਲਦੀ ਮਿਲਦੇ ਹਾਂ! ਅਸੀਂ ਸੋਮਵਾਰ ਨੂੰ ਮਿਲਾਂਗੇ.",
+					"ta": "விரைவில் சந்திப்போம்! நாம் திங்களன்று பார்க்கப் போகிறோம்.",
+					"te": "త్వరలో కలుద్దాం! మనం సోమవారం కలుసుకోబోతున్నాం.",
+					"kn": "ಶೀಘ್ರದಲ್ಲೇ ಭೇಟಿಯಾಗೋಣ! ನಾವು ಸೋಮವಾರ ಸಿಗಲಿದ್ದೇವೆ.",
+					"ml": "ഉടൻ കാണാം! നമ്മൾ തിങ്കളാഴ്ച കാണാൻ പോകുകയാണ്.",
+					"or": "ଶୀଘ୍ର ଦେଖା ହେବ! ଆମେ ସୋମବାର ଭେଟିବୁ.",
+					"as": "সোনকালে লগ পাম! আমি সোমবাৰে দেখা কৰিম."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["spokenInteraction"]
+			"skills": ["spokenInteraction", "listening"]
 		},
 		{
 			"id": "a1-fut-prochaine",
 			"french": "la semaine prochaine",
 			"gender": "feminine",
 			"ipa": "la sə.mɛn pʁɔ.ʃɛn",
-			"hindiGloss": "अगले हफ़्ते",
+			"hindiGloss": "अगला हफ़्ता / अगले सप्ताह",
 			"englishGloss": "next week",
 			"glosses": {
-				"hi": "अगले हफ़्ते",
+				"hi": "अगला हफ़्ता / अगले सप्ताह",
 				"en": "next week",
-				"bn": "অগলে হফ়্তে",
-				"mr": "अगले हफ़्ते",
-				"gu": "અગલે હફ઼્તે",
-				"pa": "ਅਗਲੇ ਹਫ़੍ਤੇ",
+				"bn": "আগামী সপ্তাহ",
+				"mr": "पुढचा आठवडा",
+				"gu": "આવતું અઠવાડિયું",
+				"pa": "ਅਗਲਾ ਹਫ਼ਤਾ",
 				"ta": "அடுத்த வாரம்",
-				"te": "మరువారం",
+				"te": "వచ్చే వారం",
 				"kn": "ಮುಂದಿನ ವಾರ",
 				"ml": "അടുത്ത ആഴ്ച",
 				"or": "ଆସନ୍ତା ସପ୍ତାହ",
 				"as": "অহা সপ্তাহ"
 			},
 			"example": {
-				"french": "La semaine prochaine, je vais visiter Agra.",
-				"englishGloss": "Next week, I'm going to visit Agra.",
+				"french": "La semaine prochaine, Rohan va visiter Agra.",
+				"englishGloss": "Next week, Rohan is going to visit Agra.",
 				"glosses": {
-					"hi": "अगले हफ़्ते",
-					"en": "Next week, I'm going to visit Agra.",
-					"bn": "অগলে হফ়্তে",
-					"mr": "अगले हफ़्ते",
-					"gu": "અગલે હફ઼્તે",
-					"pa": "ਅਗਲੇ ਹਫ़੍ਤੇ",
-					"ta": "அடுத்த வாரம், நான் Agra பார்வையிடப் போகிறேன்.",
-					"te": "మరువారం, నేను Agra సందర్శించబోతున్నాను.",
-					"kn": "ಮುಂದಿನ ವಾರ, ನಾನು Agra ಭೇಟಿ ಮಾಡಲು ಹೋಗುತ್ತಿದ್ದೇನೆ.",
-					"ml": "അടുത്ത ആഴ്ച ഞാൻ ആഗ്ര സന്ദർശിക്കാൻ പോകുകയാണ്.",
-					"or": "ଆସନ୍ତା ସପ୍ତାହରେ ମୁଁ ଆଗ୍ରା ବୁଲିବାକୁ ଯିବି।",
-					"as": "অহা সপ্তাহত মই আগ্ৰা ভ্ৰমণ কৰিম।"
+					"hi": "अगले हफ़्ते रोहन आगरा घूमने जा रहा है।",
+					"en": "Next week, Rohan is going to visit Agra.",
+					"bn": "আগামী সপ্তাহে রোহান আগ্রা ঘুরতে যাবে.",
+					"mr": "पुढच्या आठवड्यात रोहन आग्र्याला भेट देणार आहे.",
+					"gu": "આવતા અઠવાડિયે રોહન આગ્રાની મુલાકાત લેવાનો છે.",
+					"pa": "ਅਗਲੇ ਹਫ਼ਤੇ ਰੋਹਨ ਆਗਰਾ ਘੁੰਮਣ ਜਾ ਰਿਹਾ ਹੈ.",
+					"ta": "அடுத்த வாரம் ரோஹன் ஆக்ராவைப் பார்க்கச் செல்லப் போகிறான்.",
+					"te": "వచ్చే వారం రోహన్ ఆగ్రాను సందర్శించబోతున్నాడు.",
+					"kn": "ಮುಂದಿನ ವಾರ ರೋಹನ್ ಆಗ್ರಾಗೆ ಭೇಟಿ ನೀಡಲಿದ್ದಾನೆ.",
+					"ml": "അടുത്ത ആഴ്ച രോഹൻ ആഗ്ര സന്ദർശിക്കാൻ പോകുകയാണ്.",
+					"or": "ଆସନ୍ତା ସପ୍ତାହରେ ରୋହନ ଆଗ୍ରା ବୁଲିବାକୁ ଯିବ.",
+					"as": "অহা সপ্তাহত ৰোহনে আগ্ৰা ভ্ৰমণ কৰিবলৈ যাব."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "writing"]
 		},
 		{
 			"id": "a1-fut-voyager",
@@ -200,86 +202,483 @@
 			"glosses": {
 				"hi": "यात्रा करना",
 				"en": "to travel",
-				"bn": "যাত্রা করনা",
-				"mr": "यात्रा करना",
-				"gu": "યાત્રા કરના",
-				"pa": "ਯਾਤ੍ਰਾ ਕਰਨਾ",
+				"bn": "ভ্রমণ করা",
+				"mr": "प्रवास करणे",
+				"gu": "મુસાફરી કરવી",
+				"pa": "ਸਫ਼ਰ ਕਰਨਾ",
 				"ta": "பயணம் செய்தல்",
 				"te": "ప్రయాణం చేయడం",
 				"kn": "ಪ್ರಯಾಣ ಮಾಡುವುದು",
 				"ml": "യാത്ര ചെയ്യുക",
 				"or": "ଯାତ୍ରା କରିବା",
-				"as": "ভ্ৰমণ কৰা / যাত্ৰা কৰা"
+				"as": "ভ্ৰমণ কৰা"
 			},
+			"forms": ["voyage", "voyages", "voyageons", "voyagez", "voyagent"],
 			"example": {
-				"french": "Nous allons voyager en train.",
-				"englishGloss": "We're going to travel by train.",
+				"french": "Nous allons voyager en train jusqu'à Mysore.",
+				"englishGloss": "We are going to travel by train to Mysore.",
 				"glosses": {
-					"hi": "यात्रा करना",
-					"en": "We're going to travel by train.",
-					"bn": "যাত্রা করনা",
-					"mr": "यात्रा करना",
-					"gu": "યાત્રા કરના",
-					"pa": "ਯਾਤ੍ਰਾ ਕਰਨਾ",
-					"ta": "நாங்கள் ரயிலில் பயணம் செய்யப் போகிறோம்.",
-					"te": "మేము రైలులో ప్రయాణం చేస్తాం.",
-					"kn": "ನಾವು ರೈಲಿನಲ್ಲಿ ಪ್ರಯಾಣ ಮಾಡುತ್ತೇವೆ.",
-					"ml": "ഞങ്ങൾ ട്രെയിനിൽ യാത്ര ചെയ്യാൻ പോകുകയാണ്.",
-					"or": "ଆମେ ଟ୍ରେନରେ ଯାତ୍ରା କରିବୁ।",
-					"as": "আমি ৰেলেৰে ভ্ৰমণ কৰিম।"
+					"hi": "हम ट्रेन से मैसूर तक यात्रा करने वाले हैं।",
+					"en": "We are going to travel by train to Mysore.",
+					"bn": "আমরা ট্রেনে করে মহীশূর ভ্রমণ করতে যাচ্ছি.",
+					"mr": "आम्ही रेल्वेने म्हैसूरपर्यंत प्रवास करणार आहोत.",
+					"gu": "અમે ટ્રેનમાં મૈસૂર સુધી મુસાફરી કરવાના છીએ.",
+					"pa": "ਅਸੀਂ ਰੇਲਗੱਡੀ ਰਾਹੀਂ ਮੈਸੂਰ ਤੱਕ ਸਫ਼ਰ ਕਰਨ ਜਾ ਰਹੇ ਹਾਂ.",
+					"ta": "நாங்கள் ரயிலில் மைசூருக்குப் பயணம் செய்யப் போகிறோம்.",
+					"te": "మేము రైలులో మైసూరుకు ప్రయాణం చేయబోతున్నాము.",
+					"kn": "ನಾವು ರೈಲಿನಲ್ಲಿ ಮೈಸೂರಿಗೆ ಪ್ರಯಾಣ ಮಾಡಲಿದ್ದೇವೆ.",
+					"ml": "ഞങ്ങൾ ട്രെയിനിൽ മൈസൂറിലേക്ക് യാത്ര ചെയ്യാൻ പോകുകയാണ്.",
+					"or": "ଆମେ ଟ୍ରେନରେ ମହୀଶୂର ପର୍ଯ୍ୟନ୍ତ ଯାତ୍ରା କରିବୁ.",
+					"as": "আমি ৰেলেৰে মহীশূৰলৈ ভ্ৰমণ কৰিম."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a1-fut-aller",
+			"french": "aller",
+			"gender": "none",
+			"ipa": "a.le",
+			"hindiGloss": "जाना",
+			"englishGloss": "to go",
+			"glosses": {
+				"hi": "जाना",
+				"en": "to go",
+				"bn": "যাওয়া",
+				"mr": "जाणे",
+				"gu": "જવું",
+				"pa": "ਜਾਣਾ",
+				"ta": "செல்லுதல்",
+				"te": "వెళ్లడం",
+				"kn": "ಹೋಗುವುದು",
+				"ml": "പോകുക",
+				"or": "ଯିବା",
+				"as": "যোৱা"
+			},
+			"forms": ["vais", "vas", "va", "allons", "allez", "vont"],
+			"example": {
+				"french": "Kavya va prendre le bus pour aller au bureau.",
+				"englishGloss": "Kavya is going to take the bus to go to the office.",
+				"glosses": {
+					"hi": "काव्या दफ़्तर जाने के लिए बस लेने वाली है।",
+					"en": "Kavya is going to take the bus to go to the office.",
+					"bn": "কাব্যা অফিসে যাওয়ার জন্য বাস নেবে.",
+					"mr": "काव्या ऑफिसला जाण्यासाठी बस पकडणार आहे.",
+					"gu": "કાવ્યા ઓફિસે જવા માટે બસ લેવાની છે.",
+					"pa": "ਕਾਵਿਆ ਦਫ਼ਤਰ ਜਾਣ ਲਈ ਬੱਸ ਲੈਣ ਜਾ ਰਹੀ ਹੈ.",
+					"ta": "காவ்யா அலுவலகத்திற்குச் செல்ல பேருந்தில் ஏறப் போகிறாள்.",
+					"te": "కావ్య ఆఫీసుకు వెళ్లడానికి బస్సు ఎక్కబోతోంది.",
+					"kn": "ಕಾವ್ಯ ಕಚೇರಿಗೆ ಹೋಗಲು ಬಸ್ಸು ಹತ್ತಲಿದ್ದಾಳೆ.",
+					"ml": "കാവ്യ ഓഫീസിലേക്ക് പോകാൻ ബസ് പിടിക്കാൻ പോകുകയാണ്.",
+					"or": "କାବ୍ୟା ଅଫିସ ଯିବା ପାଇଁ ବସ୍ ଧରିବ.",
+					"as": "কাৱ্যাই কাৰ্যালয়লৈ যাবলৈ বাছ ধৰিব."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "writing", "spokenProduction"]
+		},
+		{
+			"id": "a1-fut-cesoir",
+			"french": "ce soir",
+			"gender": "none",
+			"ipa": "sə swaʁ",
+			"hindiGloss": "आज शाम / आज रात",
+			"englishGloss": "this evening / tonight",
+			"glosses": {
+				"hi": "आज शाम / आज रात",
+				"en": "this evening / tonight",
+				"bn": "আজ সন্ধ্যায়",
+				"mr": "आज संध्याकाळी",
+				"gu": "આજે સાંજે",
+				"pa": "ਅੱਜ ਸ਼ਾਮ",
+				"ta": "இன்று மாலை",
+				"te": "ఈ సాయంత్రం",
+				"kn": "ಇಂದು ಸಂಜೆ",
+				"ml": "ഇന്ന് വൈകുന്നേരം",
+				"or": "ଆଜି ସନ୍ଧ୍ୟା",
+				"as": "আজি সন্ধিয়া"
+			},
+			"example": {
+				"french": "Ce soir, nous allons dîner chez Farhan.",
+				"englishGloss": "This evening, we are going to have dinner at Farhan's place.",
+				"glosses": {
+					"hi": "आज शाम हम फ़रहान के घर रात का खाना खाने वाले हैं।",
+					"en": "This evening, we are going to have dinner at Farhan's place.",
+					"bn": "আজ সন্ধ্যায় আমরা ফারহানের বাড়িতে রাতের খাবার খাব.",
+					"mr": "आज संध्याकाळी आम्ही फरहानच्या घरी रात्रीचे जेवण करणार आहोत.",
+					"gu": "આજે સાંજે અમે ફરહાનના ઘરે રાત્રિભોજન કરવાના છીએ.",
+					"pa": "ਅੱਜ ਸ਼ਾਮ ਅਸੀਂ ਫ਼ਰਹਾਨ ਦੇ ਘਰ ਰਾਤ ਦਾ ਖਾਣਾ ਖਾਵਾਂਗੇ.",
+					"ta": "இன்று மாலை நாங்கள் ஃபர்ஹான் வீட்டில் இரவு உணவு உண்ணப் போகிறோம்.",
+					"te": "ఈ సాయంత్రం మేము ఫర్హాన్ ఇంట్లో రాత్రి భోజనం చేయబోతున్నాము.",
+					"kn": "ಇಂದು ಸಂಜೆ ನಾವು ಫರ್ಹಾನ್ ಮನೆಯಲ್ಲಿ ರಾತ್ರಿ ಊಟ ಮಾಡಲಿದ್ದೇವೆ.",
+					"ml": "ഇന്ന് വൈകുന്നേരം ഞങ്ങൾ ഫർഹാന്റെ വീട്ടിൽ അത്താഴം കഴിക്കാൻ പോകുകയാണ്.",
+					"or": "ଆଜି ସନ୍ଧ୍ୟାରେ ଆମେ ଫରହାନଙ୍କ ଘରେ ରାତ୍ରୀଭୋଜନ କରିବୁ.",
+					"as": "আজি সন্ধিয়া আমি ফাৰহানৰ ঘৰত ৰাতিৰ আহাৰ খাম."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenInteraction", "listening"]
+		},
+		{
+			"id": "a1-fut-aprem",
+			"french": "cet après-midi",
+			"gender": "none",
+			"ipa": "sɛ.t‿a.pʁɛ.mi.di",
+			"hindiGloss": "आज दोपहर के बाद",
+			"englishGloss": "this afternoon",
+			"glosses": {
+				"hi": "आज दोपहर के बाद",
+				"en": "this afternoon",
+				"bn": "আজ বিকেলে",
+				"mr": "आज दुपारी",
+				"gu": "આજે બપોરે",
+				"pa": "ਅੱਜ ਦੁਪਹਿਰ",
+				"ta": "இன்று பிற்பகல்",
+				"te": "ఈ మధ్యాహ్నం",
+				"kn": "ಇಂದು ಮಧ್ಯಾಹ್ನ",
+				"ml": "ഇന്ന് ഉച്ചയ്ക്ക് ശേഷം",
+				"or": "ଆଜି ଅପରାହ୍ନ",
+				"as": "আজি আবেলি"
+			},
+			"example": {
+				"french": "Cet après-midi, je vais écrire une lettre à mon oncle.",
+				"englishGloss": "This afternoon, I am going to write a letter to my uncle.",
+				"glosses": {
+					"hi": "आज दोपहर बाद मैं अपने चाचा को एक चिट्ठी लिखने वाला हूँ।",
+					"en": "This afternoon, I am going to write a letter to my uncle.",
+					"bn": "আজ বিকেলে আমি আমার কাকাকে একটি চিঠি লিখতে যাচ্ছি.",
+					"mr": "आज दुपारी मी माझ्या काकांना एक पत्र लिहिणार आहे.",
+					"gu": "આજે બપોરે હું મારા કાકાને એક પત્ર લખવાનો છું.",
+					"pa": "ਅੱਜ ਦੁਪਹਿਰ ਮੈਂ ਆਪਣੇ ਚਾਚਾ ਜੀ ਨੂੰ ਇੱਕ ਚਿੱਠੀ ਲਿਖਣ ਜਾ ਰਿਹਾ ਹਾਂ.",
+					"ta": "இன்று பிற்பகல் நான் என் மாமாவுக்கு ஒரு கடிதம் எழுதப் போகிறேன்.",
+					"te": "ఈ మధ్యాహ్నం నేను మా మామయ్యకు ఒక ఉత్తరం రాయబోతున్నాను.",
+					"kn": "ಇಂದು ಮಧ್ಯಾಹ್ನ ನಾನು ನನ್ನ ಚಿಕ್ಕಪ್ಪನಿಗೆ ಒಂದು ಪತ್ರ ಬರೆಯಲಿದ್ದೇನೆ.",
+					"ml": "ഇന്ന് ഉച്ചകഴിഞ്ഞ് ഞാൻ എന്റെ അമ്മാവന് ഒരു കത്ത് എഴുതാൻ പോകുകയാണ്.",
+					"or": "ଆଜି ଅପରାହ୍ନରେ ମୁଁ ମୋ ଦାଦାଙ୍କୁ ଏକ ଚିଠି ଲେଖିବି.",
+					"as": "আজি আবেলি মই মোৰ খুৰালৈ এখন চিঠি লিখিম."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a1-fut-visiter",
+			"french": "visiter",
+			"gender": "none",
+			"ipa": "vi.zi.te",
+			"hindiGloss": "घूमना / देखना (कोई जगह)",
+			"englishGloss": "to visit (a place)",
+			"glosses": {
+				"hi": "घूमना / देखना (कोई जगह)",
+				"en": "to visit (a place)",
+				"bn": "ঘুরে দেখা (কোনো স্থান)",
+				"mr": "भेट देणे (ठिकाणाला)",
+				"gu": "મુલાકાત લેવી (સ્થળની)",
+				"pa": "ਦੇਖਣ ਜਾਣਾ (ਕਿਸੇ ਥਾਂ ਨੂੰ)",
+				"ta": "சுற்றிப் பார்த்தல் (இடம்)",
+				"te": "సందర్శించడం (ప్రదేశం)",
+				"kn": "ಭೇಟಿ ನೀಡುವುದು (ಸ್ಥಳ)",
+				"ml": "സന്ദർശിക്കുക (സ്ഥലം)",
+				"or": "ବୁଲି ଦେଖିବା (ସ୍ଥାନ)",
+				"as": "ভ্ৰমণ কৰা (ঠাই)"
+			},
+			"forms": ["visite", "visites", "visitons", "visitez", "visitent"],
+			"example": {
+				"french": "En décembre, ils vont visiter le fort d'Amber à Jaipur.",
+				"englishGloss": "In December, they are going to visit Amber Fort in Jaipur.",
+				"glosses": {
+					"hi": "दिसंबर में वे जयपुर में आमेर क़िला देखने जा रहे हैं।",
+					"en": "In December, they are going to visit Amber Fort in Jaipur.",
+					"bn": "ডিসেম্বরে তারা জয়পুরের আম্বের দুর্গ দেখতে যাবে.",
+					"mr": "डिसेंबरमध्ये ते जयपूरचा आमेर किल्ला पाहणार आहेत.",
+					"gu": "ડિસેમ્બરમાં તેઓ જયપુરમાં આમેર કિલ્લાની મુલાકાત લેવાના છે.",
+					"pa": "ਦਸੰਬਰ ਵਿੱਚ ਉਹ ਜੈਪੁਰ ਦਾ ਆਮੇਰ ਕਿਲ੍ਹਾ ਦੇਖਣ ਜਾਣਗੇ.",
+					"ta": "டிசம்பரில் அவர்கள் ஜெய்ப்பூரில் உள்ள ஆமேர் கோட்டையைப் பார்க்கப் போகிறார்கள்.",
+					"te": "డిసెంబర్‌లో వారు జైపూర్‌లోని అంబర్ కోటను సందర్శించబోతున్నారు.",
+					"kn": "ಡಿಸೆಂಬರ್‌ನಲ್ಲಿ ಅವರು ಜೈಪುರದ ಆಂಬರ್ ಕೋಟೆಗೆ ಭೇಟಿ ನೀಡಲಿದ್ದಾರೆ.",
+					"ml": "ഡിസംബറിൽ അവർ ജയ്പൂരിലെ ആമേർ കോട്ട സന്ദർശിക്കാൻ പോകുകയാണ്.",
+					"or": "ଡିସେମ୍ବରରେ ସେମାନେ ଜୟପୁରର ଆମ୍ବେର ଦୁର୍ଗ ବୁଲିବାକୁ ଯିବେ.",
+					"as": "ডিচেম্বৰত তেওঁলোকে জয়পুৰৰ আমেৰ দুৰ্গ চাবলৈ যাব."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a1-fut-acheter",
+			"french": "acheter",
+			"gender": "none",
+			"ipa": "aʃ.te",
+			"hindiGloss": "ख़रीदना",
+			"englishGloss": "to buy",
+			"glosses": {
+				"hi": "ख़रीदना",
+				"en": "to buy",
+				"bn": "কেনা",
+				"mr": "खरेदी करणे",
+				"gu": "ખરીદવું",
+				"pa": "ਖ਼ਰੀਦਣਾ",
+				"ta": "வாங்குதல்",
+				"te": "కొనడం",
+				"kn": "ಖರೀದಿಸುವುದು",
+				"ml": "വാങ്ങുക",
+				"or": "କିଣିବା",
+				"as": "কিনা"
+			},
+			"forms": ["achète", "achètes", "achetons", "achetez", "achètent"],
+			"example": {
+				"french": "Nisha va acheter des mangues au marché.",
+				"englishGloss": "Nisha is going to buy mangoes at the market.",
+				"glosses": {
+					"hi": "निशा बाज़ार से आम ख़रीदने वाली है।",
+					"en": "Nisha is going to buy mangoes at the market.",
+					"bn": "নিশা বাজার থেকে আম কিনতে যাচ্ছে.",
+					"mr": "निशा बाजारातून आंबे खरेदी करणार आहे.",
+					"gu": "નિશા બજારમાંથી કેરીઓ ખરીદવાની છે.",
+					"pa": "ਨਿਸ਼ਾ ਬਾਜ਼ਾਰ ਵਿੱਚੋਂ ਅੰਬ ਖ਼ਰੀਦਣ ਜਾ ਰਹੀ ਹੈ.",
+					"ta": "நிஷா சந்தையில் மாம்பழங்கள் வாங்கப் போகிறாள்.",
+					"te": "నిషా మార్కెట్‌లో మామిడిపండ్లు కొనబోతోంది.",
+					"kn": "ನಿಶಾ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಮಾವಿನಹಣ್ಣುಗಳನ್ನು ಖರೀದಿಸಲಿದ್ದಾಳೆ.",
+					"ml": "നിഷ ചന്തയിൽ നിന്ന് മാമ്പഴം വാങ്ങാൻ പോകുകയാണ്.",
+					"or": "ନିଶା ବଜାରରୁ ଆମ୍ବ କିଣିବାକୁ ଯାଉଛି.",
+					"as": "নিশাই বজাৰৰ পৰা আম কিনিবলৈ যাব."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenInteraction"]
+		},
+		{
+			"id": "a1-fut-preparer",
+			"french": "préparer",
+			"gender": "none",
+			"ipa": "pʁe.pa.ʁe",
+			"hindiGloss": "तैयार करना / बनाना",
+			"englishGloss": "to prepare",
+			"glosses": {
+				"hi": "तैयार करना / बनाना",
+				"en": "to prepare",
+				"bn": "তৈরি করা / প্রস্তুত করা",
+				"mr": "तयार करणे",
+				"gu": "તૈયાર કરવું",
+				"pa": "ਤਿਆਰ ਕਰਨਾ",
+				"ta": "தயாரித்தல்",
+				"te": "సిద్ధం చేయడం",
+				"kn": "ತಯಾರಿಸುವುದು",
+				"ml": "തയ്യാറാക്കുക",
+				"or": "ପ୍ରସ୍ତୁତ କରିବା",
+				"as": "প্ৰস্তুত কৰা"
+			},
+			"forms": ["prépare", "prépares", "préparons", "préparez", "préparent"],
+			"example": {
+				"french": "Dimanche, mon père va préparer un repas spécial.",
+				"englishGloss": "On Sunday, my father is going to prepare a special meal.",
+				"glosses": {
+					"hi": "रविवार को मेरे पिताजी एक ख़ास खाना बनाने वाले हैं।",
+					"en": "On Sunday, my father is going to prepare a special meal.",
+					"bn": "রবিবার আমার বাবা একটি বিশেষ খাবার তৈরি করবেন.",
+					"mr": "रविवारी माझे वडील एक खास जेवण तयार करणार आहेत.",
+					"gu": "રવિવારે મારા પિતા એક ખાસ ભોજન બનાવવાના છે.",
+					"pa": "ਐਤਵਾਰ ਨੂੰ ਮੇਰੇ ਪਿਤਾ ਜੀ ਇੱਕ ਖ਼ਾਸ ਖਾਣਾ ਬਣਾਉਣਗੇ.",
+					"ta": "ஞாயிற்றுக்கிழமை என் அப்பா ஒரு சிறப்பு உணவு தயாரிக்கப் போகிறார்.",
+					"te": "ఆదివారం మా నాన్న ఒక ప్రత్యేక భోజనం తయారు చేయబోతున్నారు.",
+					"kn": "ಭಾನುವಾರ ನನ್ನ ತಂದೆ ಒಂದು ವಿಶೇಷ ಊಟ ತಯಾರಿಸಲಿದ್ದಾರೆ.",
+					"ml": "ഞായറാഴ്ച എന്റെ അച്ഛൻ ഒരു പ്രത്യേക ഭക്ഷണം തയ്യാറാക്കാൻ പോകുകയാണ്.",
+					"or": "ରବିବାର ମୋ ବାପା ଏକ ବିଶେଷ ଭୋଜନ ପ୍ରସ୍ତୁତ କରିବେ.",
+					"as": "দেওবাৰে মোৰ দেউতাই এটা বিশেষ আহাৰ প্ৰস্তুত কৰিব."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a1-fut-moisprochain",
+			"french": "le mois prochain",
+			"gender": "masculine",
+			"ipa": "lə mwa pʁɔ.ʃɛ̃",
+			"hindiGloss": "अगला महीना",
+			"englishGloss": "next month",
+			"glosses": {
+				"hi": "अगला महीना",
+				"en": "next month",
+				"bn": "আগামী মাস",
+				"mr": "पुढचा महिना",
+				"gu": "આવતો મહિનો",
+				"pa": "ਅਗਲਾ ਮਹੀਨਾ",
+				"ta": "அடுத்த மாதம்",
+				"te": "వచ్చే నెల",
+				"kn": "ಮುಂದಿನ ತಿಂಗಳು",
+				"ml": "അടുത്ത മാസം",
+				"or": "ଆସନ୍ତା ମାସ",
+				"as": "অহা মাহ"
+			},
+			"example": {
+				"french": "Le mois prochain, Siddharth va commencer son nouveau cours.",
+				"englishGloss": "Next month, Siddharth is going to start his new course.",
+				"glosses": {
+					"hi": "अगले महीने सिद्धार्थ अपना नया कोर्स शुरू करने वाला है।",
+					"en": "Next month, Siddharth is going to start his new course.",
+					"bn": "আগামী মাসে সিদ্ধার্থ তার নতুন কোর্স শুরু করতে যাচ্ছে.",
+					"mr": "पुढच्या महिन्यात सिद्धार्थ त्याचा नवीन अभ्यासक्रम सुरू करणार आहे.",
+					"gu": "આવતા મહિને સિદ્ધાર્થ તેનો નવો અભ્યાસક્રમ શરૂ કરવાનો છે.",
+					"pa": "ਅਗਲੇ ਮਹੀਨੇ ਸਿਧਾਰਥ ਆਪਣਾ ਨਵਾਂ ਕੋਰਸ ਸ਼ੁਰੂ ਕਰਨ ਜਾ ਰਿਹਾ ਹੈ.",
+					"ta": "அடுத்த மாதம் சித்தார்த் தனது புதிய பாடத்திட்டத்தைத் தொடங்கப் போகிறான்.",
+					"te": "వచ్చే నెల సిద్ధార్థ్ తన కొత్త కోర్సును ప్రారంభించబోతున్నాడు.",
+					"kn": "ಮುಂದಿನ ತಿಂಗಳು ಸಿದ್ಧಾರ್ಥ್ ತನ್ನ ಹೊಸ ಕೋರ್ಸ್ ಪ್ರಾರಂಭಿಸಲಿದ್ದಾನೆ.",
+					"ml": "അടുത്ത മാസം സിദ്ധാർത്ഥ് തന്റെ പുതിയ കോഴ്സ് ആരംഭിക്കാൻ പോകുകയാണ്.",
+					"or": "ଆସନ୍ତା ମାସରେ ସିଦ୍ଧାର୍ଥ ତାଙ୍କର ନୂଆ ପାଠ୍ୟକ୍ରମ ଆରମ୍ଭ କରିବେ.",
+					"as": "অহা মাহত সিদ্ধাৰ্থই নিজৰ নতুন পাঠ্যক্ৰম আৰম্ভ কৰিব."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a1-fut-projets",
+			"french": "un projet",
+			"gender": "masculine",
+			"ipa": "œ̃ pʁɔ.ʒɛ",
+			"hindiGloss": "एक योजना / परियोजना",
+			"englishGloss": "a plan / project",
+			"glosses": {
+				"hi": "एक योजना / परियोजना",
+				"en": "a plan / project",
+				"bn": "একটি পরিকল্পনা / প্রকল্প",
+				"mr": "एक योजना / प्रकल्प",
+				"gu": "એક યોજના / પ્રોજેક્ટ",
+				"pa": "ਇੱਕ ਯੋਜਨਾ / ਪ੍ਰੋਜੈਕਟ",
+				"ta": "ஒரு திட்டம்",
+				"te": "ఒక ప్రణాళిక / ప్రాజెక్ట్",
+				"kn": "ಒಂದು ಯೋಜನೆ",
+				"ml": "ഒരു പദ്ധതി",
+				"or": "ଗୋଟିଏ ଯୋଜନା / ପ୍ରକଳ୍ପ",
+				"as": "এটা পৰিকল্পনা / প্ৰকল্প"
+			},
+			"forms": ["projet", "projets"],
+			"example": {
+				"french": "Zoya a un beau projet pour les vacances.",
+				"englishGloss": "Zoya has a great plan for the holidays.",
+				"glosses": {
+					"hi": "ज़ोया के पास छुट्टियों के लिए एक बढ़िया योजना है।",
+					"en": "Zoya has a great plan for the holidays.",
+					"bn": "জোয়ার ছুটির জন্য একটি সুন্দর পরিকল্পনা আছে.",
+					"mr": "झोयाकडे सुट्ट्यांसाठी एक छान योजना आहे.",
+					"gu": "ઝોયા પાસે રજાઓ માટે એક સરસ યોજના છે.",
+					"pa": "ਜ਼ੋਯਾ ਕੋਲ ਛੁੱਟੀਆਂ ਲਈ ਇੱਕ ਵਧੀਆ ਯੋਜਨਾ ਹੈ.",
+					"ta": "ஜோயாவிடம் விடுமுறைக்காக ஒரு நல்ல திட்டம் உள்ளது.",
+					"te": "జోయా దగ్గర సెలవుల కోసం ఒక మంచి ప్రణాళిక ఉంది.",
+					"kn": "ಝೋಯಾ ಬಳಿ ರಜೆಗಾಗಿ ಒಂದು ಉತ್ತಮ ಯೋಜನೆ ಇದೆ.",
+					"ml": "സോയയ്ക്ക് അവധിക്കാലത്തേക്ക് ഒരു നല്ല പദ്ധതിയുണ്ട്.",
+					"or": "ଜୋୟାଙ୍କ ପାଖରେ ଛୁଟି ପାଇଁ ଗୋଟିଏ ଭଲ ଯୋଜନା ଅଛି.",
+					"as": "জোয়াই বন্ধৰ বাবে এটা ধুনীয়া পৰিকল্পনা কৰিছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a1-fut-retrouver",
+			"french": "retrouver",
+			"gender": "none",
+			"ipa": "ʁə.tʁu.ve",
+			"hindiGloss": "मिलना (किसी तय जगह पर)",
+			"englishGloss": "to meet up with",
+			"glosses": {
+				"hi": "मिलना (किसी तय जगह पर)",
+				"en": "to meet up with",
+				"bn": "দেখা করা",
+				"mr": "भेटणे",
+				"gu": "મળવું",
+				"pa": "ਮਿਲਣਾ",
+				"ta": "சந்தித்தல்",
+				"te": "కలుసుకోవడం",
+				"kn": "ಭೇಟಿಯಾಗುವುದು",
+				"ml": "കണ്ടുമുട്ടുക",
+				"or": "ଭେଟିବା",
+				"as": "লগ পোৱা"
+			},
+			"forms": ["retrouve", "retrouves", "retrouvons", "retrouvez", "retrouvent"],
+			"example": {
+				"french": "Samedi, je vais retrouver mes amis devant la gare.",
+				"englishGloss": "On Saturday, I am going to meet my friends in front of the station.",
+				"glosses": {
+					"hi": "शनिवार को मैं स्टेशन के सामने अपने दोस्तों से मिलने जा रहा हूँ।",
+					"en": "On Saturday, I am going to meet my friends in front of the station.",
+					"bn": "শনিবার আমি স্টেশনের সামনে আমার বন্ধুদের সঙ্গে দেখা করব.",
+					"mr": "शनिवारी मी स्टेशनसमोर माझ्या मित्रांना भेटणार आहे.",
+					"gu": "શનિવારે હું સ્ટેશનની સામે મારા મિત્રોને મળવાનો છું.",
+					"pa": "ਸ਼ਨੀਵਾਰ ਨੂੰ ਮੈਂ ਸਟੇਸ਼ਨ ਦੇ ਸਾਹਮਣੇ ਆਪਣੇ ਦੋਸਤਾਂ ਨੂੰ ਮਿਲਣ ਜਾ ਰਿਹਾ ਹਾਂ.",
+					"ta": "சனிக்கிழமை நான் ரயில் நிலையத்தின் முன் என் நண்பர்களைச் சந்திக்கப் போகிறேன்.",
+					"te": "శనివారం నేను స్టేషన్ ముందు నా స్నేహితులను కలవబోతున్నాను.",
+					"kn": "ಶನಿವಾರ ನಾನು ನಿಲ್ದಾಣದ ಮುಂದೆ ನನ್ನ ಸ್ನೇಹಿತರನ್ನು ಭೇಟಿಯಾಗಲಿದ್ದೇನೆ.",
+					"ml": "ശനിയാഴ്ച ഞാൻ സ്റ്റേഷന് മുന്നിൽ എന്റെ സുഹൃത്തുക്കളെ കണ്ടുമുട്ടാൻ പോകുകയാണ്.",
+					"or": "ଶନିବାର ମୁଁ ଷ୍ଟେସନ ସାମ୍ନାରେ ମୋ ବନ୍ଧୁମାନଙ୍କୁ ଭେଟିବି.",
+					"as": "শনিবাৰে মই ষ্টেচনৰ আগত মোৰ বন্ধুসকলক লগ পাম."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenInteraction", "listening"]
 		}
 	],
 	"exercises": [
 		{
 			"type": "conjugation",
 			"id": "a1-u9-ex1",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Say what you are going to do in the near future (A1: can make and describe simple plans).",
+			"cardId": "a1-fut-aller",
+			"hint": "Present tense of aller for « je ».",
+			"coachNote": "Pair « vais » directly with the infinitive « manger » without adding a preposition.",
 			"verb": "aller",
 			"pronoun": "je",
 			"prompt": "Near future: Je ___ manger un thali.",
 			"answer": "vais",
-			"accept": []
+			"accept": ["vais"]
 		},
 		{
 			"type": "cloze",
 			"id": "a1-u9-ex2",
 			"cardId": "a1-fut-voyager",
-			"hint": "The infinitive after aller.",
-			"coachNote": "Say what you are going to do in the near future (A1: can make and describe simple plans).",
-			"text": "We're going to travel: « Nous allons {{}} en train. »",
+			"hint": "Keep the second verb in its infinitive (-er) form after « allons ».",
+			"coachNote": "Only « aller » conjugates in the futur proche; the action verb stays in the infinitive.",
+			"text": "Nous allons {{}} en train jusqu'à Mysore.",
 			"answer": "voyager",
 			"accept": ["voyager"]
 		},
 		{
 			"type": "reorder",
 			"id": "a1-u9-ex3",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Say what you are going to do in the near future (A1: can make and describe simple plans).",
-			"prompt": "Build: “Tomorrow, I'm going to study.”",
+			"cardId": "a1-fut-demain",
+			"hint": "Start with the time word, then subject + aller + infinitive.",
+			"coachNote": "Putting time expressions first sets the plan clearly, just like in English.",
+			"prompt": "Build: \"Tomorrow, I am going to study.\"",
 			"words": ["Demain", "je", "vais", "étudier"]
 		},
 		{
 			"type": "mcq",
 			"id": "a1-u9-ex4",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Say what you are going to do in the near future (A1: can make and describe simple plans).",
+			"cardId": "a1-fut-weekend",
+			"hint": "Look at « on va » (present form of aller).",
+			"coachNote": "« On » takes the same verb ending as « il / elle » and often means \"we\" in everyday French.",
 			"prompt": "« Ce week-end, on va à Goa » talks about…",
-			"options": ["a near-future plan", "a past trip", "a daily habit", "a question"],
+			"options": ["a near-future plan", "a past trip", "a daily habit", "a polite request"],
 			"answerIndex": 0,
-			"explanation": "« on va à … » (aller) expresses a near-future plan."
+			"explanation": "« on va à … » uses aller in the present to express an upcoming plan."
 		},
 		{
 			"type": "translation",
 			"id": "a1-u9-ex5",
 			"cardId": "a1-fut-prochaine",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Say what you are going to do in the near future (A1: can make and describe simple plans).",
+			"hint": "Remember « semaine » is feminine, so « prochain » takes an -e.",
+			"coachNote": "Adjective agreement applies to « prochain(e) »: la semaine prochaine, le mois prochain.",
 			"prompt": "next week",
 			"direction": "en-fr",
 			"answer": "la semaine prochaine",
@@ -288,9 +687,9 @@
 		{
 			"type": "matching",
 			"id": "a1-u9-ex6",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Say what you are going to do in the near future (A1: can make and describe simple plans).",
-			"prompt": "Match the time words to English.",
+			"hint": "Match each French future time marker to its English meaning.",
+			"coachNote": "Time phrases often open the sentence to anchor the near-future plan.",
+			"prompt": "Match the time expressions to English.",
 			"pairs": [
 				{
 					"left": "demain",
@@ -303,8 +702,114 @@
 				{
 					"left": "le week-end",
 					"right": "the weekend"
+				},
+				{
+					"left": "ce soir",
+					"right": "this evening"
+				},
+				{
+					"left": "le mois prochain",
+					"right": "next month"
 				}
 			]
+		},
+		{
+			"type": "conjugation",
+			"id": "a1-u9-ex7",
+			"cardId": "a1-fut-aller",
+			"hint": "First-person plural form of aller.",
+			"coachNote": "Notice the stem changes from v- (je vais) to all- (nous allons, vous allez).",
+			"verb": "aller",
+			"pronoun": "nous",
+			"prompt": "Near future: Nous ___ préparer un repas.",
+			"answer": "allons",
+			"accept": ["allons"]
+		},
+		{
+			"type": "conjugation",
+			"id": "a1-u9-ex8",
+			"cardId": "a1-fut-aller",
+			"hint": "Third-person plural form of aller (rhymes with « sont »).",
+			"coachNote": "« Ils vont » is irregular; watch the final silent -t.",
+			"verb": "aller",
+			"pronoun": "ils",
+			"prompt": "Near future: Ils ___ visiter Jaipur.",
+			"answer": "vont",
+			"accept": ["vont"]
+		},
+		{
+			"type": "cloze",
+			"id": "a1-u9-ex9",
+			"cardId": "a1-fut-acheter",
+			"hint": "Use the infinitive verb meaning \"to buy\" after « va ».",
+			"coachNote": "Do not conjugate « acheter » to « achète » after « va »; keep the infinitive.",
+			"text": "Nisha va {{}} des mangues au marché demain.",
+			"answer": "acheter",
+			"accept": ["acheter"]
+		},
+		{
+			"type": "gender",
+			"id": "a1-u9-ex10",
+			"cardId": "a1-fut-projets",
+			"hint": "Check the article in « un beau projet ».",
+			"coachNote": "Nouns ending in -et (projet, billet, ticket) are almost always masculine.",
+			"noun": "projet",
+			"answer": "masculine",
+			"articleStyle": "indefinite"
+		},
+		{
+			"type": "mcq",
+			"id": "a1-u9-ex11",
+			"cardId": "a1-fut-visiter",
+			"hint": "Look for ils vont + infinitive + masculine « prochain ».",
+			"coachNote": "« mois » is masculine, so use « le mois prochain » (without -e).",
+			"prompt": "Which sentence means \"They are going to visit Jaipur next month\"?",
+			"options": [
+				"Ils vont visiter Jaipur le mois prochain.",
+				"Ils ont visiter Jaipur le mois prochain.",
+				"Ils vont visite Jaipur la mois prochaine.",
+				"Ils allons visiter Jaipur le mois prochain."
+			],
+			"answerIndex": 0,
+			"explanation": "Use « ils vont » + infinitive « visiter » + masculine « le mois prochain »."
+		},
+		{
+			"type": "dictation",
+			"id": "a1-u9-ex12",
+			"cardId": "a1-fut-preparer",
+			"hint": "Listen for the two-word futur proche: « allons préparer ».",
+			"coachNote": "The final -s of « allons » is silent before a consonant, while the -é of « préparer » sounds like \"ay\".",
+			"audioText": "Ce soir, nous allons préparer un repas.",
+			"answer": "Ce soir, nous allons préparer un repas.",
+			"accept": [
+				"Ce soir, nous allons préparer un repas.",
+				"Ce soir nous allons préparer un repas",
+				"ce soir nous allons preparer un repas"
+			]
+		},
+		{
+			"type": "translation",
+			"id": "a1-u9-ex13",
+			"cardId": "a1-fut-retrouver",
+			"hint": "« retrouver » means to meet up with someone; « devant la gare » = in front of the station.",
+			"coachNote": "Use « retrouver » for people and « visiter » for places.",
+			"prompt": "Samedi, je vais retrouver mes amis devant la gare.",
+			"direction": "fr-en",
+			"answer": "On Saturday, I am going to meet my friends in front of the station.",
+			"accept": [
+				"on saturday i am going to meet my friends in front of the station",
+				"on saturday i'm going to meet my friends in front of the station",
+				"saturday i am going to meet my friends in front of the station",
+				"saturday i'm going to meet my friends in front of the station"
+			]
+		},
+		{
+			"type": "speak",
+			"id": "a1-u9-ex14",
+			"cardId": "a1-fut-aprem",
+			"hint": "Link « cet » and « après-midi » smoothly: /sɛ.t‿a.pʁɛ.mi.di/.",
+			"coachNote": "Notice the liaison between the -t of « cet » and the vowel starting « après-midi ».",
+			"phrase": "Cet après-midi, je vais visiter le musée avec mes amis."
 		}
 	]
 }
