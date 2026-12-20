@@ -10,7 +10,7 @@ export const DELF_A2: MockExam = {
 		{
 			skill: 'listening',
 			title: 'Compréhension de l’oral',
-			instructions: 'Listen to each sentence (🔊) and type exactly what you hear.',
+			instructions: 'Listen to each sentence and type exactly what you hear.',
 			items: [
 				{
 					type: 'dictation',

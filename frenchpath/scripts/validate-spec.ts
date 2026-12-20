@@ -1,11 +1,14 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BETA_LEVELS } from '../src/lib/content/schema';
+import { LANGUAGES } from '../src/lib/i18n/languages';
 
 const here = dirname(fileURLToPath(import.meta.url)); // frenchpath/scripts
 const frenchpathRoot = resolve(here, '..'); // frenchpath/
 const repoRoot = resolve(frenchpathRoot, '..'); // repo root
 const specPath = join(repoRoot, 'docs', 'spec', 'SPEC.md');
+const signoffPath = join(repoRoot, 'docs', 'proofread-signoff.json');
 const specDir = dirname(specPath);
 
 const REQUIRED_SECTIONS = [
@@ -40,6 +43,39 @@ for (const rel of [...new Set(fileAnchors)]) {
 const links = [...spec.matchAll(/\]\((\.\.?\/[^)#]+)(?:#[^)]*)?\)/g)].map((m) => m[1]);
 for (const link of [...new Set(links)]) {
 	if (!existsSync(resolve(specDir, link))) errors.push(`Broken appendix link: ${link}`);
+}
+
+// 4. Invariant 5: no CEFR level or beta Indic UI locale may drop its beta flag without sign-off
+if (!existsSync(signoffPath)) {
+	errors.push('Missing docs/proofread-signoff.json');
+} else {
+	const signoff = JSON.parse(readFileSync(signoffPath, 'utf8')) as {
+		cefrLevels: Record<
+			string,
+			{ status: string; reviewer: string | null; signedAt: string | null }
+		>;
+		uiLocales: Record<string, { status: string; reviewer: string | null; signedAt: string | null }>;
+	};
+	for (const level of ['A1', 'A2', 'B1', 'B2', 'C1'] as const) {
+		const rec = signoff.cefrLevels[level];
+		if (!rec) errors.push(`proofread-signoff.json missing cefrLevels.${level}`);
+		else if (
+			!BETA_LEVELS.has(level) &&
+			(rec.status !== 'signed_off' || !rec.reviewer || !rec.signedAt)
+		) {
+			errors.push(
+				`Invariant 5 violation: ${level} removed from BETA_LEVELS without signed_off record`
+			);
+		}
+	}
+	for (const [code, rec] of Object.entries(signoff.uiLocales)) {
+		const info = LANGUAGES[code as keyof typeof LANGUAGES];
+		if (info && !info.beta && (rec.status !== 'signed_off' || !rec.reviewer || !rec.signedAt)) {
+			errors.push(
+				`Invariant 5 violation: UI locale ${code} graduated from beta without signed_off record`
+			);
+		}
+	}
 }
 
 if (errors.length) {

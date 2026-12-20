@@ -1,0 +1,25 @@
+name: Feature request
+description: Propose an improvement aligned with offline-first, no-account, zero-runtime-AI invariants
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Learner problem this solves
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: invariants
+    attributes:
+      label: Constitution check
+      options:
+        - label: Works 100% offline with zero backend or account
+          required: true
+        - label: Uses zero runtime AI or third-party trackers
+          required: true

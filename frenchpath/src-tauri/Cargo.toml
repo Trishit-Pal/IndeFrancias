@@ -1,10 +1,10 @@
 [package]
-name = "app"
+name = "frenchpath"
 version = "0.1.0"
-description = "A Tauri App"
-authors = ["you"]
-license = ""
-repository = ""
+description = "Offline-first French learning app for Indian learners (A1-C1)"
+authors = ["FrenchPath Contributors"]
+license = "MIT"
+repository = "https://github.com/Trishit-Pal/IndeFrancias"
 edition = "2021"
 rust-version = "1.77.2"
 

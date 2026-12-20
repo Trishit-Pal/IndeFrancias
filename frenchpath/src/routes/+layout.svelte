@@ -34,7 +34,10 @@
 		showLocalNotification
 	} from '$lib/pwa/revisionNotify';
 	import { todayKey } from '$lib/utils/date';
-	import { applyTheme, isDarkTheme, watchSystemTheme } from '$lib/theme/apply';
+	import { applyTheme, isDarkTheme, THEME_STORAGE_KEY, watchSystemTheme } from '$lib/theme/apply';
+	import { ONBOARDED_HINT_KEY } from '$lib/pwa/settingsMirrors';
+	import { warmDeferredLessons } from '$lib/pwa/warmLessons';
+	import { localStorageKey as PARAGLIDE_LOCALE_KEY } from '$lib/paraglide/runtime';
 	import { configureTts } from '$lib/audio/tts';
 	import { isNativePlatform, isDesktopPlatform } from '$lib/platform';
 	import { initNativeShell, syncNativeStatusBar } from '$lib/platform/shell';
@@ -183,6 +186,7 @@
 					}
 				});
 			});
+			void warmDeferredLessons();
 		};
 
 		void (async () => {
@@ -210,6 +214,19 @@
 
 		const onVisibility = () => void maybeNotifyRevision();
 		document.addEventListener('visibilitychange', onVisibility);
+		const onStorage = (event: StorageEvent) => {
+			if (event.key === null || event.key === THEME_STORAGE_KEY) {
+				void syncTheme();
+			}
+			if (
+				event.key === null ||
+				event.key === ONBOARDED_HINT_KEY ||
+				event.key === PARAGLIDE_LOCALE_KEY
+			) {
+				void refreshDueCount();
+			}
+		};
+		window.addEventListener('storage', onStorage);
 		// DatabaseNewerError, storage-quota, and restricted-storage errors already have dedicated notices.
 		const onUnhandledRejection = (event: PromiseRejectionEvent) => {
 			if (event.reason instanceof DatabaseNewerError) return;
@@ -241,6 +258,7 @@
 			cleanup?.();
 			offDatabaseNotice();
 			window.removeEventListener('unhandledrejection', onUnhandledRejection);
+			window.removeEventListener('storage', onStorage);
 			document.removeEventListener('visibilitychange', onVisibility);
 		};
 	});

@@ -1,0 +1,28 @@
+{
+	"$comment": "Authoritative human native-speaker proofread sign-off manifest (SPEC §3 Invariant 5). Never remove a level from BETA_LEVELS or a locale from beta without status === 'signed_off' here.",
+	"cefrLevels": {
+		"A1": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"A2": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"B1": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"B2": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"C1": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" }
+	},
+	"mockExams": {
+		"delf-a2": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"delf-b1": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"delf-b2": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"dalf-c1": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" }
+	},
+	"uiLocales": {
+		"bn": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"ta": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"te": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"kn": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"mr": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"gu": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"pa": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"ml": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"or": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" },
+		"as": { "status": "pending", "reviewer": null, "signedAt": null, "commit": null, "notes": "" }
+	}
+}

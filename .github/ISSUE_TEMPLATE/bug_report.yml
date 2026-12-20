@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a bug in FrenchPath (web PWA, Android, or Windows desktop)
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: 1.0.0-beta.3
+    validations:
+      required: true
+  - type: input
+    id: route
+    attributes:
+      label: Route or screen
+      placeholder: /learn/a1-unit-01
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Platform & network state
+      options:
+        - Web (online)
+        - Web (offline / airplane mode)
+        - Android Chrome / PWA
+        - Android APK
+        - Windows desktop (.exe)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+    validations:
+      required: true

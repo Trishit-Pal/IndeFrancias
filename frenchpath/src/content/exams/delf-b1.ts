@@ -8,7 +8,7 @@ export const DELF_B1: MockExam = {
 		{
 			skill: 'listening',
 			title: "Compréhension de l'oral",
-			instructions: 'Listen (🔊) and transcribe key sentences.',
+			instructions: 'Listen and transcribe key sentences.',
 			items: [
 				{
 					type: 'listening',

@@ -1,7 +1,7 @@
 {
 	"name": "frenchpath",
 	"private": true,
-	"version": "1.0.0-beta.2",
+	"version": "1.0.0-beta.3",
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
@@ -21,6 +21,7 @@
 		"spec:validate": "tsx scripts/validate-spec.ts",
 		"content:proofread": "tsx scripts/proofread-report.ts",
 		"content:proofread:launch": "tsx scripts/proofread-report.ts --launch",
+		"content:export-review": "tsx scripts/export-review-packets.ts",
 		"content:translate-glosses": "tsx scripts/translate-glosses.ts",
 		"content:gloss-drafts": "tsx scripts/gloss-drafts.ts",
 		"analyze": "vite build --mode analyze",

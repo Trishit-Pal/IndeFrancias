@@ -1,0 +1,38 @@
+name: Proofread correction (French or Indic)
+description: Suggest a native-speaker fix for French lesson content, mock exams, or Indic UI copy
+labels: [content, proofread]
+body:
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - French lesson pack (A1–C1)
+        - DELF/DALF mock exam
+        - Indic UI translation (messages/*.json)
+        - Regional gloss (card or example)
+    validations:
+      required: true
+  - type: input
+    id: ref
+    attributes:
+      label: Unit / exam / locale and item ID
+      placeholder: a1-unit-03 / a1-num-deux or ta / settings_title
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+    validations:
+      required: true
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Suggested native correction
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Optional context or nuance note
