@@ -5,272 +5,558 @@
 	"title": "Passive voice",
 	"objective": "Formal descriptions",
 	"bridge": {
-		"title": "Bridge: être + participe passé",
-		"body": "**être + participe passé** — Hindi learners often map this to patterns they know from English exams. Practise with Indian contexts: Priya in Mumbai, Arjun in Delhi.",
+		"title": "Bridge: Passive voice (être + past participle)",
+		"body": "Formal French reports, press releases, and institutional notices rely heavily on the passive voice: conjugate **être** into the target tense, add the past participle, and **always agree** it in gender and number with the grammatical subject (*ces mesures ont été adoptées*). Hindi forms its passive with *jānā* (*kiyā gayā / apnāyā gayā*); in French, *être* carries the entire tense load (*est*, *a été*, *sera*, *avait été*). Most agents use **par**, whereas stative verbs of feeling or recognition use **de** (*connue de tous*, *apprécié de ses collègues*). When an action has no stated agent, French often prefers *on* or *se faire + infinitive* to sound natural.",
 		"quiz": {
-			"prompt": "What is the focus of « Passive voice »?",
-			"options": ["être + participe passé", "Ignore grammar entirely", "Only numbers, never verbs"],
+			"prompt": "Which preposition introduces the agent after stative verbs like « connu », « aimé », or « entouré » in passive sentences?",
+			"options": [
+				"« de » (for example: « connue de tous les lecteurs »)",
+				"« par » in every passive sentence without exception",
+				"« chez » whenever the agent is a group of people"
+			],
 			"answerIndex": 0
 		}
 	},
 	"cards": [
 		{
 			"id": "b2-u02-c1",
-			"french": "passive",
+			"french": "être adopté",
 			"gender": "none",
-			"hindiGloss": "मुख्य विचार: Passive voice",
-			"englishGloss": "key idea: Passive voice",
+			"ipa": "ɛtʁ a.dɔp.te",
+			"hindiGloss": "अपनाया जाना / पारित होना",
+			"englishGloss": "to be adopted / passed",
 			"glosses": {
-				"hi": "मुख्य विचार: Passive voice",
-				"en": "key idea: Passive voice",
-				"bn": "মুখ্য ঵িচার: Passive voice",
-				"mr": "मुख्य विचार: Passive voice",
-				"gu": "મુખ્ય વિચાર: Passive voice",
-				"pa": "ਮੁਖ੍ਯ ਵਿਚਾਰ: Passive voice",
-				"ta": "key idea: Passive voice",
-				"te": "key idea: Passive voice",
-				"kn": "key idea: Passive voice",
-				"ml": "പ്രധാന ആശയം: കർമ്മണിപ്രയോഗം",
-				"or": "ମୁଖ୍ୟ ଧାରଣା: କର୍ମବାଚ୍ୟ",
-				"as": "মূল ধাৰণা: কৰ্মবাচ্য"
+				"hi": "अपनाया जाना / पारित होना",
+				"en": "to be adopted / passed",
+				"bn": "গৃহীত হওয়া",
+				"mr": "स्वीकारले जाणे / मंजूर होणे",
+				"gu": "સ્વીકારાવું / મંજૂર થવું",
+				"pa": "ਅਪਣਾਇਆ ਜਾਣਾ / ਪਾਸ ਹੋਣਾ",
+				"ta": "ஏற்றுக்கொள்ளப்பட",
+				"te": "ఆమోదించబడటం",
+				"kn": "ಅಂಗೀಕರಿಸಲ್ಪಡುವುದು",
+				"ml": "അംഗീകരിക്കപ്പെടുക",
+				"or": "ଗୃହୀତ ହେବା",
+				"as": "গৃহীত হোৱা"
 			},
+			"forms": ["a été adoptée", "ont été adoptées", "sera adopté", "sont adoptés"],
 			"example": {
-				"french": "Cette notion est essentielle pour Priya à Mumbai.",
-				"englishGloss": "This concept is essential for Priya in Mumbai.",
-				"hindiGloss": "यह अवधारणा मुंबई में प्रिया के लिए आवश्यक है।",
+				"french": "La nouvelle politique environnementale a été adoptée par la municipalité de Chennai.",
+				"englishGloss": "The new environmental policy was adopted by the municipality of Chennai.",
+				"hindiGloss": "नई पर्यावरण नीति चेन्नई नगर पालिका द्वारा पारित की गई।",
 				"glosses": {
-					"hi": "यह अवधारणा मुंबई में प्रिया के लिए आवश्यक है।",
-					"en": "This concept is essential for Priya in Mumbai.",
-					"bn": "যহ অ঵ধারণা মুংবঈ মেং প্রিযা কে লিএ আ঵শ্যক হৈ৤",
-					"mr": "यह अवधारणा मुंबई में प्रिया के लिए आवश्यक है।",
-					"gu": "યહ અવધારણા મુંબઈ મેં પ્રિયા કે લિએ આવશ્યક હૈ૤",
-					"pa": "ਯਹ ਅਵਧਾਰਣਾ ਮੁਂਬਈ ਮੇਂ ਪ੍ਰਿਯਾ ਕੇ ਲਿਏ ਆਵਸ਼੍ਯਕ ਹੈ।",
-					"ta": "This concept is essential for Priya in Mumbai.",
-					"te": "This concept is essential for Priya in Mumbai.",
-					"kn": "This concept is essential for Priya in Mumbai.",
-					"ml": "മുംബൈയിലുള്ള പ്രിയയ്ക്ക് ഈ ആശയം അത്യാവശ്യമാണ്.",
-					"or": "ଏହି ଧାରଣାଟି ମୁମ୍ବାଇରେ ପ୍ରିୟା ପାଇଁ ଅତ୍ୟାବଶ୍ୟକ।",
-					"as": "এই ধাৰণাটো মুম্বাইৰ প্ৰিয়াৰ বাবে অপৰিহাৰ্য।"
+					"hi": "नई पर्यावरण नीति चेन्नई नगर पालिका द्वारा पारित की गई।",
+					"en": "The new environmental policy was adopted by the municipality of Chennai.",
+					"bn": "নতুন পরিবেশ নীতি চেন্নাই পৌরসভা কর্তৃক গৃহীত হয়েছে.",
+					"mr": "नवीन पर्यावरण धोरण चेन्नई महापालिकेने मंजूर केले आहे.",
+					"gu": "નવી પર્યાવરણ નીતિ ચેન્નાઈ નગરપાલિકા દ્વારા મંજૂર કરવામાં આવી છે.",
+					"pa": "ਨਵੀਂ ਵਾਤਾਵਰਨ ਨੀਤੀ ਚੇਨਈ ਨਗਰ ਨਿਗਮ ਵੱਲੋਂ ਪਾਸ ਕੀਤੀ ਗਈ.",
+					"ta": "புதிய சுற்றுச்சூழல் கொள்கை சென்னை மாநகராட்சியால் ஏற்றுக்கொள்ளப்பட்டது.",
+					"te": "కొత్త పర్యావరణ విధానం చెన్నై మునిసిపాలిటీ ద్వారా ఆమోదించబడింది.",
+					"kn": "ಹೊಸ ಪರಿಸರ ನೀತಿಯನ್ನು ಚೆನ್ನೈ ಮಹಾನಗರ ಪಾಲಿಕೆ ಅಂಗೀಕರಿಸಿದೆ.",
+					"ml": "പുതിയ പരിസ്ഥിതി നയം ചെന്നൈ കോർപ്പറേഷൻ അംഗീകരിച്ചു.",
+					"or": "ନୂତନ ପରିବେଶ ନୀତି ଚେନ୍ନାଇ ପୌରସଂସ୍ଥା ଦ୍ୱାରା ଗୃହୀତ ହୋଇଛି.",
+					"as": "নতুন পৰিৱেশ নীতিটো চেন্নাই পৌৰসভাই গৃহীত কৰিছে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["reading", "writing"]
 		},
 		{
 			"id": "b2-u02-c2",
-			"french": "cependant",
+			"french": "par",
 			"gender": "none",
-			"hindiGloss": "हालाँकि",
-			"englishGloss": "however",
+			"ipa": "paʁ",
+			"hindiGloss": "के द्वारा",
+			"englishGloss": "by",
 			"glosses": {
-				"hi": "हालाँकि",
-				"en": "however",
-				"bn": "হালাঁকি",
-				"mr": "हालाँकि",
-				"gu": "હાલાઁકિ",
-				"pa": "ਹਾਲਾँਕਿ",
-				"ta": "however",
-				"te": "however",
-				"kn": "however",
-				"ml": "എന്നിരുന്നാലും",
-				"or": "ତଥାପି",
-				"as": "অৱশ্যে"
+				"hi": "के द्वारा",
+				"en": "by",
+				"bn": "দ্বারা / কর্তৃক",
+				"mr": "द्वारे / कडून",
+				"gu": "દ્વારા / વડે",
+				"pa": "ਦੁਆਰਾ / ਵੱਲੋਂ",
+				"ta": "மூலம் / ஆல்",
+				"te": "ద్వారా",
+				"kn": "ಮೂಲಕ / ಇಂದ",
+				"ml": "വഴി / കൊണ്ട്",
+				"or": "ଦ୍ୱାରା",
+				"as": "দ্বাৰা / যোগে"
 			},
+			"forms": ["par des", "par les", "par un", "par une"],
 			"example": {
-				"french": "Cependant, Arjun préfère étudier le soir.",
-				"englishGloss": "However, Arjun prefers to study in the evening.",
-				"hindiGloss": "हालाँकि, अर्जुन शाम को पढ़ना पसंद करता है।",
+				"french": "Ce pont ferroviaire a été conçu par des ingénieurs originaires d'Hyderabad.",
+				"englishGloss": "This railway bridge was designed by engineers from Hyderabad.",
+				"hindiGloss": "यह रेलवे पुल हैदराबाद के इंजीनियरों द्वारा डिज़ाइन किया गया था।",
 				"glosses": {
-					"hi": "हालाँकि, अर्जुन शाम को पढ़ना पसंद करता है।",
-					"en": "However, Arjun prefers to study in the evening.",
-					"bn": "হালাঁকি, অর্জুন শাম কো পঢ়না পসংদ করতা হৈ৤",
-					"mr": "हालाँकि, अर्जुन शाम को पढ़ना पसंद करता है।",
-					"gu": "હાલાઁકિ, અર્જુન શામ કો પઢ઼ના પસંદ કરતા હૈ૤",
-					"pa": "ਹਾਲਾँਕਿ, ਅਰ੍ਜੁਨ ਸ਼ਾਮ ਕੋ ਪਢ़ਨਾ ਪਸਂਦ ਕਰਤਾ ਹੈ।",
-					"ta": "However, Arjun prefers to study in the evening.",
-					"te": "However, Arjun prefers to study in the evening.",
-					"kn": "However, Arjun prefers to study in the evening.",
-					"ml": "എന്നിരുന്നാലും, വൈകുന്നേരം പഠിക്കാനാണ് അർജുന് ഇഷ്ടം.",
-					"or": "ତଥାପି, ଅର୍ଜୁନ ସନ୍ଧ୍ୟାରେ ପଢ଼ିବାକୁ ପସନ୍ଦ କରେ।",
-					"as": "অৱশ্যে, অৰ্জুনে সন্ধিয়া পঢ়িবলৈ বেছি ভাল পায়।"
+					"hi": "यह रेलवे पुल हैदराबाद के इंजीनियरों द्वारा डिज़ाइन किया गया था।",
+					"en": "This railway bridge was designed by engineers from Hyderabad.",
+					"bn": "এই রেল সেতুটি হায়দরাবাদের প্রকৌশলীদের দ্বারা নকশা করা হয়েছিল.",
+					"mr": "हा रेल्वे पूल हैदराबादच्या अभियंत्यांनी आरेखित केला होता.",
+					"gu": "આ રેલવે પુલ હૈદરાબાદના ઇજનેરો દ્વારા તૈયાર કરવામાં આવ્યો હતો.",
+					"pa": "ਇਹ ਰੇਲਵੇ ਪੁਲ ਹੈਦਰਾਬਾਦ ਦੇ ਇੰਜੀਨੀਅਰਾਂ ਵੱਲੋਂ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਸੀ.",
+					"ta": "இந்த ரயில் பாலம் ஹைதராபாத்தைச் சேர்ந்த பொறியாளர்களால் வடிவமைக்கப்பட்டது.",
+					"te": "ఈ రైల్వే వంతెన హైదరాబాద్‌కు చెందిన ఇంజనీర్లచే రూపొందించబడింది.",
+					"kn": "ಈ ರೈಲ್ವೆ ಸೇತುವೆಯನ್ನು ಹೈದರಾಬಾದ್ ಮೂಲದ ಎಂಜಿನಿಯರ್‌ಗಳು ವಿನ್ಯಾಸಗೊಳಿಸಿದ್ದಾರೆ.",
+					"ml": "ഹൈദരാബാദിൽ നിന്നുള്ള എൻജിനീയർമാരാണ് ഈ റെയിൽവേ പാലം രൂപകൽപ്പന ചെയ്തത്.",
+					"or": "ଏହି ରେଳ ପୋଲ ହାଇଦ୍ରାବାଦର ଯନ୍ତ୍ରୀମାନଙ୍କ ଦ୍ୱାରା ପରିକଳ୍ପିତ ହୋଇଥିଲା.",
+					"as": "এই ৰে'ল দলংখন হায়দৰাবাদৰ অভিযন্তাসকলৰ দ্বাৰা নক্সা কৰা হৈছিল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["reading", "writing", "listening"]
 		},
 		{
 			"id": "b2-u02-c3",
-			"french": "en outre",
+			"french": "être connu de",
 			"gender": "none",
-			"hindiGloss": "इसके अलावा",
-			"englishGloss": "furthermore",
+			"ipa": "ɛtʁ kɔ.ny də",
+			"hindiGloss": "के बीच प्रसिद्ध / परिचित होना",
+			"englishGloss": "to be known by",
 			"glosses": {
-				"hi": "इसके अलावा",
-				"en": "furthermore",
-				"bn": "ইসকে অলা঵া",
-				"mr": "इसके अलावा",
-				"gu": "ઇસકે અલાવા",
-				"pa": "ਇਸਕੇ ਅਲਾਵਾ",
-				"ta": "furthermore",
-				"te": "furthermore",
-				"kn": "furthermore",
-				"ml": "ഇതിനുപുറമെ",
-				"or": "ଅଧିକନ୍ତୁ",
-				"as": "ইয়াৰ উপৰিও"
+				"hi": "के बीच प्रसिद्ध / परिचित होना",
+				"en": "to be known by",
+				"bn": "সকলের কাছে পরিচিত হওয়া",
+				"mr": "ओळखले जाणे / परिचित असणे",
+				"gu": "જાણીતા હોવું / પરિચિત હોવું",
+				"pa": "ਜਾਣਿਆ ਜਾਣਾ / ਪ੍ਰਸਿੱਧ ਹੋਣਾ",
+				"ta": "அறிமுகமானவராக இரு",
+				"te": "తెలిసినవారు కావడం",
+				"kn": "ಪರಿಚಿತರಾಗಿರುವುದು",
+				"ml": "അറിയപ്പെടുക",
+				"or": "ପରିଚିତ ହେବା",
+				"as": "পৰিচিত হোৱা"
 			},
+			"forms": ["est connu de", "est connue de", "sont connus de", "sont connues de"],
 			"example": {
-				"french": "En outre, nous devons pratiquer chaque jour.",
-				"englishGloss": "Furthermore, we must practise every day.",
-				"hindiGloss": "इसके अलावा, हमें हर दिन अभ्यास करना चाहिए।",
+				"french": "Cette architecte d'Ahmedabad est connue de tous les urbanistes du pays.",
+				"englishGloss": "This architect from Ahmedabad is known by all the urban planners in the country.",
+				"hindiGloss": "अहमदाबाद की यह वास्तुकार देश के सभी नगर योजनाकारों के बीच जानी जाती हैं।",
 				"glosses": {
-					"hi": "इसके अलावा, हमें हर दिन अभ्यास करना चाहिए।",
-					"en": "Furthermore, we must practise every day.",
-					"bn": "ইসকে অলা঵া, হমেং হর দিন অভ্যাস করনা চাহিএ৤",
-					"mr": "इसके अलावा, हमें हर दिन अभ्यास करना चाहिए।",
-					"gu": "ઇસકે અલાવા, હમેં હર દિન અભ્યાસ કરના ચાહિએ૤",
-					"pa": "ਇਸਕੇ ਅਲਾਵਾ, ਹਮੇਂ ਹਰ ਦਿਨ ਅਭ੍ਯਾਸ ਕਰਨਾ ਚਾਹਿਏ।",
-					"ta": "Furthermore, we must practise every day.",
-					"te": "Furthermore, we must practise every day.",
-					"kn": "Furthermore, we must practise every day.",
-					"ml": "ഇതിനുപുറമെ, നമ്മൾ എല്ലാ ദിവസവും പരിശീലിക്കണം.",
-					"or": "ଅଧିକନ୍ତୁ, ଆମକୁ ପ୍ରତିଦିନ ଅଭ୍ୟାସ କରିବାକୁ ପଡ଼ିବ।",
-					"as": "ইয়াৰ উপৰিও, আমি প্ৰতিদিনে অনুশীলন কৰিব লাগিব।"
+					"hi": "अहमदाबाद की यह वास्तुकार देश के सभी नगर योजनाकारों के बीच जानी जाती हैं।",
+					"en": "This architect from Ahmedabad is known by all the urban planners in the country.",
+					"bn": "আহমেদাবাদের এই স্থপতি দেশের সব নগর পরিকল্পনাবিদদের কাছে পরিচিত.",
+					"mr": "अहमदाबादच्या या वास्तुविशारद देशातील सर्व नगररचनाकारांना परिचित आहेत.",
+					"gu": "અમદાવાદનાં આ સ્થાપત્યવિદ દેશના તમામ નગર આયોજકોમાં જાણીતાં છે.",
+					"pa": "ਅਹਿਮਦਾਬਾਦ ਦੀ ਇਹ ਵਾਸਤੂਕਾਰ ਦੇਸ਼ ਦੇ ਸਾਰੇ ਸ਼ਹਿਰੀ ਯੋਜਨਾਕਾਰਾਂ ਵਿੱਚ ਜਾਣੀ ਜਾਂਦੀ ਹੈ.",
+					"ta": "அகமதாபாத்தைச் சேர்ந்த இந்தக் கட்டிடக் கலைஞர் நாட்டின் அனைத்து நகரத் திட்டமிடலாளர்களுக்கும் அறிமுகமானவர்.",
+					"te": "అహ్మదాబాద్‌కు చెందిన ఈ వాస్తుశిల్పి దేశంలోని పట్టణ ప్రణాళికాకారులందరికీ తెలుసు.",
+					"kn": "ಅಹಮದಾಬಾದ್‌ನ ಈ ವಾಸ್ತುಶಿಲ್ಪಿ ದೇಶದ ಎಲ್ಲಾ ನಗರ ಯೋಜಕರಿಗೆ ಪರಿಚಿತರು.",
+					"ml": "അഹമ്മദാബാദിൽ നിന്നുള്ള ഈ വാസ്തുശില്പി രാജ്യത്തെ എല്ലാ നഗരാസൂത്രകർക്കും സുപരിചിതയാണ്.",
+					"or": "ଅହମଦାବାଦର ଏହି ସ୍ଥପତି ଦେଶର ସମସ୍ତ ନଗର ଯୋଜନାକାରୀଙ୍କ ନିକଟରେ ପରିଚିତ.",
+					"as": "আহমেদাবাদৰ এই স্থপতিগৰাকী দেশৰ সকলো নগৰ পৰিকল্পনাকাৰীৰ ওচৰত পৰিচিত."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["reading", "writing"]
 		},
 		{
 			"id": "b2-u02-c4",
-			"french": "néanmoins",
+			"french": "être construit",
 			"gender": "none",
-			"hindiGloss": "फिर भी",
-			"englishGloss": "nevertheless",
+			"ipa": "ɛtʁ kɔ̃s.tʁɥi",
+			"hindiGloss": "निर्मित होना / बनाया जाना",
+			"englishGloss": "to be built",
 			"glosses": {
-				"hi": "फिर भी",
-				"en": "nevertheless",
-				"bn": "ফির ভী",
-				"mr": "फिर भी",
-				"gu": "ફિર ભી",
-				"pa": "ਫਿਰ ਭੀ",
-				"ta": "nevertheless",
-				"te": "nevertheless",
-				"kn": "nevertheless",
-				"ml": "അങ്ങനെയാണെങ്കിലും",
-				"or": "ସେଥିସତ୍ତ୍ୱେ",
-				"as": "তথাপিও"
+				"hi": "निर्मित होना / बनाया जाना",
+				"en": "to be built",
+				"bn": "নির্মিত হওয়া",
+				"mr": "बांधले जाणे / उभारले जाणे",
+				"gu": "બાંધવામાં આવવું / નિર્માણ થવું",
+				"pa": "ਬਣਾਇਆ ਜਾਣਾ / ਉਸਾਰਿਆ ਜਾਣਾ",
+				"ta": "கட்டப்பட",
+				"te": "నిర్మించబడటం",
+				"kn": "ನಿರ್ಮಿಸಲ್ಪಡುವುದು",
+				"ml": "നിർമ്മിക്കപ്പെടുക",
+				"or": "ନିର୍ମିତ ହେବା",
+				"as": "নিৰ্মিত হোৱা"
 			},
+			"forms": ["a été construit", "a été construite", "ont été construits", "sont construites"],
 			"example": {
-				"french": "Néanmoins, le cours reste accessible.",
-				"englishGloss": "Nevertheless, the course remains accessible.",
-				"hindiGloss": "फिर भी, कोर्स सुलभ रहता है।",
+				"french": "Les anciens entrepôts du port ont été construits en pierre au dix-neuvième siècle.",
+				"englishGloss": "The old port warehouses were built of stone in the nineteenth century.",
+				"hindiGloss": "बंदरगाह के पुराने गोदाम उन्नीसवीं सदी में पत्थर से बनाए गए थे।",
 				"glosses": {
-					"hi": "फिर भी, कोर्स सुलभ रहता है।",
-					"en": "Nevertheless, the course remains accessible.",
-					"bn": "ফির ভী, কোর্স সুলভ রহতা হৈ৤",
-					"mr": "फिर भी, कोर्स सुलभ रहता है।",
-					"gu": "ફિર ભી, કોર્સ સુલભ રહતા હૈ૤",
-					"pa": "ਫਿਰ ਭੀ, ਕੋਰ੍ਸ ਸੁਲਭ ਰਹਤਾ ਹੈ।",
-					"ta": "Nevertheless, the course remains accessible.",
-					"te": "Nevertheless, the course remains accessible.",
-					"kn": "Nevertheless, the course remains accessible.",
-					"ml": "അങ്ങനെയാണെങ്കിലും, കോഴ്സ് ഇപ്പോഴും എളുപ്പം മനസ്സിലാക്കാവുന്നതാണ്.",
-					"or": "ସେଥିସତ୍ତ୍ୱେ, ପାଠ୍ୟକ୍ରମଟି ସହଜବୋଧ୍ୟ ରହେ।",
-					"as": "তথাপিও, পাঠ্যক্ৰমটো সহজবোধ্য হৈয়ে থাকে।"
+					"hi": "बंदरगाह के पुराने गोदाम उन्नीसवीं सदी में पत्थर से बनाए गए थे।",
+					"en": "The old port warehouses were built of stone in the nineteenth century.",
+					"bn": "বন্দরের পুরনো গুদামগুলো উনিশ শতকে পাথর দিয়ে তৈরি করা হয়েছিল.",
+					"mr": "बंदरातील जुनी गोदामे एकोणिसाव्या शतकात दगडातून बांधण्यात आली होती.",
+					"gu": "બંદરનાં જૂનાં ગોદામો ઓગણીસમી સદીમાં પથ્થરથી બાંધવામાં આવ્યાં હતાં.",
+					"pa": "ਬੰਦਰਗਾਹ ਦੇ ਪੁਰਾਣੇ ਗੋਦਾਮ ਉੱਨੀਵੀਂ ਸਦੀ ਵਿੱਚ ਪੱਥਰ ਨਾਲ ਬਣਾਏ ਗਏ ਸਨ.",
+					"ta": "துறைமுகத்தின் பழைய கிடங்குகள் பத்தொன்பதாம் நூற்றாண்டில் கல்லால் கட்டப்பட்டன.",
+					"te": "ఓడరేవులోని పాత గోదాములు పంతొమ్మిదవ శతాబ్దంలో రాతితో నిర్మించబడ్డాయి.",
+					"kn": "ಬಂದರಿನ ಹಳೆಯ ಗೋದಾಮುಗಳನ್ನು ಹತ್ತೊಂಬತ್ತನೇ ಶತಮಾನದಲ್ಲಿ ಕಲ್ಲಿನಿಂದ ನಿರ್ಮಿಸಲಾಗಿತ್ತು.",
+					"ml": "തുറമുഖത്തെ പഴയ വെയർഹൗസുകൾ പത്തൊൻപതാം നൂറ്റാണ്ടിൽ കല്ലുകൊണ്ടാണ് നിർമ്മിച്ചത്.",
+					"or": "ବନ୍ଦରର ପୁରୁଣା ଗୋଦାମଗୁଡ଼ିକ ଉନବିଂଶ ଶତାବ୍ଦୀରେ ପଥରରେ ନିର୍ମିତ ହୋଇଥିଲା.",
+					"as": "বন্দৰৰ পুৰণি গুদামবোৰ ঊনবিংশ শতিকাত শিলেৰে নিৰ্মাণ কৰা হৈছিল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["reading", "listening", "writing"]
 		},
 		{
 			"id": "b2-u02-c5",
-			"french": "discours",
-			"gender": "masculine",
-			"hindiGloss": "भाषण / प्रवचन",
-			"englishGloss": "speech / discourse",
+			"french": "être rédigé",
+			"gender": "none",
+			"ipa": "ɛtʁ ʁe.di.ʒe",
+			"hindiGloss": "लिखा / मसौदा तैयार किया जाना",
+			"englishGloss": "to be drafted / written",
 			"glosses": {
-				"hi": "भाषण / प्रवचन",
-				"en": "speech / discourse",
-				"bn": "ভাষণ / প্র঵চন",
-				"mr": "भाषण / प्रवचन",
-				"gu": "ભાષણ / પ્રવચન",
-				"pa": "ਭਾ਷ਣ / ਪ੍ਰਵਚਨ",
-				"ta": "speech / discourse",
-				"te": "speech / discourse",
-				"kn": "speech / discourse",
-				"ml": "പ്രസംഗം / പ്രഭാഷണം",
-				"or": "ଭାଷଣ / ବକ୍ତବ୍ୟ",
-				"as": "ভাষণ / বক্তব্য"
+				"hi": "लिखा / मसौदा तैयार किया जाना",
+				"en": "to be drafted / written",
+				"bn": "রচিত বা খসড়া হওয়া",
+				"mr": "मसुदा तयार केला जाणे / लिहिले जाणे",
+				"gu": "લખવામાં આવવું / મુસદ્દો તૈયાર થવો",
+				"pa": "ਲਿਖਿਆ ਜਾਣਾ / ਖਰੜਾ ਤਿਆਰ ਹੋਣਾ",
+				"ta": "எழுதப்பட / வரையப்பட",
+				"te": "రూపొందించబడటం / రాయబడటం",
+				"kn": "ರಚಿಸಲ್ಪಡುವುದು / ಬರೆಯಲ್ಪಡುವುದು",
+				"ml": "രചിക്കപ്പെടുക / തയ്യാറാക്കപ്പെടുക",
+				"or": "ଲିଖିତ ହେବା / ପ୍ରସ୍ତୁତ ହେବା",
+				"as": "ৰচিত হোৱা / খচৰা প্ৰস্তুত হোৱা"
 			},
+			"forms": ["est rédigé", "est rédigée", "sont rédigés", "a été rédigé"],
 			"example": {
-				"french": "Le discours de Priya était clair et structuré.",
-				"englishGloss": "Priya's speech was clear and structured.",
-				"hindiGloss": "प्रिया का भाषण स्पष्ट और संरचित था।",
+				"french": "Chaque rapport trimestriel est rédigé en français et vérifié avant sa publication.",
+				"englishGloss": "Each quarterly report is drafted in French and verified before publication.",
+				"hindiGloss": "प्रत्येक तिमाही रिपोर्ट फ़्रेंच में लिखी जाती है और प्रकाशन से पहले जाँची जाती है।",
 				"glosses": {
-					"hi": "प्रिया का भाषण स्पष्ट और संरचित था।",
-					"en": "Priya's speech was clear and structured.",
-					"bn": "প্রিযা কা ভাষণ স্পষ্ট ঔর সংরচিত থা৤",
-					"mr": "प्रिया का भाषण स्पष्ट और संरचित था।",
-					"gu": "પ્રિયા કા ભાષણ સ્પષ્ટ ઔર સંરચિત થા૤",
-					"pa": "ਪ੍ਰਿਯਾ ਕਾ ਭਾ਷ਣ ਸ੍ਪ਷੍ਟ ਔਰ ਸਂਰਚਿਤ ਥਾ।",
-					"ta": "Priya's speech was clear and structured.",
-					"te": "Priya's speech was clear and structured.",
-					"kn": "Priya's speech was clear and structured.",
-					"ml": "പ്രിയയുടെ പ്രസംഗം വ്യക്തവും ചിട്ടയുള്ളതുമായിരുന്നു.",
-					"or": "ପ୍ରିୟାର ଭାଷଣ ସ୍ପଷ୍ଟ ଓ ସୁସଂଗଠିତ ଥିଲା।",
-					"as": "প্ৰিয়াৰ ভাষণটো স্পষ্ট আৰু সুসংগঠিত আছিল।"
+					"hi": "प्रत्येक तिमाही रिपोर्ट फ़्रेंच में लिखी जाती है और प्रकाशन से पहले जाँची जाती है।",
+					"en": "Each quarterly report is drafted in French and verified before publication.",
+					"bn": "প্রতিটি ত্রৈমাসিক প্রতিবেদন ফরাসিতে লেখা হয় এবং প্রকাশের আগে যাচাই করা হয়.",
+					"mr": "प्रत्येक तिमाही अहवाल फ्रेंचमध्ये लिहिला जातो आणि प्रकाशनाआधी तपासला जातो.",
+					"gu": "દરેક ત્રિમાસિક અહેવાલ ફ્રેન્ચમાં લખાય છે અને પ્રકાશન પહેલાં ચકાસાય છે.",
+					"pa": "ਹਰ ਤਿਮਾਹੀ ਰਿਪੋਰਟ ਫ਼ਰਾਂਸੀਸੀ ਵਿੱਚ ਲਿਖੀ ਜਾਂਦੀ ਹੈ ਅਤੇ ਪ੍ਰਕਾਸ਼ਨ ਤੋਂ ਪਹਿਲਾਂ ਜਾਂਚੀ ਜਾਂਦੀ ਹੈ.",
+					"ta": "ஒவ்வொரு காலாண்டு அறிக்கையும் பிரெஞ்சு மொழியில் எழுதப்பட்டு வெளியீட்டிற்கு முன் சரிபார்க்கப்படுகிறது.",
+					"te": "ప్రతి త్రైమాసిక నివేదిక ఫ్రెంచ్‌లో రాయబడి, ప్రచురణకు ముందు తనిఖీ చేయబడుతుంది.",
+					"kn": "ಪ್ರತಿ ತ್ರೈಮಾಸಿಕ ವರದಿಯನ್ನು ಫ್ರೆಂಚ್‌ನಲ್ಲಿ ಬರೆದು ಪ್ರಕಟಣೆಯ ಮೊದಲು ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ.",
+					"ml": "ഓരോ ത്രൈമാസ റിപ്പോർട്ടും ഫ്രഞ്ചിൽ തയ്യാറാക്കി പ്രസിദ്ധീകരണത്തിന് മുമ്പ് പരിശോധിക്കുന്നു.",
+					"or": "ପ୍ରତ୍ୟେକ ତ୍ରୈମାସିକ ବିବରଣୀ ଫରାସୀରେ ଲେଖାଯାଏ ଏବଂ ପ୍ରକାଶନ ପୂର୍ବରୁ ଯାଞ୍ଚ କରାଯାଏ.",
+					"as": "প্ৰতিটো ত্ৰৈমাসিক প্ৰতিবেদন ফৰাচীত লিখা হয় আৰু প্ৰকাশৰ আগতে পৰীক্ষা কৰা হয়."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["reading", "writing"]
 		},
 		{
 			"id": "b2-u02-c6",
-			"french": "nuance",
-			"gender": "feminine",
-			"hindiGloss": "सूक्ष्म अंतर",
-			"englishGloss": "nuance",
+			"french": "être diffusé",
+			"gender": "none",
+			"ipa": "ɛtʁ di.fy.ze",
+			"hindiGloss": "प्रसारित किया जाना",
+			"englishGloss": "to be broadcast / distributed",
 			"glosses": {
-				"hi": "सूक्ष्म अंतर",
-				"en": "nuance",
-				"bn": "সূক্ষ্ম অংতর",
-				"mr": "सूक्ष्म अंतर",
-				"gu": "સૂક્ષ્મ અંતર",
-				"pa": "ਸੂਕ੍਷੍ਮ ਅਂਤਰ",
-				"ta": "nuance",
-				"te": "nuance",
-				"kn": "nuance",
-				"ml": "സൂക്ഷ്മഭേദം",
-				"or": "ସୂକ୍ଷ୍ମ ପାର୍ଥକ୍ୟ",
-				"as": "সূক্ষ্ম পাৰ্থক্য"
+				"hi": "प्रसारित किया जाना",
+				"en": "to be broadcast / distributed",
+				"bn": "সম্প্রচারিত হওয়া / প্রচারিত হওয়া",
+				"mr": "प्रसारित केले जाणे",
+				"gu": "પ્રસારિત થવું / વહેંચાવું",
+				"pa": "ਪ੍ਰਸਾਰਿਤ ਕੀਤਾ ਜਾਣਾ",
+				"ta": "ஒளிபரப்பப்பட / விநியோகிக்கப்பட",
+				"te": "ప్రసారం చేయబడటం",
+				"kn": "ಪ್ರಸಾರ ಮಾಡಲ್ಪಡುವುದು",
+				"ml": "സംപ്രേഷണം ചെയ്യപ്പെടുക",
+				"or": "ପ୍ରସାରିତ ହେବା",
+				"as": "প্ৰচাৰিত হোৱা / সম্প্ৰচাৰিত হোৱা"
 			},
+			"forms": ["sera diffusé", "sera diffusée", "sont diffusés", "a été diffusée"],
 			"example": {
-				"french": "Il faut comprendre chaque nuance du texte.",
-				"englishGloss": "One must understand each nuance of the text.",
-				"hindiGloss": "पाठ की प्रत्येक बारीकी को समझना चाहिए।",
+				"french": "La série documentaire sera diffusée simultanément à Dakar et à Montréal.",
+				"englishGloss": "The documentary series will be broadcast simultaneously in Dakar and Montreal.",
+				"hindiGloss": "यह वृत्तचित्र श्रृंखला डकार और मॉन्ट्रियल में एक साथ प्रसारित की जाएगी।",
 				"glosses": {
-					"hi": "पाठ की प्रत्येक बारीकी को समझना चाहिए।",
-					"en": "One must understand each nuance of the text.",
-					"bn": "পাঠ কী প্রত্যেক বারীকী কো সমঝনা চাহিএ৤",
-					"mr": "पाठ की प्रत्येक बारीकी को समझना चाहिए।",
-					"gu": "પાઠ કી પ્રત્યેક બારીકી કો સમઝના ચાહિએ૤",
-					"pa": "ਪਾਠ ਕੀ ਪ੍ਰਤ੍ਯੇਕ ਬਾਰੀਕੀ ਕੋ ਸਮਝਨਾ ਚਾਹਿਏ।",
-					"ta": "One must understand each nuance of the text.",
-					"te": "One must understand each nuance of the text.",
-					"kn": "One must understand each nuance of the text.",
-					"ml": "പാഠഭാഗത്തിലെ ഓരോ സൂക്ഷ്മഭേദവും മനസ്സിലാക്കണം.",
-					"or": "ପାଠ୍ୟର ପ୍ରତ୍ୟେକ ସୂକ୍ଷ୍ମ ପାର୍ଥକ୍ୟ ବୁଝିବା ଆବଶ୍ୟକ।",
-					"as": "লেখাটোৰ প্ৰতিটো সূক্ষ্ম পাৰ্থক্য বুজিব লাগে।"
+					"hi": "यह वृत्तचित्र श्रृंखला डकार और मॉन्ट्रियल में एक साथ प्रसारित की जाएगी।",
+					"en": "The documentary series will be broadcast simultaneously in Dakar and Montreal.",
+					"bn": "প্রামাণ্যচিত্র সিরিজটি ডাকার এবং মন্ট্রিলে একই সময়ে সম্প্রচারিত হবে.",
+					"mr": "ही माहितीपट मालिका डकार आणि मॉन्ट्रियलमध्ये एकाच वेळी प्रसारित केली जाईल.",
+					"gu": "આ દસ્તાવેજી શ્રેણી ડાકાર અને મોન્ટ્રિયલમાં એકસાથે પ્રસારિત થશે.",
+					"pa": "ਇਹ ਦਸਤਾਵੇਜ਼ੀ ਲੜੀ ਡਾਕਾਰ ਅਤੇ ਮਾਂਟਰੀਅਲ ਵਿੱਚ ਇੱਕੋ ਸਮੇਂ ਪ੍ਰਸਾਰਿਤ ਕੀਤੀ ਜਾਵੇਗੀ.",
+					"ta": "இந்த ஆவணப்படத் தொடர் டாக்காரிலும் மாண்ட்ரீலிலும் ஒரே நேரத்தில் ஒளிபரப்பப்படும்.",
+					"te": "ఈ డాక్యుమెంటరీ సిరీస్ డకార్ మరియు మాంట్రియల్‌లో ఒకేసారి ప్రసారం చేయబడుతుంది.",
+					"kn": "ಈ ಸಾಕ್ಷ್ಯಚಿತ್ರ ಸರಣಿಯು ಡಾಕರ್ ಮತ್ತು ಮಾಂಟ್ರಿಯಲ್‌ನಲ್ಲಿ ಏಕಕಾಲದಲ್ಲಿ ಪ್ರಸಾರವಾಗಲಿದೆ.",
+					"ml": "ഈ ഡോക്യുമെന്ററി പരമ്പര ഡാക്കറിലും മോൺട്രിയലിലും ഒരേസമയം സംപ്രേഷണം ചെയ്യും.",
+					"or": "ଏହି ବୃତ୍ତଚିତ୍ର ଧାରାବାହିକ ଡାକାର ଏବଂ ମଣ୍ଟ୍ରିଆଲରେ ଏକାସାଙ୍ଗରେ ପ୍ରସାରିତ ହେବ.",
+					"as": "এই তথ্যচিত্ৰ শৃংখলাটো ডাকাৰ আৰু মণ্ট্ৰিয়েলত একেলগে সম্প্ৰচাৰ কৰা হ'ব."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "b2-u02-c7",
+			"french": "être entretenu",
+			"gender": "none",
+			"ipa": "ɛtʁ ɑ̃.tʁə.tə.ny",
+			"hindiGloss": "सँभाला / देखभाल किया जाना",
+			"englishGloss": "to be maintained",
+			"glosses": {
+				"hi": "सँभाला / देखभाल किया जाना",
+				"en": "to be maintained",
+				"bn": "রক্ষণাবেক্ষণ করা হওয়া",
+				"mr": "देखभाल केली जाणे / जतन केले जाणे",
+				"gu": "જાળવણી થવી / સચવાવું",
+				"pa": "ਸਾਂਭਿਆ ਜਾਣਾ / ਦੇਖਭਾਲ ਕੀਤੀ ਜਾਣਾ",
+				"ta": "பராமரிக்கப்பட",
+				"te": "నిర్వహించబడటం",
+				"kn": "ನಿರ್ವಹಿಸಲ್ಪಡುವುದು",
+				"ml": "പരിപാലിക്കപ്പെടുക",
+				"or": "ରକ୍ଷଣାବେକ୍ଷଣ ହେବା",
+				"as": "তদাৰক কৰা হোৱা / ৰক্ষণাবেক্ষণ কৰা হোৱা"
+			},
+			"forms": ["est entretenu", "sont entretenus", "est entretenue", "sont entretenues"],
+			"example": {
+				"french": "Ces jardins historiques sont entretenus avec soin par les équipes municipales.",
+				"englishGloss": "These historic gardens are carefully maintained by the municipal teams.",
+				"hindiGloss": "इन ऐतिहासिक बगीचों की देखभाल नगर निगम की टीमों द्वारा सावधानी से की जाती है।",
+				"glosses": {
+					"hi": "इन ऐतिहासिक बगीचों की देखभाल नगर निगम की टीमों द्वारा सावधानी से की जाती है।",
+					"en": "These historic gardens are carefully maintained by the municipal teams.",
+					"bn": "এই ঐতিহাসিক বাগানগুলো পৌরসভার দলগুলোর দ্বারা যত্নসহকারে রক্ষণাবেক্ষণ করা হয়.",
+					"mr": "या ऐतिहासिक बागांची देखभाल महापालिकेच्या पथकांकडून काळजीपूर्वक केली जाते.",
+					"gu": "આ ઐતિહાસિક બગીચાઓની જાળવણી નગરપાલિકાની ટીમો દ્વારા કાળજીપૂર્વક થાય છે.",
+					"pa": "ਇਨ੍ਹਾਂ ਇਤਿਹਾਸਕ ਬਾਗ਼ਾਂ ਦੀ ਦੇਖਭਾਲ ਨਗਰ ਨਿਗਮ ਦੀਆਂ ਟੀਮਾਂ ਵੱਲੋਂ ਧਿਆਨ ਨਾਲ ਕੀਤੀ ਜਾਂਦੀ ਹੈ.",
+					"ta": "இந்த வரலாற்றுப் பூங்காக்கள் நகராட்சி குழுக்களால் கவனமாகப் பராமரிக்கப்படுகின்றன.",
+					"te": "ఈ చారిత్రక ఉద్యానవనాలు మునిసిపల్ బృందాలచే జాగ్రత్తగా నిర్వహించబడుతున్నాయి.",
+					"kn": "ಈ ಐತಿಹಾಸಿಕ ಉದ್ಯಾನಗಳನ್ನು ಮಹಾನಗರ ಪಾಲಿಕೆಯ ತಂಡಗಳು ಕಾಳಜಿಯಿಂದ ನಿರ್ವಹಿಸುತ್ತವೆ.",
+					"ml": "ഈ ചരിത്ര ഉദ്യാനങ്ങൾ നഗരസഭാ സംഘങ്ങൾ ശ്രദ്ധാപൂർവ്വം പരിപാലിക്കുന്നു.",
+					"or": "ଏହି ଐତିହାସିକ ଉଦ୍ୟାନଗୁଡ଼ିକ ପୌର କର୍ମଚାରୀଙ୍କ ଦ୍ୱାରା ଯତ୍ନର ସହିତ ରକ୍ଷଣାବେକ୍ଷଣ କରାଯାଏ.",
+					"as": "এই ঐতিহাসিক উদ্যানবোৰ পৌৰসভাৰ দলসমূহে যত্ন সহকাৰে ৰক্ষণাবেক্ষণ কৰে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "b2-u02-c8",
+			"french": "le patrimoine",
+			"gender": "masculine",
+			"ipa": "lə pa.tʁi.mwan",
+			"hindiGloss": "विरासत / धरोहर",
+			"englishGloss": "heritage",
+			"glosses": {
+				"hi": "विरासत / धरोहर",
+				"en": "heritage",
+				"bn": "ঐতিহ্য",
+				"mr": "वारसा / ऐतिहासिक ठेवा",
+				"gu": "વારસો",
+				"pa": "ਵਿਰਾਸਤ",
+				"ta": "பாரம்பரியம் / மரபுச்செல்வம்",
+				"te": "వారసత్వం",
+				"kn": "ಪರಂಪರೆ",
+				"ml": "പൈതൃകം",
+				"or": "ଐତିହ୍ୟ",
+				"as": "ঐতিহ্য"
+			},
+			"forms": ["du patrimoine", "patrimoine culturel", "patrimoines"],
+			"example": {
+				"french": "Le patrimoine architectural de Pondichéry doit être protégé contre l'humidité.",
+				"englishGloss": "Pondicherry's architectural heritage must be protected against humidity.",
+				"hindiGloss": "पुडुचेरी की स्थापत्य विरासत को नमी से बचाया जाना चाहिए।",
+				"glosses": {
+					"hi": "पुडुचेरी की स्थापत्य विरासत को नमी से बचाया जाना चाहिए।",
+					"en": "Pondicherry's architectural heritage must be protected against humidity.",
+					"bn": "পন্ডিচেরির স্থাপত্য ঐতিহ্যকে আর্দ্রতা থেকে রক্ষা করা উচিত.",
+					"mr": "पाँडिचेरीचा स्थापत्य वारसा आर्द्रतेपासून जपला पाहिजे.",
+					"gu": "પોંડિચેરીના સ્થાપત્ય વારસાને ભેજથી બચાવવો જોઈએ.",
+					"pa": "ਪੁਡੂਚੇਰੀ ਦੀ ਇਮਾਰਤੀ ਵਿਰਾਸਤ ਨੂੰ ਨਮੀ ਤੋਂ ਬਚਾਇਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ.",
+					"ta": "புதுச்சேரியின் கட்டிடக்கலைப் பாரம்பரியம் ஈரப்பதத்திலிருந்து பாதுகாக்கப்பட வேண்டும்.",
+					"te": "పుదుచ్చేరి వాస్తు వారసత్వాన్ని తేమ నుండి రక్షించాలి.",
+					"kn": "ಪುದುಚೇರಿಯ ವಾಸ್ತುಶಿಲ್ಪ ಪರಂಪರೆಯನ್ನು ತೇವಾಂಶದಿಂದ ರಕ್ಷಿಸಬೇಕು.",
+					"ml": "പുതുച്ചേരിയുടെ വാസ്തുവിദ്യാ പൈതൃകം ഈർപ്പത്തിൽ നിന്ന് സംരക്ഷിക്കപ്പെടണം.",
+					"or": "ପୁଡୁଚେରୀର ସ୍ଥାପତ୍ୟ ଐତିହ୍ୟକୁ ଆର୍ଦ୍ରତାରୁ ରକ୍ଷା କରାଯିବା ଉଚିତ.",
+					"as": "পুডুচেৰীৰ স্থাপত্য ঐতিহ্যক আৰ্দ্ৰতাৰ পৰা ৰক্ষা কৰা উচিত."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "b2-u02-c9",
+			"french": "être inauguré",
+			"gender": "none",
+			"ipa": "ɛtʁ i.no.ɡy.ʁe",
+			"hindiGloss": "उद्घाटन किया जाना",
+			"englishGloss": "to be inaugurated",
+			"glosses": {
+				"hi": "उद्घाटन किया जाना",
+				"en": "to be inaugurated",
+				"bn": "উদ্বোধন হওয়া",
+				"mr": "उद्घाटन केले जाणे",
+				"gu": "ઉદ્ઘાટન થવું",
+				"pa": "ਉਦਘਾਟਨ ਕੀਤਾ ਜਾਣਾ",
+				"ta": "திறந்து வைக்கப்பட",
+				"te": "ప్రారంభించబడటం",
+				"kn": "ಉದ್ಘಾಟಿಸಲ್ಪಡುವುದು",
+				"ml": "ഉദ്ഘാടനം ചെയ്യപ്പെടുക",
+				"or": "ଉଦଘାଟିତ ହେବା",
+				"as": "উদ্বোধন হোৱা"
+			},
+			"forms": ["a été inauguré", "a été inaugurée", "sera inauguré"],
+			"example": {
+				"french": "Le nouveau laboratoire de recherche a été inauguré hier matin à Chandigarh.",
+				"englishGloss": "The new research laboratory was inaugurated yesterday morning in Chandigarh.",
+				"hindiGloss": "नई शोध प्रयोगशाला का उद्घाटन कल सुबह चंडीगढ़ में किया गया।",
+				"glosses": {
+					"hi": "नई शोध प्रयोगशाला का उद्घाटन कल सुबह चंडीगढ़ में किया गया।",
+					"en": "The new research laboratory was inaugurated yesterday morning in Chandigarh.",
+					"bn": "নতুন গবেষণাগারটি গতকাল সকালে চণ্ডীগড়ে উদ্বোধন করা হয়েছে.",
+					"mr": "नवीन संशोधन प्रयोगशाळेचे उद्घाटन काल सकाळी चंदीगड येथे झाले.",
+					"gu": "નવી સંશોધન પ્રયોગશાળાનું ઉદ્ઘાટન ગઈકાલે સવારે ચંદીગઢમાં થયું.",
+					"pa": "ਨਵੀਂ ਖੋਜ ਪ੍ਰਯੋਗਸ਼ਾਲਾ ਦਾ ਉਦਘਾਟਨ ਕੱਲ੍ਹ ਸਵੇਰੇ ਚੰਡੀਗੜ੍ਹ ਵਿੱਚ ਕੀਤਾ ਗਿਆ.",
+					"ta": "புதிய ஆராய்ச்சி ஆய்வகம் நேற்று காலை சண்டிகரில் திறந்து வைக்கப்பட்டது.",
+					"te": "కొత్త పరిశోధన ప్రయోగశాల నిన్న ఉదయం చండీగఢ్‌లో ప్రారంభించబడింది.",
+					"kn": "ಹೊಸ ಸಂಶೋಧನಾ ಪ್ರಯೋಗಾಲಯವನ್ನು ನಿನ್ನೆ ಬೆಳಿಗ್ಗೆ ಚಂಡೀಗಢದಲ್ಲಿ ಉದ್ಘಾಟಿಸಲಾಯಿತು.",
+					"ml": "പുതിയ ഗവേഷണ ലബോറട്ടറി ഇന്നലെ രാവിലെ ചണ്ഡീഗഢിൽ ഉദ്ഘാടനം ചെയ്തു.",
+					"or": "ନୂତନ ଗବେଷଣାଗାର ଗତକାଲି ସକାଳେ ଚଣ୍ଡିଗଡ଼ରେ ଉଦଘାଟିତ ହୋଇଛି.",
+					"as": "নতুন গৱেষণাগাৰটো কালি ৰাতিপুৱা চণ্ডীগড়ত উদ্বোধন কৰা হৈছিল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["listening", "reading"]
+		},
+		{
+			"id": "b2-u02-c10",
+			"french": "se faire",
+			"gender": "none",
+			"ipa": "sə fɛʁ",
+			"hindiGloss": "खुद के लिए करवाना",
+			"englishGloss": "to have something done to oneself",
+			"glosses": {
+				"hi": "खुद के लिए करवाना",
+				"en": "to have something done to oneself",
+				"bn": "নিজের কোনো কাজ করিয়ে নেওয়া",
+				"mr": "स्वतःसाठी करून घेणे",
+				"gu": "પોતાના માટે કરાવવું",
+				"pa": "ਆਪਣੇ ਲਈ ਕਰਵਾਉਣਾ",
+				"ta": "தனக்குச் செய்துகொள்ள",
+				"te": "తన కోసం చేయించుకోవడం",
+				"kn": "ತಮಗಾಗಿ ಮಾಡಿಸಿಕೊಳ್ಳುವುದು",
+				"ml": "ചെയ്യിപ്പിക്കുക",
+				"or": "ନିଜ ପାଇଁ କରାଇନେବା",
+				"as": "নিজৰ বাবে কৰোৱা"
+			},
+			"forms": ["s'est fait", "se fait", "se fera", "se faire relire"],
+			"example": {
+				"french": "Karthik s'est fait relire sa candidature par un mentor basé à Paris.",
+				"englishGloss": "Karthik had his application proofread by a mentor based in Paris.",
+				"hindiGloss": "कार्तिक ने पेरिस में स्थित एक मार्गदर्शक से अपना आवेदन दुबारा पढ़वाया।",
+				"glosses": {
+					"hi": "कार्तिक ने पेरिस में स्थित एक मार्गदर्शक से अपना आवेदन दुबारा पढ़वाया।",
+					"en": "Karthik had his application proofread by a mentor based in Paris.",
+					"bn": "কার্তিক প্যারিসে থাকা একজন পরামর্শদাতার মাধ্যমে তার আবেদনটি যাচাই করিয়ে নিল.",
+					"mr": "कार्तिकने पॅरिसमधील एका मार्गदर्शकाकडून त्याचा अर्ज पुन्हा वाचून घेतला.",
+					"gu": "કાર્તિકે પેરિસમાં રહેતા એક માર્ગદર્શક પાસે પોતાની અરજી ફરી વંચાવી લીધી.",
+					"pa": "ਕਾਰਤਿਕ ਨੇ ਪੈਰਿਸ ਵਿੱਚ ਰਹਿੰਦੇ ਇੱਕ ਸਲਾਹਕਾਰ ਕੋਲੋਂ ਆਪਣੀ ਅਰਜ਼ੀ ਦੁਬਾਰਾ ਪੜ੍ਹਾਈ.",
+					"ta": "கார்த்திக் தனது விண்ணப்பத்தைப் பாரிஸில் உள்ள ஒரு வழிகாட்டியிடம் சரிபார்க்கச் செய்தார்.",
+					"te": "కార్తీక్ తన దరఖాస్తును పారిస్‌లో ఉన్న ఒక మార్గదర్శకుడితో తిరిగి చదివించుకున్నారు.",
+					"kn": "ಕಾರ್ತಿಕ್ ತಮ್ಮ ಅರ್ಜಿಯನ್ನು ಪ್ಯಾರಿಸ್‌ನಲ್ಲಿರುವ ಮಾರ್ಗದರ್ಶಕರಿಂದ ಮರುಪರಿಶೀಲಿಸಿಕೊಂಡರು.",
+					"ml": "കാർത്തിക് തന്റെ അപേക്ഷ പാരീസിലുള്ള ഒരു മാർഗ്ഗദർശിയെക്കൊണ്ട് വീണ്ടും പരിശോധിപ്പിച്ചു.",
+					"or": "କାର୍ତ୍ତିକ ପ୍ୟାରିସରେ ଥିବା ଜଣେ ପରାମର୍ଶଦାତାଙ୍କ ଦ୍ୱାରା ନିଜ ଆବେଦନ ପୁନଃ ଯାଞ୍ଚ କରାଇନେଲା.",
+					"as": "কাৰ্তিকে পেৰিছত থকা এজন পৰামৰ্শদাতাৰ দ্বাৰা নিজৰ আবেদনখন আকৌ পঢ়োৱাই ল'লে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["spokenInteraction", "writing"]
+		},
+		{
+			"id": "b2-u02-c11",
+			"french": "la charte",
+			"gender": "feminine",
+			"ipa": "la ʃaʁt",
+			"hindiGloss": "घोषणापत्र / औपचारिक संहिता",
+			"englishGloss": "charter / formal policy",
+			"glosses": {
+				"hi": "घोषणापत्र / औपचारिक संहिता",
+				"en": "charter / formal policy",
+				"bn": "সনদ / নীতিমালা",
+				"mr": "सनद / आचारसंहिता",
+				"gu": "સનદ / નીતિપત્ર",
+				"pa": "ਐਲਾਨਨਾਮਾ / ਨਿਯਮ-ਪੱਤਰ",
+				"ta": "சாசனம் / நெறிமுறை",
+				"te": "చట్టం / నియమావళి",
+				"kn": "ಸನ್ನದು / ನಿಯಮಾವಳಿ",
+				"ml": "ചട്ടക്കൂട് / ഉടമ്പടി",
+				"or": "ଘୋଷଣାପତ୍ର / ନୀତିପତ୍ର",
+				"as": "চনদ / নীতি-পত্ৰ"
+			},
+			"forms": ["une charte", "les chartes"],
+			"example": {
+				"french": "Une charte de transparence a été signée par l'ensemble des associations locales.",
+				"englishGloss": "A transparency charter was signed by all the local associations.",
+				"hindiGloss": "सभी स्थानीय संगठनों द्वारा पारदर्शिता का एक घोषणापत्र हस्ताक्षरित किया गया।",
+				"glosses": {
+					"hi": "सभी स्थानीय संगठनों द्वारा पारदर्शिता का एक घोषणापत्र हस्ताक्षरित किया गया।",
+					"en": "A transparency charter was signed by all the local associations.",
+					"bn": "সব স্থানীয় সংগঠনের দ্বারা একটি স্বচ্ছতা সনদে স্বাক্ষর করা হয়েছে.",
+					"mr": "सर्व स्थानिक संस्थांनी पारदर्शकतेच्या सनदेवर स्वाक्षरी केली आहे.",
+					"gu": "તમામ સ્થાનિક સંસ્થાઓ દ્વારા પારદર્શિતાની એક સનદ પર હસ્તાક્ષર થયા છે.",
+					"pa": "ਸਾਰੀਆਂ ਸਥਾਨਕ ਸੰਸਥਾਵਾਂ ਵੱਲੋਂ ਪਾਰਦਰਸ਼ਤਾ ਦੇ ਨਿਯਮ-ਪੱਤਰ ਉੱਤੇ ਦਸਤਖ਼ਤ ਕੀਤੇ ਗਏ.",
+					"ta": "வெளிப்படைத்தன்மைச் சாசனம் அனைத்து உள்ளூர் சங்கங்களாலும் கையொப்பமிடப்பட்டது.",
+					"te": "పారదర్శకత నియమావళిపై అన్ని స్థానిక సంఘాలు సంతకం చేశాయి.",
+					"kn": "ಪಾರದರ್ಶಕತೆಯ ಸನ್ನದಿಗೆ ಎಲ್ಲಾ ಸ್ಥಳೀಯ ಸಂಘಟನೆಗಳು ಸಹಿ ಹಾಕಿವೆ.",
+					"ml": "സുതാര്യതാ ഉടമ്പടിയിൽ എല്ലാ പ്രാദേശിക സംഘടനകളും ഒപ്പുവെച്ചു.",
+					"or": "ସମସ୍ତ ସ୍ଥାନୀୟ ସଙ୍ଗଠନ ଦ୍ୱାରା ଏକ ସ୍ୱଚ୍ଛତା ଘୋଷଣାପତ୍ର ସ୍ୱାକ୍ଷରିତ ହୋଇଛି.",
+					"as": "সকলো স্থানীয় সংগঠনে এখন স্বচ্ছতা চনদত স্বাক্ষৰ কৰিছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "b2-u02-c12",
+			"french": "être soumis à",
+			"gender": "none",
+			"ipa": "ɛtʁ su.mi a",
+			"hindiGloss": "के अधीन / प्रस्तुत किया जाना",
+			"englishGloss": "to be subject to / submitted to",
+			"glosses": {
+				"hi": "के अधीन / प्रस्तुत किया जाना",
+				"en": "to be subject to / submitted to",
+				"bn": "অধীন বা দাখিল হওয়া",
+				"mr": "सादर केले जाणे / अधीन असणे",
+				"gu": "આધીન હોવું / રજૂ થવું",
+				"pa": "ਅਧੀਨ ਹੋਣਾ / ਪੇਸ਼ ਕੀਤਾ ਜਾਣਾ",
+				"ta": "உட்பட்டிருக்க / சமர்ப்பிக்கப்பட",
+				"te": "లోబడి ఉండటం / సమర్పించబడటం",
+				"kn": "ಒಳಪಟ್ಟಿರುವುದು / ಸಲ್ಲಿಸಲ್ಪಡುವುದು",
+				"ml": "വിധേയമാകുക / സമർപ്പിക്കപ്പെടുക",
+				"or": "ଅଧୀନ ହେବା / ଦାଖଲ କରାଯିବା",
+				"as": "অধীন হোৱা / দাখিল হোৱা"
+			},
+			"forms": ["est soumis à", "est soumise à", "sont soumis à", "sont soumises à"],
+			"example": {
+				"french": "Toutes les demandes de bourse sont soumises à une évaluation anonyme.",
+				"englishGloss": "All scholarship applications are subject to an anonymous evaluation.",
+				"hindiGloss": "छात्रवृत्ति के सभी आवेदन गुमनाम मूल्यांकन के अधीन होते हैं।",
+				"glosses": {
+					"hi": "छात्रवृत्ति के सभी आवेदन गुमनाम मूल्यांकन के अधीन होते हैं।",
+					"en": "All scholarship applications are subject to an anonymous evaluation.",
+					"bn": "সব বৃত্তির আবেদন বেনামী মূল্যায়নের অধীন.",
+					"mr": "सर्व शिष्यवृत्ती अर्ज निनावी मूल्यमापनास अधीन असतात.",
+					"gu": "શિષ્યવૃત્તિની તમામ અરજીઓ અનામ મૂલ્યાંકનને આધીન હોય છે.",
+					"pa": "ਸਾਰੀਆਂ ਵਜ਼ੀਫ਼ਾ ਅਰਜ਼ੀਆਂ ਗੁਮਨਾਮ ਮੁਲਾਂਕਣ ਦੇ ਅਧੀਨ ਹੁੰਦੀਆਂ ਹਨ.",
+					"ta": "அனைத்து உதவித்தொகை விண்ணப்பங்களும் பெயரற்ற மதிப்பீட்டிற்கு உட்பட்டவை.",
+					"te": "అన్ని ఉపకార వేతన దరఖాస్తులు అజ్ఞాత మూల్యాంకనానికి లోబడి ఉంటాయి.",
+					"kn": "ಎಲ್ಲಾ ವಿದ್ಯಾರ್ಥಿವೇತನ ಅರ್ಜಿಗಳು ಅನಾಮಧೇಯ ಮೌಲ್ಯಮಾಪನಕ್ಕೆ ಒಳಪಟ್ಟಿರುತ್ತವೆ.",
+					"ml": "എല്ലാ സ്കോളർഷിപ്പ് അപേക്ഷകളും പേര് വെളിപ്പെടുത്താത്ത വിലയിരുത്തലിന് വിധേയമാണ്.",
+					"or": "ସମସ୍ତ ବୃତ୍ତି ଆବେଦନ ଅଜ୍ଞାତ ମୂଲ୍ୟାଙ୍କନର ଅଧୀନ.",
+					"as": "সকলো বৃত্তিৰ আবেদন নামবিহীন মূল্যায়নৰ অধীন."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["reading", "writing"]
 		}
 	],
 	"exercises": [
@@ -278,81 +564,194 @@
 			"type": "mcq",
 			"id": "b2-u02-mcq1",
 			"cardId": "b2-u02-c1",
-			"hint": "Think about être + participe passé and unit vocabulary.",
-			"coachNote": "être + participe passé unlocks more natural French at B2.",
-			"prompt": "Which sentence best shows être + participe passé?",
+			"hint": "Match the tense of the active verb (« a adopté » = passé composé) and agree the participle with « ces mesures » (feminine plural).",
+			"coachNote": "In the passive voice, « être » copies the active verb tense and the past participle agrees with the new subject.",
+			"prompt": "Transformez correctement à la voix passive : « La municipalité a adopté ces mesures. »",
 			"options": [
-				"Cependant, Arjun préfère étudier le soir.",
-				"Je hier aller marché.",
-				"Il mange hier le passé.",
-				"Nous suis content."
+				"Ces mesures ont été adoptées par la municipalité.",
+				"Ces mesures sont adoptées par la municipalité.",
+				"Ces mesures ont été adopté par la municipalité.",
+				"Ces mesures étaient adoptées par la municipalité."
 			],
 			"answerIndex": 0,
-			"explanation": "Correct usage reflects être + participe passé."
+			"explanation": "Passé composé active « a adopté » becomes « ont été adoptées » (feminine plural agreement with « ces mesures »)."
 		},
 		{
 			"type": "cloze",
 			"id": "b2-u02-cloze1",
-			"cardId": "b2-u02-c2",
-			"hint": "Think about être + participe passé and unit vocabulary.",
-			"coachNote": "Formal descriptions",
-			"text": "Il {{}} déjà terminé quand nous sommes arrivés.",
-			"answer": "avait",
-			"accept": ["avait"]
+			"cardId": "b2-u02-c3",
+			"hint": "Stative passive verbs of recognition or feeling do not use « par ».",
+			"coachNote": "Use « de » with « connu », « apprécié », « respecté », and « entouré ».",
+			"text": "Cette romancière est connue {{}} tous les lecteurs francophones.",
+			"answer": "de",
+			"accept": ["de"]
 		},
 		{
 			"type": "translation",
 			"id": "b2-u02-trans1",
-			"cardId": "b2-u02-c3",
-			"hint": "Look for cognates and tense markers.",
-			"coachNote": "Formal descriptions",
-			"prompt": "En outre, nous devons pratiquer chaque jour.",
+			"cardId": "b2-u02-c6",
+			"hint": "Notice the future passive « sera diffusée » and the adverb « simultanément ».",
+			"coachNote": "Keep passive tense faithful: « sera » becomes 'will be'.",
+			"prompt": "La série documentaire sera diffusée simultanément à Dakar et à Montréal.",
 			"direction": "fr-en",
-			"answer": "Furthermore, we must practise every day.",
-			"accept": []
+			"answer": "The documentary series will be broadcast simultaneously in Dakar and Montreal.",
+			"accept": [
+				"The documentary series will be broadcast simultaneously in Dakar and Montreal.",
+				"The documentary series will be broadcast simultaneously in Dakar and Montreal",
+				"The documentary series will be aired simultaneously in Dakar and Montreal.",
+				"The documentary series will be distributed simultaneously in Dakar and Montreal."
+			]
 		},
 		{
 			"type": "matching",
 			"id": "b2-u02-match1",
-			"hint": "Think about être + participe passé and unit vocabulary.",
-			"coachNote": "Formal descriptions",
-			"prompt": "Match the French word to its meaning",
+			"hint": "Match each formal passive expression or civic noun with its English meaning.",
+			"coachNote": "These expressions appear often in French press releases and DELF B2 articles.",
+			"prompt": "Match the French term to its English equivalent",
 			"pairs": [
 				{
-					"left": "passive",
-					"right": "key idea: Passive voice"
+					"left": "être soumis à",
+					"right": "to be subject to"
 				},
 				{
-					"left": "cependant",
-					"right": "however"
+					"left": "être entretenu",
+					"right": "to be maintained"
 				},
 				{
-					"left": "en outre",
-					"right": "furthermore"
+					"left": "la charte",
+					"right": "charter / formal policy"
 				},
 				{
-					"left": "néanmoins",
-					"right": "nevertheless"
+					"left": "le patrimoine",
+					"right": "heritage"
+				},
+				{
+					"left": "être inauguré",
+					"right": "to be inaugurated"
 				}
 			]
 		},
 		{
 			"type": "dictation",
 			"id": "b2-u02-dict1",
-			"cardId": "b2-u02-c1",
-			"hint": "Listen for verb endings and liaisons.",
-			"coachNote": "Formal descriptions",
-			"audioText": "Néanmoins, le cours reste accessible.",
-			"answer": "Néanmoins, le cours reste accessible.",
-			"accept": ["néanmoins, le cours reste accessible."]
+			"cardId": "b2-u02-c4",
+			"hint": "Watch the masculine plural agreement on « construits » matching « entrepôts ».",
+			"coachNote": "Remember the circumflex in « entrepôts » and hyphenation in « dix-neuvième ».",
+			"audioText": "Les anciens entrepôts du port ont été construits en pierre au dix-neuvième siècle.",
+			"answer": "Les anciens entrepôts du port ont été construits en pierre au dix-neuvième siècle.",
+			"accept": [
+				"Les anciens entrepôts du port ont été construits en pierre au dix-neuvième siècle.",
+				"les anciens entrepots du port ont ete construits en pierre au dix-neuvieme siecle.",
+				"les anciens entrepots du port ont ete construits en pierre au dix neuvieme siecle"
+			]
 		},
 		{
 			"type": "reorder",
 			"id": "b2-u02-reorder1",
-			"hint": "Think about être + participe passé and unit vocabulary.",
-			"coachNote": "Formal descriptions",
-			"prompt": "Build a correct sentence",
-			"words": ["Bien", "que", "fatigué", ",", "Arjun", "a", "continué", "."]
+			"cardId": "b2-u02-c11",
+			"hint": "Start with the passive subject « Une charte », then auxiliary « a été », participle, and agent.",
+			"coachNote": "« signée » ends in -e to agree with the feminine subject « charte ».",
+			"prompt": "Rebuild the formal passive sentence",
+			"words": ["Une", "charte", "a", "été", "signée", "par", "tous", "les", "membres."]
+		},
+		{
+			"type": "conjugation",
+			"id": "b2-u02-conj1",
+			"cardId": "b2-u02-c1",
+			"verb": "adopter",
+			"pronoun": "la loi",
+			"prompt": "Mettez au passé composé passif avec « la loi » (accord obligatoire).",
+			"hint": "Use « a été » plus the feminine singular past participle of « adopter ».",
+			"coachNote": "The auxiliary « être » never takes an extra ending; only the main participle agrees.",
+			"answer": "a été adoptée",
+			"accept": ["a été adoptée", "a ete adoptee"]
+		},
+		{
+			"type": "cloze",
+			"id": "b2-u02-cloze2",
+			"cardId": "b2-u02-c12",
+			"hint": "« Toutes les propositions » is feminine plural, so adjust « soumis » accordingly.",
+			"coachNote": "Feminine plural of « soumis » adds -es: « soumises ».",
+			"text": "Toutes les propositions seront {{}} à un jury indépendant.",
+			"answer": "soumises",
+			"accept": ["soumises"]
+		},
+		{
+			"type": "listening",
+			"id": "b2-u02-listen1",
+			"cardId": "b2-u02-c9",
+			"hint": "Focus on the tense marker « a été » and the pronunciation of « inauguré ».",
+			"coachNote": "In fast French speech, « a été » links cleanly without pause.",
+			"audioText": "Le nouveau laboratoire de recherche a été inauguré hier matin à Chandigarh.",
+			"answer": "Le nouveau laboratoire de recherche a été inauguré hier matin à Chandigarh.",
+			"accept": [
+				"Le nouveau laboratoire de recherche a été inauguré hier matin à Chandigarh.",
+				"le nouveau laboratoire de recherche a ete inaugure hier matin a chandigarh.",
+				"le nouveau laboratoire de recherche a ete inaugure hier matin a chandigarh"
+			]
+		},
+		{
+			"type": "reading",
+			"id": "b2-u02-read1",
+			"cardId": "b2-u02-c8",
+			"hint": "Pay attention to who performs each action and which tense describes past vs future work.",
+			"coachNote": "Formal notices combine passive voice with « être + infinitive » alternatives.",
+			"passage": "Avis municipal — Restauration du quartier historique de Pondichéry. Plusieurs façades anciennes ont été endommagées par les moussons récentes. Un programme pluriannuel a donc été approuvé par le comité du patrimoine. Dès le mois prochain, les travaux seront confiés à des artisans locaux spécialisés dans la chaux traditionnelle. La circulation dans deux rues sera temporairement déviée afin que les bâtiments soient restaurés en toute sécurité. Ce quartier est apprécié de nombreux visiteurs ; l'objectif est de préserver son identité tout en améliorant le confort des habitants.",
+			"questions": [
+				{
+					"prompt": "Qu'est-ce qui a abîmé plusieurs façades anciennes ?",
+					"options": [
+						"Les moussons récentes",
+						"Un excès de travaux routiers",
+						"L'ouverture d'un nouveau laboratoire"
+					],
+					"answerIndex": 0
+				},
+				{
+					"prompt": "À qui les travaux seront-ils confiés ?",
+					"options": [
+						"À des artisans locaux spécialisés dans la chaux traditionnelle",
+						"Uniquement à des entreprises étrangères",
+						"Aux habitants volontaires du quartier"
+					],
+					"answerIndex": 0
+				},
+				{
+					"prompt": "Pourquoi dit-on « apprécié de nombreux visiteurs » et non « par » ?",
+					"options": [
+						"Parce que « apprécier » exprime un sentiment ou un jugement, qui appelle « de »",
+						"Parce que « par » est interdit devant un groupe nominal pluriel",
+						"Parce que la phrase est à l'impératif"
+					],
+					"answerIndex": 0
+				}
+			]
+		},
+		{
+			"type": "productive",
+			"id": "b2-u02-prod1",
+			"cardId": "b2-u02-c5",
+			"hint": "Aim for crisp journalistic phrasing using two passive tenses and correct gender/number agreements.",
+			"coachNote": "Notice how « se faire + infinitive » stays invariant (« fait ») even with a feminine subject.",
+			"prompt": "Rédigez un bref communiqué (4 à 5 phrases) annonçant la réouverture d'une bibliothèque ou d'un espace public dans votre ville. Employez la voix passive à au moins deux temps différents, un accord au féminin ou au pluriel, une tournure avec « de » (« connu de », « apprécié de » ou « entouré de ») et une phrase alternative avec « on ».",
+			"modelAnswer": "Après six mois de rénovation, la bibliothèque municipale de Delhi a été rouverte au public lundi dernier. Les salles de lecture ont été réaménagées par une équipe d'architectes spécialisés dans l'éclairage naturel. Ce lieu est apprécié de tous les étudiants du quartier pour son calme et ses archives gratuites. Dès l'automne prochain, des ateliers de traduction seront proposés chaque samedi. Par ailleurs, on pourra réserver des ouvrages rares directement sur place.",
+			"rubric": [
+				"Uses passive voice accurately in at least two distinct tenses (e.g., passé composé and futur simple)",
+				"Shows correct feminine or plural past participle agreement with the passive subject",
+				"Includes one stative passive using « de » (e.g., apprécié de, connu de, entouré de)",
+				"Uses an alternative impersonal or « on » sentence to vary formal style",
+				"Maintains a clear, cohesive press-release tone across 4–5 sentences"
+			],
+			"minChecks": 3
+		},
+		{
+			"type": "speak",
+			"id": "b2-u02-speak1",
+			"cardId": "b2-u02-c10",
+			"hint": "Pronounce « s'est fait relire » as one rhythmic unit; the -t of « fait » stays silent.",
+			"coachNote": "With « se faire + infinitive », « fait » never takes agreement.",
+			"phrase": "Karthik s'est fait relire sa candidature par un mentor basé à Paris.",
+			"audioText": "Karthik s'est fait relire sa candidature par un mentor basé à Paris."
 		}
 	]
 }

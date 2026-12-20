@@ -64,9 +64,8 @@ jobs:
       - name: Content proofread (A1/A2 launch gate)
         run: npm run content:proofread:launch
 
-      - name: Content proofread (B1–C1 report)
+      - name: Content proofread (all 58 units & 4 exams)
         run: npm run content:proofread
-        continue-on-error: true
 
       # verify:dist needs the gitignored speech model and version.json; build
       # them exactly as `vercel-build` does (model:fetch is SHA-256 pinned).

@@ -5,224 +5,508 @@
 	"title": "Register & formality",
 	"objective": "Tu vs vous in context",
 	"bridge": {
-		"title": "Bridge: register switching",
-		"body": "**register switching** — Hindi learners often map this to patterns they know from English exams. Practise with Indian contexts: Priya in Mumbai, Arjun in Delhi.",
+		"title": "Bridge: Tu vs Vous and three French registers",
+		"body": "Hindi gives Indian learners an intuitive three-step politeness ladder (*tū / tum / āp*); French works with **two pronouns** (**tu** vs **vous**) plus **three lexical registers**: *familier* (*boulot*, *t'as*), *courant* (*travail*, *tu as*), and *soutenu* (*emploi*, *auriez-vous l'amabilité de*). Switching register is not just politeness — it protects your credibility in interviews, emails to ministries, and customer disputes. Even among young colleagues, never switch from *vous* to *tu* until invited (*on peut se tutoyer ?*). In formal letters, close with *Je vous prie d'agréer...* rather than *Cordialement*, which suits routine business emails.",
 		"quiz": {
-			"prompt": "What is the focus of « Register & formality »?",
-			"options": ["register switching", "Ignore grammar entirely", "Only numbers, never verbs"],
+			"prompt": "When writing a first formal email to a university dean whose name you do not know, which closing matches the register best?",
+			"options": [
+				"« Je vous prie d'agréer, Monsieur le Doyen, l'expression de mes salutations distinguées. »",
+				"« Cordialement, merci pour votre réponse rapide ! »",
+				"« Salut, j'attends vos nouvelles bientôt. »"
+			],
 			"answerIndex": 0
 		}
 	},
 	"cards": [
 		{
 			"id": "b2-u04-c1",
-			"french": "register",
+			"french": "vouvoyer",
 			"gender": "none",
-			"hindiGloss": "मुख्य विचार: Register & formality",
-			"englishGloss": "key idea: Register & formality",
+			"ipa": "vu.vwa.je",
+			"hindiGloss": "आप कहकर संबोधित करना",
+			"englishGloss": "to address formally with vous",
 			"glosses": {
-				"hi": "मुख्य विचार: Register & formality",
-				"en": "key idea: Register & formality",
-				"bn": "মুখ্য ঵িচার: Register & formality",
-				"mr": "मुख्य विचार: Register & formality",
-				"gu": "મુખ્ય વિચાર: Register & formality",
-				"pa": "ਮੁਖ੍ਯ ਵਿਚਾਰ: Register & formality",
-				"ta": "key idea: Register & formality",
-				"te": "key idea: Register & formality",
-				"kn": "key idea: Register & formality",
-				"ml": "പ്രധാന ആശയം: ഭാഷാശൈലിയും ഔപചാരികതയും",
-				"or": "ମୁଖ୍ୟ ଧାରଣା: ଭାଷା ଶୈଳୀ ଓ ଔପଚାରିକତା",
-				"as": "মূল ধাৰণা: ভাষাৰ স্তৰ আৰু আনুষ্ঠানিকতা"
+				"hi": "आप कहकर संबोधित करना",
+				"en": "to address formally with vous",
+				"bn": "আপনি বলে সম্বোধন করা",
+				"mr": "आपण / तुम्ही म्हणून आदराने बोलणे",
+				"gu": "તમે કહીને માનપૂર્વક સંબોધવું",
+				"pa": "ਤੁਸੀਂ ਕਹਿ ਕੇ ਸਤਿਕਾਰ ਨਾਲ ਬੋਲਣਾ",
+				"ta": "மரியாதையுடன் அழைக்க",
+				"te": "గౌరవంగా సంబోధించడం",
+				"kn": "ಗೌರವಪೂರ್ವಕವಾಗಿ ಸಂಬೋಧಿಸುವುದು",
+				"ml": "ബഹുമാനത്തോടെ സംബോധന ചെയ്യുക",
+				"or": "ଆପଣ ବୋଲି ସମ୍ବୋଧନ କରିବା",
+				"as": "আপুনি বুলি সম্বোধন কৰা"
 			},
+			"forms": ["vouvoie", "vouvoyons", "se vouvoyer", "vouvoyé"],
 			"example": {
-				"french": "Cette notion est essentielle pour Priya à Mumbai.",
-				"englishGloss": "This concept is essential for Priya in Mumbai.",
-				"hindiGloss": "यह अवधारणा मुंबई में प्रिया के लिए आवश्यक है।",
+				"french": "Au bureau à Mumbai, Ishaan continue de vouvoyer sa directrice même après deux ans.",
+				"englishGloss": "At the office in Mumbai, Ishaan continues to address his director formally even after two years.",
+				"hindiGloss": "मुंबई के दफ़्तर में ईशान दो साल बाद भी अपनी निदेशिका को आप कहकर संबोधित करता है।",
 				"glosses": {
-					"hi": "यह अवधारणा मुंबई में प्रिया के लिए आवश्यक है।",
-					"en": "This concept is essential for Priya in Mumbai.",
-					"bn": "যহ অ঵ধারণা মুংবঈ মেং প্রিযা কে লিএ আ঵শ্যক হৈ৤",
-					"mr": "यह अवधारणा मुंबई में प्रिया के लिए आवश्यक है।",
-					"gu": "યહ અવધારણા મુંબઈ મેં પ્રિયા કે લિએ આવશ્યક હૈ૤",
-					"pa": "ਯਹ ਅਵਧਾਰਣਾ ਮੁਂਬਈ ਮੇਂ ਪ੍ਰਿਯਾ ਕੇ ਲਿਏ ਆਵਸ਼੍ਯਕ ਹੈ।",
-					"ta": "This concept is essential for Priya in Mumbai.",
-					"te": "This concept is essential for Priya in Mumbai.",
-					"kn": "This concept is essential for Priya in Mumbai.",
-					"ml": "മുംബൈയിലുള്ള പ്രിയയ്ക്ക് ഈ ആശയം അത്യാവശ്യമാണ്.",
-					"or": "ଏହି ଧାରଣାଟି ମୁମ୍ବାଇରେ ପ୍ରିୟା ପାଇଁ ଅତ୍ୟାବଶ୍ୟକ।",
-					"as": "এই ধাৰণাটো মুম্বাইৰ প্ৰিয়াৰ বাবে অপৰিহাৰ্য।"
+					"hi": "मुंबई के दफ़्तर में ईशान दो साल बाद भी अपनी निदेशिका को आप कहकर संबोधित करता है।",
+					"en": "At the office in Mumbai, Ishaan continues to address his director formally even after two years.",
+					"bn": "মুম্বাইয়ের অফিসে ঈশান দুই বছর পরেও তার পরিচালককে আপনি বলে সম্বোধন করে.",
+					"mr": "मुंबईतील कार्यालयात ईशान दोन वर्षांनंतरही आपल्या संचालिकेशी आदरानेच बोलतो.",
+					"gu": "મુંબઈની ઓફિસમાં ઈશાન બે વર્ષ પછી પણ પોતાની નિયામકને માનપૂર્વક સંબોધે છે.",
+					"pa": "ਮੁੰਬਈ ਦੇ ਦਫ਼ਤਰ ਵਿੱਚ ਈਸ਼ਾਨ ਦੋ ਸਾਲ ਬਾਅਦ ਵੀ ਆਪਣੀ ਨਿਰਦੇਸ਼ਕਾ ਨੂੰ ਤੁਸੀਂ ਕਹਿ ਕੇ ਹੀ ਬੋਲਦਾ ਹੈ.",
+					"ta": "மும்பை அலுவலகத்தில் இரண்டு ஆண்டுகளுக்குப் பிறகும் ஈஷான் தனது இயக்குநரை மரியாதையுடன் அழைக்கிறார்.",
+					"te": "ముంబై కార్యాలయంలో రెండు సంవత్సరాల తర్వాత కూడా ఇషాన్ తన డైరెక్టర్‌ను గౌరవంగా సంబోధిస్తారు.",
+					"kn": "ಮುಂಬೈ ಕಚೇರಿಯಲ್ಲಿ ಎರಡು ವರ್ಷಗಳ ನಂತರವೂ ಇಶಾನ್ ತಮ್ಮ ನಿರ್ದೇಶಕಿಯನ್ನು ಗೌರವದಿಂದ ಸಂಬೋಧಿಸುತ್ತಾರೆ.",
+					"ml": "മുംബൈയിലെ ഓഫീസിൽ രണ്ട് വർഷത്തിന് ശേഷവും ഇഷാൻ തന്റെ ഡയറക്ടറെ ബഹുമാനത്തോടെയാണ് വിളിക്കുന്നത്.",
+					"or": "ମୁମ୍ବାଇ କାର୍ଯ୍ୟାଳୟରେ ଦୁଇ ବର୍ଷ ପରେ ମଧ୍ୟ ଇଶାନ ନିଜ ନିର୍ଦ୍ଦେଶିକାଙ୍କୁ ଆପଣ ବୋଲି ସମ୍ବୋଧନ କରନ୍ତି.",
+					"as": "মুম্বাইৰ কাৰ্যালয়ত দুবছৰ পাছতো ঈশানে নিজৰ সঞ্চালিকাক আপুনি বুলিয়েই সম্বোধন কৰে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["spokenInteraction", "reading"]
 		},
 		{
 			"id": "b2-u04-c2",
-			"french": "cependant",
+			"french": "tutoyer",
 			"gender": "none",
-			"hindiGloss": "हालाँकि",
-			"englishGloss": "however",
+			"ipa": "ty.twa.je",
+			"hindiGloss": "तू / तुम कहकर अनौपचारिक बोलना",
+			"englishGloss": "to address informally with tu",
 			"glosses": {
-				"hi": "हालाँकि",
-				"en": "however",
-				"bn": "হালাঁকি",
-				"mr": "हालाँकि",
-				"gu": "હાલાઁકિ",
-				"pa": "ਹਾਲਾँਕਿ",
-				"ta": "however",
-				"te": "however",
-				"kn": "however",
-				"ml": "എന്നിരുന്നാലും",
-				"or": "ତଥାପି",
-				"as": "অৱশ্যে"
+				"hi": "तू / तुम कहकर अनौपचारिक बोलना",
+				"en": "to address informally with tu",
+				"bn": "তুমি বলে সম্বোধন করা",
+				"mr": "तू म्हणून जवळीकीने बोलणे",
+				"gu": "તું કહીને અનૌપચારિક બોલવું",
+				"pa": "ਤੂੰ ਕਹਿ ਕੇ ਬੋਲਣਾ",
+				"ta": "நெருக்கமாகப் பெயர் சொல்லி அழைக்க",
+				"te": "చనువుగా పిలవడం",
+				"kn": "ಆತ್ಮೀಯವಾಗಿ ಸಂಬೋಧಿಸುವುದು",
+				"ml": "സൗഹൃദപരമായി വിളിക്കുക",
+				"or": "ତୁମେ / ତୁ ବୋଲି ସମ୍ବୋଧନ କରିବା",
+				"as": "তুমি বুলি সম্বোধন কৰা"
 			},
+			"forms": ["tutoie", "tutoyons", "se tutoyer", "tutoyé"],
 			"example": {
-				"french": "Cependant, Arjun préfère étudier le soir.",
-				"englishGloss": "However, Arjun prefers to study in the evening.",
-				"hindiGloss": "हालाँकि, अर्जुन शाम को पढ़ना पसंद करता है।",
+				"french": "Après le séminaire à Bhubaneswar, Pooja et ses camarades ont décidé de se tutoyer.",
+				"englishGloss": "After the seminar in Bhubaneswar, Pooja and her classmates decided to address each other informally.",
+				"hindiGloss": "भुवनेश्वर के सेमिनार के बाद पूजा और उसके सहपाठियों ने आपस में अनौपचारिक रूप से बात करने का फ़ैसला किया।",
 				"glosses": {
-					"hi": "हालाँकि, अर्जुन शाम को पढ़ना पसंद करता है।",
-					"en": "However, Arjun prefers to study in the evening.",
-					"bn": "হালাঁকি, অর্জুন শাম কো পঢ়না পসংদ করতা হৈ৤",
-					"mr": "हालाँकि, अर्जुन शाम को पढ़ना पसंद करता है।",
-					"gu": "હાલાઁકિ, અર્જુન શામ કો પઢ઼ના પસંદ કરતા હૈ૤",
-					"pa": "ਹਾਲਾँਕਿ, ਅਰ੍ਜੁਨ ਸ਼ਾਮ ਕੋ ਪਢ़ਨਾ ਪਸਂਦ ਕਰਤਾ ਹੈ।",
-					"ta": "However, Arjun prefers to study in the evening.",
-					"te": "However, Arjun prefers to study in the evening.",
-					"kn": "However, Arjun prefers to study in the evening.",
-					"ml": "എന്നിരുന്നാലും, വൈകുന്നേരം പഠിക്കാനാണ് അർജുന് ഇഷ്ടം.",
-					"or": "ତଥାପି, ଅର୍ଜୁନ ସନ୍ଧ୍ୟାରେ ପଢ଼ିବାକୁ ପସନ୍ଦ କରେ।",
-					"as": "অৱশ্যে, অৰ্জুনে সন্ধিয়া পঢ়িবলৈ বেছি ভাল পায়।"
+					"hi": "भुवनेश्वर के सेमिनार के बाद पूजा और उसके सहपाठियों ने आपस में अनौपचारिक रूप से बात करने का फ़ैसला किया।",
+					"en": "After the seminar in Bhubaneswar, Pooja and her classmates decided to address each other informally.",
+					"bn": "ভুবনেশ্বরের সেমিনারের পর পূজা ও তার সহপাঠীরা পরস্পরকে তুমি বলে ডাকার সিদ্ধান্ত নিল.",
+					"mr": "भुवनेश्वरमधील चर्चासत्रानंतर पूजा आणि तिच्या वर्गमित्रांनी एकमेकांशी एकेरी संबोधन वापरण्याचे ठरवले.",
+					"gu": "ભુવનેશ્વરના સેમિનાર પછી પૂજા અને તેના સહપાઠીઓએ અંદરોઅંદર અનૌપચારિક રીતે બોલવાનું નક્કી કર્યું.",
+					"pa": "ਭੁਵਨੇਸ਼ਵਰ ਦੇ ਸੈਮੀਨਾਰ ਤੋਂ ਬਾਅਦ ਪੂਜਾ ਅਤੇ ਉਸ ਦੇ ਸਾਥੀਆਂ ਨੇ ਆਪਸ ਵਿੱਚ ਖੁੱਲ੍ਹ ਕੇ ਤੂੰ ਕਹਿ ਕੇ ਬੋਲਣ ਦਾ ਫ਼ੈਸਲਾ ਕੀਤਾ.",
+					"ta": "புவனேஸ்வரில் நடந்த கருத்தரங்கிற்குப் பிறகு பூஜாவும் அவள் தோழர்களும் ஒருவருக்கொருவர் நெருக்கமாகப் பேச முடிவு செய்தனர்.",
+					"te": "భువనేశ్వర్ సెమినార్ తర్వాత పూజ మరియు ఆమె సహపాఠులు ఒకరినొకరు చనువుగా పిలుచుకోవాలని నిర్ణయించుకున్నారు.",
+					"kn": "ಭುವನೇಶ್ವರದ ವಿಚಾರಸಂಕಿರಣದ ನಂತರ ಪೂಜಾ ಮತ್ತು ಆಕೆಯ ಸಹಪಾಠಿಗಳು ಪರಸ್ಪರ ಆತ್ಮೀಯವಾಗಿ ಮಾತನಾಡಲು ನಿರ್ಧರಿಸಿದರು.",
+					"ml": "ഭുവനേശ്വറിലെ സെമിനാറിന് ശേഷം പൂജയും സഹപാഠികളും പരസ്പരം സൗഹൃദപരമായി സംസാരിക്കാൻ തീരുമാനിച്ചു.",
+					"or": "ଭୁବନେଶ୍ୱର ଆଲୋଚନାଚକ୍ର ପରେ ପୂଜା ଓ ତାଙ୍କ ସହପାଠୀମାନେ ପରସ୍ପରକୁ ତୁମେ ବୋଲି ଡାକିବାକୁ ନିଷ୍ପତ୍ତି ନେଲେ.",
+					"as": "ভুৱনেশ্বৰৰ আলোচনাচক্ৰৰ পাছত পূজা আৰু তাইৰ সহপাঠীসকলে ইজনে সিজনক তুমি বুলি মতাৰ সিদ্ধান্ত ল'লে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["spokenInteraction", "listening"]
 		},
 		{
 			"id": "b2-u04-c3",
-			"french": "en outre",
-			"gender": "none",
-			"hindiGloss": "इसके अलावा",
-			"englishGloss": "furthermore",
+			"french": "le registre soutenu",
+			"gender": "masculine",
+			"ipa": "lə ʁə.ʒistʁ su.tə.ny",
+			"hindiGloss": "औपचारिक / परिष्कृत शैली",
+			"englishGloss": "formal / elevated register",
 			"glosses": {
-				"hi": "इसके अलावा",
-				"en": "furthermore",
-				"bn": "ইসকে অলা঵া",
-				"mr": "इसके अलावा",
-				"gu": "ઇસકે અલાવા",
-				"pa": "ਇਸਕੇ ਅਲਾਵਾ",
-				"ta": "furthermore",
-				"te": "furthermore",
-				"kn": "furthermore",
-				"ml": "ഇതിനുപുറമെ",
-				"or": "ଅଧିକନ୍ତୁ",
-				"as": "ইয়াৰ উপৰিও"
+				"hi": "औपचारिक / परिष्कृत शैली",
+				"en": "formal / elevated register",
+				"bn": "মার্জিত ও আনুষ্ঠানিক ভাষাশৈলী",
+				"mr": "औपचारिक आणि सुसंस्कृत भाषाशैली",
+				"gu": "ઔપચારિક / ઉચ્ચ ભાષાશૈલી",
+				"pa": "ਰਸਮੀ / ਸਲੀਕੇਦਾਰ ਸ਼ੈਲੀ",
+				"ta": "மேம்பட்ட முறையான நடை",
+				"te": "అధికారిక / ఉన్నత భాషాశైలి",
+				"kn": "ಔಪಚಾರಿಕ / ಉನ್ನತ ಭಾಷಾಶೈಲಿ",
+				"ml": "ഔപചാരികമായ ഉയർന്ന ഭാഷാശൈലി",
+				"or": "ଔପଚାରିକ ଓ ମାର୍ଜିତ ଭାଷାଶୈଳୀ",
+				"as": "আনুষ্ঠানিক আৰু মাৰ্জিত ভাষাশৈলী"
 			},
+			"forms": ["du registre soutenu", "en registre soutenu"],
 			"example": {
-				"french": "En outre, nous devons pratiquer chaque jour.",
-				"englishGloss": "Furthermore, we must practise every day.",
-				"hindiGloss": "इसके अलावा, हमें हर दिन अभ्यास करना चाहिए।",
+				"french": "Dans une lettre adressée à l'ambassade, on privilégie le registre soutenu.",
+				"englishGloss": "In a letter addressed to the embassy, one favours the formal register.",
+				"hindiGloss": "दूतावास को लिखे जाने वाले पत्र में औपचारिक परिष्कृत शैली को प्राथमिकता दी जाती है।",
 				"glosses": {
-					"hi": "इसके अलावा, हमें हर दिन अभ्यास करना चाहिए।",
-					"en": "Furthermore, we must practise every day.",
-					"bn": "ইসকে অলা঵া, হমেং হর দিন অভ্যাস করনা চাহিএ৤",
-					"mr": "इसके अलावा, हमें हर दिन अभ्यास करना चाहिए।",
-					"gu": "ઇસકે અલાવા, હમેં હર દિન અભ્યાસ કરના ચાહિએ૤",
-					"pa": "ਇਸਕੇ ਅਲਾਵਾ, ਹਮੇਂ ਹਰ ਦਿਨ ਅਭ੍ਯਾਸ ਕਰਨਾ ਚਾਹਿਏ।",
-					"ta": "Furthermore, we must practise every day.",
-					"te": "Furthermore, we must practise every day.",
-					"kn": "Furthermore, we must practise every day.",
-					"ml": "ഇതിനുപുറമെ, നമ്മൾ എല്ലാ ദിവസവും പരിശീലിക്കണം.",
-					"or": "ଅଧିକନ୍ତୁ, ଆମକୁ ପ୍ରତିଦିନ ଅଭ୍ୟାସ କରିବାକୁ ପଡ଼ିବ।",
-					"as": "ইয়াৰ উপৰিও, আমি প্ৰতিদিনে অনুশীলন কৰিব লাগিব।"
+					"hi": "दूतावास को लिखे जाने वाले पत्र में औपचारिक परिष्कृत शैली को प्राथमिकता दी जाती है।",
+					"en": "In a letter addressed to the embassy, one favours the formal register.",
+					"bn": "দূতাবাসকে লেখা চিঠিতে মার্জিত ও আনুষ্ঠানিক ভাষাশৈলী ব্যবহার করা হয়.",
+					"mr": "दूतावासाला पाठवायच्या पत्रात औपचारिक व सुसंस्कृत भाषाशैली वापरली जाते.",
+					"gu": "દૂતાવાસને લખેલા પત્રમાં ઔપચારિક ભાષાશૈલીને પ્રાધાન્ય અપાય છે.",
+					"pa": "ਦੂਤਾਵਾਸ ਨੂੰ ਲਿਖੀ ਚਿੱਠੀ ਵਿੱਚ ਰਸਮੀ ਤੇ ਸਲੀਕੇਦਾਰ ਸ਼ੈਲੀ ਵਰਤੀ ਜਾਂਦੀ ਹੈ.",
+					"ta": "தூதரகத்திற்கு எழுதும் கடிதத்தில் முறையான உயர்ந்த நடை விரும்பப்படுகிறது.",
+					"te": "రాయబార కార్యాలయానికి రాసే లేఖలో అధికారిక భాషాశైలికి ప్రాధాన్యం ఇస్తారు.",
+					"kn": "ರಾಯಭಾರ ಕಚೇರಿಗೆ ಬರೆಯುವ ಪತ್ರದಲ್ಲಿ ಔಪಚಾರಿಕ ಭಾಷಾಶೈಲಿಯನ್ನು ಆದ್ಯತೆ ನೀಡಲಾಗುತ್ತದೆ.",
+					"ml": "എംബസിക്ക് അയയ്ക്കുന്ന കത്തിൽ ഉയർന്ന ഔപചാരിക ശൈലിയാണ് ഉപയോഗിക്കുന്നത്.",
+					"or": "ଦୂତାବାସକୁ ଲେଖାଯାଉଥିବା ଚିଠିରେ ମାର୍ଜିତ ଓ ଔପଚାରିକ ଶୈଳୀକୁ ପ୍ରାଧାନ୍ୟ ଦିଆଯାଏ.",
+					"as": "দূতাবাসলৈ লিখা চিঠিত আনুষ্ঠানিক আৰু মাৰ্জিত ভাষাশৈলীক অগ্ৰাধিকাৰ দিয়া হয়."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["writing", "reading"]
 		},
 		{
 			"id": "b2-u04-c4",
-			"french": "néanmoins",
-			"gender": "none",
-			"hindiGloss": "फिर भी",
-			"englishGloss": "nevertheless",
+			"french": "le registre familier",
+			"gender": "masculine",
+			"ipa": "lə ʁə.ʒistʁ fa.mi.lje",
+			"hindiGloss": "अनौपचारिक / बोलचाल की शैली",
+			"englishGloss": "casual / informal register",
 			"glosses": {
-				"hi": "फिर भी",
-				"en": "nevertheless",
-				"bn": "ফির ভী",
-				"mr": "फिर भी",
-				"gu": "ફિર ભી",
-				"pa": "ਫਿਰ ਭੀ",
-				"ta": "nevertheless",
-				"te": "nevertheless",
-				"kn": "nevertheless",
-				"ml": "അങ്ങനെയാണെങ്കിലും",
-				"or": "ସେଥିସତ୍ତ୍ୱେ",
-				"as": "তথাপিও"
+				"hi": "अनौपचारिक / बोलचाल की शैली",
+				"en": "casual / informal register",
+				"bn": "ঘরোয়া ও অনানুষ্ঠানিক ভাষাশৈলী",
+				"mr": "अनौपचारिक / घरगुती भाषाशैली",
+				"gu": "અનૌપચારિક / બોલચાલની શૈલી",
+				"pa": "ਗ਼ੈਰ-ਰਸਮੀ / ਬੋਲਚਾਲ ਦੀ ਸ਼ੈਲੀ",
+				"ta": "நட்புறவான சாதாரண நடை",
+				"te": "సాధారణ / స్నేహపూర్వక శైలి",
+				"kn": "ಅನೌಪಚಾರಿಕ / ಸಾಮಾನ್ಯ ಭಾಷಾಶೈಲಿ",
+				"ml": "അനൗപചാരികമായ സംസാരശൈലി",
+				"or": "ଅନୌପଚାରିକ / କଥିତ ଶୈଳୀ",
+				"as": "অনানুষ্ঠানিক / ঘৰুৱা ভাষাশৈলী"
 			},
+			"forms": ["du registre familier", "en registre familier"],
 			"example": {
-				"french": "Néanmoins, le cours reste accessible.",
-				"englishGloss": "Nevertheless, the course remains accessible.",
-				"hindiGloss": "फिर भी, कोर्स सुलभ रहता है।",
+				"french": "Avec ses amis de fac à Toulouse, Nadiya passe naturellement au registre familier.",
+				"englishGloss": "With her university friends in Toulouse, Nadiya naturally switches to the casual register.",
+				"hindiGloss": "तूलूज़ में अपने कॉलेज के दोस्तों के साथ नादिया स्वाभाविक रूप से अनौपचारिक शैली में बात करती है।",
 				"glosses": {
-					"hi": "फिर भी, कोर्स सुलभ रहता है।",
-					"en": "Nevertheless, the course remains accessible.",
-					"bn": "ফির ভী, কোর্স সুলভ রহতা হৈ৤",
-					"mr": "फिर भी, कोर्स सुलभ रहता है।",
-					"gu": "ફિર ભી, કોર્સ સુલભ રહતા હૈ૤",
-					"pa": "ਫਿਰ ਭੀ, ਕੋਰ੍ਸ ਸੁਲਭ ਰਹਤਾ ਹੈ।",
-					"ta": "Nevertheless, the course remains accessible.",
-					"te": "Nevertheless, the course remains accessible.",
-					"kn": "Nevertheless, the course remains accessible.",
-					"ml": "അങ്ങനെയാണെങ്കിലും, കോഴ്സ് ഇപ്പോഴും എളുപ്പം മനസ്സിലാക്കാവുന്നതാണ്.",
-					"or": "ସେଥିସତ୍ତ୍ୱେ, ପାଠ୍ୟକ୍ରମଟି ସହଜବୋଧ୍ୟ ରହେ।",
-					"as": "তথাপিও, পাঠ্যক্ৰমটো সহজবোধ্য হৈয়ে থাকে।"
+					"hi": "तूलूज़ में अपने कॉलेज के दोस्तों के साथ नादिया स्वाभाविक रूप से अनौपचारिक शैली में बात करती है।",
+					"en": "With her university friends in Toulouse, Nadiya naturally switches to the casual register.",
+					"bn": "তুলুজের বিশ্ববিদ্যালয়ের বন্ধুদের সাথে নাদিয়া স্বাভাবিকভাবেই ঘরোয়া ভাষায় কথা বলে.",
+					"mr": "तुलुझमधील महाविद्यालयीन मित्रांसोबत नादिया सहजपणे अनौपचारिक भाषेत बोलते.",
+					"gu": "તુલૂઝના કોલેજ મિત્રો સાથે નાદિયા સ્વાભાવિક રીતે બોલચાલની શૈલીમાં વાત કરે છે.",
+					"pa": "ਤੁਲੂਜ਼ ਦੇ ਕਾਲਜ ਦੋਸਤਾਂ ਨਾਲ ਨਾਦੀਆ ਕੁਦਰਤੀ ਤੌਰ ਤੇ ਬੋਲਚਾਲ ਦੀ ਸ਼ੈਲੀ ਵਿੱਚ ਗੱਲ ਕਰਦੀ ਹੈ.",
+					"ta": "துலூஸில் உள்ள கல்லூரி நண்பர்களுடன் நாடியா இயல்பாகச் சாதாரண நடையில் பேசுகிறார்.",
+					"te": "టౌలూస్‌లోని కళాశాల స్నేహితులతో నాదియా సహజంగా సాధారణ శైలిలో మాట్లాడుతారు.",
+					"kn": "ಟೌಲೂಸ್‌ನ ಕಾಲೇಜು ಸ್ನೇಹಿತರೊಂದಿಗೆ ನಾದಿಯಾ ಸಹಜವಾಗಿ ಅನೌಪಚಾರಿಕ ಶೈಲಿಯಲ್ಲಿ ಮಾತನಾಡುತ್ತಾರೆ.",
+					"ml": "ടൂളൂസിലെ കോളേജ് സുഹൃത്തുക്കളോടൊപ്പം നാദിയ സ്വാഭാവികമായും അനൗപചാരിക ശൈലിയിലാണ് സംസാരിക്കുന്നത്.",
+					"or": "ତୁଲୁଜର କଲେଜ ସାଙ୍ଗମାନଙ୍କ ସହ ନାଦିଆ ସ୍ୱାଭାବିକ ଭାବରେ ଅନୌପଚାରିକ ଭାଷାରେ କଥା ହୁଅନ୍ତି.",
+					"as": "টুলুজৰ মহাবিদ্যালয়ৰ বন্ধুসকলৰ লগত নাদিয়াই স্বাভাৱিকভাৱেই ঘৰুৱা ভাষাত কথা পাতে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["listening", "spokenInteraction"]
 		},
 		{
 			"id": "b2-u04-c5",
-			"french": "discours",
-			"gender": "masculine",
-			"hindiGloss": "भाषण / प्रवचन",
-			"englishGloss": "speech / discourse",
+			"french": "je vous prie d'agréer",
+			"gender": "none",
+			"ipa": "ʒə vu pʁi da.ɡʁe.e",
+			"hindiGloss": "कृपया स्वीकार करें",
+			"englishGloss": "please accept (formal closing)",
 			"glosses": {
-				"hi": "भाषण / प्रवचन",
-				"en": "speech / discourse",
-				"bn": "ভাষণ / প্র঵চন",
-				"mr": "भाषण / प्रवचन",
-				"gu": "ભાષણ / પ્રવચન",
-				"pa": "ਭਾ਷ਣ / ਪ੍ਰਵਚਨ",
-				"ta": "speech / discourse",
-				"te": "speech / discourse",
-				"kn": "speech / discourse",
-				"ml": "പ്രസംഗം / പ്രഭാഷണം",
-				"or": "ଭାଷଣ / ବକ୍ତବ୍ୟ",
-				"as": "ভাষণ / বক্তব্য"
+				"hi": "कृपया स्वीकार करें",
+				"en": "please accept (formal closing)",
+				"bn": "অনুগ্রহ করে গ্রহণ করুন",
+				"mr": "कृपया स्वीकार करावे",
+				"gu": "કૃપા કરીને સ્વીકારશો",
+				"pa": "ਕਿਰਪਾ ਕਰਕੇ ਸਵੀਕਾਰ ਕਰੋ",
+				"ta": "தயவுசெய்து ஏற்றுக்கொள்ளவும்",
+				"te": "దయచేసి స్వీకరించండి",
+				"kn": "ದಯವಿಟ್ಟು ಸ್ವೀಕರಿಸಿ",
+				"ml": "ദയവായി സ്വീകരിക്കുക",
+				"or": "ଦୟାକରି ଗ୍ରହଣ କରନ୍ତୁ",
+				"as": "অনুগ্ৰহ কৰি গ্ৰহণ কৰক"
 			},
+			"forms": ["je vous prie d'agréer", "veuillez agréer"],
 			"example": {
-				"french": "Le discours de Priya était clair et structuré.",
-				"englishGloss": "Priya's speech was clear and structured.",
-				"hindiGloss": "प्रिया का भाषण स्पष्ट और संरचित था।",
+				"french": "Je vous prie d'agréer, Madame la Directrice, l'expression de mes salutations distinguées.",
+				"englishGloss": "Please accept, Madam Director, the expression of my highest regards.",
+				"hindiGloss": "महोदया निदेशिका, कृपया मेरा सादर अभिवादन स्वीकार करें।",
 				"glosses": {
-					"hi": "प्रिया का भाषण स्पष्ट और संरचित था।",
-					"en": "Priya's speech was clear and structured.",
-					"bn": "প্রিযা কা ভাষণ স্পষ্ট ঔর সংরচিত থা৤",
-					"mr": "प्रिया का भाषण स्पष्ट और संरचित था।",
-					"gu": "પ્રિયા કા ભાષણ સ્પષ્ટ ઔર સંરચિત થા૤",
-					"pa": "ਪ੍ਰਿਯਾ ਕਾ ਭਾ਷ਣ ਸ੍ਪ਷੍ਟ ਔਰ ਸਂਰਚਿਤ ਥਾ।",
-					"ta": "Priya's speech was clear and structured.",
-					"te": "Priya's speech was clear and structured.",
-					"kn": "Priya's speech was clear and structured.",
-					"ml": "പ്രിയയുടെ പ്രസംഗം വ്യക്തവും ചിട്ടയുള്ളതുമായിരുന്നു.",
-					"or": "ପ୍ରିୟାର ଭାଷଣ ସ୍ପଷ୍ଟ ଓ ସୁସଂଗଠିତ ଥିଲା।",
-					"as": "প্ৰিয়াৰ ভাষণটো স্পষ্ট আৰু সুসংগঠিত আছিল।"
+					"hi": "महोदया निदेशिका, कृपया मेरा सादर अभिवादन स्वीकार करें।",
+					"en": "Please accept, Madam Director, the expression of my highest regards.",
+					"bn": "মহাশয়া পরিচালক, অনুগ্রহ করে আমার সশ্রদ্ধ অভিবাদন গ্রহণ করুন.",
+					"mr": "आदरणीय संचालिका महोदया, कृपया माझा सविनय नमस्कार स्वीकारावा.",
+					"gu": "માનનીય નિયામક મહોદયા, કૃપા કરીને મારા સાદર પ્રણામ સ્વીકારશો.",
+					"pa": "ਸਤਿਕਾਰਯੋਗ ਨਿਰਦੇਸ਼ਕਾ ਜੀ, ਕਿਰਪਾ ਕਰਕੇ ਮੇਰਾ ਸਤਿਕਾਰ ਸਵੀਕਾਰ ਕਰੋ.",
+					"ta": "இயக்குநர் அவர்களுக்கு, எனது உயர்ந்த மரியாதைக்குரிய வணக்கங்களை ஏற்றுக்கொள்ளவும்.",
+					"te": "డైరెక్టర్ గారు, నా గౌరవపూర్వక నమస్కారాలను దయచేసి స్వీకరించండి.",
+					"kn": "ನಿರ್ದೇಶಕಿ ಮಹೋದಯರೇ, ನನ್ನ ಗೌರವಪೂರ್ವಕ ವಂದನೆಗಳನ್ನು ದಯವಿಟ್ಟು ಸ್ವೀಕರಿಸಿ.",
+					"ml": "ബഹുമാനപ്പെട്ട ഡയറക്ടർ, എന്റെ ആദരപൂർവ്വമായ അഭിവാദ്യങ്ങൾ ദയവായി സ്വീകരിക്കുക.",
+					"or": "ମାନନୀୟା ନିର୍ଦ୍ଦେଶିକା ମହୋଦୟା, ଦୟାକରି ମୋର ସାଦର ଅଭିବାଦନ ଗ୍ରହଣ କରନ୍ତୁ.",
+					"as": "মাননীয়া সঞ্চালিকা মহোদয়া, অনুগ্ৰহ কৰি মোৰ শ্ৰদ্ধাপূৰ্ণ অভিবাদন গ্ৰহণ কৰক."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["writing"]
+		},
+		{
+			"id": "b2-u04-c6",
+			"french": "auriez-vous l'amabilité de",
+			"gender": "none",
+			"ipa": "o.ʁje vu la.ma.bi.li.te də",
+			"hindiGloss": "क्या आप कृपया ... की कृपा करेंगे",
+			"englishGloss": "would you be so kind as to",
+			"glosses": {
+				"hi": "क्या आप कृपया ... की कृपा करेंगे",
+				"en": "would you be so kind as to",
+				"bn": "আপনি কি অনুগ্রহ করে ... করবেন",
+				"mr": "तुम्ही कृपया ... कराल का",
+				"gu": "શું આપ કૃપા કરીને ... કરશો",
+				"pa": "ਕੀ ਤੁਸੀਂ ਕਿਰਪਾ ਕਰਕੇ ... ਕਰੋਗੇ",
+				"ta": "தயவுசெய்து ... செய்வீர்களா",
+				"te": "దయచేసి ... చేస్తారా",
+				"kn": "ದಯವಿಟ್ಟು ... ಮಾಡುವಿರಾ",
+				"ml": "ദയവായി ... ചെയ്യാമോ",
+				"or": "ଆପଣ ଦୟାକରି ... କରିବେ କି",
+				"as": "আপুনি অনুগ্ৰহ কৰি ... কৰিবনে"
+			},
+			"forms": ["auriez-vous l'amabilité de", "auriez-vous l'obligeance de"],
+			"example": {
+				"french": "Auriez-vous l'amabilité de nous transmettre la facture signée avant vendredi ?",
+				"englishGloss": "Would you be so kind as to send us the signed invoice before Friday?",
+				"hindiGloss": "क्या आप शुक्रवार से पहले हस्ताक्षरित चालान भेजने की कृपा करेंगे?",
+				"glosses": {
+					"hi": "क्या आप शुक्रवार से पहले हस्ताक्षरित चालान भेजने की कृपा करेंगे?",
+					"en": "Would you be so kind as to send us the signed invoice before Friday?",
+					"bn": "শুক্রবারের আগে স্বাক্ষরিত বিলটি আমাদের পাঠানোর অনুগ্রহ করবেন কি?",
+					"mr": "शुक्रवारपूर्वी स्वाक्षरी केलेले देयक आम्हाला पाठवण्याची कृपा कराल का?",
+					"gu": "શું આપ શુક્રવાર પહેલાં સહી કરેલું બિલ અમને મોકલવાની કૃપા કરશો?",
+					"pa": "ਕੀ ਤੁਸੀਂ ਸ਼ੁੱਕਰਵਾਰ ਤੋਂ ਪਹਿਲਾਂ ਦਸਤਖ਼ਤ ਕੀਤਾ ਬਿੱਲ ਸਾਨੂੰ ਭੇਜਣ ਦੀ ਕਿਰਪਾ ਕਰੋਗੇ?",
+					"ta": "வெள்ளிக்கிழமைக்குள் கையொப்பமிட்ட ரசீதை எங்களுக்கு அனுப்பி வைப்பீர்களா?",
+					"te": "శుక్రవారం లోపు సంతకం చేసిన ఇన్‌వాయిస్‌ను మాకు పంపే దయచేస్తారా?",
+					"kn": "ಶುಕ್ರವಾರದೊಳಗೆ ಸಹಿ ಮಾಡಿದ ಬಿಲ್ ಅನ್ನು ನಮಗೆ ಕಳುಹಿಸುವ ದಯೆ ತೋರುವಿರಾ?",
+					"ml": "വെള്ളിയാഴ്ചയ്ക്ക് മുമ്പ് ഒപ്പിട്ട ബിൽ ഞങ്ങൾക്ക് അയച്ചുതരാമോ?",
+					"or": "ଶୁକ୍ରବାର ପୂର୍ବରୁ ସ୍ୱାକ୍ଷରିତ ବିଲ ଆମକୁ ପଠାଇବାର ଦୟା କରିବେ କି?",
+					"as": "শুকুৰবাৰৰ আগতে স্বাক্ষৰ কৰা বিলখন আমালৈ পঠাবলৈ অনুগ্ৰহ কৰিবনে?"
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["writing", "spokenInteraction"]
+		},
+		{
+			"id": "b2-u04-c7",
+			"french": "cordialement",
+			"gender": "none",
+			"ipa": "kɔʁ.djal.mɑ̃",
+			"hindiGloss": "सादर / हार्दिक शुभकामनाओं सहित",
+			"englishGloss": "kind regards",
+			"glosses": {
+				"hi": "सादर / हार्दिक शुभकामनाओं सहित",
+				"en": "kind regards",
+				"bn": "শুভেচ্ছান্তে / বিনীত",
+				"mr": "सस्नेह / आपला नम्र",
+				"gu": "શુભેચ્છાઓ સહ",
+				"pa": "ਸ਼ੁਭਕਾਮਨਾਵਾਂ ਸਹਿਤ",
+				"ta": "அன்புடன் / நல்வாழ்த்துகளுடன்",
+				"te": "శుభాకాంక్షలతో",
+				"kn": "ಶುಭಾಶಯಗಳೊಂದಿಗೆ",
+				"ml": "സ്നേഹാശംസകളോടെ",
+				"or": "ଶୁଭେଚ୍ଛା ସହ",
+				"as": "শুভেচ্ছাসহ"
+			},
+			"forms": ["bien cordialement", "très cordialement"],
+			"example": {
+				"french": "Pour un courriel professionnel courant, « Cordialement » suffit souvent à conclure.",
+				"englishGloss": "For a standard professional email, 'Kind regards' is often enough to close.",
+				"hindiGloss": "एक सामान्य पेशेवर ईमेल के समापन के लिए अक्सर 'सादर' लिखना पर्याप्त होता है।",
+				"glosses": {
+					"hi": "एक सामान्य पेशेवर ईमेल के समापन के लिए अक्सर 'सादर' लिखना पर्याप्त होता है।",
+					"en": "For a standard professional email, 'Kind regards' is often enough to close.",
+					"bn": "সাধারণ পেশাদার ইমেইলের শেষে প্রায়ই 'শুভেচ্ছান্তে' লেখাই যথেষ্ট.",
+					"mr": "सामान्य व्यावसायिक ईमेलच्या शेवटी 'सस्नेह' किंवा 'आपला नम्र' पुरेसे असते.",
+					"gu": "સામાન્ય વ્યાવસાયિક ઈમેલના અંતે 'શુભેચ્છાઓ સહ' લખવું ઘણીવાર પૂરતું હોય છે.",
+					"pa": "ਆਮ ਪੇਸ਼ੇਵਰ ਈਮੇਲ ਦੇ ਅੰਤ ਵਿੱਚ ਅਕਸਰ 'ਸ਼ੁਭਕਾਮਨਾਵਾਂ ਸਹਿਤ' ਲਿਖਣਾ ਕਾਫ਼ੀ ਹੁੰਦਾ ਹੈ.",
+					"ta": "சாதாரண அலுவலக மின்னஞ்சலை முடிக்க 'நல்வாழ்த்துகளுடன்' என்பது பெரும்பாலும் போதுமானது.",
+					"te": "సాధారణ వృత్తిపరమైన ఇమెయిల్ ముగింపుకు 'శుభాకాంక్షలతో' అని రాయడం సరిపోతుంది.",
+					"kn": "ಸಾಮಾನ್ಯ ವೃತ್ತಿಪರ ಇಮೇಲ್ ಕೊನೆಗೊಳಿಸಲು 'ಶುಭಾಶಯಗಳೊಂದಿಗೆ' ಎಂಬುದು ಸಾಮಾನ್ಯವಾಗಿ ಸಾಕು.",
+					"ml": "സാധാരണ ഔദ്യോഗിക ഇമെയിൽ അവസാനിപ്പിക്കാൻ 'സ്നേഹാശംസകളോടെ' എന്നത് മിക്കപ്പോഴും മതിയാകും.",
+					"or": "ଏକ ସାଧାରଣ ପେସାଦାର ଇମେଲ ଶେଷ କରିବାକୁ 'ଶୁଭେଚ୍ଛା ସହ' ପ୍ରାୟତଃ ଯଥେଷ୍ଟ ହୋଇଥାଏ.",
+					"as": "এটা সাধাৰণ পেছাদাৰী ইমেইল শেষ কৰিবলৈ 'শুভেচ্ছাসহ' লিখাই প্ৰায়ে যথেষ্ট হয়."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["writing"]
+		},
+		{
+			"id": "b2-u04-c8",
+			"french": "boulot",
+			"gender": "masculine",
+			"ipa": "bu.lo",
+			"hindiGloss": "काम-धंधा",
+			"englishGloss": "job / work (informal)",
+			"glosses": {
+				"hi": "काम-धंधा",
+				"en": "job / work (informal)",
+				"bn": "চাকরি / কাজ (ঘরোয়া)",
+				"mr": "नोकरी / कामधंदा (अनौपचारिक)",
+				"gu": "કામ / નોકરી (બોલચાલ)",
+				"pa": "ਕੰਮ-ਧੰਦਾ (ਬੋਲਚਾਲ)",
+				"ta": "வேலை (சாதாரணப் பேச்சு)",
+				"te": "ఉద్యోగం / పని (సాధారణ వాడుక)",
+				"kn": "ಕೆಲಸ / ಉದ್ಯೋಗ (ಸಾಮಾನ್ಯ)",
+				"ml": "ജോലി / പണി (സാധാരണ സംസാരം)",
+				"or": "କାମ / ଚାକିରି (କଥିତ)",
+				"as": "কাম / চাকৰি (ঘৰুৱা)"
+			},
+			"forms": ["un boulot", "le boulot", "au boulot"],
+			"example": {
+				"french": "En entretien d'embauche, mieux vaut dire « ce poste » plutôt que « ce boulot ».",
+				"englishGloss": "In a job interview, it is better to say 'this position' rather than 'this job'.",
+				"hindiGloss": "नौकरी के साक्षात्कार में अनौपचारिक शब्द के बजाय 'यह पद' कहना बेहतर होता है।",
+				"glosses": {
+					"hi": "नौकरी के साक्षात्कार में अनौपचारिक शब्द के बजाय 'यह पद' कहना बेहतर होता है।",
+					"en": "In a job interview, it is better to say 'this position' rather than 'this job'.",
+					"bn": "চাকরির সাক্ষাৎকারে ঘরোয়া শব্দের বদলে 'এই পদ' বলাই শ্রেয়.",
+					"mr": "नोकरीच्या मुलाखतीत बोलचालीच्या शब्दाऐवजी 'हे पद' म्हणणे अधिक योग्य ठरते.",
+					"gu": "નોકરીના ઇન્ટરવ્યૂમાં બોલચાલના શબ્દ કરતાં 'આ પદ' કહેવું વધુ સારું રહે છે.",
+					"pa": "ਨੌਕਰੀ ਦੀ ਇੰਟਰਵਿਊ ਵਿੱਚ ਬੋਲਚਾਲ ਦੇ ਸ਼ਬਦ ਨਾਲੋਂ 'ਇਹ ਅਹੁਦਾ' ਕਹਿਣਾ ਬਿਹਤਰ ਹੈ.",
+					"ta": "நேர்காணலில் சாதாரணச் சொல்லுக்குப் பதிலாக 'இந்தப் பதவி' என்று கூறுவது சிறந்தது.",
+					"te": "ఉద్యోగ ఇంటర్వ్యూలో సాధారణ పదానికి బదులుగా 'ఈ హోదా' అని చెప్పడం మంచిది.",
+					"kn": "ಉದ್ಯೋಗ ಸಂದರ್ಶನದಲ್ಲಿ ಸಾಮಾನ್ಯ ಪದದ ಬದಲು 'ಈ ಹುದ್ದೆ' ಎಂದು ಹೇಳುವುದು ಉತ್ತಮ.",
+					"ml": "ജോലി അഭിമുഖത്തിൽ അനൗപചാരിക പദത്തിന് പകരം 'ഈ തസ്തിക' എന്ന് പറയുന്നതാണ് നല്ലത്.",
+					"or": "ଚାକିରି ସାକ୍ଷାତକାରରେ କଥିତ ଶବ୍ଦ ବଦଳରେ 'ଏହି ପଦବୀ' କହିବା ଶ୍ରେୟସ୍କର.",
+					"as": "চাকৰিৰ সাক্ষাৎকাৰত ঘৰুৱা শব্দৰ সলনি 'এই পদবী' বুলি কোৱাটো ভাল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["listening", "spokenInteraction"]
+		},
+		{
+			"id": "b2-u04-c9",
+			"french": "puis-je",
+			"gender": "none",
+			"ipa": "pɥiʒ",
+			"hindiGloss": "क्या मैं ... सकता हूँ",
+			"englishGloss": "may I (formal)",
+			"glosses": {
+				"hi": "क्या मैं ... सकता हूँ",
+				"en": "may I (formal)",
+				"bn": "আমি কি ... পারি",
+				"mr": "मी ... शकतो का",
+				"gu": "શું હું ... શકું છું",
+				"pa": "ਕੀ ਮੈਂ ... ਸਕਦਾ ਹਾਂ",
+				"ta": "நான் ...லாமா",
+				"te": "నేను ...వచ్చా",
+				"kn": "ನಾನು ...ಬಹುದೇ",
+				"ml": "ഞാൻ ...ട്ടെ",
+				"or": "ମୁଁ ... ପାରିବି କି",
+				"as": "মই ... পাৰোঁনে"
+			},
+			"forms": ["puis-je vous aider", "puis-je entrer", "puis-je demander"],
+			"example": {
+				"french": "Puis-je solliciter un court entretien afin de présenter notre projet de Genève ?",
+				"englishGloss": "May I request a brief meeting in order to present our project in Geneva?",
+				"hindiGloss": "क्या मैं जिनेवा में अपनी परियोजना प्रस्तुत करने के लिए एक संक्षिप्त भेंट का अनुरोध कर सकता हूँ?",
+				"glosses": {
+					"hi": "क्या मैं जिनेवा में अपनी परियोजना प्रस्तुत करने के लिए एक संक्षिप्त भेंट का अनुरोध कर सकता हूँ?",
+					"en": "May I request a brief meeting in order to present our project in Geneva?",
+					"bn": "জেনেভায় আমাদের প্রকল্পটি উপস্থাপনের জন্য আমি কি একটি সংক্ষিপ্ত সাক্ষাৎকার চাইতে পারি?",
+					"mr": "जिनिव्हातील आमचा प्रकल्प सादर करण्यासाठी मी थोडक्यात भेटीची विनंती करू शकतो का?",
+					"gu": "શું હું જીનીવામાં અમારો પ્રોજેક્ટ રજૂ કરવા માટે ટૂંકી મુલાકાતની વિનંતી કરી શકું છું?",
+					"pa": "ਕੀ ਮੈਂ ਜਿਨੀਵਾ ਵਿੱਚ ਸਾਡਾ ਪ੍ਰੋਜੈਕਟ ਪੇਸ਼ ਕਰਨ ਲਈ ਇੱਕ ਛੋਟੀ ਮੁਲਾਕਾਤ ਦੀ ਬੇਨਤੀ ਕਰ ਸਕਦਾ ਹਾਂ?",
+					"ta": "ஜெனிவா திட்டத்தை விளக்க ஒரு குறுகிய சந்திப்பைக் கோரலாமா?",
+					"te": "జెనీవాలోని మా ప్రాజెక్టును ప్రదర్శించడానికి ఒక చిన్న సమావేశాన్ని కోరవచ్చా?",
+					"kn": "ಜಿನೀವಾದ ನಮ್ಮ ಯೋಜನೆಯನ್ನು ಪ್ರಸ್ತುತಪಡಿಸಲು ಸಂಕ್ಷಿಪ್ತ ಭೇಟಿಯನ್ನು ವಿನಂತಿಸಬಹುದೇ?",
+					"ml": "ജനീവയിലെ ഞങ്ങളുടെ പദ്ധതി അവതരിപ്പിക്കാൻ ഒരു ചെറിയ കൂടിക്കാഴ്ചയ്ക്ക് അനുമതി ചോദിക്കാമോ?",
+					"or": "ଜେନେଭାରେ ଆମ ପ୍ରକଳ୍ପ ଉପସ୍ଥାପନ କରିବାକୁ ମୁଁ ଏକ ସଂକ୍ଷିପ୍ତ ସାକ୍ଷାତ ପାଇଁ ଅନୁରୋଧ କରିପାରିବି କି?",
+					"as": "জেনেভাত আমাৰ প্ৰকল্পটো উপস্থাপন কৰিবলৈ মই এটা চমু সাক্ষাৎকাৰ বিচাৰিব পাৰোঁনে?"
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["spokenInteraction", "writing"]
+		},
+		{
+			"id": "b2-u04-c10",
+			"french": "se permettre de",
+			"gender": "none",
+			"ipa": "sə pɛʁ.mɛtʁ də",
+			"hindiGloss": "विनम्रतापूर्वक ... करने की अनुमति लेना",
+			"englishGloss": "to take the liberty of",
+			"glosses": {
+				"hi": "विनम्रतापूर्वक ... करने की अनुमति लेना",
+				"en": "to take the liberty of",
+				"bn": "সবিনয়ে অনুমতি নেওয়া",
+				"mr": "नम्रपणे परवानगी घेणे",
+				"gu": "નમ્રતાપૂર્વક રજા લેવી",
+				"pa": "ਨਿਮਰਤਾ ਨਾਲ ਇਜਾਜ਼ਤ ਲੈਣਾ",
+				"ta": "அனுமதியுடன் கேட்டுக்கொள்ள",
+				"te": "వినయంగా చొరవ తీసుకోవడం",
+				"kn": "ವಿನಯದಿಂದ ಅನುಮತಿ ಪಡೆಯುವುದು",
+				"ml": "വിനയത്തോടെ അനുവാദം ചോദിക്കുക",
+				"or": "ବିନୀତ ଭାବରେ ଅନୁମତି ନେବା",
+				"as": "সবিনয়ে অনুমতি লোৱা"
+			},
+			"forms": ["je me permets de", "nous nous permettons de", "je me suis permis de"],
+			"example": {
+				"french": "Je me permets de vous relancer au sujet de la demande déposée lundi à Nagpur.",
+				"englishGloss": "I am taking the liberty of following up regarding the application submitted on Monday in Nagpur.",
+				"hindiGloss": "मैं सोमवार को नागपुर में जमा किए गए आवेदन के संबंध में विनम्रता से स्मरण कराना चाहता हूँ।",
+				"glosses": {
+					"hi": "मैं सोमवार को नागपुर में जमा किए गए आवेदन के संबंध में विनम्रता से स्मरण कराना चाहता हूँ।",
+					"en": "I am taking the liberty of following up regarding the application submitted on Monday in Nagpur.",
+					"bn": "সোমবার নাগপুরে জমা দেওয়া আবেদনের বিষয়ে আমি সবিনয়ে আপনাকে আবার মনে করিয়ে দিচ্ছি.",
+					"mr": "सोमवारी नागपूरमध्ये सादर केलेल्या अर्जाबाबत मी नम्रपणे पाठपुरावा करत आहे.",
+					"gu": "સોમવારે નાગપુરમાં જમા કરાવેલી અરજી બાબતે હું નમ્રતાથી આપનું ધ્યાન દોરું છું.",
+					"pa": "ਸੋਮਵਾਰ ਨੂੰ ਨਾਗਪੁਰ ਵਿੱਚ ਜਮ੍ਹਾਂ ਕਰਵਾਈ ਅਰਜ਼ੀ ਬਾਰੇ ਮੈਂ ਨਿਮਰਤਾ ਨਾਲ ਦੁਬਾਰਾ ਯਾਦ ਦਿਵਾ ਰਿਹਾ ਹਾਂ.",
+					"ta": "திங்களன்று நாக்பூரில் சமர்ப்பிக்கப்பட்ட விண்ணப்பம் குறித்துப் பணிவுடன் நினைவூட்டுகிறேன்.",
+					"te": "సోమవారం నాగ్‌పూర్‌లో సమర్పించిన దరఖాస్తు గురించి నేను వినయంగా మళ్లీ సంప్రదిస్తున్నాను.",
+					"kn": "ಸೋಮವಾರ ನಾಗಪುರದಲ್ಲಿ ಸಲ್ಲಿಸಿದ ಅರ್ಜಿಯ ಕುರಿತು ನಾನು ವಿನಯದಿಂದ ಮತ್ತೊಮ್ಮೆ ಸಂಪರ್ಕಿಸುತ್ತಿದ್ದೇನೆ.",
+					"ml": "തിങ്കളാഴ്ച നാഗ്പൂരിൽ സമർപ്പിച്ച അപേക്ഷയെക്കുറിച്ച് ഞാൻ വിനയപൂർവ്വം ഓർമ്മിപ്പിക്കുകയാണ്.",
+					"or": "ସୋମବାର ନାଗପୁରରେ ଦାଖଲ ହୋଇଥିବା ଆବେଦନ ବିଷୟରେ ମୁଁ ବିନୀତ ଭାବରେ ମନେ ପକାଇ ଦେଉଛି.",
+					"as": "সোমবাৰে নাগপুৰত দাখিল কৰা আবেদনৰ বিষয়ে মই সবিনয়ে আপোনাক পুনৰ মনত পেলাই দিছোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["writing"]
+		},
+		{
+			"id": "b2-u04-c11",
+			"french": "la bienséance",
+			"gender": "feminine",
+			"ipa": "la bjɛ̃.se.ɑ̃s",
+			"hindiGloss": "शिष्टाचार / मर्यादा",
+			"englishGloss": "propriety / etiquette",
+			"glosses": {
+				"hi": "शिष्टाचार / मर्यादा",
+				"en": "propriety / etiquette",
+				"bn": "শিষ্টাচার / ভদ্রতা",
+				"mr": "शिष्टाचार / सभ्यता",
+				"gu": "શિષ્ટાચાર / વિવેક",
+				"pa": "ਸ਼ਿਸ਼ਟਾਚਾਰ / ਅਦਬ",
+				"ta": "நாகரிகம் / மரியாதை ஒழுங்கு",
+				"te": "మర్యాద / సత్ప్రవర్తన",
+				"kn": "ಶಿಷ್ಟಾಚಾರ / ಸಭ್ಯತೆ",
+				"ml": "മര്യാദ / ഔചിത്യം",
+				"or": "ଶିଷ୍ଟାଚାର / ଭଦ୍ରତା",
+				"as": "শিষ্টাচাৰ / ভদ্ৰতা"
+			},
+			"forms": ["par bienséance", "les règles de bienséance"],
+			"example": {
+				"french": "La bienséance exige de saluer poliment avant d'exposer une réclamation.",
+				"englishGloss": "Etiquette requires greeting politely before stating a complaint.",
+				"hindiGloss": "शिष्टाचार की माँग है कि शिकायत रखने से पहले विनम्रता से अभिवादन किया जाए।",
+				"glosses": {
+					"hi": "शिष्टाचार की माँग है कि शिकायत रखने से पहले विनम्रता से अभिवादन किया जाए।",
+					"en": "Etiquette requires greeting politely before stating a complaint.",
+					"bn": "শিষ্টাচারের দাবি হলো অভিযোগ জানানোর আগে ভদ্রভাবে অভিবাদন জানানো.",
+					"mr": "तक्रार मांडण्यापूर्वी नम्रपणे अभिवादन करणे हा शिष्टाचार आहे.",
+					"gu": "શિષ્ટાચાર મુજબ ફરિયાદ રજૂ કરતા પહેલાં વિનમ્રતાથી અભિવાદન કરવું જરૂરી છે.",
+					"pa": "ਸ਼ਿਸ਼ਟਾਚਾਰ ਇਹ ਮੰਗ ਕਰਦਾ ਹੈ ਕਿ ਸ਼ਿਕਾਇਤ ਰੱਖਣ ਤੋਂ ਪਹਿਲਾਂ ਸਲੀਕੇ ਨਾਲ ਨਮਸਤੇ ਕੀਤੀ ਜਾਵੇ.",
+					"ta": "புகாரை முன்வைக்கும் முன்பு பணிவாக வணக்கம் சொல்வது நாகரிகமாகும்.",
+					"te": "ఫిర్యాదును చెప్పే ముందు మర్యాదగా పలకరించడం సత్ప్రవర్తన.",
+					"kn": "ದೂರನ್ನು ಮಂಡಿಸುವ ಮುನ್ನ ಸಭ್ಯತೆಯಿಂದ ವಂದಿಸುವುದು ಶಿಷ್ಟಾಚಾರವಾಗಿದೆ.",
+					"ml": "പരാതി ഉന്നയിക്കുന്നതിന് മുമ്പ് മര്യാദയോടെ അഭിവാദ്യം ചെയ്യുന്നത് ഔചിത്യമാണ്.",
+					"or": "ଅଭିଯୋଗ ରଖିବା ପୂର୍ବରୁ ଭଦ୍ର ଭାବରେ ଅଭିବାଦନ ଜଣାଇବା ଶିଷ୍ଟାଚାର ଅଟେ.",
+					"as": "অভিযোগ দাঙি ধৰাৰ আগতে ভদ্ৰভাৱে অভিবাদন জনোৱাটো শিষ্টাচাৰ."
 				}
 			},
 			"fauxAmi": false,
@@ -230,129 +514,260 @@
 			"skills": ["reading", "spokenInteraction"]
 		},
 		{
-			"id": "b2-u04-c6",
-			"french": "nuance",
-			"gender": "feminine",
-			"hindiGloss": "सूक्ष्म अंतर",
-			"englishGloss": "nuance",
+			"id": "b2-u04-c12",
+			"french": "je me tiens à votre disposition",
+			"gender": "none",
+			"ipa": "ʒə mə tjɛ̃ a vɔtʁ dis.po.zi.sjɔ̃",
+			"hindiGloss": "मैं आपकी सहायता के लिए उपलब्ध हूँ",
+			"englishGloss": "I remain at your disposal",
 			"glosses": {
-				"hi": "सूक्ष्म अंतर",
-				"en": "nuance",
-				"bn": "সূক্ষ্ম অংতর",
-				"mr": "सूक्ष्म अंतर",
-				"gu": "સૂક્ષ્મ અંતર",
-				"pa": "ਸੂਕ੍਷੍ਮ ਅਂਤਰ",
-				"ta": "nuance",
-				"te": "nuance",
-				"kn": "nuance",
-				"ml": "സൂക്ഷ്മഭേദം",
-				"or": "ସୂକ୍ଷ୍ମ ପାର୍ଥକ୍ୟ",
-				"as": "সূক্ষ্ম পাৰ্থক্য"
+				"hi": "मैं आपकी सहायता के लिए उपलब्ध हूँ",
+				"en": "I remain at your disposal",
+				"bn": "আমি আপনার সাহায্যের জন্য প্রস্তুত আছি",
+				"mr": "मी आपल्या मदतीसाठी सदैव उपलब्ध आहे",
+				"gu": "હું આપની મદદ માટે ઉપલબ્ધ છું",
+				"pa": "ਮੈਂ ਤੁਹਾਡੀ ਸਹਾਇਤਾ ਲਈ ਹਾਜ਼ਰ ਹਾਂ",
+				"ta": "உங்கள் உதவிக்கு நான் தயாராக உள்ளேன்",
+				"te": "నేను మీ సహాయానికి అందుబాటులో ఉంటాను",
+				"kn": "ನಾನು ನಿಮ್ಮ ಸಹಾಯಕ್ಕೆ ಲಭ್ಯವಿರುತ್ತೇನೆ",
+				"ml": "താങ്കളുടെ സഹായത്തിന് ഞാൻ എപ്പോഴും ലഭ്യമാണ്",
+				"or": "ମୁଁ ଆପଣଙ୍କ ସହାୟତା ପାଇଁ ଉପଲବ୍ଧ ଅଛି",
+				"as": "মই আপোনাৰ সহায়ৰ বাবে সদায় সাজু আছোঁ"
 			},
+			"forms": ["nous nous tenons à votre disposition", "je reste à votre disposition"],
 			"example": {
-				"french": "Il faut comprendre chaque nuance du texte.",
-				"englishGloss": "One must understand each nuance of the text.",
-				"hindiGloss": "पाठ की प्रत्येक बारीकी को समझना चाहिए।",
+				"french": "Je me tiens à votre disposition pour tout renseignement complémentaire.",
+				"englishGloss": "I remain at your disposal for any further information.",
+				"hindiGloss": "किसी भी अतिरिक्त जानकारी के लिए मैं आपकी सहायता हेतु उपलब्ध हूँ।",
 				"glosses": {
-					"hi": "पाठ की प्रत्येक बारीकी को समझना चाहिए।",
-					"en": "One must understand each nuance of the text.",
-					"bn": "পাঠ কী প্রত্যেক বারীকী কো সমঝনা চাহিএ৤",
-					"mr": "पाठ की प्रत्येक बारीकी को समझना चाहिए।",
-					"gu": "પાઠ કી પ્રત્યેક બારીકી કો સમઝના ચાહિએ૤",
-					"pa": "ਪਾਠ ਕੀ ਪ੍ਰਤ੍ਯੇਕ ਬਾਰੀਕੀ ਕੋ ਸਮਝਨਾ ਚਾਹਿਏ।",
-					"ta": "One must understand each nuance of the text.",
-					"te": "One must understand each nuance of the text.",
-					"kn": "One must understand each nuance of the text.",
-					"ml": "പാഠഭാഗത്തിലെ ഓരോ സൂക്ഷ്മഭേദവും മനസ്സിലാക്കണം.",
-					"or": "ପାଠ୍ୟର ପ୍ରତ୍ୟେକ ସୂକ୍ଷ୍ମ ପାର୍ଥକ୍ୟ ବୁଝିବା ଆବଶ୍ୟକ।",
-					"as": "লেখাটোৰ প্ৰতিটো সূক্ষ্ম পাৰ্থক্য বুজিব লাগে।"
+					"hi": "किसी भी अतिरिक्त जानकारी के लिए मैं आपकी सहायता हेतु उपलब्ध हूँ।",
+					"en": "I remain at your disposal for any further information.",
+					"bn": "যেকোনো অতিরিক্ত তথ্যের জন্য আমি আপনার সাহায্যের জন্য প্রস্তুত রয়েছি.",
+					"mr": "कोणत्याही अतिरिक्त माहितीसाठी मी आपल्या सेवेत उपलब्ध आहे.",
+					"gu": "કોઈપણ વધારાની માહિતી માટે હું આપના સંપર્કમાં ઉપલબ્ધ છું.",
+					"pa": "ਕਿਸੇ ਵੀ ਵਾਧੂ ਜਾਣਕਾਰੀ ਲਈ ਮੈਂ ਤੁਹਾਡੀ ਸੇਵਾ ਵਿੱਚ ਹਾਜ਼ਰ ਹਾਂ.",
+					"ta": "கூடுதல் தகவல்கள் எதற்கும் நான் உங்கள் உதவிக்குக் கிடைப்பேன்.",
+					"te": "ఏదైనా అదనపు సమాచారం కోసం నేను మీకు అందుబాటులో ఉంటాను.",
+					"kn": "ಯಾವುದೇ ಹೆಚ್ಚುವರಿ ಮಾಹಿತಿಗಾಗಿ ನಾನು ನಿಮ್ಮ ಸಹಾಯಕ್ಕೆ ಲಭ್ಯವಿರುತ್ತೇನೆ.",
+					"ml": "കൂടുതൽ വിവരങ്ങൾക്കായി ഞാൻ എപ്പോഴും ലഭ്യമായിരിക്കും.",
+					"or": "ଯେକୌଣସି ଅତିରିକ୍ତ ସୂଚନା ପାଇଁ ମୁଁ ଆପଣଙ୍କ ସହାୟତା ପାଇଁ ଉପଲବ୍ଧ ଅଛି.",
+					"as": "যিকোনো অতিৰিক্ত তথ্যৰ বাবে মই আপোনাৰ সহায়ৰ বাবে উপলব্ধ আছোঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["writing"]
 		}
 	],
 	"exercises": [
 		{
 			"type": "mcq",
 			"id": "b2-u04-mcq1",
-			"cardId": "b2-u04-c1",
-			"hint": "Think about register switching and unit vocabulary.",
-			"coachNote": "register switching unlocks more natural French at B2.",
-			"prompt": "Which sentence best shows register switching?",
+			"cardId": "b2-u04-c6",
+			"hint": "Keep pronoun, verb mood (conditional), and vocabulary consistently formal.",
+			"coachNote": "Never mix « vous » with informal slang or imperatives like « balancer ».",
+			"prompt": "Quelle reformulation professionnelle remplace le mieux « Tu peux m'envoyer le fichier vite ? » ?",
 			"options": [
-				"Cependant, Arjun préfère étudier le soir.",
-				"Je hier aller marché.",
-				"Il mange hier le passé.",
-				"Nous suis content."
+				"Auriez-vous l'amabilité de me transmettre le fichier rapidement ?",
+				"Envoie-moi le fichier dès que possible, merci.",
+				"Je veux que vous m'envoyez le fichier tout de suite.",
+				"Tu aurais la gentillesse de balancer le fichier ?"
 			],
 			"answerIndex": 0,
-			"explanation": "Correct usage reflects register switching."
+			"explanation": "« Auriez-vous l'amabilité de » paired with « transmettre » delivers polite formal register cleanly."
 		},
 		{
 			"type": "cloze",
 			"id": "b2-u04-cloze1",
-			"cardId": "b2-u04-c2",
-			"hint": "Think about register switching and unit vocabulary.",
-			"coachNote": "Tu vs vous in context",
-			"text": "Il {{}} déjà terminé quand nous sommes arrivés.",
-			"answer": "avait",
-			"accept": ["avait"]
+			"cardId": "b2-u04-c9",
+			"hint": "Use the formal inverted form of « pouvoir » with « je » (never « peux-je »).",
+			"coachNote": "In formal French, « je peux » inverts strictly to « puis-je ».",
+			"text": "{{}} solliciter quelques minutes de votre temps pour préciser ce point ?",
+			"answer": "Puis-je",
+			"accept": ["Puis-je", "puis-je", "puis je"]
 		},
 		{
 			"type": "translation",
 			"id": "b2-u04-trans1",
-			"cardId": "b2-u04-c3",
-			"hint": "Look for cognates and tense markers.",
-			"coachNote": "Tu vs vous in context",
-			"prompt": "En outre, nous devons pratiquer chaque jour.",
+			"cardId": "b2-u04-c10",
+			"hint": "Render « se permettre de relancer » politely as 'take the liberty of following up'.",
+			"coachNote": "« Relancer » is standard business French for politely following up on an unanswered request.",
+			"prompt": "Je me permets de vous relancer au sujet de la demande déposée lundi à Nagpur.",
 			"direction": "fr-en",
-			"answer": "Furthermore, we must practise every day.",
-			"accept": []
+			"answer": "I am taking the liberty of following up regarding the application submitted on Monday in Nagpur.",
+			"accept": [
+				"I am taking the liberty of following up regarding the application submitted on Monday in Nagpur.",
+				"I am taking the liberty of following up on the application submitted on Monday in Nagpur.",
+				"I take the liberty of following up regarding the request submitted Monday in Nagpur.",
+				"I am writing to follow up on the application submitted on Monday in Nagpur."
+			]
 		},
 		{
 			"type": "matching",
 			"id": "b2-u04-match1",
-			"hint": "Think about register switching and unit vocabulary.",
-			"coachNote": "Tu vs vous in context",
-			"prompt": "Match the French word to its meaning",
+			"hint": "Pair each casual remark with its formal professional equivalent.",
+			"coachNote": "Register shifts change both pronouns (tu/vous) and lexical choices (boulot/emploi).",
+			"prompt": "Match each casual phrase to its formal equivalent",
 			"pairs": [
 				{
-					"left": "register",
-					"right": "key idea: Register & formality"
+					"left": "T'as le temps ?",
+					"right": "Auriez-vous un instant ?"
 				},
 				{
-					"left": "cependant",
-					"right": "however"
+					"left": "Ce boulot me plaît.",
+					"right": "Cet emploi me convient."
 				},
 				{
-					"left": "en outre",
-					"right": "furthermore"
+					"left": "Salut !",
+					"right": "Je vous prie d'agréer mes salutations."
 				},
 				{
-					"left": "néanmoins",
-					"right": "nevertheless"
+					"left": "Tu me passes le dossier ?",
+					"right": "Pourriez-vous me transmettre le dossier ?"
+				},
+				{
+					"left": "Je te rappelle.",
+					"right": "Je ne manquerai pas de vous recontacter."
 				}
 			]
 		},
 		{
 			"type": "dictation",
 			"id": "b2-u04-dict1",
-			"cardId": "b2-u04-c1",
-			"hint": "Listen for verb endings and liaisons.",
-			"coachNote": "Tu vs vous in context",
-			"audioText": "Néanmoins, le cours reste accessible.",
-			"answer": "Néanmoins, le cours reste accessible.",
-			"accept": ["néanmoins, le cours reste accessible."]
+			"cardId": "b2-u04-c12",
+			"hint": "Watch the silent endings in « tiens » and the nasal sound in « complémentaire ».",
+			"coachNote": "This closing phrase works well right before « Cordialement » or a formal salutation.",
+			"audioText": "Je me tiens à votre disposition pour tout renseignement complémentaire.",
+			"answer": "Je me tiens à votre disposition pour tout renseignement complémentaire.",
+			"accept": [
+				"Je me tiens à votre disposition pour tout renseignement complémentaire.",
+				"je me tiens a votre disposition pour tout renseignement complementaire.",
+				"je me tiens a votre disposition pour tout renseignement complementaire"
+			]
 		},
 		{
 			"type": "reorder",
 			"id": "b2-u04-reorder1",
-			"hint": "Think about register switching and unit vocabulary.",
-			"coachNote": "Tu vs vous in context",
-			"prompt": "Build a correct sentence",
-			"words": ["Bien", "que", "fatigué", ",", "Arjun", "a", "continué", "."]
+			"cardId": "b2-u04-c6",
+			"hint": "Start with the inverted conditional opener « Auriez-vous l'amabilité de ».",
+			"coachNote": "Formal questions keep the verb-pronoun inversion hyphenated.",
+			"prompt": "Rebuild the polite formal request",
+			"words": [
+				"Auriez-vous",
+				"l'amabilité",
+				"de",
+				"confirmer",
+				"votre",
+				"présence",
+				"avant",
+				"jeudi",
+				"?"
+			]
+		},
+		{
+			"type": "conjugation",
+			"id": "b2-u04-conj1",
+			"cardId": "b2-u04-c1",
+			"verb": "pouvoir",
+			"pronoun": "vous",
+			"prompt": "Conjuguez au conditionnel présent pour formuler une demande polie.",
+			"hint": "Conditional stem of « pouvoir » is « pourr- » plus the imperfect ending « -iez ».",
+			"coachNote": "The double -r distinguishes the conditional (« pourriez ») from the imperfect (« pouviez »).",
+			"answer": "pourriez",
+			"accept": ["pourriez", "vous pourriez"]
+		},
+		{
+			"type": "mcq",
+			"id": "b2-u04-mcq2",
+			"cardId": "b2-u04-c5",
+			"hint": "Match the addressee title (« Monsieur le Doyen ») and avoid casual farewells.",
+			"coachNote": "Always repeat the opening title verbatim inside « Je vous prie d'agréer, [Title], ... ».",
+			"prompt": "Quelle formule finale convient à une lettre officielle adressée au doyen d'une université ?",
+			"options": [
+				"Je vous prie d'agréer, Monsieur le Doyen, l'expression de mes salutations distinguées.",
+				"Bises et à très vite !",
+				"Salut cordialement, merci d'avance.",
+				"À plus tard, bonne journée à vous."
+			],
+			"answerIndex": 0,
+			"explanation": "Formal institutional letters require the complete « Je vous prie d'agréer... » formula with the matching title."
+		},
+		{
+			"type": "listening",
+			"id": "b2-u04-listen1",
+			"cardId": "b2-u04-c1",
+			"hint": "Listen for the verb « vouvoyer » and the contrast between « bureau » and « directrice ».",
+			"coachNote": "In French workplaces, addressing senior staff with « vous » remains standard unless invited to switch.",
+			"audioText": "Au bureau à Mumbai, Ishaan continue de vouvoyer sa directrice même après deux ans.",
+			"answer": "Au bureau à Mumbai, Ishaan continue de vouvoyer sa directrice même après deux ans.",
+			"accept": [
+				"Au bureau à Mumbai, Ishaan continue de vouvoyer sa directrice même après deux ans.",
+				"au bureau a mumbai, ishaan continue de vouvoyer sa directrice meme apres deux ans.",
+				"au bureau a mumbai ishaan continue de vouvoyer sa directrice meme apres deux ans"
+			]
+		},
+		{
+			"type": "reading",
+			"id": "b2-u04-read1",
+			"cardId": "b2-u04-c3",
+			"hint": "Compare the pronouns, opening greetings, vocabulary, and closings across both messages.",
+			"coachNote": "Spotting register shifts helps you avoid sounding abrupt or overly stiff.",
+			"passage": "Message A (à un collègue proche) : « Salut Suresh, t'inquiète pas pour la réunion à Coimbatore, j'aurai vingt minutes de retard à cause des embouteillages. On commence sans moi et je te rejoins dès que j'arrive. À tout de suite ! » Message B (à une cliente externe) : « Madame, je me permets de vous informer qu'un léger imprévu de transport entraînera un retard d'environ vingt minutes. Je vous prie de bien vouloir m'excuser pour ce désagrément et vous remercie de votre patience. Je me tiens à votre disposition par téléphone. Respectueusement, Raghav. »",
+			"questions": [
+				{
+					"prompt": "Quel marqueur grammatical distingue immédiatement le Message A du Message B ?",
+					"options": [
+						"L'usage de « tu » élidé (« t'inquiète ») face à « vous » (« vous informer »)",
+						"L'absence totale de verbe au présent dans le Message B",
+						"L'emploi du futur antérieur dans le Message A"
+					],
+					"answerIndex": 0
+				},
+				{
+					"prompt": "Quel élément montre la politesse soutenue dans le Message B ?",
+					"options": [
+						"« Je me permets de vous informer » et « Je vous prie de bien vouloir m'excuser »",
+						"« Salut » et « À tout de suite ! »",
+						"« On commence sans moi »"
+					],
+					"answerIndex": 0
+				},
+				{
+					"prompt": "Pourquoi Raghav change-t-il de registre entre les deux messages ?",
+					"options": [
+						"Parce que le lien social et la distance professionnelle diffèrent entre un collègue proche et une cliente",
+						"Parce que le retard est plus court pour le collègue",
+						"Parce que la réunion a lieu dans deux villes différentes"
+					],
+					"answerIndex": 0
+				}
+			]
+		},
+		{
+			"type": "productive",
+			"id": "b2-u04-prod1",
+			"cardId": "b2-u04-c12",
+			"hint": "Replace every informal marker with formal equivalents: salutation, apology, polite request, and closing.",
+			"coachNote": "Avoid blunt imperatives like « décale »; soften requests with the conditional (« serait-il possible de »).",
+			"prompt": "Réécrivez ce message familier en courriel professionnel poli (4 à 5 phrases) : « Salut, j'ai un souci avec mon train pour Bhopal, je vais rater le rendez-vous, décale à demain stp ! » Utilisez « vous », « je me permets de », une demande au conditionnel et une formule finale adaptée.",
+			"modelAnswer": "Madame, Monsieur, je me permets de vous contacter au sujet de notre rendez-vous prévu cet après-midi à Bhopal. En raison d'un incident sur la ligne ferroviaire, je ne pourrai malheureusement pas être présent à l'heure convenue. Auriez-vous l'amabilité de reporter notre entretien à demain matin, selon vos disponibilités ? Je vous prie d'accepter mes excuses pour ce contretemps et me tiens à votre disposition pour confirmer un nouvel horaire. Cordialement, Manisha.",
+			"rubric": [
+				"Consistently addresses the recipient with « vous » without slipping into « tu »",
+				"Opens formally and uses « je me permets de » accurately to explain the situation",
+				"Replaces blunt imperatives with a polite conditional request (e.g., auriez-vous l'amabilité de / serait-il possible de)",
+				"Replaces slang (« souci », « stp ») with neutral or elevated equivalents (« incident », « contretemps »)",
+				"Closes with an appropriate professional formula (« je me tiens à votre disposition » / « Cordialement »)"
+			],
+			"minChecks": 3
+		},
+		{
+			"type": "speak",
+			"id": "b2-u04-speak1",
+			"cardId": "b2-u04-c9",
+			"hint": "Link « puis-je » crisply and pronounce « entretien » with clear nasal vowels.",
+			"coachNote": "End the formal question with gentle rising intonation.",
+			"phrase": "Puis-je solliciter un court entretien afin de présenter notre projet de Genève ?",
+			"audioText": "Puis-je solliciter un court entretien afin de présenter notre projet de Genève ?"
 		}
 	]
 }
