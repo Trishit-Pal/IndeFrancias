@@ -90,12 +90,18 @@
 				class="btn-secondary mt-3 text-sm"
 				onclick={runUpdateCheck}
 				disabled={updateChecking}
+				aria-busy={updateChecking}
 				data-testid="update-check-now"
 			>
 				{m.updates_check_now()}
 			</button>
 			{#if updateResult}
-				<p class="mt-2 text-sm text-foreground" data-testid="updates-status">
+				<p
+					class="mt-2 text-sm text-foreground"
+					role="status"
+					aria-live="polite"
+					data-testid="updates-status"
+				>
 					<!-- eslint-disable svelte/no-navigation-without-resolve -- external download URL, not an app route -->
 					<a
 						href={updateResult.downloadUrl}
@@ -108,7 +114,14 @@
 					<!-- eslint-enable svelte/no-navigation-without-resolve -->
 				</p>
 			{:else if updateStatus}
-				<p class="mt-2 text-sm text-muted" data-testid="updates-status">{updateStatus}</p>
+				<p
+					class="mt-2 text-sm text-muted"
+					role="status"
+					aria-live="polite"
+					data-testid="updates-status"
+				>
+					{updateStatus}
+				</p>
 			{/if}
 		{/if}
 	</section>
@@ -141,6 +154,7 @@
 					class="fp-danger-btn min-h-11 rounded-[12px] px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
 					onclick={reset}
 					disabled={resetPending}
+					aria-busy={resetPending}
 					data-testid="reset-confirm"
 				>
 					{m.settings_reset_yes()}

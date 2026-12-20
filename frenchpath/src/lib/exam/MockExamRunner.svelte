@@ -205,7 +205,11 @@
 />
 
 <main class="page-shell">
-	<div class="mx-auto w-full max-w-2xl">
+	<div
+		class="mx-auto w-full {phase === 'section' && isObjective && objItem?.type === 'reading'
+			? 'max-w-4xl'
+			: 'max-w-2xl'}"
+	>
 		<a
 			class="inline-flex min-h-11 items-center text-sm text-muted hover:underline"
 			href={resolve('/')}
@@ -247,9 +251,9 @@
 			</div>
 		{:else if phase === 'intro'}
 			<p class="mt-4 text-muted">{m.exam_intro_desc()}</p>
-			<ul class="mt-4 space-y-1 text-sm text-muted">
+			<ul class="mt-4 list-inside list-disc space-y-1 text-sm text-muted">
 				{#each sections as s (s.skill)}
-					<li>• {s.title}</li>
+					<li lang="fr">{s.title}</li>
 				{/each}
 			</ul>
 			<button
@@ -308,6 +312,8 @@
 			{:else if section && 'prompt' in section}
 				<p class="surface-card mt-4 bg-subtle p-4 text-foreground">{section.prompt}</p>
 				<textarea
+					name="exam-response"
+					autocomplete="off"
 					class="field-input mt-3"
 					rows="4"
 					placeholder={m.exam_notes_placeholder()}
@@ -375,9 +381,9 @@
 				</h2>
 				<div class="mt-3 flex justify-center">
 					{#if result.passed}
-						<span class="fp-admis-stamp">ADMIS</span>
+						<span class="fp-admis-stamp" lang="fr" translate="no">ADMIS</span>
 					{:else}
-						<span class="fp-recale-stamp">RECALÉ</span>
+						<span class="fp-recale-stamp" lang="fr" translate="no">RECALÉ</span>
 					{/if}
 				</div>
 				{#if result.passed && xpAwarded > 0}

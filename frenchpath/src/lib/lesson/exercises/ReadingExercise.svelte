@@ -49,7 +49,7 @@
 
 	function optionClass(qIndex: number, optionIndex: number): string {
 		const base =
-			'min-h-11 w-full rounded-xl border px-4 py-3 text-left text-base transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+			'min-h-11 w-full rounded-xl border px-4 py-3 text-left text-base transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fp-ink)]';
 		const q = exercise.questions[qIndex]!;
 		if (submitted && optionIndex === q.answerIndex) return `${base} option-correct`;
 		if (submitted && selected[qIndex] === optionIndex && optionIndex !== q.answerIndex)
@@ -66,13 +66,14 @@
 	<div class="min-w-0 space-y-4">
 		{#each exercise.questions as q, qi (qi)}
 			<fieldset class="space-y-2" disabled={submitted} data-testid="reading-question">
-				<legend class="mb-2 font-semibold text-foreground">
+				<legend class="mb-2 font-semibold text-balance text-foreground">
 					<GlossText text={q.prompt} {lexicon} frenchOnly={false} />
 				</legend>
 				{#each orders[qi] ?? [] as oi (oi)}
 					<button
 						type="button"
 						class={optionClass(qi, oi)}
+						aria-pressed={selected[qi] === oi}
 						data-testid="reading-option"
 						data-option-index={oi}
 						onclick={() => choose(qi, oi)}
