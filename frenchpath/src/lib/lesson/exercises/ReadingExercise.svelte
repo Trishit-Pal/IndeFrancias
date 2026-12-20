@@ -17,7 +17,16 @@
 		lexicon: Lexicon;
 	} = $props();
 
-	const selected = $derived(response?.type === 'reading' ? response.selectedIndices : []);
+	// Track per-question picks locally so answering question 1 isn't wiped while
+	// `response` remains null until every question in the passage is answered.
+	let draft = $state<{ id: string; indices: number[] }>({ id: '', indices: [] });
+	const selected = $derived(
+		draft.id === exercise.id
+			? draft.indices
+			: response?.type === 'reading'
+				? response.selectedIndices
+				: []
+	);
 
 	// One shuffled display order per question (see McqExercise); every index
 	// used for selection and grading is still the authored index.
@@ -33,6 +42,7 @@
 		const next = [...selected];
 		while (next.length <= qIndex) next.push(-1);
 		next[qIndex] = optionIndex;
+		draft = { id: exercise.id, indices: next };
 		const complete = exercise.questions.every((_, i) => (next[i] ?? -1) >= 0);
 		response = complete ? { type: 'reading', selectedIndices: next } : null;
 	}

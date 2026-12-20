@@ -200,28 +200,28 @@
 		"cefrLevel": "B1",
 		"order": 5,
 		"title": "Travel & transport",
-		"objective": "Booking and navigating"
+		"objective": "Book tickets, navigate connections, and handle travel changes in French using futur proche and travel vocabulary."
 	},
 	{
 		"id": "b1-unit-06",
 		"cefrLevel": "B1",
 		"order": 6,
 		"title": "Work & studies",
-		"objective": "Describing jobs and studies"
+		"objective": "Describe jobs, degrees, and career goals in a clear professional register using depuis, pour, and present-tense structures."
 	},
 	{
 		"id": "b1-unit-07",
 		"cefrLevel": "B1",
 		"order": 7,
 		"title": "Health & wellbeing",
-		"objective": "Doctor visits and advice"
+		"objective": "Explain symptoms at a doctor's visit or pharmacy and give health advice using the imperative and expressions with avoir mal."
 	},
 	{
 		"id": "b1-unit-08",
 		"cefrLevel": "B1",
 		"order": 8,
 		"title": "Environment",
-		"objective": "Talking about climate and cities"
+		"objective": "Compare cities, climate patterns, and sustainable habits using comparatives, superlatives, and environmental vocabulary."
 	},
 	{
 		"id": "b1-unit-09",
@@ -340,69 +340,69 @@
 		"cefrLevel": "C1",
 		"order": 1,
 		"title": "Nominalisation",
-		"objective": "Turning verbs into nouns"
+		"objective": "Transform verbs and adjectives into precise abstract nouns to condense academic, journalistic, and policy prose (C1: can structure dense, cohesive formal texts)."
 	},
 	{
 		"id": "c1-unit-02",
 		"cefrLevel": "C1",
 		"order": 2,
 		"title": "Implicit meaning",
-		"objective": "Reading between the lines"
+		"objective": "Infer unspoken stance, irony, litotes, and presuppositions across editorials, speeches, and nuanced exchanges (C1: can recognise implicit meaning in demanding texts)."
 	},
 	{
 		"id": "c1-unit-03",
 		"cefrLevel": "C1",
 		"order": 3,
 		"title": "Stylistic variation",
-		"objective": "Formal vs informal registers"
+		"objective": "Shift fluidly between familiar, standard, and elevated registers to match audience, intent, and rhetorical tone (C1: can express ideas flexibly for social, academic, and professional purposes)."
 	},
 	{
 		"id": "c1-unit-04",
 		"cefrLevel": "C1",
 		"order": 4,
 		"title": "Academic French",
-		"objective": "Structuring essays"
+		"objective": "Structure rigorous academic essays and seminar arguments using precise concession, addition, and framing markers (C1: can present complex topics clearly and logically)."
 	},
 	{
 		"id": "c1-unit-05",
 		"cefrLevel": "C1",
 		"order": 5,
 		"title": "Professional negotiation",
-		"objective": "Nuanced disagreement"
+		"objective": "Express diplomatic disagreement, propose trade-offs, and frame conditions precisely in high-stakes meetings and contract negotiations (C1: can negotiate tactfully across registers)."
 	},
 	{
 		"id": "c1-unit-06",
 		"cefrLevel": "C1",
 		"order": 6,
 		"title": "Literary analysis",
-		"objective": "Tone and imagery"
+		"objective": "Analyse literary tone, imagery, narrative voice, and stylistic devices in Francophone and translated Indian prose and poetry (C1: can appreciate subtle shifts of register and implicit meaning)."
 	},
 	{
 		"id": "c1-unit-07",
 		"cefrLevel": "C1",
 		"order": 7,
 		"title": "Synthesis skills",
-		"objective": "Combining sources"
+		"objective": "Synthesise multiple journalistic, policy, and research sources objectively without copying phrases or taking a personal stance (C1: can write a balanced DALF-style synthèse de documents)."
 	},
 	{
 		"id": "c1-unit-08",
 		"cefrLevel": "C1",
 		"order": 8,
 		"title": "Argumentative essay",
-		"objective": "Essai argumenté"
+		"objective": "Write a nuanced, dialectical argumentative essay (essai argumenté) that weighs competing perspectives, refutes counter-arguments, and sustains formal cohesion (C1: DALF Production écrite)."
 	},
 	{
 		"id": "c1-unit-09",
 		"cefrLevel": "C1",
 		"order": 9,
 		"title": "Oral exposé",
-		"objective": "Structured presentation"
+		"objective": "Deliver a structured, analytical oral presentation (exposé) from multiple viewpoints, signposting transitions clearly and handling critical follow-up questions (C1: DALF Production orale)."
 	},
 	{
 		"id": "c1-unit-10",
 		"cefrLevel": "C1",
 		"order": 10,
 		"title": "C1 capstone",
-		"objective": "DALF C1 readiness"
+		"objective": "Integrate synthesis, critical argumentation, register control, and intercultural nuance across reading, listening, speaking, and writing tasks in DALF C1 format (C1 capstone)."
 	}
 ]
