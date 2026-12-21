@@ -163,7 +163,7 @@
 					min="0.75"
 					max="1.25"
 					step="0.05"
-					class="mt-3 w-full accent-primary"
+					class="mt-1 min-h-11 w-full accent-primary"
 					value={audioSpeedDisplay}
 					oninput={(e) => (audioSpeedOverride = Number(e.currentTarget.value))}
 					onchange={(e) => {

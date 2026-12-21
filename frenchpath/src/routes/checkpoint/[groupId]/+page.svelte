@@ -256,7 +256,12 @@
 			<InfoBanner variant="error" role="alert" class="mt-4">
 				<p>{m.checkpoint_load_error()}</p>
 				<div class="mt-3 flex flex-wrap gap-2">
-					<button type="button" class="btn-primary text-sm" onclick={() => void loadCheckpoint()}>
+					<button
+						type="button"
+						class="btn-primary text-sm"
+						data-testid="checkpoint-load-retry"
+						onclick={() => void loadCheckpoint()}
+					>
 						{m.common_retry()}
 					</button>
 					<a class="btn-secondary inline-flex items-center text-sm" href={resolve('/')}>
@@ -309,7 +314,12 @@
 				{/if}
 			</p>
 			{#if cfg.maxHints > hintsUsed}
-				<button type="button" class="btn-secondary mt-2 text-sm" onclick={applyHint}>
+				<button
+					type="button"
+					class="btn-secondary mt-2 text-sm"
+					data-testid="checkpoint-hint"
+					onclick={applyHint}
+				>
 					{m.checkpoint_hint()}
 				</button>
 			{/if}

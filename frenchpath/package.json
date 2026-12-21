@@ -16,6 +16,8 @@
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run && npm run test:e2e",
 		"test:e2e": "playwright install && playwright test",
+		"test:e2e:matrix": "node scripts/run-e2e.mjs --matrix",
+		"test:e2e:full": "node scripts/run-e2e.mjs --full",
 		"content:generate": "tsx scripts/generate-content.ts",
 		"content:validate": "tsx scripts/validate-content.ts",
 		"spec:validate": "tsx scripts/validate-spec.ts",

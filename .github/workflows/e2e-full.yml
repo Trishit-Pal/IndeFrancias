@@ -1,0 +1,68 @@
+name: E2E Full Matrix
+
+on:
+  pull_request:
+    paths:
+      - 'frenchpath/src/lib/db/**'
+      - 'frenchpath/src/lib/pwa/**'
+      - 'frenchpath/src/lib/sync/**'
+      - 'frenchpath/src/lib/security/**'
+      - 'frenchpath/src/lib/srs/**'
+      - 'frenchpath/src/lib/speech/**'
+      - 'frenchpath/src/lib/exam/**'
+      - 'frenchpath/src/lib/assessment/**'
+      - 'frenchpath/src/lib/lesson/**'
+      - 'frenchpath/src/routes/lexicon/**'
+      - 'frenchpath/src/lib/settings/**'
+      - 'frenchpath/e2e/matrix/**'
+      - 'frenchpath/scripts/run-e2e.mjs'
+      - 'frenchpath/playwright.config.ts'
+      - 'frenchpath/vite.config.ts'
+      - 'frenchpath/svelte.config.js'
+      - 'frenchpath/vercel.json'
+      - '.github/workflows/e2e-full.yml'
+  schedule:
+    - cron: '0 4 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: frenchpath
+
+jobs:
+  e2e-full:
+    runs-on: ubuntu-24.04 # ponytail: pinned; Playwright 1.59 could not install chromium on ubuntu-latest (26.04).
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frenchpath/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Generate i18n (Paraglide)
+        run: npm run i18n:compile
+
+      - name: Fetch speech model + emit version.json
+        run: npm run model:fetch && npm run version:emit
+
+      - name: Full E2E matrix (Tier 1 + Tier 2)
+        run: npm run test:e2e:full
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-full-playwright-artifacts
+          path: |
+            frenchpath/playwright-report
+            frenchpath/test-results
+          retention-days: 7

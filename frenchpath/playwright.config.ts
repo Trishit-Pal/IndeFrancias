@@ -2,6 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 // PORT lets two checkouts run e2e side by side (default matches `vite preview`).
 const port = Number(process.env.PORT ?? 4173);
+// Tier-1 PR gate runs the 41 core specs; Tier-2 exhaustive matrix runs under E2E_FULL=1.
+const isFullSuite = process.env.E2E_FULL === '1';
 
 export default defineConfig({
 	webServer: {
@@ -14,6 +16,7 @@ export default defineConfig({
 		env: { VITE_E2E: '1' }
 	},
 	testMatch: '**/*.e2e.{ts,js}',
+	testIgnore: isFullSuite ? [] : ['**/matrix/**'],
 	// Many specs play a whole A1 lesson (some play it twice). Units 1 and 2 doubled in
 	// length, which put those specs at 23-30 s against Playwright's 30 s default.
 	timeout: 60_000,
@@ -38,7 +41,8 @@ export default defineConfig({
 				'**/accessibility.e2e.ts',
 				'**/mobile.e2e.ts',
 				'**/i18n-locales.e2e.ts',
-				'**/i18n-first-visit.e2e.ts'
+				'**/i18n-first-visit.e2e.ts',
+				...(isFullSuite ? ['**/matrix/navigation-and-mobile-ux.matrix.e2e.ts'] : [])
 			]
 		}
 	]
