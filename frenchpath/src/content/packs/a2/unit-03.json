@@ -6,13 +6,14 @@
 	"objective": "Describe past situations, habits and how things used to be (A2: can describe past routines and backgrounds).",
 	"bridge": {
 		"title": "Bridge from Hindi / English: the imparfait is “used to / was -ing”",
-		"body": "The imparfait describes the past — habits, descriptions, background — not single finished events. *Quand j'étais petit, je jouais au cricket* = “When I was little, I used to play cricket.” Form it from the **nous** present stem + endings **-ais, -ais, -ait, -ions, -iez, -aient**. Hindi’s past-habitual (खेलता था / “used to play”) is the closest match — use it as your anchor.",
+		"body": "The imparfait describes the past — habits, descriptions, feelings and background scenes — rather than single finished events. *Quand j'étais petit, je jouais au cricket* means “When I was little, I used to play cricket.” Build it from the **nous** present stem + endings **-ais, -ais, -ait, -ions, -iez, -aient** (for example: nous lisons → je lisais). Only **être** has an irregular stem (**ét-**). Hindi’s past-habitual (खेलता था) and Marathi’s खेळायचो match this idea closely — use them as your anchor.",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"L'imparfait — Describing the past\"?",
+			"prompt": "How do you form the imparfait stem for almost every French verb except être?",
 			"options": [
-				"Focus on: the imparfait is “used to / was -ing”",
-				"Ignore grammar gender entirely",
-				"Only practise numbers, never verbs"
+				"Take the nous form in the present tense and drop -ons",
+				"Take the past participle and drop its final vowel",
+				"Take the je form in the futur proche and add -ais",
+				"Use the infinitive unchanged and add -ent"
 			],
 			"answerIndex": 0
 		}
@@ -28,38 +29,39 @@
 			"glosses": {
 				"hi": "बचपन",
 				"en": "childhood",
-				"bn": "বচপন",
-				"mr": "बचपन",
-				"gu": "બચપન",
+				"bn": "শৈশব / ছোটবেলা",
+				"mr": "बालपण",
+				"gu": "બાળપણ",
 				"pa": "ਬਚਪਨ",
-				"ta": "சிறுவயது / குழந்தைப் பருவம்",
-				"te": "బాల్యం / చిన్నప్పటి రోజులు",
-				"kn": "ಬಾಲ್ಯ / ಚಿಕ್ಕ ವಯಸ್ಸು",
+				"ta": "குழந்தைப் பருவம் / சிறுவயது",
+				"te": "బాల్యం",
+				"kn": "ಬಾಲ್ಯ",
 				"ml": "ബാല്യം / കുട്ടിക്കാലം",
 				"or": "ଶୈଶବ / ପିଲାଦିନ",
-				"as": "ল'ৰালি / শৈশৱ"
+				"as": "শৈশৱ / ল'ৰালি"
 			},
+			"forms": ["mon enfance", "dans l'enfance"],
 			"example": {
-				"french": "Pendant mon enfance, j'habitais à Pune.",
-				"englishGloss": "During my childhood, I lived in Pune.",
+				"french": "Pendant mon enfance, j'habitais à Pune avec ma famille.",
+				"englishGloss": "During my childhood, I lived in Pune with my family.",
 				"glosses": {
-					"hi": "बचपन",
-					"en": "During my childhood, I lived in Pune.",
-					"bn": "বচপন",
-					"mr": "बचपन",
-					"gu": "બચપન",
-					"pa": "ਬਚਪਨ",
-					"ta": "என் சிறுவயதில், நான் Pune-இல் வாழ்ந்தேன்.",
-					"te": "నా బాల్యంలో, నేను Pune-లో ఉండేవాడను.",
-					"kn": "ನನ್ನ ಬಾಲ್ಯದಲ್ಲಿ, ನಾನು Pune-ನಲ್ಲಿ ವಾಸಿಸುತ್ತಿದ್ದೆ.",
-					"ml": "കുട്ടിക്കാലത്ത് ഞാൻ പൂനെയിൽ താമസിച്ചിരുന്നു.",
-					"or": "ମୋ ପିଲାଦିନେ ମୁଁ ପୁଣେରେ ରହୁଥିଲି।",
-					"as": "মোৰ ল'ৰালি কালত মই পুনেত থাকিছিলোঁ।"
+					"hi": "अपने बचपन में मैं अपने परिवार के साथ पुणे में रहता था।",
+					"en": "During my childhood, I lived in Pune with my family.",
+					"bn": "আমার ছোটবেলায় আমি পরিবারের সাথে পুনেতে থাকতাম.",
+					"mr": "माझ्या बालपणात मी माझ्या कुटुंबासोबत पुण्यात राहायचो।",
+					"gu": "મારા બાળપણમાં હું મારા પરિવાર સાથે પુણેમાં રહેતો હતો.",
+					"pa": "ਆਪਣੇ ਬਚਪਨ ਵਿੱਚ ਮੈਂ ਆਪਣੇ ਪਰਿਵਾਰ ਨਾਲ ਪੁਣੇ ਵਿੱਚ ਰਹਿੰਦਾ ਸੀ.",
+					"ta": "என் சிறுவயதில் நான் என் குடும்பத்துடன் புனேவில் வசித்தேன்.",
+					"te": "నా బాల్యంలో నేను నా కుటుంబంతో పుణెలో ఉండేవాడిని.",
+					"kn": "ನನ್ನ ಬಾಲ್ಯದಲ್ಲಿ ನಾನು ನನ್ನ ಕುಟುಂಬದೊಂದಿಗೆ ಪುಣೆಯಲ್ಲಿ ವಾಸಿಸುತ್ತಿದ್ದೆನು.",
+					"ml": "എന്റെ കുട്ടിക്കാലത്ത് ഞാൻ കുടുംബത്തോടൊപ്പം പൂനെയിൽ താമസിച്ചിരുന്നു.",
+					"or": "ମୋ ପିଲାଦିନେ ମୁଁ ମୋ ପରିବାର ସହିତ ପୁଣେରେ ରହୁଥିଲି.",
+					"as": "মোৰ শৈশৱত মই পৰিয়ালৰ সৈতে পুনেত থাকিছিলোঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenProduction"]
 		},
 		{
 			"id": "a2-imp-village",
@@ -71,10 +73,10 @@
 			"glosses": {
 				"hi": "गाँव",
 				"en": "the village",
-				"bn": "গাঁ঵",
-				"mr": "गाँव",
-				"gu": "ગાઁવ",
-				"pa": "ਗਾँਵ",
+				"bn": "গ্রাম",
+				"mr": "गाव",
+				"gu": "ગામ",
+				"pa": "ਪਿੰਡ",
 				"ta": "கிராமம்",
 				"te": "గ్రామం",
 				"kn": "ಗ್ರಾಮ",
@@ -82,70 +84,72 @@
 				"or": "ଗାଁ",
 				"as": "গাঁও"
 			},
+			"forms": ["les villages", "au village"],
 			"example": {
-				"french": "Mon village était petit et calme.",
-				"englishGloss": "My village was small and quiet.",
+				"french": "Le village de mes grands-parents était petit et verdoyant.",
+				"englishGloss": "My grandparents' village was small and green.",
 				"glosses": {
-					"hi": "गाँव",
-					"en": "My village was small and quiet.",
-					"bn": "গাঁ঵",
-					"mr": "गाँव",
-					"gu": "ગાઁવ",
-					"pa": "ਗਾँਵ",
-					"ta": "என் கிராமம் சிறியதாகவும் அமைதியாகவும் இருந்தது.",
-					"te": "నా గ్రామం చిన్నది మరియు నిశ్శబ్దంగా ఉండేది.",
-					"kn": "ನನ್ನ ಗ್ರಾಮ ಚಿಕ್ಕದು ಮತ್ತು ಶಾಂತವಾಗಿತ್ತು.",
-					"ml": "എന്റെ ഗ്രാമം ചെറുതും ശാന്തവുമായിരുന്നു.",
-					"or": "ମୋ ଗାଁ ଛୋଟ ଓ ଶାନ୍ତ ଥିଲା।",
-					"as": "মোৰ গাঁওখন সৰু আৰু শান্ত আছিল।"
+					"hi": "मेरे दादा-दादी का गाँव छोटा और हरा-भरा था।",
+					"en": "My grandparents' village was small and green.",
+					"bn": "আমার দাদু-ঠাকুমার গ্রামটি ছোট ও সবুজ ছিল.",
+					"mr": "माझ्या आजी-आजोबांचे गाव लहान आणि हिरवेगार होते।",
+					"gu": "મારા દાદા-દાદીનું ગામ નાનું અને લીલુંછમ હતું.",
+					"pa": "ਮੇਰੇ ਦਾਦਾ-ਦਾਦੀ ਦਾ ਪਿੰਡ ਛੋਟਾ ਅਤੇ ਹਰਿਆ-ਭਰਿਆ ਸੀ.",
+					"ta": "என் தாத்தா பாட்டியின் கிராமம் சிறியதாகவும் பசுமையாகவும் இருந்தது.",
+					"te": "మా తాతయ్య నానమ్మల గ్రామం చిన్నదిగాను పచ్చగాను ఉండేది.",
+					"kn": "ನನ್ನ ಅಜ್ಜ-ಅಜ್ಜಿಯ ಗ್ರಾಮ ಚಿಕ್ಕದಾಗಿತ್ತು ಮತ್ತು ಹಸಿರಾಗಿತ್ತು.",
+					"ml": "എന്റെ മുത്തശ്ശീമുത്തശ്ശന്മാരുടെ ഗ്രാമം ചെറുതും പച്ചപ്പുള്ളതുമായിരുന്നു.",
+					"or": "ମୋ ଜେଜେବାପା ଓ ଜେଜେମାଆଙ୍କ ଗାଁ ଛୋଟ ଓ ସବୁଜ ଥିଲା.",
+					"as": "মোৰ ককা-আইতাৰ গাঁওখন সৰু আৰু সেউজীয়া আছিল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "listening"]
 		},
 		{
 			"id": "a2-imp-autrefois",
 			"french": "autrefois",
 			"gender": "none",
 			"ipa": "o.tʁə.fwa",
-			"hindiGloss": "पुराने ज़माने में / पहले",
+			"hindiGloss": "पहले / पुराने ज़माने में",
 			"englishGloss": "in the past / formerly",
 			"glosses": {
-				"hi": "पुराने ज़माने में / पहले",
+				"hi": "पहले / पुराने ज़माने में",
 				"en": "in the past / formerly",
-				"bn": "পুরানে জ়মানে মেং / পহলে",
-				"mr": "पुराने ज़माने में / पहले",
-				"gu": "પુરાને જ઼માને મેં / પહલે",
-				"pa": "ਪੁਰਾਨੇ ਜ़ਮਾਨੇ ਮੇਂ / ਪਹਲੇ",
-				"ta": "முன்பு / முன்காலத்தில்",
-				"te": "ముందు / పూర్వకాలంలో",
-				"kn": "ಮೊದಲು / ಹಿಂದೆ",
+				"bn": "আগে / পুরোনো দিনে",
+				"mr": "पूर्वी / जुन्या काळी",
+				"gu": "પહેલાં / જૂના જમાનામાં",
+				"pa": "ਪਹਿਲਾਂ / ਪੁਰਾਣੇ ਸਮੇਂ ਵਿੱਚ",
+				"ta": "முன்பு / முற்காலத்தில்",
+				"te": "పూర్వం / మునుపు",
+				"kn": "ಹಿಂದೆ / ಮೊದಲು",
 				"ml": "പണ്ട് / മുമ്പ്",
-				"or": "ଅତୀତରେ / ପୂର୍ବେ",
+				"or": "ପୂର୍ବେ / ଆଗକାଳରେ",
 				"as": "আগতে / পূৰ্বতে"
 			},
+			"forms": ["à l'époque", "avant"],
 			"example": {
-				"french": "Autrefois, on jouait dehors.",
-				"englishGloss": "In the past, we used to play outside.",
+				"french": "Autrefois, les enfants jouaient dehors jusqu'au coucher du soleil.",
+				"englishGloss": "In the past, children used to play outside until sunset.",
 				"glosses": {
-					"hi": "पुराने ज़माने में / पहले",
-					"en": "In the past, we used to play outside.",
-					"bn": "পুরানে জ়মানে মেং / পহলে",
-					"mr": "पुराने ज़माने में / पहले",
-					"gu": "પુરાને જ઼માને મેં / પહલે",
-					"pa": "ਪੁਰਾਨੇ ਜ़ਮਾਨੇ ਮੇਂ / ਪਹਲੇ",
-					"ta": "முன்பு, நாங்கள் வெளியே விளையாடுவது வழக்கம்.",
-					"te": "ముందు, మేము బయట ఆడేవాళ్ళం.",
-					"kn": "ಮೊದಲು, ನಾವು ಹೊರಗೆ ಆಡುತ್ತಿದ್ದೆವು.",
-					"ml": "പണ്ട് ഞങ്ങൾ പുറത്ത് കളിക്കുമായിരുന്നു.",
-					"or": "ପୂର୍ବେ ଆମେ ବାହାରେ ଖେଳୁଥିଲୁ।",
-					"as": "আগতে আমি বাহিৰত খেলিছিলোঁ।"
+					"hi": "पहले बच्चे सूर्यास्त तक बाहर खेलते थे।",
+					"en": "In the past, children used to play outside until sunset.",
+					"bn": "আগে শিশুরা সূর্যাস্ত পর্যন্ত বাইরে খেলত.",
+					"mr": "पूर्वी मुले सूर्यास्तापर्यंत बाहेर खेळायची।",
+					"gu": "પહેલાં બાળકો સૂર્યાસ્ત સુધી બહાર રમતાં હતાં.",
+					"pa": "ਪਹਿਲਾਂ ਬੱਚੇ ਸੂਰਜ ਡੁੱਬਣ ਤੱਕ ਬਾਹਰ ਖੇਡਦੇ ਸਨ.",
+					"ta": "முன்பு குழந்தைகள் சூரிய அஸ்தமனம் வரை வெளியே விளையாடுவார்கள்.",
+					"te": "పూర్వం పిల్లలు సూర్యాస్తమయం వరకు బయట ఆడేవారు.",
+					"kn": "ಹಿಂದೆ ಮಕ್ಕಳು ಸೂರ್ಯಾಸ್ತದವರೆಗೆ ಹೊರಗೆ ಆಡುತ್ತಿದ್ದರು.",
+					"ml": "പണ്ട് കുട്ടികൾ സൂര്യാസ്തമയം വരെ പുറത്ത് കളിക്കുമായിരുന്നു.",
+					"or": "ପୂର୍ବେ ପିଲାମାନେ ସୂର୍ଯ୍ୟାସ୍ତ ପର୍ଯ୍ୟନ୍ତ ବାହାରେ ଖେଳୁଥିଲେ.",
+					"as": "আগতে ল'ৰা-ছোৱালীয়ে বেলি ডুব যোৱালৈকে বাহিৰত খেলিছিল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "writing"]
 		},
 		{
 			"id": "a2-imp-jouer",
@@ -157,38 +161,39 @@
 			"glosses": {
 				"hi": "खेलना",
 				"en": "to play (imparfait: je jouais)",
-				"bn": "খেলনা",
-				"mr": "खेलना",
-				"gu": "ખેલના",
-				"pa": "ਖੇਲਨਾ",
+				"bn": "খেলা",
+				"mr": "खेळणे",
+				"gu": "રમવું",
+				"pa": "ਖੇਡਣਾ",
 				"ta": "விளையாடுதல்",
 				"te": "ఆడడం",
 				"kn": "ಆಡುವುದು",
-				"ml": "കളിക്കുക (imparfait: je jouais)",
-				"or": "ଖେଳିବା (ଅପୂର୍ଣ୍ଣ ଅତୀତ: je jouais)",
-				"as": "খেলা (imparfait: je jouais)"
+				"ml": "കളിക്കുക",
+				"or": "ଖେଳିବା",
+				"as": "খেলা"
 			},
+			"forms": ["jouais", "jouait", "jouions", "jouiez", "jouaient", "jouons"],
 			"example": {
-				"french": "Je jouais au cricket chaque dimanche.",
-				"englishGloss": "I used to play cricket every Sunday.",
+				"french": "Chaque dimanche, je jouais au cricket avec mes voisins.",
+				"englishGloss": "Every Sunday, I used to play cricket with my neighbours.",
 				"glosses": {
-					"hi": "खेलना",
-					"en": "I used to play cricket every Sunday.",
-					"bn": "খেলনা",
-					"mr": "खेलना",
-					"gu": "ખેલના",
-					"pa": "ਖੇਲਨਾ",
-					"ta": "ஒவ்வொரு ஞாயிற்றுக்கிழமை கிரிக்கெட் விளையாடுவது என் வழக்கம்.",
-					"te": "ప్రతి ఆదివారం క్రికెట్ ఆడేవాడను.",
-					"kn": "ಪ್ರತಿ ಭಾನುವಾರ ಕ್ರಿಕೆಟ್ ಆಡುತ್ತಿದ್ದೆ.",
-					"ml": "ഞാൻ എല്ലാ ഞായറാഴ്ചയും ക്രിക്കറ്റ് കളിക്കുമായിരുന്നു.",
-					"or": "ମୁଁ ପ୍ରତି ରବିବାର କ୍ରିକେଟ ଖେଳୁଥିଲି।",
-					"as": "মই প্ৰতি দেওবাৰে ক্ৰিকেট খেলিছিলোঁ।"
+					"hi": "हर रविवार मैं अपने पड़ोसियों के साथ क्रिकेट खेलता था।",
+					"en": "Every Sunday, I used to play cricket with my neighbours.",
+					"bn": "প্রতি রবিবার আমি প্রতিবেশীদের সাথে ক্রিকেট খেলতাম.",
+					"mr": "दर रविवारी मी माझ्या शेजाऱ्यांसोबत क्रिकेट खेळायचो।",
+					"gu": "દર રવિવારે હું મારા પડોશીઓ સાથે ક્રિકેટ રમતો હતો.",
+					"pa": "ਹਰ ਐਤਵਾਰ ਮੈਂ ਆਪਣੇ ਗੁਆਂਢੀਆਂ ਨਾਲ ਕ੍ਰਿਕਟ ਖੇਡਦਾ ਸੀ.",
+					"ta": "ஒவ்வொரு ஞாயிற்றுக்கிழமையும் நான் என் அண்டை வீட்டாருடன் கிரிக்கெட் விளையாடுவேன்.",
+					"te": "ప్రతి ఆదివారం నేను మా పొరుగువారితో క్రికెట్ ఆడేవాడిని.",
+					"kn": "ಪ್ರತಿ ಭಾನುವಾರ ನಾನು ನನ್ನ ನೆರೆಹೊರೆಯವರೊಂದಿಗೆ ಕ್ರಿಕೆಟ್ ಆಡುತ್ತಿದ್ದೆನು.",
+					"ml": "എല്ലാ ഞായറാഴ്ചയും ഞാൻ അയൽക്കാരുമൊത്ത് ക്രിക്കറ്റ് കളിക്കുമായിരുന്നു.",
+					"or": "ପ୍ରତି ରବିବାର ମୁଁ ମୋ ପଡ଼ୋଶୀଙ୍କ ସହିତ କ୍ରିକେଟ ଖେଳୁଥିଲି.",
+					"as": "প্ৰতি দেওবাৰে মই চুবুৰীয়াসকলৰ সৈতে ক্ৰিকেট খেলিছিলোঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["spokenProduction"]
+			"skills": ["spokenProduction", "listening"]
 		},
 		{
 			"id": "a2-imp-ecole",
@@ -200,33 +205,34 @@
 			"glosses": {
 				"hi": "स्कूल / विद्यालय",
 				"en": "the school",
-				"bn": "স্কূল / ঵িদ্যালয",
-				"mr": "स्कूल / विद्यालय",
-				"gu": "સ્કૂલ / વિદ્યાલય",
-				"pa": "ਸ੍ਕੂਲ / ਵਿਦ੍ਯਾਲਯ",
+				"bn": "বিদ্যালয় / স্কুল",
+				"mr": "शाळा",
+				"gu": "શાળા",
+				"pa": "ਸਕੂਲ",
 				"ta": "பள்ளி",
 				"te": "పాఠశాల",
 				"kn": "ಶಾಲೆ",
-				"ml": "സ്കൂൾ / വിദ്യാലയം",
+				"ml": "വിദ്യാലയം / സ്കൂൾ",
 				"or": "ବିଦ୍ୟାଳୟ / ସ୍କୁଲ",
-				"as": "বিদ্যালয়"
+				"as": "বিদ্যালয় / স্কুল"
 			},
+			"forms": ["les écoles", "à l'école"],
 			"example": {
-				"french": "L'école était près de la maison.",
-				"englishGloss": "The school was near the house.",
+				"french": "Notre école se trouvait près d'un grand banian.",
+				"englishGloss": "Our school was located near a large banyan tree.",
 				"glosses": {
-					"hi": "स्कूल / विद्यालय",
-					"en": "The school was near the house.",
-					"bn": "স্কূল / ঵িদ্যালয",
-					"mr": "स्कूल / विद्यालय",
-					"gu": "સ્કૂલ / વિદ્યાલય",
-					"pa": "ਸ੍ਕੂਲ / ਵਿਦ੍ਯਾਲਯ",
-					"ta": "பள்ளி வீட்டிற்கு அருகில் இருந்தது.",
-					"te": "పాఠశాల ఇంటికి దగ్గరలో ఉండేది.",
-					"kn": "ಶಾಲೆ ಮನೆಯ ಹತ್ತಿರ ಇತ್ತು.",
-					"ml": "സ്കൂൾ വീടിനടുത്തായിരുന്നു.",
-					"or": "ସ୍କୁଲଟି ଘର ପାଖରେ ଥିଲା।",
-					"as": "বিদ্যালয়খন ঘৰৰ ওচৰত আছিল।"
+					"hi": "हमारा स्कूल एक बड़े बरगद के पेड़ के पास था।",
+					"en": "Our school was located near a large banyan tree.",
+					"bn": "আমাদের স্কুলটি একটি বড় বটগাছের কাছে ছিল.",
+					"mr": "आमची शाळा एका मोठ्या वडाच्या झाडाजवळ होती।",
+					"gu": "અમારી શાળા એક મોટા વડના ઝાડ પાસે હતી.",
+					"pa": "ਸਾਡਾ ਸਕੂਲ ਇੱਕ ਵੱਡੇ ਬੋਹੜ ਦੇ ਦਰੱਖਤ ਦੇ ਕੋਲ ਸੀ.",
+					"ta": "எங்கள் பள்ளி ஒரு பெரிய ஆலமரத்தின் அருகில் இருந்தது.",
+					"te": "మా పాఠశాల ఒక పెద్ద మర్రిచెట్టు దగ్గర ఉండేది.",
+					"kn": "ನಮ್ಮ ಶಾಲೆ ಒಂದು ದೊಡ್ಡ ಆಲದ ಮರದ ಬಳಿ ಇತ್ತು.",
+					"ml": "ഞങ്ങളുടെ സ്കൂൾ ഒരു വലിയ ആൽമരത്തിന് അടുത്തായിരുന്നു.",
+					"or": "ଆମ ସ୍କୁଲ ଗୋଟିଏ ବଡ଼ ବରଗଛ ପାଖରେ ଥିଲା.",
+					"as": "আমাৰ স্কুলখন এজোপা ডাঙৰ আঁহত গছৰ ওচৰত আছিল."
 				}
 			},
 			"fauxAmi": false,
@@ -243,58 +249,412 @@
 			"glosses": {
 				"hi": "छोटा",
 				"en": "small / little",
-				"bn": "ছোটা",
-				"mr": "छोटा",
-				"gu": "છોટા",
+				"bn": "ছোট",
+				"mr": "लहान",
+				"gu": "નાનું",
 				"pa": "ਛੋਟਾ",
 				"ta": "சிறிய",
 				"te": "చిన్న",
 				"kn": "ಚಿಕ್ಕ",
-				"ml": "ചെറിയ / കുഞ്ഞ്",
+				"ml": "ചെറിയ",
 				"or": "ଛୋଟ",
 				"as": "সৰু"
 			},
+			"forms": ["petite", "petits", "petites"],
 			"example": {
-				"french": "Quand j'étais petit, j'aimais les mangues.",
-				"englishGloss": "When I was little, I loved mangoes.",
+				"french": "Quand j'étais petit, j'adorais les mangues mûres.",
+				"englishGloss": "When I was little, I loved ripe mangoes.",
 				"glosses": {
-					"hi": "छोटा",
-					"en": "When I was little, I loved mangoes.",
-					"bn": "ছোটা",
-					"mr": "छोटा",
-					"gu": "છોટા",
-					"pa": "ਛੋਟਾ",
-					"ta": "சிறுவயதில், நான் மாம்பழங்களை விரும்பினேன்.",
-					"te": "చిన్నప్పుడు, నేను మామిడిపండ్లు ఇష్టపడేవాడను.",
-					"kn": "ಚಿಕ್ಕವಾಗಿದ್ದಾಗ, ನಾನು ಮಾವಿನಹಣ್ಣುಗಳನ್ನು ಇಷ್ಟಪಡುತ್ತಿದ್ದೆ.",
-					"ml": "ഞാൻ ചെറുതായിരുന്നപ്പോൾ എനിക്ക് മാമ്പഴം വളരെ ഇഷ്ടമായിരുന്നു.",
-					"or": "ମୁଁ ଯେତେବେଳେ ଛୋଟ ଥିଲି, ମୁଁ ଆମ୍ବ ଭଲ ପାଉଥିଲି।",
-					"as": "মই যেতিয়া সৰু আছিলোঁ, আম বৰ ভাল পাইছিলোঁ।"
+					"hi": "जब मैं छोटा था, मुझे पके आम बहुत पसंद थे।",
+					"en": "When I was little, I loved ripe mangoes.",
+					"bn": "আমি যখন ছোট ছিলাম, তখন পাকা আম খুব ভালোবাসতাম.",
+					"mr": "मी लहान असताना मला पिकलेले आंबे खूप आवडायचे।",
+					"gu": "હું નાનો હતો ત્યારે મને પાકી કેરીઓ ખૂબ ગમતી હતી.",
+					"pa": "ਜਦੋਂ ਮੈਂ ਛੋਟਾ ਸੀ, ਮੈਨੂੰ ਪੱਕੇ ਅੰਬ ਬਹੁਤ ਪਸੰਦ ਸਨ.",
+					"ta": "நான் சிறுவனாக இருந்தபோது பழுத்த மாம்பழங்களை மிகவும் விரும்பினேன்.",
+					"te": "నేను చిన్నప్పుడు పండిన మామిడిపండ్లను ఎంతో ఇష్టపడేవాడిని.",
+					"kn": "ನಾನು ಚಿಕ್ಕವನಿದ್ದಾಗ ಹಣ್ಣಾದ ಮಾವಿನಹಣ್ಣುಗಳನ್ನು ತುಂಬಾ ಇಷ್ಟಪಡುತ್ತಿದ್ದೆನು.",
+					"ml": "ഞാൻ ചെറുതായിരുന്നപ്പോൾ പഴുത്ത മാമ്പഴം എനിക്ക് വളരെ ഇഷ്ടമായിരുന്നു.",
+					"or": "ମୁଁ ଛୋଟ ଥିବାବେଳେ ପାଚିଲା ଆମ୍ବ ବହୁତ ଭଲ ପାଉଥିଲି.",
+					"as": "মই সৰু থাকোঁতে পকা আম বৰ ভাল পাইছিলোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a2-imp-habiter",
+			"french": "habiter",
+			"gender": "none",
+			"ipa": "a.bi.te",
+			"hindiGloss": "रहना / निवास करना",
+			"englishGloss": "to live (in a place) (imparfait: j'habitais)",
+			"glosses": {
+				"hi": "रहना / निवास करना",
+				"en": "to live (in a place) (imparfait: j'habitais)",
+				"bn": "বসবাস করা / থাকা",
+				"mr": "राहणे",
+				"gu": "રહેવું",
+				"pa": "ਰਹਿਣਾ",
+				"ta": "வசித்தல்",
+				"te": "నివసించడం",
+				"kn": "ವಾಸಿಸುವುದು",
+				"ml": "താമസിക്കുക",
+				"or": "ବାସ କରିବା / ରହିବା",
+				"as": "বাস কৰা / থকা"
+			},
+			"forms": ["habitais", "habitait", "habitions", "habitiez", "habitaient", "habitons"],
+			"example": {
+				"french": "Riya et sa tante habitaient dans une maison jaune.",
+				"englishGloss": "Riya and her aunt used to live in a yellow house.",
+				"glosses": {
+					"hi": "रिया और उसकी चाची एक पीले घर में रहती थीं।",
+					"en": "Riya and her aunt used to live in a yellow house.",
+					"bn": "রিয়া ও তার মাসি একটি হলুদ বাড়িতে থাকতেন.",
+					"mr": "रिया आणि तिची मावशी एका पिवळ्या घरात राहायच्या।",
+					"gu": "રિયા અને તેના માસી એક પીળા ઘરમાં રહેતાં હતાં.",
+					"pa": "ਰੀਆ ਅਤੇ ਉਸਦੀ ਮਾਸੀ ਇੱਕ ਪੀਲੇ ਘਰ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਸਨ.",
+					"ta": "ரியாவும் அவளுடைய அத்தையும் ஒரு மஞ்சள் வீட்டில் வசித்தார்கள்.",
+					"te": "రియా మరియు ఆమె అత్త ఒక పసుపు ఇంట్లో ఉండేవారు.",
+					"kn": "ರಿಯಾ ಮತ್ತು ಅವಳ ಅತ್ತೆ ಒಂದು ಹಳದಿ ಮನೆಯಲ್ಲಿ ವಾಸಿಸುತ್ತಿದ್ದರು.",
+					"ml": "റിയയും അവളുടെ അമ്മായിയും ഒരു മഞ്ഞ വീട്ടിൽ താമസിച്ചിരുന്നു.",
+					"or": "ରିୟା ଓ ତାଙ୍କ ମାଉସୀ ଗୋଟିଏ ହଳଦିଆ ଘରେ ରହୁଥିଲେ.",
+					"as": "ৰিয়া আৰু তাইৰ মাহীয়েক এটা হালধীয়া ঘৰত থাকিছিল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a2-imp-avoir",
+			"french": "avoir",
+			"gender": "none",
+			"ipa": "a.vwaʁ",
+			"hindiGloss": "पास होना",
+			"englishGloss": "to have (imparfait: j'avais)",
+			"glosses": {
+				"hi": "पास होना",
+				"en": "to have (imparfait: j'avais)",
+				"bn": "থাকা / অধিকার করা",
+				"mr": "असणे",
+				"gu": "પાસે હોવું",
+				"pa": "ਕੋਲ ਹੋਣਾ",
+				"ta": "கொண்டிருத்தல்",
+				"te": "కలిగి ఉండడం",
+				"kn": "ಹೊಂದಿರುವುದು",
+				"ml": "ഉണ്ടായിരിക്കുക",
+				"or": "ପାଖରେ ଥିବା",
+				"as": "থকা"
+			},
+			"forms": ["avais", "avait", "avions", "aviez", "avaient", "avons"],
+			"example": {
+				"french": "À dix ans, j'avais un vieux vélo bleu.",
+				"englishGloss": "At ten years old, I had an old blue bicycle.",
+				"glosses": {
+					"hi": "दस साल की उम्र में मेरे पास एक पुरानी नीली साइकिल थी।",
+					"en": "At ten years old, I had an old blue bicycle.",
+					"bn": "দশ বছর বয়সে আমার একটি পুরোনো নীল সাইকেল ছিল.",
+					"mr": "दहा वर्षांचा असताना माझ्याकडे एक जुनी निळी सायकल होती।",
+					"gu": "દસ વર્ષની ઉંમરે મારી પાસે એક જૂની વાદળી સાયકલ હતી.",
+					"pa": "ਦਸ ਸਾਲ ਦੀ ਉਮਰ ਵਿੱਚ ਮੇਰੇ ਕੋਲ ਇੱਕ ਪੁਰਾਣੀ ਨੀਲੀ ਸਾਈਕਲ ਸੀ.",
+					"ta": "பத்து வயதில் என்னிடம் ஒரு பழைய நீல மிதிவண்டி இருந்தது.",
+					"te": "పదేళ్ళ వయసులో నా దగ్గర ఒక పాత నీలం సైకిల్ ఉండేది.",
+					"kn": "ಹತ್ತು ವರ್ಷದವನಿದ್ದಾಗ ನನ್ನ ಬಳಿ ಒಂದು ಹಳೆಯ ನೀಲಿ ಸೈಕಲ್ ಇತ್ತು.",
+					"ml": "പത്ത് വയസ്സുള്ളപ്പോൾ എനിക്ക് ഒരു പഴയ നീല സൈക്കിൾ ഉണ്ടായിരുന്നു.",
+					"or": "ଦଶ ବର୍ଷ ବୟସରେ ମୋ ପାଖରେ ଗୋଟିଏ ପୁରୁଣା ନୀଳ ସାଇକେଲ ଥିଲା.",
+					"as": "দহ বছৰ বয়সত মোৰ এখন পুৰণি নীলা চাইকেল আছিল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenProduction", "writing"]
+		},
+		{
+			"id": "a2-imp-etre",
+			"french": "être",
+			"gender": "none",
+			"ipa": "ɛtʁ",
+			"hindiGloss": "होना",
+			"englishGloss": "to be (imparfait stem: ét-)",
+			"glosses": {
+				"hi": "होना",
+				"en": "to be (imparfait stem: ét-)",
+				"bn": "হওয়া",
+				"mr": "असणे / होणे",
+				"gu": "હોવું",
+				"pa": "ਹੋਣਾ",
+				"ta": "இருத்தல்",
+				"te": "ఉండడం",
+				"kn": "ಇರುವುದು",
+				"ml": "ആയിരിക്കുക",
+				"or": "ହେବା / ଥିବା",
+				"as": "হোৱা"
+			},
+			"forms": ["étais", "était", "étions", "étiez", "étaient"],
+			"example": {
+				"french": "Les soirées d'hiver étaient fraîches et silencieuses.",
+				"englishGloss": "Winter evenings were cool and quiet.",
+				"glosses": {
+					"hi": "सर्दियों की शामें ठंडी और शांत होती थीं।",
+					"en": "Winter evenings were cool and quiet.",
+					"bn": "শীতের সন্ধ্যাগুলো ঠান্ডা ও শান্ত ছিল.",
+					"mr": "हिवाळ्यातील संध्याकाळ थंड आणि शांत असायच्या।",
+					"gu": "શિયાળાની સાંજ ઠંડી અને શાંત રહેતી હતી.",
+					"pa": "ਸਰਦੀਆਂ ਦੀਆਂ ਸ਼ਾਮਾਂ ਠੰਢੀਆਂ ਅਤੇ ਸ਼ਾਂਤ ਹੁੰਦੀਆਂ ਸਨ.",
+					"ta": "குளிர்கால மாலைகள் குளிர்ச்சியாகவும் அமைதியாகவும் இருந்தன.",
+					"te": "శీతాకాలపు సాయంత్రాలు చల్లగాను ప్రశాంతంగాను ఉండేవి.",
+					"kn": "ಚಳಿಗಾಲದ ಸಂಜೆಗಳು ತಂಪಾಗಿ ಮತ್ತು ಶಾಂತವಾಗಿರುತ್ತಿದ್ದವು.",
+					"ml": "മഞ്ഞുകാലത്തെ വൈകുന്നേരങ്ങൾ തണുപ്പുള്ളതും ശാന്തവുമായിരുന്നു.",
+					"or": "ଶୀତଦିନର ସନ୍ଧ୍ୟାଗୁଡ଼ିକ ଥଣ୍ଡା ଓ ଶାନ୍ତ ଥିଲା.",
+					"as": "শীতকালৰ সন্ধিয়াবোৰ চেঁচা আৰু শান্ত আছিল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a2-imp-souvenir",
+			"french": "le souvenir",
+			"gender": "masculine",
+			"ipa": "lə suv.niʁ",
+			"hindiGloss": "याद / स्मृति",
+			"englishGloss": "the memory / keepsake",
+			"glosses": {
+				"hi": "याद / स्मृति",
+				"en": "the memory / keepsake",
+				"bn": "স্মৃতি",
+				"mr": "आठवण",
+				"gu": "યાદ / સ્મૃતિ",
+				"pa": "ਯਾਦ",
+				"ta": "நினைவு",
+				"te": "జ్ఞాపకం",
+				"kn": "ನೆನಪು",
+				"ml": "ഓർമ്മ",
+				"or": "ସ୍ମୃତି",
+				"as": "স্মৃতি"
+			},
+			"forms": ["les souvenirs", "un bon souvenir"],
+			"example": {
+				"french": "Je garde un très beau souvenir des vacances à Shimla.",
+				"englishGloss": "I keep a very fond memory of the holidays in Shimla.",
+				"glosses": {
+					"hi": "मेरे पास शिमला की छुट्टियों की एक बहुत प्यारी याद है।",
+					"en": "I keep a very fond memory of the holidays in Shimla.",
+					"bn": "সিমলার ছুটির খুব সুন্দর একটি স্মৃতি আমার মনে আছে.",
+					"mr": "शिमल्याच्या सुट्ट्यांची एक खूप सुंदर आठवण माझ्याकडे आहे।",
+					"gu": "શિમલાની રજાઓની એક બહુ સુંદર યાદ મારી પાસે છે.",
+					"pa": "ਸ਼ਿਮਲਾ ਦੀਆਂ ਛੁੱਟੀਆਂ ਦੀ ਇੱਕ ਬਹੁਤ ਸੋਹਣੀ ਯਾਦ ਮੇਰੇ ਕੋਲ ਹੈ.",
+					"ta": "சிம்லா விடுமுறைகளின் மிக அழகான நினைவு என்னிடம் உள்ளது.",
+					"te": "సిమ్లా సెలవులకు సంబంధించిన చాలా మంచి జ్ఞాపకం నా దగ్గర ఉంది.",
+					"kn": "ಶಿಮ್ಲಾ ರಜಾದಿನಗಳ ಬಹಳ ಸುಂದರ ನೆನಪು ನನ್ನಲ್ಲಿದೆ.",
+					"ml": "ഷിംലയിലെ അവധിക്കാലത്തിന്റെ വളരെ മനോഹരമായ ഒരു ഓർമ്മ എനിക്കുണ്ട്.",
+					"or": "ଶିମଲା ଛୁଟିଦିନର ଗୋଟିଏ ବହୁତ ସୁନ୍ଦର ସ୍ମୃତି ମୋ ପାଖରେ ଅଛି.",
+					"as": "চিমলাৰ ছুটীৰ বৰ ধুনীয়া স্মৃতি এটা মোৰ মনত আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a2-imp-souvent",
+			"french": "souvent",
+			"gender": "none",
+			"ipa": "su.vɑ̃",
+			"hindiGloss": "अक्सर",
+			"englishGloss": "often",
+			"glosses": {
+				"hi": "अक्सर",
+				"en": "often",
+				"bn": "প্রায়ই",
+				"mr": "अनेकदा / बऱ्याचदा",
+				"gu": "વારંવાર / અવારનવાર",
+				"pa": "ਅਕਸਰ",
+				"ta": "அடிக்கடி",
+				"te": "తరచుగా",
+				"kn": "ಆಗಾಗ್ಗೆ",
+				"ml": "പലപ്പോഴും",
+				"or": "ପ୍ରାୟତଃ / ବାରମ୍ବାର",
+				"as": "প্ৰায়ে"
+			},
+			"forms": ["plus souvent", "très souvent"],
+			"example": {
+				"french": "Le samedi, nous allions souvent au marché aux fleurs.",
+				"englishGloss": "On Saturdays, we often used to go to the flower market.",
+				"glosses": {
+					"hi": "शनिवार को हम अक्सर फूल बाज़ार जाते थे।",
+					"en": "On Saturdays, we often used to go to the flower market.",
+					"bn": "শনিবারে আমরা প্রায়ই ফুলের বাজারে যেতাম.",
+					"mr": "शनिवारी आम्ही अनेकदा फुलांच्या बाजारात जायचो।",
+					"gu": "શનિવારે અમે અવારનવાર ફૂલ બજારમાં જતા હતા.",
+					"pa": "ਸ਼ਨੀਵਾਰ ਨੂੰ ਅਸੀਂ ਅਕਸਰ ਫੁੱਲਾਂ ਦੇ ਬਾਜ਼ਾਰ ਜਾਂਦੇ ਸੀ.",
+					"ta": "சனிக்கிழமைகளில் நாங்கள் அடிக்கடி பூச்சந்தைக்குப் போவோம்.",
+					"te": "శనివారాల్లో మేము తరచుగా పూల బజారుకు వెళ్ళేవాళ్ళం.",
+					"kn": "ಶನಿವಾರದಂದು ನಾವು ಆಗಾಗ್ಗೆ ಹೂವಿನ ಮಾರುಕಟ್ಟೆಗೆ ಹೋಗುತ್ತಿದ್ದೆವು.",
+					"ml": "ശനിയാഴ്ചകളിൽ ഞങ്ങൾ പലപ്പോഴും പൂച്ചന്തയിൽ പോകുമായിരുന്നു.",
+					"or": "ଶନିବାର ଦିନ ଆମେ ପ୍ରାୟତଃ ଫୁଲ ବଜାରକୁ ଯାଉଥିଲୁ.",
+					"as": "শনিবাৰে আমি প্ৰায়ে ফুলৰ বজাৰলৈ গৈছিলোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["listening", "spokenProduction"]
+		},
+		{
+			"id": "a2-imp-calme",
+			"french": "calme",
+			"gender": "none",
+			"ipa": "kalm",
+			"hindiGloss": "शांत",
+			"englishGloss": "calm / quiet",
+			"glosses": {
+				"hi": "शांत",
+				"en": "calm / quiet",
+				"bn": "শান্ত / নিরিবিলি",
+				"mr": "शांत",
+				"gu": "શાંત",
+				"pa": "ਸ਼ਾਂਤ",
+				"ta": "அமைதியான",
+				"te": "ప్రశాంతమైన",
+				"kn": "ಶಾಂತ",
+				"ml": "ശാന്തമായ",
+				"or": "ଶାନ୍ତ",
+				"as": "শান্ত"
+			},
+			"forms": ["calmes", "calmement"],
+			"example": {
+				"french": "Notre quartier était très calme tôt le matin.",
+				"englishGloss": "Our neighbourhood was very quiet early in the morning.",
+				"glosses": {
+					"hi": "हमारा मोहल्ला सुबह जल्दी बहुत शांत रहता था।",
+					"en": "Our neighbourhood was very quiet early in the morning.",
+					"bn": "খুব সকালে আমাদের পাড়া খুব শান্ত থাকত.",
+					"mr": "सकाळी लवकर आमचा परिसर खूप शांत असायचा।",
+					"gu": "વહેલી સવારે અમારો મહોલ્લો ખૂબ શાંત રહેતો હતો.",
+					"pa": "ਸਵੇਰੇ ਜਲਦੀ ਸਾਡਾ ਮੁਹੱਲਾ ਬਹੁਤ ਸ਼ਾਂਤ ਹੁੰਦਾ ਸੀ.",
+					"ta": "அதிகாலையில் எங்கள் தெரு மிகவும் அமைதியாக இருக்கும்.",
+					"te": "ఉదయాన్నే మా ప్రాంతం చాలా ప్రశాంతంగా ఉండేది.",
+					"kn": "ಬೆಳಿಗ್ಗೆ ಬೇಗ ನಮ್ಮ ಬಡಾವಣೆ ತುಂಬಾ ಶಾಂತವಾಗಿರುತ್ತಿತ್ತು.",
+					"ml": "അതിരാവിലെ ഞങ്ങളുടെ പ്രദേശം വളരെ ശാന്തമായിരുന്നു.",
+					"or": "ସକାଳୁ ଆମ ସାହି ବହୁତ ଶାନ୍ତ ରହୁଥିଲା.",
+					"as": "পুৱাতে আমাৰ চুবুৰিটো বৰ শান্ত আছিল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
 			"skills": ["reading"]
+		},
+		{
+			"id": "a2-imp-lire",
+			"french": "lire",
+			"gender": "none",
+			"ipa": "liʁ",
+			"hindiGloss": "पढ़ना (अपनी आदत बताना)",
+			"englishGloss": "to read (imparfait: je lisais)",
+			"glosses": {
+				"hi": "पढ़ना (अपनी आदत बताना)",
+				"en": "to read (imparfait: je lisais)",
+				"bn": "পড়া (অতীতের অভ্যাস)",
+				"mr": "वाचणे (पूर्वीची सवय)",
+				"gu": "વાંચવું (ભૂતકાળની ટેવ)",
+				"pa": "ਪੜ੍ਹਨਾ (ਪੁਰਾਣੀ ਆਦਤ)",
+				"ta": "படித்தல் (கடந்தகால வழக்கம்)",
+				"te": "చదవడం (గత అలవాటు)",
+				"kn": "ಓದುವುದು (ಹಳೆಯ ಅಭ್ಯಾಸ)",
+				"ml": "വായിക്കുക (പണ്ടത്തെ ശീലം)",
+				"or": "ପଢ଼ିବା (ଅତୀତ ଅଭ୍ୟାସ)",
+				"as": "পঢ়া (আগৰ অভ্যাস)"
+			},
+			"forms": ["lisais", "lisait", "lisions", "lisiez", "lisaient", "nous lisons"],
+			"example": {
+				"french": "Le soir, mon grand-père nous lisait des contes.",
+				"englishGloss": "In the evening, my grandfather used to read us stories.",
+				"glosses": {
+					"hi": "शाम को मेरे दादाजी हमें कहानियाँ पढ़कर सुनाते थे।",
+					"en": "In the evening, my grandfather used to read us stories.",
+					"bn": "সন্ধ্যায় আমার দাদু আমাদের গল্প পড়ে শোনাতেন.",
+					"mr": "संध्याकाळी माझे आजोबा आम्हाला गोष्टी वाचून दाखवायचे।",
+					"gu": "સાંજે મારા દાદા અમને વાર્તાઓ વાંચી સંભળાવતા હતા.",
+					"pa": "ਸ਼ਾਮ ਨੂੰ ਮੇਰੇ ਦਾਦਾ ਜੀ ਸਾਨੂੰ ਕਹਾਣੀਆਂ ਪੜ੍ਹ ਕੇ ਸੁਣਾਉਂਦੇ ਸਨ.",
+					"ta": "மாலையில் என் தாத்தா எங்களுக்குக் கதைகள் படித்துக் காட்டுவார்.",
+					"te": "సాయంత్రం మా తాతయ్య మాకు కథలు చదివి వినిపించేవారు.",
+					"kn": "ಸಂಜೆ ನನ್ನ ಅಜ್ಜ ನಮಗೆ ಕಥೆಗಳನ್ನು ಓದಿ ಹೇಳುತ್ತಿದ್ದರು.",
+					"ml": "വൈകുന്നേരം എന്റെ മുത്തച്ഛൻ ഞങ്ങൾക്ക് കഥകൾ വായിച്ചുതരുമായിരുന്നു.",
+					"or": "ସନ୍ଧ୍ୟାରେ ମୋ ଜେଜେବାପା ଆମକୁ ଗପ ପଢ଼ି ଶୁଣାଉଥିଲେ.",
+					"as": "গধূলি মোৰ ককাই আমাক সাধু পঢ়ি শুনাইছিল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a2-imp-cour",
+			"french": "la cour",
+			"gender": "feminine",
+			"ipa": "la kuʁ",
+			"hindiGloss": "आँगन",
+			"englishGloss": "the courtyard",
+			"glosses": {
+				"hi": "आँगन",
+				"en": "the courtyard",
+				"bn": "উঠান",
+				"mr": "अंगण",
+				"gu": "આંગણું",
+				"pa": "ਵਿਹੜਾ",
+				"ta": "முற்றம்",
+				"te": "వాకిలి / ప్రాంగణం",
+				"kn": "ಅಂಗಳ",
+				"ml": "മുറ്റം",
+				"or": "ଅଗଣା",
+				"as": "চোতাল"
+			},
+			"forms": ["les cours", "dans la cour"],
+			"example": {
+				"french": "En été, nous dormions parfois dans la cour.",
+				"englishGloss": "In summer, we sometimes used to sleep in the courtyard.",
+				"glosses": {
+					"hi": "गर्मियों में हम कभी-कभी आँगन में सोते थे।",
+					"en": "In summer, we sometimes used to sleep in the courtyard.",
+					"bn": "গরমকালে আমরা মাঝে মাঝে উঠানে ঘুমাতাম.",
+					"mr": "उन्हाळ्यात आम्ही कधीकधी अंगणात झोपायचो।",
+					"gu": "ઉનાળામાં અમે ક્યારેક આંગણામાં સૂઈ જતા હતા.",
+					"pa": "ਗਰਮੀਆਂ ਵਿੱਚ ਅਸੀਂ ਕਦੇ-ਕਦੇ ਵਿਹੜੇ ਵਿੱਚ ਸੌਂਦੇ ਸੀ.",
+					"ta": "கோடையில் நாங்கள் சில சமயம் முற்றத்தில் தூங்குவோம்.",
+					"te": "వేసవిలో మేము కొన్నిసార్లు వాకిలిలో నిద్రపోయేవాళ్ళం.",
+					"kn": "ಬೇಸಿಗೆಯಲ್ಲಿ ನಾವು ಕೆಲವೊಮ್ಮೆ ಅಂಗಳದಲ್ಲಿ ಮಲಗುತ್ತಿದ್ದೆವು.",
+					"ml": "വേനൽക്കാലത്ത് ഞങ്ങൾ ചിലപ്പോൾ മുറ്റത്ത് ഉറങ്ങുമായിരുന്നു.",
+					"or": "ଖରାଦିନେ ଆମେ ବେଳେବେଳେ ଅଗଣାରେ ଶୋଉଥିଲୁ.",
+					"as": "জহকালি আমি কেতিয়াবা চোতালত শুইছিলোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "spokenProduction"]
 		}
 	],
 	"exercises": [
 		{
 			"type": "conjugation",
 			"id": "a2-u3-ex1",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe past situations, habits and how things used to be (A2: can describe past routines and backgrounds).",
+			"cardId": "a2-imp-etre",
+			"hint": "Use the only irregular imparfait stem ét- + -ais.",
+			"coachNote": "Être keeps ét- for every subject: étais, étais, était, étions, étiez, étaient.",
 			"verb": "être",
 			"pronoun": "je",
 			"prompt": "Imparfait of « être »: Quand j'___ petit… (when I was little)",
 			"answer": "étais",
-			"accept": ["etais"]
+			"accept": ["etais", "étais"]
 		},
 		{
 			"type": "cloze",
 			"id": "a2-u3-ex2",
 			"cardId": "a2-imp-jouer",
-			"hint": "Imparfait, nous form (stem jou- + -ions).",
-			"coachNote": "Describe past situations, habits and how things used to be (A2: can describe past routines and backgrounds).",
+			"hint": "Imparfait, nous form: stem jou- + -ions.",
+			"coachNote": "Don't drop the i in -ions; jouions distinguishes the past from present jouons.",
 			"text": "Habit in the past: « Autrefois, nous {{}} au cricket. » (jouer)",
 			"answer": "jouions",
 			"accept": ["jouions"]
@@ -302,8 +662,8 @@
 		{
 			"type": "mcq",
 			"id": "a2-u3-ex3",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe past situations, habits and how things used to be (A2: can describe past routines and backgrounds).",
+			"hint": "Think about ongoing actions and repeated habits vs one-off events.",
+			"coachNote": "Use imparfait for background scenery and repeated routines; use passé composé for single events.",
 			"prompt": "The imparfait is mainly used for…",
 			"options": [
 				"habits and descriptions in the past",
@@ -312,50 +672,156 @@
 				"a command"
 			],
 			"answerIndex": 0,
-			"explanation": "Imparfait = ongoing/habitual/background past; the passé composé is for single finished actions."
+			"explanation": "Imparfait expresses ongoing, habitual, or background past; passé composé expresses single completed actions."
 		},
 		{
 			"type": "translation",
 			"id": "a2-u3-ex4",
 			"cardId": "a2-imp-petit",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe past situations, habits and how things used to be (A2: can describe past routines and backgrounds).",
+			"hint": "Remember elision: je + étais becomes j'étais.",
+			"coachNote": "Both petit (m.) and petite (f.) are valid depending on the speaker.",
 			"prompt": "When I was little",
 			"direction": "en-fr",
 			"answer": "Quand j'étais petit",
-			"accept": ["quand j'étais petit", "quand j'etais petit", "quand j'étais petite"]
+			"accept": [
+				"quand j'étais petit",
+				"quand j'etais petit",
+				"quand j'étais petite",
+				"quand j'etais petite"
+			]
 		},
 		{
 			"type": "conjugation",
 			"id": "a2-u3-ex5",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe past situations, habits and how things used to be (A2: can describe past routines and backgrounds).",
+			"cardId": "a2-imp-habiter",
+			"hint": "Drop -ons from nous habitons and add -ait for il.",
+			"coachNote": "All singular and third-person plural endings (-ais, -ait, -aient) sound identical.",
 			"verb": "habiter",
 			"pronoun": "il",
 			"prompt": "Imparfait of « habiter »: Il ___ dans un village. (he used to live)",
 			"answer": "habitait",
-			"accept": []
+			"accept": ["habitait"]
 		},
 		{
 			"type": "matching",
 			"id": "a2-u3-ex6",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe past situations, habits and how things used to be (A2: can describe past routines and backgrounds).",
+			"hint": "Compare the endings: -ais, -ait, -ions, -aient.",
+			"coachNote": "Linking each ending (-ais, -ait, -ions, -aient) to its subject locks in the whole tense.",
 			"prompt": "Match each imparfait form to its subject.",
 			"pairs": [
+				{ "left": "étais", "right": "je / tu" },
+				{ "left": "jouait", "right": "il / elle" },
+				{ "left": "habitions", "right": "nous" },
+				{ "left": "lisaient", "right": "ils / elles" }
+			]
+		},
+		{
+			"type": "cloze",
+			"id": "a2-u3-ex7",
+			"cardId": "a2-imp-lire",
+			"hint": "Start from nous lisons, drop -ons to get lis-, then add -ait.",
+			"coachNote": "The nous stem reveals hidden consonants like the -s- in lisais/lisait.",
+			"text": "My grandfather used to read stories: « Mon grand-père nous {{}} des contes. » (lire)",
+			"answer": "lisait",
+			"accept": ["lisait"]
+		},
+		{
+			"type": "mcq",
+			"id": "a2-u3-ex8",
+			"cardId": "a2-imp-souvent",
+			"hint": "Notice the habit marker « souvent » (often) and « le samedi » (on Saturdays).",
+			"coachNote": "Frequency words like souvent, toujours and autrefois strongly signal the imparfait.",
+			"prompt": "Choose the best verb form: « Avant, Tanvi ___ souvent au marché. »",
+			"options": ["allait", "est allée", "ira", "va"],
+			"answerIndex": 0,
+			"explanation": "Avant and souvent describe a repeated past habit, so the imparfait allait fits best."
+		},
+		{
+			"type": "gender",
+			"id": "a2-u3-ex9",
+			"cardId": "a2-imp-souvenir",
+			"hint": "Even though souvenir looks like a verb, nouns formed from infinitives are masculine.",
+			"coachNote": "French nouns ending in -ir from infinitives (le souvenir, le sourire) are masculine.",
+			"noun": "souvenir",
+			"answer": "masculine",
+			"articleStyle": "indefinite"
+		},
+		{
+			"type": "reorder",
+			"id": "a2-u3-ex10",
+			"cardId": "a2-imp-calme",
+			"hint": "Begin with the subject Le village, then the imperfect verb était.",
+			"coachNote": "Use était + adjectives to paint quiet background descriptions in past stories.",
+			"prompt": "Build: “The village was small and calm.”",
+			"words": ["Le", "village", "était", "petit", "et", "calme"]
+		},
+		{
+			"type": "dictation",
+			"id": "a2-u3-ex11",
+			"cardId": "a2-imp-cour",
+			"hint": "Listen for the rounded vowel in cour and the silent final -t in était.",
+			"coachNote": "Final -t in était is silent; make sure to spell the acute accent on é.",
+			"audioText": "La cour était calme le matin.",
+			"answer": "La cour était calme le matin.",
+			"accept": [
+				"La cour était calme le matin.",
+				"La cour etait calme le matin",
+				"la cour etait calme le matin",
+				"la cour était calme le matin"
+			]
+		},
+		{
+			"type": "listening",
+			"id": "a2-u3-ex12",
+			"cardId": "a2-imp-avoir",
+			"hint": "Listen for the liaison between j'avais and un, and the nasal vowel in ans.",
+			"coachNote": "Watch the silent final -s in avais; the spoken vowel matches avait and avaient.",
+			"audioText": "À dix ans, j'avais un vieux vélo bleu.",
+			"answer": "À dix ans, j'avais un vieux vélo bleu.",
+			"accept": [
+				"À dix ans, j'avais un vieux vélo bleu.",
+				"A dix ans j'avais un vieux velo bleu",
+				"a dix ans j'avais un vieux velo bleu",
+				"à dix ans j'avais un vieux vélo bleu"
+			]
+		},
+		{
+			"type": "reading",
+			"id": "a2-u3-ex13",
+			"cardId": "a2-imp-enfance",
+			"hint": "Spot the descriptions and routines written in -ait / -ions / -aient.",
+			"coachNote": "Notice how imparfait verbs set the whole childhood scene without pinpointing one day.",
+			"passage": "Pendant mon enfance, j'habitais dans une petite ville près de Mysore. La maison avait une grande cour ombragée où nous jouions chaque après-midi. Mon école était calme et les professeurs étaient patients. Le soir, ma grand-mère préparait du thé au gingembre pendant que mon grand-père nous lisait des histoires.",
+			"questions": [
 				{
-					"left": "étais",
-					"right": "je / tu"
+					"prompt": "Where did the narrator and others play every afternoon?",
+					"options": [
+						"At the railway station",
+						"In the shaded courtyard",
+						"Near the beach",
+						"Inside the market"
+					],
+					"answerIndex": 1
 				},
 				{
-					"left": "jouait",
-					"right": "il / elle"
-				},
-				{
-					"left": "habitions",
-					"right": "nous"
+					"prompt": "What did the grandfather do in the evening?",
+					"options": [
+						"He prepared ginger tea",
+						"He rode a blue bicycle",
+						"He read stories to them",
+						"He worked at the school"
+					],
+					"answerIndex": 2
 				}
 			]
+		},
+		{
+			"type": "speak",
+			"id": "a2-u3-ex14",
+			"cardId": "a2-imp-autrefois",
+			"hint": "Keep the final -s in j'habitais and jouais silent.",
+			"coachNote": "Stress the calm phrasing of each clause so the habitual tone sounds natural.",
+			"phrase": "Autrefois, j'habitais dans un village et je jouais dans la cour."
 		}
 	]
 }

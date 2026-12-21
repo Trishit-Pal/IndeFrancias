@@ -52,6 +52,7 @@
 		migrateLegacyLastExport,
 		shouldShowBackupNudge
 	} from '$lib/pwa/persist';
+	import { readOnboardedHint, setOnboardedHint } from '$lib/pwa/settingsMirrors';
 	import { effectiveStreak } from '$lib/gamification/streak';
 	import { todayKey } from '$lib/utils/date';
 	import type OnboardingWizardComponent from '$lib/components/OnboardingWizard.svelte';
@@ -136,21 +137,24 @@
 		celebrated: number[]
 	): Promise<number[]> {
 		const milestones = [7, 30] as const;
-		let updated = [...celebrated];
+		const newlyCelebrated: number[] = [];
 		for (const milestone of milestones) {
-			if (currentStreak >= milestone && !updated.includes(milestone)) {
+			if (currentStreak >= milestone && !celebrated.includes(milestone)) {
 				celebration = {
 					event: milestone === 7 ? 'streak_7' : 'streak_30',
 					title: m.celebration_streak_title({ days: String(milestone) }),
 					subtitle: m.celebration_streak_subtitle()
 				};
-				updated = [...updated, milestone];
+				newlyCelebrated.push(milestone);
 			}
 		}
-		if (updated.length !== celebrated.length) {
-			await settingsRepo.saveSettings({ celebratedMilestones: updated });
-		}
-		return updated;
+		if (newlyCelebrated.length === 0) return celebrated;
+		const saved = await settingsRepo.updateSettings((current) => ({
+			celebratedMilestones: [
+				...new Set([...(current.celebratedMilestones ?? []), ...newlyCelebrated])
+			]
+		}));
+		return saved.celebratedMilestones ?? [];
 	}
 
 	let loadError = $state(false);
@@ -177,12 +181,7 @@
 	});
 
 	async function loadHome() {
-		let onbHintDone = false;
-		try {
-			onbHintDone = localStorage.getItem('fp-onb-done') === '1';
-		} catch {
-			// Ignore restricted storage.
-		}
+		const onbHintDone = readOnboardedHint();
 		// On first visit, load settings + OnboardingWizard in parallel and paint immediately
 		// without waiting on 7 empty IndexedDB stores or navigator.storage.persisted().
 		if (!onbHintDone) {
@@ -208,11 +207,7 @@
 		onboarded = s.onboarded;
 		if (s.onboarded) {
 			units = listUnitSummaries();
-			try {
-				localStorage.setItem('fp-onb-done', '1');
-			} catch {
-				// Ignore restricted storage.
-			}
+			setOnboardedHint(true);
 		} else {
 			const mod = await import('$lib/components/OnboardingWizard.svelte');
 			OnboardingWizard = mod.default;

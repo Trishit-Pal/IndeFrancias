@@ -6,13 +6,14 @@
 	"objective": "Describe a typical day and how often you do things (A1: can describe daily routines and habits simply).",
 	"bridge": {
 		"title": "Bridge from Hindi / English: present tense + frequency words",
-		"body": "French has no separate “habitual present” — the simple present covers habits: *Je travaille le matin* = “I work in the morning.” Add frequency words like **souvent** (often), **toujours** (always), **tous les jours** (every day). Place them after the verb: *Je bois souvent du chai.* This matches Hindi रोज़ / अक्सर placement closely.",
+		"body": "French uses one simple present for both actions happening now and regular habits: *Je travaille le matin* = \"I work in the morning.\" Add frequency words like **souvent** (often), **toujours** (always), **parfois** (sometimes), and **tous les jours** (every day). Short adverbs (**souvent**, **toujours**) sit right after the conjugated verb (*Je bois souvent du thé*), whereas **tous les jours** usually goes at the start or end.",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"Ma journée — Daily routine\"?",
+			"prompt": "Where do short frequency words like « souvent » (often) and « toujours » (always) normally go in French?",
 			"options": [
-				"Focus on: present tense + frequency words",
-				"Ignore grammar gender entirely",
-				"Only practise numbers, never verbs"
+				"Right after the conjugated verb (e.g., Je bois souvent du thé.)",
+				"Always at the very end after the direct object",
+				"Between the subject pronoun and the verb",
+				"Only before the subject pronoun in every sentence"
 			],
 			"answerIndex": 0
 		}
@@ -28,38 +29,38 @@
 			"glosses": {
 				"hi": "सुबह",
 				"en": "the morning",
-				"bn": "সুবহ",
-				"mr": "सुबह",
-				"gu": "સુબહ",
-				"pa": "ਸੁਬਹ",
+				"bn": "সকাল",
+				"mr": "सकाळ",
+				"gu": "સવાર",
+				"pa": "ਸਵੇਰ",
 				"ta": "காலை",
 				"te": "ఉదయం",
-				"kn": "ಬೆಳಗ್ಗೆ / ಮುಂಜಾನೆ",
+				"kn": "ಬೆಳಗ್ಗೆ",
 				"ml": "രാവിലെ",
 				"or": "ସକାଳ",
 				"as": "ৰাতিপুৱা"
 			},
 			"example": {
-				"french": "Le matin, je bois du chai.",
-				"englishGloss": "In the morning, I drink chai.",
+				"french": "Le matin, je bois une tasse de thé chaud.",
+				"englishGloss": "In the morning, I drink a cup of hot tea.",
 				"glosses": {
-					"hi": "सुबह",
-					"en": "In the morning, I drink chai.",
-					"bn": "সুবহ",
-					"mr": "सुबह",
-					"gu": "સુબહ",
-					"pa": "ਸੁਬਹ",
-					"ta": "காலையில் நான் chai குடிக்கிறேன்.",
-					"te": "ఉదయం నేను chai తాగుతాను.",
-					"kn": "ಬೆಳಗ್ಗೆ ನಾನು chai ಕುಡಿಯುತ್ತೇನೆ.",
-					"ml": "രാവിലെ ഞാൻ ചായ കുടിക്കും.",
-					"or": "ସକାଳେ ମୁଁ ଚା ପିଏ।",
-					"as": "ৰাতিপুৱা মই চাহ খাওঁ।"
+					"hi": "सुबह मैं एक कप गरम चाय पीता हूँ।",
+					"en": "In the morning, I drink a cup of hot tea.",
+					"bn": "সকালে আমি এক কাপ গরম চা খাই.",
+					"mr": "सकाळी मी एक कप गरम चहा पितो.",
+					"gu": "સવારે હું એક કપ ગરમ ચા પીઉં છું.",
+					"pa": "ਸਵੇਰੇ ਮੈਂ ਇੱਕ ਕੱਪ ਗਰਮ ਚਾਹ ਪੀਂਦਾ ਹਾਂ.",
+					"ta": "காலையில் நான் ஒரு கோப்பை சூடான தேநீர் குடிக்கிறேன்.",
+					"te": "ఉదయం నేను ఒక కప్పు వేడి టీ తాగుతాను.",
+					"kn": "ಬೆಳಗ್ಗೆ ನಾನು ಒಂದು ಕಪ್ ಬಿಸಿ ಚಹಾ ಕುಡಿಯುತ್ತೇನೆ.",
+					"ml": "രാവിലെ ഞാൻ ഒരു കപ്പ് ചൂട് ചായ കുടിക്കുന്നു.",
+					"or": "ସକାଳେ ମୁଁ ଏକ କପ୍ ଗରମ ଚା ପିଏ.",
+					"as": "ৰাতিপুৱা মই একাপ গৰম চাহ খাওঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenProduction"]
 		},
 		{
 			"id": "a1-day-soir",
@@ -71,10 +72,10 @@
 			"glosses": {
 				"hi": "शाम",
 				"en": "the evening",
-				"bn": "শাম",
-				"mr": "शाम",
-				"gu": "શામ",
-				"pa": "ਸ਼ਾਮ",
+				"bn": "সন্ধ্যা",
+				"mr": "संध्याकाळ",
+				"gu": "સાંજ",
+				"pa": "ਸ਼ਾਮ",
 				"ta": "மாலை",
 				"te": "సాయంత్రం",
 				"kn": "ಸಂಜೆ",
@@ -83,26 +84,26 @@
 				"as": "সন্ধিয়া"
 			},
 			"example": {
-				"french": "Le soir, je regarde un film.",
-				"englishGloss": "In the evening, I watch a film.",
+				"french": "Le soir, je regarde un film avec ma sœur.",
+				"englishGloss": "In the evening, I watch a film with my sister.",
 				"glosses": {
-					"hi": "शाम",
-					"en": "In the evening, I watch a film.",
-					"bn": "শাম",
-					"mr": "शाम",
-					"gu": "શામ",
-					"pa": "ਸ਼ਾਮ",
-					"ta": "மாலையில் நான் ஒரு திரைப்படம் பார்க்கிறேன்.",
-					"te": "సాయంత్రం నేను ఒక సినిమా చూస్తాను.",
-					"kn": "ಸಂಜೆ ನಾನು ಒಂದು ಚಿತ್ರ ನೋಡುತ್ತೇನೆ.",
-					"ml": "വൈകുന്നേരം ഞാൻ ഒരു സിനിമ കാണും.",
-					"or": "ସନ୍ଧ୍ୟାରେ ମୁଁ ଗୋଟିଏ ସିନେମା ଦେଖେ।",
-					"as": "সন্ধিয়া মই এখন চিনেমা চাওঁ।"
+					"hi": "शाम को मैं अपनी बहन के साथ एक फ़िल्म देखता हूँ।",
+					"en": "In the evening, I watch a film with my sister.",
+					"bn": "সন্ধ্যায় আমি আমার বোনের সঙ্গে একটি সিনেমা দেখি.",
+					"mr": "संध्याकाळी मी माझ्या बहिणीसोबत एक चित्रपट पाहतो.",
+					"gu": "સાંજે હું મારી બહેન સાથે એક ફિલ્મ જોઉં છું.",
+					"pa": "ਸ਼ਾਮ ਨੂੰ ਮੈਂ ਆਪਣੀ ਭੈਣ ਨਾਲ ਇੱਕ ਫ਼ਿਲਮ ਦੇਖਦਾ ਹਾਂ.",
+					"ta": "மாலையில் நான் என் சகோதரியுடன் ஒரு திரைப்படம் பார்க்கிறேன்.",
+					"te": "సాయంత్రం నేను నా సోదరితో ఒక సినిమా చూస్తాను.",
+					"kn": "ಸಂಜೆ ನಾನು ನನ್ನ ಸಹೋದರಿಯೊಂದಿಗೆ ಒಂದು ಚಿತ್ರ ನೋಡುತ್ತೇನೆ.",
+					"ml": "വൈകുന്നേരം ഞാൻ എന്റെ സഹോദരിയോടൊപ്പം ഒരു സിനിമ കാണുന്നു.",
+					"or": "ସନ୍ଧ୍ୟାରେ ମୁଁ ମୋ ଭଉଣୀ ସହିତ ଗୋଟିଏ ସିନେମା ଦେଖେ.",
+					"as": "সন্ধিয়া মই মোৰ ভনীয়েকৰ সৈতে এখন চিনেমা চাওঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenProduction"]
 		},
 		{
 			"id": "a1-day-souvent",
@@ -114,10 +115,10 @@
 			"glosses": {
 				"hi": "अक्सर",
 				"en": "often",
-				"bn": "অক্সর",
-				"mr": "अक्सर",
-				"gu": "અક્સર",
-				"pa": "ਅਕ੍ਸਰ",
+				"bn": "প্রায়ই",
+				"mr": "वारंवार / अनेकदा",
+				"gu": "વારંવાર",
+				"pa": "ਅਕਸਰ",
 				"ta": "அடிக்கடி",
 				"te": "తరచుగా",
 				"kn": "ಆಗಾಗ್ಗೆ",
@@ -126,26 +127,26 @@
 				"as": "প্ৰায়ে"
 			},
 			"example": {
-				"french": "Je mange souvent du dal.",
-				"englishGloss": "I often eat dal.",
+				"french": "Nous mangeons souvent des lentilles et du riz.",
+				"englishGloss": "We often eat lentils and rice.",
 				"glosses": {
-					"hi": "अक्सर",
-					"en": "I often eat dal.",
-					"bn": "অক্সর",
-					"mr": "अक्सर",
-					"gu": "અક્સર",
-					"pa": "ਅਕ੍ਸਰ",
-					"ta": "நான் அடிக்கடி dal சாப்பிடுகிறேன்.",
-					"te": "నేను తరచుగా dal తింటాను.",
-					"kn": "ನಾನು ಆಗಾಗ್ಗೆ dal ತಿನ್ನುತ್ತೇನೆ.",
-					"ml": "ഞാൻ പലപ്പോഴും പരിപ്പ് കഴിക്കാറുണ്ട്.",
-					"or": "ମୁଁ ପ୍ରାୟତଃ ଡାଲି ଖାଏ।",
-					"as": "মই প্ৰায়ে দাইল খাওঁ।"
+					"hi": "हम अक्सर दाल और चावल खाते हैं।",
+					"en": "We often eat lentils and rice.",
+					"bn": "আমরা প্রায়ই ডাল ও ভাত খাই.",
+					"mr": "आम्ही अनेकदा डाळ आणि भात खातो.",
+					"gu": "અમે વારંવાર દાળ અને ભાત ખાઈએ છીએ.",
+					"pa": "ਅਸੀਂ ਅਕਸਰ ਦਾਲ ਅਤੇ ਚੌਲ ਖਾਂਦੇ ਹਾਂ.",
+					"ta": "நாங்கள் அடிக்கடி பருப்பும் சாதமும் சாப்பிடுகிறோம்.",
+					"te": "మేము తరచుగా పప్పు మరియు అన్నం తింటాము.",
+					"kn": "ನಾವು ಆಗಾಗ್ಗೆ ಬೇಳೆ ಮತ್ತು ಅನ್ನ ತಿನ್ನುತ್ತೇವೆ.",
+					"ml": "ഞങ്ങൾ പലപ്പോഴും പരിപ്പും ചോറും കഴിക്കുന്നു.",
+					"or": "ଆମେ ପ୍ରାୟତଃ ଡାଲି ଏବଂ ଭାତ ଖାଉ.",
+					"as": "আমি প্ৰায়ে দাইল আৰু ভাত খাওঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "writing"]
 		},
 		{
 			"id": "a1-day-toujours",
@@ -157,53 +158,53 @@
 			"glosses": {
 				"hi": "हमेशा",
 				"en": "always",
-				"bn": "হমেশা",
-				"mr": "हमेशा",
-				"gu": "હમેશા",
-				"pa": "ਹਮੇਸ਼ਾ",
+				"bn": "সবসময়",
+				"mr": "नेहमी",
+				"gu": "હંમેશાં",
+				"pa": "ਹਮੇਸ਼ਾ",
 				"ta": "எப்போதும்",
 				"te": "ఎప్పుడూ",
-				"kn": "ಎಂದಿಗೂ",
+				"kn": "ಯಾವಾಗಲೂ",
 				"ml": "എപ്പോഴും",
 				"or": "ସବୁବେଳେ",
 				"as": "সদায়"
 			},
 			"example": {
-				"french": "Elle est toujours à l'heure.",
-				"englishGloss": "She is always on time.",
+				"french": "Diya est toujours à l'heure au bureau.",
+				"englishGloss": "Diya is always on time at the office.",
 				"glosses": {
-					"hi": "हमेशा",
-					"en": "She is always on time.",
-					"bn": "হমেশা",
-					"mr": "हमेशा",
-					"gu": "હમેશા",
-					"pa": "ਹਮੇਸ਼ਾ",
-					"ta": "அவள் எப்போதும் சரியான நேரத்தில் வருகிறாள்.",
-					"te": "ఆమె ఎప్పుడూ సరైన సమయంలో వస్తుంది.",
-					"kn": "ಅವಳು ಎಂದಿಗೂ ಸರಿಯಾದ ಸಮಯದಲ್ಲಿ ಬರುತ್ತಾಳೆ.",
-					"ml": "അവൾ എപ്പോഴും കൃത്യസമയത്ത് എത്തും.",
-					"or": "ସେ ସବୁବେଳେ ଠିକ୍ ସମୟରେ ଆସେ।",
-					"as": "তেওঁ সদায় সময়মতে উপস্থিত থাকে।"
+					"hi": "दिया दफ़्तर में हमेशा समय पर होती है।",
+					"en": "Diya is always on time at the office.",
+					"bn": "দিয়া অফিসে সবসময় সময়মতো আসে.",
+					"mr": "दिया ऑफिसला नेहमी वेळेवर असते.",
+					"gu": "દિયા ઓફિસમાં હંમેશાં સમયસર હોય છે.",
+					"pa": "ਦੀਆ ਦਫ਼ਤਰ ਵਿੱਚ ਹਮੇਸ਼ਾ ਸਮੇਂ ਸਿਰ ਹੁੰਦੀ ਹੈ.",
+					"ta": "தியா அலுவலகத்திற்கு எப்போதும் சரியான நேரத்தில் வருகிறாள்.",
+					"te": "దియా ఆఫీసుకు ఎప్పుడూ సమయానికి వస్తుంది.",
+					"kn": "ದಿಯಾ ಕಚೇರಿಗೆ ಯಾವಾಗಲೂ ಸರಿಯಾದ ಸಮಯಕ್ಕೆ ಬರುತ್ತಾಳೆ.",
+					"ml": "ദിയ ഓഫീസിൽ എപ്പോഴും കൃത്യസമയത്ത് എത്തുന്നു.",
+					"or": "ଦିୟା ଅଫିସରେ ସବୁବେଳେ ଠିକ୍ ସମୟରେ ଥାଆନ୍ତି.",
+					"as": "দিয়া কাৰ্যালয়ত সদায় সময়মতে উপস্থিত থাকে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "listening"]
 		},
 		{
 			"id": "a1-day-tousles",
 			"french": "tous les jours",
 			"gender": "none",
 			"ipa": "tu le ʒuʁ",
-			"hindiGloss": "रोज़",
+			"hindiGloss": "रोज़ / हर दिन",
 			"englishGloss": "every day",
 			"glosses": {
-				"hi": "रोज़",
+				"hi": "रोज़ / हर दिन",
 				"en": "every day",
-				"bn": "রোজ়",
-				"mr": "रोज़",
-				"gu": "રોજ઼",
-				"pa": "ਰੋਜ़",
+				"bn": "প্রতিদিন",
+				"mr": "दररोज",
+				"gu": "દરરોજ",
+				"pa": "ਹਰ ਰੋਜ਼",
 				"ta": "தினமும்",
 				"te": "ప్రతి రోజు",
 				"kn": "ಪ್ರತಿದಿನ",
@@ -212,69 +213,420 @@
 				"as": "প্ৰতিদিনে"
 			},
 			"example": {
-				"french": "Je travaille tous les jours.",
-				"englishGloss": "I work every day.",
+				"french": "Je marche trente minutes tous les jours.",
+				"englishGloss": "I walk for thirty minutes every day.",
 				"glosses": {
-					"hi": "रोज़",
-					"en": "I work every day.",
-					"bn": "রোজ়",
-					"mr": "रोज़",
-					"gu": "રોજ઼",
-					"pa": "ਰੋਜ़",
-					"ta": "நான் தினமும் வேலை செய்கிறேன்.",
-					"te": "నేను ప్రతి రోజు పని చేస్తాను.",
-					"kn": "ನಾನು ಪ್ರತಿದಿನ ಕೆಲಸ ಮಾಡುತ್ತೇನೆ.",
-					"ml": "ഞാൻ എല്ലാ ദിവസവും ജോലി ചെയ്യുന്നു.",
-					"or": "ମୁଁ ପ୍ରତିଦିନ କାମ କରେ।",
-					"as": "মই প্ৰতিদিনে কাম কৰোঁ।"
+					"hi": "मैं रोज़ तीस मिनट पैदल चलता हूँ।",
+					"en": "I walk for thirty minutes every day.",
+					"bn": "আমি প্রতিদিন ত্রিশ মিনিট হাঁটি.",
+					"mr": "मी दररोज तीस मिनिटे चालतो.",
+					"gu": "હું દરરોજ ત્રીસ મિનિટ ચાલું છું.",
+					"pa": "ਮੈਂ ਹਰ ਰੋਜ਼ ਤੀਹ ਮਿੰਟ ਸੈਰ ਕਰਦਾ ਹਾਂ.",
+					"ta": "நான் தினமும் முப்பது நிமிடங்கள் நடக்கிறேன்.",
+					"te": "నేను ప్రతి రోజు ముప్పై నిమిషాలు నడుస్తాను.",
+					"kn": "ನಾನು ಪ್ರತಿದಿನ ಮೂವತ್ತು ನಿಮಿಷ ನಡೆಯುತ್ತೇನೆ.",
+					"ml": "ഞാൻ എല്ലാ ദിവസവും മുപ്പത് മിനിറ്റ് നടക്കുന്നു.",
+					"or": "ମୁଁ ପ୍ରତିଦିନ ତିରିଶ ମିନିଟ୍ ଚାଲେ.",
+					"as": "মই প্ৰতিদিনে ত্ৰিশ মিনিট খোজ কাঢ়োঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenProduction"]
 		},
 		{
 			"id": "a1-day-travail",
 			"french": "le travail",
 			"gender": "masculine",
 			"ipa": "lə tʁa.vaj",
-			"hindiGloss": "काम",
+			"hindiGloss": "काम / नौकरी",
 			"englishGloss": "the work / job",
 			"glosses": {
-				"hi": "काम",
+				"hi": "काम / नौकरी",
 				"en": "the work / job",
-				"bn": "কাম",
-				"mr": "काम",
-				"gu": "કામ",
-				"pa": "ਕਾਮ",
+				"bn": "কাজ / চাকরি",
+				"mr": "काम / नोकरी",
+				"gu": "કામ / નોકરી",
+				"pa": "ਕੰਮ / ਨੌਕਰੀ",
 				"ta": "வேலை",
 				"te": "పని",
 				"kn": "ಕೆಲಸ",
-				"ml": "ജോലി / പണി",
+				"ml": "ജോലി",
 				"or": "କାମ / ଚାକିରି",
 				"as": "কাম / চাকৰি"
 			},
+			"forms": ["travail", "travaux"],
 			"example": {
-				"french": "Le travail commence à neuf heures.",
-				"englishGloss": "Work starts at nine o'clock.",
+				"french": "Le travail commence à neuf heures à Pune.",
+				"englishGloss": "Work starts at nine o'clock in Pune.",
 				"glosses": {
-					"hi": "काम",
-					"en": "Work starts at nine o'clock.",
-					"bn": "কাম",
-					"mr": "काम",
-					"gu": "કામ",
-					"pa": "ਕਾਮ",
-					"ta": "வேலை ஒன்பது மணிக்கு தொடங்குகிறது.",
-					"te": "పని తొమ్మిది గంటలకు మొదలవుతుంది.",
-					"kn": "ಕೆಲಸ ಒಂಬತ್ತು ಗಂಟೆಗೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.",
-					"ml": "ജോലി ഒമ്പത് മണിക്ക് തുടങ്ങും.",
-					"or": "କାମ ନଅଟାରେ ଆରମ୍ଭ ହୁଏ।",
-					"as": "কাম ন বজাত আৰম্ভ হয়।"
+					"hi": "पुणे में काम नौ बजे शुरू होता है।",
+					"en": "Work starts at nine o'clock in Pune.",
+					"bn": "পুণেতে কাজ সকাল নয়টায় শুরু হয়.",
+					"mr": "पुण्यात काम नऊ वाजता सुरू होते.",
+					"gu": "પુણેમાં કામ નવ વાગ્યે શરૂ થાય છે.",
+					"pa": "ਪੁਣੇ ਵਿੱਚ ਕੰਮ ਨੌਂ ਵਜੇ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ.",
+					"ta": "புனேவில் வேலை ஒன்பது மணிக்குத் தொடங்குகிறது.",
+					"te": "పుణెలో పని తొమ్మిది గంటలకు మొదలవుతుంది.",
+					"kn": "ಪುಣೆಯಲ್ಲಿ ಕೆಲಸ ಒಂಬತ್ತು ಗಂಟೆಗೆ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.",
+					"ml": "പൂനെയിൽ ജോലി ഒമ്പത് മണിക്ക് തുടങ്ങുന്നു.",
+					"or": "ପୁଣେରେ କାମ ନଅଟାରେ ଆରମ୍ଭ ହୁଏ.",
+					"as": "পুনেত কাম ন বজাত আৰম্ভ হয়."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a1-day-jamais",
+			"french": "ne ... jamais",
+			"gender": "none",
+			"ipa": "nə ʒa.mɛ",
+			"hindiGloss": "कभी नहीं",
+			"englishGloss": "never",
+			"glosses": {
+				"hi": "कभी नहीं",
+				"en": "never",
+				"bn": "কখনও না",
+				"mr": "कधीही नाही",
+				"gu": "ક્યારેય નહીં",
+				"pa": "ਕਦੇ ਨਹੀਂ",
+				"ta": "ஒருபோதும் இல்லை",
+				"te": "ఎప్పుడూ కాదు",
+				"kn": "ಎಂದಿಗೂ ಇಲ್ಲ",
+				"ml": "ഒരിക്കലും ഇല്ല",
+				"or": "କେବେ ନୁହେଁ",
+				"as": "কেতিয়াও নহয়"
+			},
+			"forms": ["jamais"],
+			"example": {
+				"french": "Kabir ne boit jamais de café le soir.",
+				"englishGloss": "Kabir never drinks coffee in the evening.",
+				"glosses": {
+					"hi": "कबीर शाम को कभी कॉफ़ी नहीं पीता।",
+					"en": "Kabir never drinks coffee in the evening.",
+					"bn": "কবির সন্ধ্যায় কখনও কফি পান করে না.",
+					"mr": "कबीर संध्याकाळी कधीही कॉफी पीत नाही.",
+					"gu": "કબીર સાંજે ક્યારેય કોફી પીતો નથી.",
+					"pa": "ਕਬੀਰ ਸ਼ਾਮ ਨੂੰ ਕਦੇ ਕੌਫ਼ੀ ਨਹੀਂ ਪੀਂਦਾ.",
+					"ta": "கபீர் மாலையில் ஒருபோதும் காபி குடிப்பதில்லை.",
+					"te": "కబీర్ సాయంత్రం ఎప్పుడూ కాఫీ తాగడు.",
+					"kn": "ಕಬೀರ್ ಸಂಜೆ ಎಂದಿಗೂ ಕಾಫಿ ಕುಡಿಯುವುದಿಲ್ಲ.",
+					"ml": "കബീർ വൈകുന്നേരം ഒരിക്കലും കാപ്പി കുടിക്കാറില്ല.",
+					"or": "କବୀର ସନ୍ଧ୍ୟାରେ କେବେ କଫି ପିଅନ୍ତି ନାହିଁ.",
+					"as": "কবীৰে সন্ধিয়া কেতিয়াও কফি নাখায়."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a1-day-parfois",
+			"french": "parfois",
+			"gender": "none",
+			"ipa": "paʁ.fwa",
+			"hindiGloss": "कभी-कभी",
+			"englishGloss": "sometimes",
+			"glosses": {
+				"hi": "कभी-कभी",
+				"en": "sometimes",
+				"bn": "মাঝে মাঝে",
+				"mr": "कधीकधी",
+				"gu": "ક્યારેક",
+				"pa": "ਕਦੇ-ਕਦੇ",
+				"ta": "சில சமயங்களில்",
+				"te": "కొన్నిసార్లు",
+				"kn": "ಕೆಲವೊಮ್ಮೆ",
+				"ml": "ചിലപ്പോൾ",
+				"or": "କେବେକେବେ",
+				"as": "কেতিয়াবা"
+			},
+			"example": {
+				"french": "Parfois, je lis un roman avant de dormir.",
+				"englishGloss": "Sometimes, I read a novel before sleeping.",
+				"glosses": {
+					"hi": "कभी-कभी मैं सोने से पहले एक उपन्यास पढ़ता हूँ।",
+					"en": "Sometimes, I read a novel before sleeping.",
+					"bn": "মাঝে মাঝে আমি ঘুমানোর আগে একটি উপন্যাস পড়ি.",
+					"mr": "कधीकधी मी झोपण्यापूर्वी एक कादंबरी वाचतो.",
+					"gu": "ક્યારેક હું સૂતાં પહેલાં એક નવલકથા વાંચું છું.",
+					"pa": "ਕਦੇ-ਕਦੇ ਮੈਂ ਸੌਣ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਨਾਵਲ ਪੜ੍ਹਦਾ ਹਾਂ.",
+					"ta": "சில சமயங்களில் நான் தூங்குவதற்கு முன் ஒரு நாவல் படிக்கிறேன்.",
+					"te": "కొన్నిసార్లు నేను నిద్రపోయే ముందు ఒక నవల చదువుతాను.",
+					"kn": "ಕೆಲವೊಮ್ಮೆ ನಾನು ಮಲಗುವ ಮೊದಲು ಒಂದು ಕಾದಂಬರಿ ಓದುತ್ತೇನೆ.",
+					"ml": "ചിലപ്പോൾ ഞാൻ ഉറങ്ങുന്നതിന് മുമ്പ് ഒരു നോവൽ വായിക്കാറുണ്ട്.",
+					"or": "କେବେକେବେ ମୁଁ ଶୋଇବା ପୂର୍ବରୁ ଗୋଟିଏ ଉପନ୍ୟାସ ପଢ଼େ.",
+					"as": "কেতিয়াবা মই শোৱাৰ আগতে এখন উপন্যাস পঢ়োঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a1-day-semaine",
+			"french": "la semaine",
+			"gender": "feminine",
+			"ipa": "la sə.mɛn",
+			"hindiGloss": "सप्ताह / हफ़्ता",
+			"englishGloss": "the week",
+			"glosses": {
+				"hi": "सप्ताह / हफ़्ता",
+				"en": "the week",
+				"bn": "সপ্তাহ",
+				"mr": "आठवडा",
+				"gu": "અઠવાડિયું",
+				"pa": "ਹਫ਼ਤਾ",
+				"ta": "வாரம்",
+				"te": "వారం",
+				"kn": "ವಾರ",
+				"ml": "ആഴ്ച",
+				"or": "ସପ୍ତାହ",
+				"as": "সপ্তাহ"
+			},
+			"forms": ["semaine", "semaines"],
+			"example": {
+				"french": "Pendant la semaine, je travaille à distance.",
+				"englishGloss": "During the week, I work remotely.",
+				"glosses": {
+					"hi": "हफ़्ते के दौरान मैं घर से काम करता हूँ।",
+					"en": "During the week, I work remotely.",
+					"bn": "সপ্তাহের দিনগুলোতে আমি দূর থেকে কাজ করি.",
+					"mr": "आठवड्यादरम्यान मी घरून काम करतो.",
+					"gu": "અઠવાડિયા દરમિયાન હું દૂરથી કામ કરું છું.",
+					"pa": "ਹਫ਼ਤੇ ਦੌਰਾਨ ਮੈਂ ਦੂਰੋਂ ਕੰਮ ਕਰਦਾ ਹਾਂ.",
+					"ta": "வார நாட்களில் நான் தொலைவிலிருந்து வேலை செய்கிறேன்.",
+					"te": "వారం రోజుల్లో నేను దూరం నుండే పని చేస్తాను.",
+					"kn": "ವಾರದ ದಿನಗಳಲ್ಲಿ ನಾನು ದೂರದಿಂದಲೇ ಕೆಲಸ ಮಾಡುತ್ತೇನೆ.",
+					"ml": "ആഴ്ചയിലെ ദിവസങ്ങളിൽ ഞാൻ ദൂരെ നിന്ന് ജോലി ചെയ്യുന്നു.",
+					"or": "ସପ୍ତାହ ମଧ୍ୟରେ ମୁଁ ଘରୁ କାମ କରେ.",
+					"as": "সপ্তাহৰ দিনবোৰত মই দূৰৰ পৰা কাম কৰোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a1-day-midi",
+			"french": "midi",
+			"gender": "masculine",
+			"ipa": "mi.di",
+			"hindiGloss": "दोपहर बारह बजे",
+			"englishGloss": "noon / midday",
+			"glosses": {
+				"hi": "दोपहर बारह बजे",
+				"en": "noon / midday",
+				"bn": "দুপুর বারোটা",
+				"mr": "दुपारी बारा वाजता",
+				"gu": "બપોરના બાર વાગ્યે",
+				"pa": "ਦੁਪਹਿਰ ਬਾਰਾਂ ਵਜੇ",
+				"ta": "நண்பகல்",
+				"te": "మధ్యాహ్నం పన్నెండు గంటలు",
+				"kn": "ಮಧ್ಯಾಹ್ನ",
+				"ml": "ഉച്ച",
+				"or": "ମଧ୍ୟାହ୍ନ",
+				"as": "দুপৰীয়া"
+			},
+			"example": {
+				"french": "À midi, on déjeune ensemble à la cantine.",
+				"englishGloss": "At noon, we have lunch together at the canteen.",
+				"glosses": {
+					"hi": "दोपहर बारह बजे हम कैंटीन में साथ खाना खाते हैं।",
+					"en": "At noon, we have lunch together at the canteen.",
+					"bn": "দুপুরে আমরা ক্যান্টিনে একসঙ্গে খাবার খাই.",
+					"mr": "दुपारी आम्ही कॅन्टीनमध्ये एकत्र जेवण करतो.",
+					"gu": "બપોરે અમે કેન્ટીનમાં સાથે જમીએ છીએ.",
+					"pa": "ਦੁਪਹਿਰ ਨੂੰ ਅਸੀਂ ਕੰਟੀਨ ਵਿੱਚ ਇਕੱਠੇ ਖਾਣਾ ਖਾਂਦੇ ਹਾਂ.",
+					"ta": "நண்பகலில் நாங்கள் உணவகத்தில் ஒன்றாக மதிய உணவு சாப்பிடுகிறோம்.",
+					"te": "మధ్యాహ్నం మేము క్యాంటీన్‌లో కలిసి భోజనం చేస్తాము.",
+					"kn": "ಮಧ್ಯಾಹ್ನ ನಾವು ಕ್ಯಾಂಟೀನ್‌ನಲ್ಲಿ ಒಟ್ಟಿಗೆ ಊಟ ಮಾಡುತ್ತೇವೆ.",
+					"ml": "ഉച്ചയ്ക്ക് ഞങ്ങൾ കാന്റീനിൽ ഒരുമിച്ച് ഭക്ഷണം കഴിക്കുന്നു.",
+					"or": "ମଧ୍ୟାହ୍ନରେ ଆମେ କ୍ୟାଣ୍ଟିନରେ ଏକାଠି ଖାଉ.",
+					"as": "দুপৰীয়া আমি কেণ্টিনত একেলগে আহাৰ খাওঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenInteraction", "listening"]
+		},
+		{
+			"id": "a1-day-nuit",
+			"french": "la nuit",
+			"gender": "feminine",
+			"ipa": "la nɥi",
+			"hindiGloss": "रात",
+			"englishGloss": "the night",
+			"glosses": {
+				"hi": "रात",
+				"en": "the night",
+				"bn": "রাত",
+				"mr": "रात्र",
+				"gu": "રાત",
+				"pa": "ਰਾਤ",
+				"ta": "இரவு",
+				"te": "రాత్రి",
+				"kn": "ರಾತ್ರಿ",
+				"ml": "രാത്രി",
+				"or": "ରାତି",
+				"as": "ৰাতি"
+			},
+			"forms": ["nuit", "nuits"],
+			"example": {
+				"french": "La nuit, le quartier de Kochi est très calme.",
+				"englishGloss": "At night, the neighbourhood in Kochi is very quiet.",
+				"glosses": {
+					"hi": "रात में कोच्चि का यह इलाक़ा बहुत शांत रहता है।",
+					"en": "At night, the neighbourhood in Kochi is very quiet.",
+					"bn": "রাতে কোচির পাড়াটি খুব শান্ত থাকে.",
+					"mr": "रात्री कोचीमधील परिसर खूप शांत असतो.",
+					"gu": "રાત્રે કોચીનો વિસ્તાર ખૂબ શાંત હોય છે.",
+					"pa": "ਰਾਤ ਨੂੰ ਕੋਚੀ ਦਾ ਇਲਾਕਾ ਬਹੁਤ ਸ਼ਾਂਤ ਰਹਿੰਦਾ ਹੈ.",
+					"ta": "இரவில் கொச்சியின் அந்தப் பகுதி மிகவும் அமைதியாக இருக்கும்.",
+					"te": "రాత్రి సమయంలో కొచ్చిలోని ఈ ప్రాంతం చాలా ప్రశాంతంగా ఉంటుంది.",
+					"kn": "ರಾತ್ರಿ ಕೊಚ್ಚಿಯ ಆ ಪ್ರದೇಶವು ತುಂಬಾ ಶಾಂತವಾಗಿರುತ್ತದೆ.",
+					"ml": "രാത്രിയിൽ കൊച്ചിയിലെ ആ പ്രദേശം വളരെ ശാന്തമാണ്.",
+					"or": "ରାତିରେ କୋଚିର ଅଞ୍ଚଳଟି ବହୁତ ଶାନ୍ତ ରହେ.",
+					"as": "ৰাতি কোচিৰ অঞ্চলটো বৰ শান্ত হৈ থাকে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a1-day-dejeuner",
+			"french": "déjeuner",
+			"gender": "none",
+			"ipa": "de.ʒœ.ne",
+			"hindiGloss": "दोपहर का खाना खाना",
+			"englishGloss": "to have lunch",
+			"glosses": {
+				"hi": "दोपहर का खाना खाना",
+				"en": "to have lunch",
+				"bn": "দুপুরের খাবার খাওয়া",
+				"mr": "दुपारचे जेवण करणे",
+				"gu": "બપોરનું ભોજન કરવું",
+				"pa": "ਦੁਪਹਿਰ ਦਾ ਖਾਣਾ ਖਾਣਾ",
+				"ta": "மதிய உணவு உண்ணுதல்",
+				"te": "మధ్యాహ్న భోజనం చేయడం",
+				"kn": "ಮಧ್ಯಾಹ್ನದ ಊಟ ಮಾಡುವುದು",
+				"ml": "ഉച്ചഭക്ഷണം കഴിക്കുക",
+				"or": "ମଧ୍ୟାହ୍ନ ଭୋଜନ କରିବା",
+				"as": "দুপৰীয়াৰ আহাৰ খোৱা"
+			},
+			"forms": ["déjeune", "déjeunes", "déjeunons", "déjeunez", "déjeunent"],
+			"example": {
+				"french": "Pranav déjeune vers treize heures avec ses collègues.",
+				"englishGloss": "Pranav has lunch around one o'clock with his colleagues.",
+				"glosses": {
+					"hi": "प्रणव अपने सहकर्मियों के साथ दोपहर एक बजे के आसपास खाना खाता है।",
+					"en": "Pranav has lunch around one o'clock with his colleagues.",
+					"bn": "প্রণব সহকর্মীদের সঙ্গে দুপুর একটার দিকে খাবার খায়.",
+					"mr": "प्रणव सहकाऱ्यांसोबत दुपारी एक वाजण्याच्या सुमारास जेवतो.",
+					"gu": "પ્રણવ તેના સાથીદારો સાથે બપોરે એક વાગ્યાની આસપાસ જમે છે.",
+					"pa": "ਪ੍ਰਣਵ ਆਪਣੇ ਸਹਿਕਰਮੀਆਂ ਨਾਲ ਦੁਪਹਿਰ ਇੱਕ ਵਜੇ ਦੇ ਕਰੀਬ ਖਾਣਾ ਖਾਂਦਾ ਹੈ.",
+					"ta": "பிரணவ் தனது சக ஊழியர்களுடன் பிற்பகல் ஒரு மணியளவில் மதிய உணவு சாப்பிடுகிறான்.",
+					"te": "ప్రణవ్ తన సహోద్యోగులతో మధ్యాహ్నం ఒంటి గంట ప్రాంతంలో భోజనం చేస్తాడు.",
+					"kn": "ಪ್ರಣವ್ ತನ್ನ ಸಹೋದ್ಯೋಗಿಗಳೊಂದಿಗೆ ಮಧ್ಯಾಹ್ನ ಒಂದು ಗಂಟೆ ಸುಮಾರಿಗೆ ಊಟ ಮಾಡುತ್ತಾನೆ.",
+					"ml": "പ്രണവ് സഹപ്രവർത്തകരോടൊപ്പം ഉച്ചയ്ക്ക് ഒരു മണിയോടെ ഉച്ചഭക്ഷണം കഴിക്കുന്നു.",
+					"or": "ପ୍ରଣବ ସହକର୍ମୀଙ୍କ ସହିତ ଗୋଟାଏ ବେଳେ ମଧ୍ୟାହ୍ନ ଭୋଜନ କରନ୍ତି.",
+					"as": "প্ৰণৱে সহকৰ্মীসকলৰ সৈতে দিনৰ এক বজাৰ ওচৰত দুপৰীয়াৰ আহাৰ খায়."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenInteraction"]
+		},
+		{
+			"id": "a1-day-diner",
+			"french": "dîner",
+			"gender": "none",
+			"ipa": "di.ne",
+			"hindiGloss": "रात का खाना खाना",
+			"englishGloss": "to have dinner",
+			"glosses": {
+				"hi": "रात का खाना खाना",
+				"en": "to have dinner",
+				"bn": "রাতের খাবার খাওয়া",
+				"mr": "रात्रीचे जेवण करणे",
+				"gu": "રાત્રિભોજન કરવું",
+				"pa": "ਰਾਤ ਦਾ ਖਾਣਾ ਖਾਣਾ",
+				"ta": "இரவு உணவு உண்ணுதல்",
+				"te": "రాత్రి భోజనం చేయడం",
+				"kn": "ರಾತ್ರಿ ಊಟ ಮಾಡುವುದು",
+				"ml": "അത്താഴം കഴിക്കുക",
+				"or": "ରାତ୍ରୀଭୋଜନ କରିବା",
+				"as": "ৰাতিৰ আহাৰ খোৱা"
+			},
+			"forms": ["dîne", "dînes", "dînons", "dînez", "dînent"],
+			"example": {
+				"french": "Chez nous, on dîne tôt, à vingt heures.",
+				"englishGloss": "At our place, we have dinner early, at eight in the evening.",
+				"glosses": {
+					"hi": "हमारे घर में हम जल्दी, रात आठ बजे खाना खाते हैं।",
+					"en": "At our place, we have dinner early, at eight in the evening.",
+					"bn": "আমাদের বাড়িতে আমরা তাড়াতাড়ি, রাত আটটায় রাতের খাবার খাই.",
+					"mr": "आमच्या घरी आम्ही लवकर, रात्री आठ वाजता जेवतो.",
+					"gu": "અમારે ત્યાં અમે વહેલા, રાત્રે આઠ વાગ્યે જમીએ છીએ.",
+					"pa": "ਸਾਡੇ ਘਰ ਅਸੀਂ ਜਲਦੀ, ਰਾਤ ਅੱਠ ਵਜੇ ਖਾਣਾ ਖਾਂਦੇ ਹਾਂ.",
+					"ta": "எங்கள் வீட்டில் இரவு எட்டு மணிக்கே சீக்கிரமாக உணவு சாப்பிடுவோம்.",
+					"te": "మా ఇంట్లో రాత్రి ఎనిమిది గంటలకే త్వరగా భోజనం చేస్తాము.",
+					"kn": "ನಮ್ಮ ಮನೆಯಲ್ಲಿ ರಾತ್ರಿ ಎಂಟು ಗಂಟೆಗೇ ಬೇಗನೆ ಊಟ ಮಾಡುತ್ತೇವೆ.",
+					"ml": "ഞങ്ങളുടെ വീട്ടിൽ രാത്രി എട്ട് മണിക്ക് നേരത്തെ അത്താഴം കഴിക്കുന്നു.",
+					"or": "ଆମ ଘରେ ଆମେ ଶୀଘ୍ର ରାତି ଆଠଟାରେ ଖାଉ.",
+					"as": "আমাৰ ঘৰত আমি সোনকালে ৰাতি আঠ বজাত আহাৰ খাওঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenInteraction"]
+		},
+		{
+			"id": "a1-day-dormir",
+			"french": "dormir",
+			"gender": "none",
+			"ipa": "dɔʁ.miʁ",
+			"hindiGloss": "सोना",
+			"englishGloss": "to sleep",
+			"glosses": {
+				"hi": "सोना",
+				"en": "to sleep",
+				"bn": "ঘুমানো",
+				"mr": "झोपणे",
+				"gu": "સૂવું",
+				"pa": "ਸੌਣਾ",
+				"ta": "தூங்குதல்",
+				"te": "నిద్రపోవడం",
+				"kn": "ನಿದ್ರೆ ಮಾಡುವುದು",
+				"ml": "ഉറങ്ങുക",
+				"or": "ଶୋଇବା",
+				"as": "শোৱা"
+			},
+			"forms": ["dors", "dort", "dormons", "dormez", "dorment"],
+			"example": {
+				"french": "Les enfants dorment huit heures chaque nuit.",
+				"englishGloss": "The children sleep eight hours every night.",
+				"glosses": {
+					"hi": "बच्चे हर रात आठ घंटे सोते हैं।",
+					"en": "The children sleep eight hours every night.",
+					"bn": "বাচ্চারা প্রতি রাতে আট ঘণ্টা ঘুমায়.",
+					"mr": "मुले दररोज रात्री आठ तास झोपतात.",
+					"gu": "બાળકો દરરોજ રાત્રે આઠ કલાક સૂવે છે.",
+					"pa": "ਬੱਚੇ ਹਰ ਰਾਤ ਅੱਠ ਘੰਟੇ ਸੌਂਦੇ ਹਨ.",
+					"ta": "குழந்தைகள் ஒவ்வொரு இரவும் எட்டு மணி நேரம் தூங்குகிறார்கள்.",
+					"te": "పిల్లలు ప్రతి రాత్రి ఎనిమిది గంటలు నిద్రపోతారు.",
+					"kn": "ಮಕ್ಕಳು ಪ್ರತಿ ರಾತ್ರಿ ಎಂಟು ಗಂಟೆ ನಿದ್ರೆ ಮಾಡುತ್ತಾರೆ.",
+					"ml": "കുട്ടികൾ എല്ലാ രാത്രിയും എട്ട് മണിക്കൂർ ഉറങ്ങുന്നു.",
+					"or": "ପିଲାମାନେ ପ୍ରତି ରାତିରେ ଆଠ ଘଣ୍ଟା ଶୁଅନ୍ତି.",
+					"as": "ল'ৰা-ছোৱালীবোৰে প্ৰতি ৰাতি আঠ ঘণ্টা শোৱে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenProduction"]
 		}
 	],
 	"exercises": [
@@ -282,59 +634,61 @@
 			"type": "cloze",
 			"id": "a1-u10-ex1",
 			"cardId": "a1-day-souvent",
-			"hint": "Frequency word for 'often', placed after the verb.",
-			"coachNote": "Describe a typical day and how often you do things (A1: can describe daily routines and habits simply).",
-			"text": "Say you often eat dal: « Je mange {{}} du dal. »",
+			"hint": "Frequency adverb meaning \"often\", placed right after « mange ».",
+			"coachNote": "French puts short frequency adverbs like « souvent » and « toujours » directly after the conjugated verb.",
+			"text": "Je mange {{}} du dal le dimanche.",
 			"answer": "souvent",
 			"accept": ["souvent"]
 		},
 		{
 			"type": "conjugation",
 			"id": "a1-u10-ex2",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe a typical day and how often you do things (A1: can describe daily routines and habits simply).",
+			"cardId": "a1-day-travail",
+			"hint": "Regular -er verb ending for « je ».",
+			"coachNote": "For habits and routines, French uses the simple present (no separate continuous or habitual form).",
 			"verb": "travailler",
 			"pronoun": "je",
 			"prompt": "Habit (present): Je ___ tous les jours.",
 			"answer": "travaille",
-			"accept": []
+			"accept": ["travaille"]
 		},
 		{
 			"type": "mcq",
 			"id": "a1-u10-ex3",
 			"cardId": "a1-day-matin",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe a typical day and how often you do things (A1: can describe daily routines and habits simply).",
+			"hint": "Contrast with « le soir » (evening) and « la nuit » (night).",
+			"coachNote": "« Le matin » without a preposition means \"in the morning\" as a habit.",
 			"prompt": "« Le matin » means…",
 			"options": ["in the morning", "in the evening", "at night", "tomorrow"],
 			"answerIndex": 0,
-			"explanation": "le matin = the morning; le soir = the evening."
+			"explanation": "« le matin » is the morning, « le soir » is the evening, and « la nuit » is the night."
 		},
 		{
 			"type": "translation",
 			"id": "a1-u10-ex4",
 			"cardId": "a1-day-tousles",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe a typical day and how often you do things (A1: can describe daily routines and habits simply).",
+			"hint": "Three-word plural expression using « jour ».",
+			"coachNote": "« jour » is masculine, so use « tous les jours » (all the days).",
 			"prompt": "every day",
 			"direction": "en-fr",
 			"answer": "tous les jours",
-			"accept": ["tous les jours"]
+			"accept": ["tous les jours", "chaque jour"]
 		},
 		{
 			"type": "reorder",
 			"id": "a1-u10-ex5",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe a typical day and how often you do things (A1: can describe daily routines and habits simply).",
-			"prompt": "Build: “In the evening, I watch a film.”",
+			"cardId": "a1-day-soir",
+			"hint": "Open with the time phrase, then subject + verb + article + noun.",
+			"coachNote": "« regarder » means to watch directly without needing \"at\".",
+			"prompt": "Build: \"In the evening, I watch a film.\"",
 			"words": ["Le", "soir", "je", "regarde", "un", "film"]
 		},
 		{
 			"type": "matching",
 			"id": "a1-u10-ex6",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe a typical day and how often you do things (A1: can describe daily routines and habits simply).",
-			"prompt": "Match the frequency/time words to English.",
+			"hint": "Pair each French frequency or time expression with its English equivalent.",
+			"coachNote": "Keep « souvent » (often) distinct from « parfois » (sometimes).",
+			"prompt": "Match the frequency and time words to English.",
 			"pairs": [
 				{
 					"left": "souvent",
@@ -345,14 +699,110 @@
 					"right": "always"
 				},
 				{
+					"left": "parfois",
+					"right": "sometimes"
+				},
+				{
 					"left": "le matin",
 					"right": "the morning"
 				},
 				{
-					"left": "le soir",
-					"right": "the evening"
+					"left": "la nuit",
+					"right": "the night"
 				}
 			]
+		},
+		{
+			"type": "mcq",
+			"id": "a1-u10-ex7",
+			"cardId": "a1-day-jamais",
+			"hint": "Wrap the conjugated verb with « ne ... jamais » and drop « du » to « de ».",
+			"coachNote": "After « ne ... jamais », partitive articles (du / de la / des) become « de ».",
+			"prompt": "How do you say \"Kabir never drinks coffee in the evening\"?",
+			"options": [
+				"Kabir ne boit jamais de café le soir.",
+				"Kabir boit ne jamais du café le soir.",
+				"Kabir ne jamais boit café le soir.",
+				"Kabir jamais ne boit du café le soir."
+			],
+			"answerIndex": 0,
+			"explanation": "Place « ne » before the verb and « jamais » right after it; « du » becomes « de » in negation."
+		},
+		{
+			"type": "gender",
+			"id": "a1-u10-ex8",
+			"cardId": "a1-day-nuit",
+			"hint": "Think of « bonne nuit ! ».",
+			"coachNote": "« nuit » is feminine, unlike « le matin », « le midi », and « le soir ».",
+			"noun": "nuit",
+			"answer": "feminine",
+			"articleStyle": "definite"
+		},
+		{
+			"type": "gender",
+			"id": "a1-u10-ex9",
+			"cardId": "a1-day-travail",
+			"hint": "Nouns ending in -ail are normally masculine.",
+			"coachNote": "The plural of « travail » is irregular: « les travaux ».",
+			"noun": "travail",
+			"answer": "masculine",
+			"articleStyle": "definite"
+		},
+		{
+			"type": "conjugation",
+			"id": "a1-u10-ex10",
+			"cardId": "a1-day-dejeuner",
+			"hint": "Regular -er verb ending for « nous ».",
+			"coachNote": "Watch the acute accent on the first é: « nous déjeunons ».",
+			"verb": "déjeuner",
+			"pronoun": "nous",
+			"prompt": "Routine: À midi, nous ___ ensemble.",
+			"answer": "déjeunons",
+			"accept": ["déjeunons", "dejeunons"]
+		},
+		{
+			"type": "conjugation",
+			"id": "a1-u10-ex11",
+			"cardId": "a1-day-dormir",
+			"hint": "The stem returns to « dorm- » for plural subjects.",
+			"coachNote": "« dormir » drops the -m in singular (je dors, il dort) but keeps it in plural (nous dormons, ils dorment).",
+			"verb": "dormir",
+			"pronoun": "ils",
+			"prompt": "Routine: Les enfants ___ huit heures.",
+			"answer": "dorment",
+			"accept": ["dorment"]
+		},
+		{
+			"type": "cloze",
+			"id": "a1-u10-ex12",
+			"cardId": "a1-day-diner",
+			"hint": "Conjugate « dîner » for « on » (same ending as il / elle).",
+			"coachNote": "Notice the circumflex on î in « dîner » and « on dîne ».",
+			"text": "Chez nous, on {{}} vers vingt heures.",
+			"answer": "dîne",
+			"accept": ["dîne", "dine"]
+		},
+		{
+			"type": "dictation",
+			"id": "a1-u10-ex13",
+			"cardId": "a1-day-toujours",
+			"hint": "Listen for the elision in « à l'heure » (on time).",
+			"coachNote": "The final -s of « toujours » is silent here before « à » in careful slow speech, though liaison occurs in rapid speech.",
+			"audioText": "Diya est toujours à l'heure au bureau.",
+			"answer": "Diya est toujours à l'heure au bureau.",
+			"accept": [
+				"Diya est toujours à l'heure au bureau.",
+				"Diya est toujours à l'heure au bureau",
+				"diya est toujours a l'heure au bureau"
+			]
+		},
+		{
+			"type": "speak",
+			"id": "a1-u10-ex14",
+			"cardId": "a1-day-tousles",
+			"hint": "Keep the rhythm even and silence the -s in « jours ».",
+			"coachNote": "Practise pairing a time phrase (« Le matin ») with a frequency phrase (« tous les jours »).",
+			"phrase": "Le matin, je bois du thé et je travaille tous les jours."
 		}
 	]
 }

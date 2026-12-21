@@ -12,8 +12,8 @@
 			"options": [
 				"« sommes arrivés » — the event; « faisait » is the backdrop",
 				"« faisait » — the event; « sommes arrivés » is the backdrop",
-				"Both are imparfait",
-				"Both are passé composé"
+				"Both verbs are in the imparfait",
+				"Both verbs are in the passé composé"
 			],
 			"answerIndex": 0
 		}
@@ -36,26 +36,27 @@
 				"ta": "பயணம்",
 				"te": "ప్రయాణం",
 				"kn": "ಪ್ರಯಾಣ",
-				"ml": "യാത്ര / സഞ്ചാരം",
+				"ml": "യാത്ര",
 				"or": "ଯାତ୍ରା / ଭ୍ରମଣ",
 				"as": "ভ্ৰমণ / যাত্ৰা"
 			},
+			"forms": ["voyage", "voyages", "un voyage", "voyager"],
 			"example": {
-				"french": "Notre voyage à Pondichéry était magnifique.",
-				"englishGloss": "Our trip to Pondicherry was wonderful.",
+				"french": "Notre voyage à Pondichéry était vraiment magnifique.",
+				"englishGloss": "Our trip to Pondicherry was truly wonderful.",
 				"glosses": {
-					"hi": "पॉन्डिचेरी की हमारी यात्रा शानदार थी।",
-					"en": "Our trip to Pondicherry was wonderful.",
-					"bn": "যাত্রা / ভ্রমণ",
-					"mr": "पॉन्डिचेरीचा आमचा प्रवास अप्रतिम होता.",
-					"gu": "પોંડિચેરીની અમારી મુસાફરી શાનદાર હતી.",
-					"pa": "ਪਾਂਡੀਚੇਰੀ ਦੀ ਸਾਡੀ ਯਾਤਰਾ ਸ਼ਾਨਦਾਰ ਸੀ।",
-					"ta": "பாண்டிச்சேரிக்கான எங்கள் பயணம் அற்புதமாக இருந்தது.",
-					"te": "పాండిచేరీకి మా ప్రయాణం అద్భుతంగా ఉంది.",
-					"kn": "ಪಾಂಡಿಚೇರಿಗೆ ನಮ್ಮ ಪ್ರಯಾಣ ಅದ್ಭುತವಾಗಿತ್ತು.",
-					"ml": "ഞങ്ങളുടെ പോണ്ടിച്ചേരി യാത്ര അതിമനോഹരമായിരുന്നു.",
-					"or": "ଆମର ପଣ୍ଡିଚେରୀ ଯାତ୍ରା ଚମତ୍କାର ଥିଲା।",
-					"as": "আমাৰ পণ্ডিচেৰী ভ্ৰমণ চমৎকাৰ আছিল।"
+					"hi": "पॉन्डिचेरी की हमारी यात्रा सच में शानदार थी।",
+					"en": "Our trip to Pondicherry was truly wonderful.",
+					"bn": "পণ্ডিচেরিতে আমাদের ভ্রমণ সত্যিই চমৎকার ছিল.",
+					"mr": "पॉन्डिचेरीचा आमचा प्रवास खरोखर अप्रतिम होता.",
+					"gu": "પોંડિચેરીની અમારી મુસાફરી ખરેખર શાનદાર હતી.",
+					"pa": "ਪਾਂਡੀਚੇਰੀ ਦੀ ਸਾਡੀ ਯਾਤਰਾ ਸੱਚਮੁੱਚ ਸ਼ਾਨਦਾਰ ਸੀ.",
+					"ta": "பாண்டிச்சேரிக்கான எங்கள் பயணம் உண்மையிலேயே அற்புதமாக இருந்தது.",
+					"te": "పాండిచేరీకి మా ప్రయాణం నిజంగా అద్భుతంగా ఉంది.",
+					"kn": "ಪಾಂಡಿಚೇರಿಗೆ ನಮ್ಮ ಪ್ರಯಾಣ ನಿಜಕ್ಕೂ ಅದ್ಭುತವಾಗಿತ್ತು.",
+					"ml": "ഞങ്ങളുടെ പോണ്ടിച്ചേരി യാത്ര ശരിക്കും അതിമനോഹരമായിരുന്നു.",
+					"or": "ଆମର ପଣ୍ଡିଚେରୀ ଯାତ୍ରା ସତରେ ଚମତ୍କାର ଥିଲା.",
+					"as": "আমাৰ পণ্ডিচেৰী ভ্ৰমণ সঁচাকৈয়ে চমৎকাৰ আছিল."
 				}
 			},
 			"fauxAmi": false,
@@ -68,37 +69,48 @@
 			"gender": "none",
 			"ipa": "paʁ.tiʁ",
 			"hindiGloss": "रवाना होना / निकलना",
-			"englishGloss": "to leave / depart (être: nous sommes partis)",
+			"englishGloss": "to leave / depart",
 			"glosses": {
 				"hi": "रवाना होना / निकलना",
-				"en": "to leave / depart (être: nous sommes partis)",
+				"en": "to leave / depart",
 				"bn": "রওনা হওয়া / বেরিয়ে পড়া",
 				"mr": "निघणे / प्रस्थान करणे",
 				"gu": "રવાના થવું / નીકળવું",
 				"pa": "ਰਵਾਨਾ ਹੋਣਾ / ਨਿਕਲਣਾ",
 				"ta": "புறப்படுதல்",
 				"te": "బయలుదేరడం",
-				"kn": "ಹೊರಡುವುದು / ಪ್ರಯಾಣ ಆರಂಭಿಸುವುದು",
-				"ml": "പുറപ്പെടുക / യാത്രയാകുക (être: nous sommes partis)",
-				"or": "ଚାଲିଯିବା / ବାହାରିବା (être: nous sommes partis)",
-				"as": "ওলাই যোৱা / ৰাওনা হোৱা (être: nous sommes partis)"
+				"kn": "ಹೊರಡುವುದು",
+				"ml": "പുറപ്പെടുക",
+				"or": "ବାହାରିବା / ପ୍ରସ୍ଥାନ କରିବା",
+				"as": "ওলাই যোৱা / ৰাওনা হোৱা"
 			},
+			"forms": [
+				"pars",
+				"part",
+				"partons",
+				"partez",
+				"partent",
+				"parti",
+				"partie",
+				"partis",
+				"parties"
+			],
 			"example": {
 				"french": "Nous sommes partis de Chennai à six heures du matin.",
 				"englishGloss": "We left Chennai at six in the morning.",
 				"glosses": {
 					"hi": "हम सुबह छह बजे चेन्नई से रवाना हुए।",
 					"en": "We left Chennai at six in the morning.",
-					"bn": "রওনা হওয়া / বেরিয়ে পড়া",
+					"bn": "আমরা সকাল ছয়টায় চেন্নাই থেকে রওনা হলাম.",
 					"mr": "आम्ही सकाळी सहा वाजता चेन्नईहून निघालो.",
 					"gu": "અમે સવારે છ વાગ્યે ચેન્નઈથી નીકળ્યા.",
-					"pa": "ਅਸੀਂ ਸਵੇਰੇ ਛੇ ਵਜੇ ਚੇਨਈ ਤੋਂ ਰਵਾਨਾ ਹੋਏ।",
+					"pa": "ਅਸੀਂ ਸਵੇਰੇ ਛੇ ਵਜੇ ਚੇਨਈ ਤੋਂ ਰਵਾਨਾ ਹੋਏ.",
 					"ta": "நாங்கள் காலை ஆறு மணிக்கு சென்னையிலிருந்து புறப்பட்டோம்.",
-					"te": "మేము ఉదయం ఆరు గంటలకు చెన్నై నుండి బయలుదేరాం.",
+					"te": "మేము ఉదయం ఆరు గంటలకు చెన్నై నుండి బయలుదేరాము.",
 					"kn": "ನಾವು ಬೆಳಗ್ಗೆ ಆರು ಗಂಟೆಗೆ ಚೆನ್ನೈನಿಂದ ಹೊರಟೆವು.",
 					"ml": "ഞങ്ങൾ രാവിലെ ആറ് മണിക്ക് ചെന്നൈയിൽ നിന്ന് പുറപ്പെട്ടു.",
-					"or": "ଆମେ ସକାଳ ଛଅଟାରେ ଚେନ୍ନାଇରୁ ବାହାରିଲୁ।",
-					"as": "আমি পুৱা ছয় বজাত চেন্নাইৰ পৰা ওলাই গ'লোঁ।"
+					"or": "ଆମେ ସକାଳ ଛଅଟାରେ ଚେନ୍ନାଇରୁ ବାହାରିଲୁ.",
+					"as": "আমি পুৱা ছয় বজাত চেন্নাইৰ পৰা ওলাই গ'লোঁ."
 				}
 			},
 			"fauxAmi": false,
@@ -110,38 +122,39 @@
 			"french": "découvrir",
 			"gender": "none",
 			"ipa": "de.ku.vʁiʁ",
-			"hindiGloss": "खोजना / जानना (नया)",
-			"englishGloss": "to discover (past participle: découvert)",
+			"hindiGloss": "खोजना / नया जानना",
+			"englishGloss": "to discover",
 			"glosses": {
-				"hi": "खोजना / जानना (नया)",
-				"en": "to discover (past participle: découvert)",
+				"hi": "खोजना / नया जानना",
+				"en": "to discover",
 				"bn": "আবিষ্কার করা / নতুন কিছু জানা",
-				"mr": "शोधणे / नवीन काही जाणून घेणे",
+				"mr": "शोधणे / नवीन जाणून घेणे",
 				"gu": "શોધવું / નવું જાણવું",
 				"pa": "ਖੋਜਣਾ / ਨਵਾਂ ਜਾਣਨਾ",
-				"ta": "கண்டறிதல் / புதிதாய் அறிதல்",
-				"te": "కనుగొనడం / కొత్తగా తెలుసుకోవడం",
-				"kn": "ಕಂಡುಹಿಡಿಯುವುದು / ಹೊಸದನ್ನು ತಿಳಿಯುವುದು",
-				"ml": "കണ്ടെത്തുക (ഭൂതകാല രൂപം: découvert)",
-				"or": "ଆବିଷ୍କାର କରିବା (ଅତୀତ କୃଦନ୍ତ: découvert)",
-				"as": "আৱিষ্কাৰ কৰা (অতীত কৃদন্ত: découvert)"
+				"ta": "கண்டறிதல்",
+				"te": "కనుగొనడం",
+				"kn": "ಕಂಡುಹಿಡಿಯುವುದು",
+				"ml": "കണ്ടെത്തുക",
+				"or": "ଆବିଷ୍କାର କରିବା",
+				"as": "আৱিষ্কাৰ কৰা"
 			},
+			"forms": ["découvre", "découvres", "découvrons", "découvrez", "découvrent", "découvert"],
 			"example": {
-				"french": "Priya a découvert la cuisine française à Pondichéry.",
-				"englishGloss": "Priya discovered French cuisine in Pondicherry.",
+				"french": "Aisha a découvert la cuisine française à Pondichéry.",
+				"englishGloss": "Aisha discovered French cuisine in Pondicherry.",
 				"glosses": {
-					"hi": "प्रिया ने पॉन्डिचेरी में फ़्रांसीसी व्यंजन जाने।",
-					"en": "Priya discovered French cuisine in Pondicherry.",
-					"bn": "আবিষ্কার করা / নতুন কিছু জানা",
-					"mr": "प्रियाने पॉन्डिचेरीत फ्रेंच पाककृती अनुभवली.",
-					"gu": "પ્રિયાએ પોંડિચેરીમાં ફ્રેન્ચ ભોજન જાણ્યું.",
-					"pa": "ਪ੍ਰਿਯਾ ਨੇ ਪਾਂਡੀਚੇਰੀ ਵਿੱਚ ਫ਼ਰਾਂਸੀਸੀ ਖਾਣਾ ਜਾਣਿਆ।",
-					"ta": "பிரியா பாண்டிச்சேரியில் பிரெஞ்சு உணவைக் கண்டறிந்தாள்.",
-					"te": "ప్రియా పాండిచేరీలో ఫ్రెంచ్ వంటకాలను కనుగొంది.",
-					"kn": "ಪ್ರಿಯಾ ಪಾಂಡಿಚೇರಿಯಲ್ಲಿ ಫ್ರೆಂಚ್ ಅಡುಗೆಯನ್ನು ಕಂಡುಕೊಂಡಳು.",
-					"ml": "പ്രിയ പോണ്ടിച്ചേരിയിൽ വെച്ച് ഫ്രഞ്ച് പാചകരീതി കണ്ടെത്തി.",
-					"or": "ପ୍ରିୟା ପଣ୍ଡିଚେରୀରେ ଫରାସୀ ରୋଷେଇ ସହ ପରିଚିତ ହେଲା।",
-					"as": "প্ৰিয়াই পণ্ডিচেৰীত ফৰাচী ৰন্ধন-প্ৰণালী আৱিষ্কাৰ কৰিলে।"
+					"hi": "आयशा ने पॉन्डिचेरी में फ़्रांसीसी व्यंजनों को जाना।",
+					"en": "Aisha discovered French cuisine in Pondicherry.",
+					"bn": "আয়েশা পণ্ডিচেরিতে ফরাসি খাবারের স্বাদ পেল.",
+					"mr": "आयशाने पॉन्डिचेरीत फ्रेंच पाककृती अनुभवली.",
+					"gu": "આયશાએ પોંડિચેરીમાં ફ્રેન્ચ ભોજન જાણ્યું.",
+					"pa": "ਆਇਸ਼ਾ ਨੇ ਪਾਂਡੀਚੇਰੀ ਵਿੱਚ ਫ਼ਰਾਂਸੀਸੀ ਖਾਣਾ ਜਾਣਿਆ.",
+					"ta": "ஆயிஷா பாண்டிச்சேரியில் பிரெஞ்சு உணவைக் கண்டறிந்தாள்.",
+					"te": "ఆయిషా పాండిచేరీలో ఫ్రెంచ్ వంటకాలను కనుగొంది.",
+					"kn": "ಆಯಿಷಾ ಪಾಂಡಿಚೇರಿಯಲ್ಲಿ ಫ್ರೆಂಚ್ ಅಡುಗೆಯನ್ನು ಕಂಡುಕೊಂಡಳು.",
+					"ml": "ആയിഷ പോണ്ടിച്ചേരിയിൽ വെച്ച് ഫ്രഞ്ച് പാചകരീതി കണ്ടെത്തി.",
+					"or": "ଆୟେଶା ପଣ୍ଡିଚେରୀରେ ଫରାସୀ ଖାଦ୍ୟ ସହ ପରିଚିତ ହେଲା.",
+					"as": "আয়েশাই পণ্ডিচেৰীত ফৰাচী ৰন্ধন-প্ৰণালী আৱিষ্কাৰ কৰিলে."
 				}
 			},
 			"fauxAmi": false,
@@ -169,22 +182,23 @@
 				"or": "ଟିକେଟ",
 				"as": "টিকট"
 			},
+			"forms": ["billet", "billets", "un billet", "un billet de train"],
 			"example": {
-				"french": "Arjun a acheté un billet de train pour Pondichéry.",
-				"englishGloss": "Arjun bought a train ticket to Pondicherry.",
+				"french": "Nikhil a acheté un billet de train pour Pondichéry.",
+				"englishGloss": "Nikhil bought a train ticket to Pondicherry.",
 				"glosses": {
-					"hi": "अर्जुन ने पॉन्डिचेरी के लिए ट्रेन का टिकट खरीदा।",
-					"en": "Arjun bought a train ticket to Pondicherry.",
-					"bn": "টিকিট",
-					"mr": "अर्जुनने पॉन्डिचेरीसाठी ट्रेनचे तिकीट घेतले.",
-					"gu": "અર્જુને પોંડિચેરી માટે ટ્રેનની ટિકિટ ખરીદી.",
-					"pa": "ਅਰਜੁਨ ਨੇ ਪਾਂਡੀਚੇਰੀ ਲਈ ਟ੍ਰੇਨ ਦੀ ਟਿਕਟ ਖਰੀਦੀ।",
-					"ta": "அர்ஜுன் பாண்டிச்சேரிக்கு ரயில் டிக்கெட் வாங்கினான்.",
-					"te": "అర్జున్ పాండిచేరీకి రైలు టికెట్ కొన్నాడు.",
-					"kn": "ಅರ್ಜುನ್ ಪಾಂಡಿಚೇರಿಗೆ ರೈಲು ಟಿಕೆಟ್ ಖರೀದಿಸಿದನು.",
-					"ml": "അർജുൻ പോണ്ടിച്ചേരിയിലേക്ക് ഒരു ട്രെയിൻ ടിക്കറ്റ് വാങ്ങി.",
-					"or": "ଅର୍ଜୁନ ପଣ୍ଡିଚେରୀ ପାଇଁ ଗୋଟିଏ ଟ୍ରେନ ଟିକେଟ କିଣିଲା।",
-					"as": "অৰ্জুনে পণ্ডিচেৰীলৈ এখন ৰেলৰ টিকট কিনিলে।"
+					"hi": "निखिल ने पॉन्डिचेरी के लिए ट्रेन का टिकट खरीदा।",
+					"en": "Nikhil bought a train ticket to Pondicherry.",
+					"bn": "নিখিল পণ্ডিচেরির জন্য একটি ট্রেনের টিকিট কিনল.",
+					"mr": "निखिलने पॉन्डिचेरीसाठी रेल्वेचे तिकीट घेतले.",
+					"gu": "નિખિલે પોંડિચેરી માટે ટ્રેનની ટિકિટ ખરીદી.",
+					"pa": "ਨਿਖਿਲ ਨੇ ਪਾਂਡੀਚੇਰੀ ਲਈ ਰੇਲ ਦੀ ਟਿਕਟ ਖਰੀਦੀ.",
+					"ta": "நிகில் பாண்டிச்சேரிக்கு ரயில் டிக்கெட் வாங்கினான்.",
+					"te": "నిఖిల్ పాండిచేరీకి రైలు టికెట్ కొన్నాడు.",
+					"kn": "ನಿಖಿಲ್ ಪಾಂಡಿಚೇರಿಗೆ ರೈಲು ಟಿಕೆಟ್ ಖರೀದಿಸಿದನು.",
+					"ml": "നിഖിൽ പോണ്ടിച്ചേരിയിലേക്ക് ഒരു ട്രെയിൻ ടിക്കറ്റ് വാങ്ങി.",
+					"or": "ନିଖିଲ ପଣ୍ଡିଚେରୀ ପାଇଁ ଗୋଟିଏ ଟ୍ରେନ ଟିକେଟ କିଣିଲା.",
+					"as": "নিখিলে পণ্ডিচেৰীলৈ এখন ৰেলৰ টিকট কিনিলে."
 				}
 			},
 			"fauxAmi": false,
@@ -196,38 +210,39 @@
 			"french": "la plage",
 			"gender": "feminine",
 			"ipa": "la plaʒ",
-			"hindiGloss": "समुद्र तट / बीच",
+			"hindiGloss": "समुद्र तट",
 			"englishGloss": "the beach",
 			"glosses": {
-				"hi": "समुद्र तट / बीच",
+				"hi": "समुद्र तट",
 				"en": "the beach",
 				"bn": "সমুদ্র সৈকত",
-				"mr": "समुद्रकिनारा / बीच",
-				"gu": "દરિયાકિનારો / બીચ",
-				"pa": "ਸਮੁੰਦਰੀ ਕੰਢਾ / ਬੀਚ",
+				"mr": "समुद्रकिनारा",
+				"gu": "દરિયાકિનારો",
+				"pa": "ਸਮੁੰਦਰੀ ਕੰਢਾ",
 				"ta": "கடற்கரை",
-				"te": "సముద్ర తీరం / బీచ్",
-				"kn": "ಕಡಲ ತೀರ / ಬೀಚ್",
-				"ml": "കടൽത്തീരം / ബീച്ച്",
+				"te": "సముద్ర తీరం",
+				"kn": "ಕಡಲ ತೀರ",
+				"ml": "കടൽത്തീരം",
 				"or": "ବେଳାଭୂମି",
-				"as": "বেলাভূমি / সাগৰৰ পাৰ"
+				"as": "বেলাভূমি"
 			},
+			"forms": ["plage", "plages", "une plage", "à la plage"],
 			"example": {
 				"french": "À Goa, la plage était calme et il faisait chaud.",
 				"englishGloss": "In Goa, the beach was quiet and it was hot.",
 				"glosses": {
 					"hi": "गोवा में समुद्र तट शांत था और गर्मी थी।",
 					"en": "In Goa, the beach was quiet and it was hot.",
-					"bn": "সমুদ্র সৈকত",
+					"bn": "গোয়াতে সমুদ্র সৈকত শান্ত ছিল এবং গরম পড়ছিল.",
 					"mr": "गोव्यात समुद्रकिनारा शांत होता आणि उकाडा होता.",
 					"gu": "ગોવામાં દરિયાકિનારો શાંત હતો અને ગરમી હતી.",
-					"pa": "ਗੋਆ ਵਿੱਚ ਸਮੁੰਦਰੀ ਕੰਢਾ ਸ਼ਾਂਤ ਸੀ ਅਤੇ ਗਰਮੀ ਸੀ।",
+					"pa": "ਗੋਆ ਵਿੱਚ ਸਮੁੰਦਰੀ ਕੰਢਾ ਸ਼ਾਂਤ ਸੀ ਅਤੇ ਗਰਮੀ ਸੀ.",
 					"ta": "கோவாவில் கடற்கரை அமைதியாக இருந்தது, வெப்பமாகவும் இருந்தது.",
 					"te": "గోవాలో బీచ్ నిశ్శబ్దంగా ఉంది, వేడిగా కూడా ఉంది.",
 					"kn": "ಗೋವಾದಲ್ಲಿ ಕಡಲ ತೀರ ಶಾಂತವಾಗಿತ್ತು ಮತ್ತು ಸೆಕೆ ಇತ್ತು.",
 					"ml": "ഗോവയിൽ കടൽത്തീരം ശാന്തമായിരുന്നു, നല്ല ചൂടുമുണ്ടായിരുന്നു.",
-					"or": "ଗୋଆରେ ବେଳାଭୂମି ଶାନ୍ତ ଥିଲା ଏବଂ ଗରମ ହେଉଥିଲା।",
-					"as": "গোৱাত বেলাভূমিখন শান্ত আছিল আৰু গৰম পৰিছিল।"
+					"or": "ଗୋଆରେ ବେଳାଭୂମି ଶାନ୍ତ ଥିଲା ଏବଂ ଗରମ ହେଉଥିଲା.",
+					"as": "গোৱাত বেলাভূমিখন শান্ত আছিল আৰু গৰম পৰিছিল."
 				}
 			},
 			"fauxAmi": false,
@@ -255,22 +270,23 @@
 				"or": "ପର୍ବତ",
 				"as": "পাহাৰ / পৰ্বত"
 			},
+			"forms": ["montagne", "montagnes", "à la montagne"],
 			"example": {
-				"french": "Ananya a visité la montagne près de Manali.",
-				"englishGloss": "Ananya visited the mountains near Manali.",
+				"french": "Aditi a visité la montagne près de Manali.",
+				"englishGloss": "Aditi visited the mountains near Manali.",
 				"glosses": {
-					"hi": "अनन्या ने मनाली के पास पहाड़ देखे।",
-					"en": "Ananya visited the mountains near Manali.",
-					"bn": "পাহাড় / পর্বত",
-					"mr": "अनन्याने मनालीजवळचे डोंगर पाहिले.",
-					"gu": "અનન્યાએ મનાલી પાસેના પર્વત જોયા.",
-					"pa": "ਅਨੰਯਾ ਨੇ ਮਨਾਲੀ ਦੇ ਨੇੜੇ ਪਹਾੜ ਵੇਖੇ।",
-					"ta": "அனன்யா மணாலிக்கு அருகிலுள்ள மலையைப் பார்வையிட்டாள்.",
-					"te": "అనన్య మనాలీ దగ్గరున్న పర్వతాన్ని సందర్శించింది.",
-					"kn": "ಅನನ್ಯಾ ಮನಾಲಿ ಬಳಿಯ ಬೆಟ್ಟವನ್ನು ಭೇಟಿ ಮಾಡಿದಳು.",
-					"ml": "അനന്യ മണാലിക്കടുത്തുള്ള മലകൾ സന്ദർശിച്ചു.",
-					"or": "ଅନନ୍ୟା ମନାଲି ପାଖରେ ପର୍ବତ ବୁଲିଲା।",
-					"as": "অনন্যাই মানালীৰ ওচৰৰ পাহাৰ ভ্ৰমণ কৰিলে।"
+					"hi": "अदिति ने मनाली के पास पहाड़ देखे।",
+					"en": "Aditi visited the mountains near Manali.",
+					"bn": "অদিতি মানালির কাছে পাহাড় ঘুরে দেখেছে.",
+					"mr": "अदितीने मनालीजवळचे डोंगर पाहिले.",
+					"gu": "અદિતિએ મનાલી પાસેના પર્વત જોયા.",
+					"pa": "ਅਦਿਤੀ ਨੇ ਮਨਾਲੀ ਦੇ ਨੇੜੇ ਪਹਾੜ ਵੇਖੇ.",
+					"ta": "அதிதி மணாலிக்கு அருகிலுள்ள மலையைப் பார்வையிட்டாள்.",
+					"te": "అదితి మనాలీ దగ్గరున్న పర్వతాన్ని సందర్శించింది.",
+					"kn": "ಅದಿತಿ ಮನಾಲಿ ಬಳಿಯ ಬೆಟ್ಟಕ್ಕೆ ಭೇಟಿ ನೀಡಿದಳು.",
+					"ml": "അദിതി മണാലിക്കടുത്തുള്ള മലകൾ സന്ദർശിച്ചു.",
+					"or": "ଅଦିତି ମନାଲି ପାଖରେ ପର୍ବତ ବୁଲିଲା.",
+					"as": "অদিতিয়ে মানালীৰ ওচৰৰ পাহাৰ ভ্ৰমণ কৰিলে."
 				}
 			},
 			"fauxAmi": false,
@@ -291,29 +307,30 @@
 				"mr": "अप्रतिम / खूप सुंदर",
 				"gu": "શાનદાર / ખૂબ સુંદર",
 				"pa": "ਸ਼ਾਨਦਾਰ / ਬਹੁਤ ਸੁੰਦਰ",
-				"ta": "அற்புதமான / மிக அழகான",
-				"te": "అద్భుతమైన / చాలా అందమైన",
-				"kn": "ಅದ್ಭುತ / ತುಂಬ ಸುಂದರ",
-				"ml": "ഗംഭീരമായ / അതിമനോഹരമായ",
+				"ta": "அற்புதமான",
+				"te": "అద్భుతమైన",
+				"kn": "ಅದ್ಭುತ",
+				"ml": "അതിമനോഹരമായ",
 				"or": "ଭବ୍ୟ / ଚମତ୍କାର",
 				"as": "অপূৰ্ব / চমৎকাৰ"
 			},
+			"forms": ["magnifique", "magnifiques"],
 			"example": {
 				"french": "Le coucher de soleil sur la mer était magnifique.",
 				"englishGloss": "The sunset over the sea was magnificent.",
 				"glosses": {
 					"hi": "समुद्र पर सूर्यास्त बहुत सुंदर था।",
 					"en": "The sunset over the sea was magnificent.",
-					"bn": "চমৎকার / অপূর্ব",
+					"bn": "সমুদ্রের ওপর সূর্যাস্তটি অপূর্ব ছিল.",
 					"mr": "समुद्रावरचा सूर्यास्त अप्रतिम होता.",
 					"gu": "દરિયા પરનો સૂર્યાસ્ત શાનદાર હતો.",
-					"pa": "ਸਮੁੰਦਰ ਉੱਤੇ ਸੂਰਜ ਡੁੱਬਣ ਦਾ ਨਜ਼ਾਰਾ ਸ਼ਾਨਦਾਰ ਸੀ।",
+					"pa": "ਸਮੁੰਦਰ ਉੱਤੇ ਸੂਰਜ ਡੁੱਬਣ ਦਾ ਨਜ਼ਾਰਾ ਸ਼ਾਨਦਾਰ ਸੀ.",
 					"ta": "கடலின் மேல் சூரிய அஸ்தமனம் அற்புதமாக இருந்தது.",
 					"te": "సముద్రంపై సూర్యాస్తమయం అద్భుతంగా ఉంది.",
 					"kn": "ಸಮುದ್ರದ ಮೇಲಿನ ಸೂರ್ಯಾಸ್ತ ಅದ್ಭುತವಾಗಿತ್ತು.",
 					"ml": "കടലിലെ സൂര്യാസ്തമയം അതിമനോഹരമായിരുന്നു.",
-					"or": "ସମୁଦ୍ର ଉପରେ ସୂର୍ଯ୍ୟାସ୍ତ ଭବ୍ୟ ଥିଲା।",
-					"as": "সাগৰৰ ওপৰত সূৰ্যাস্তটো অপূৰ্ব আছিল।"
+					"or": "ସମୁଦ୍ର ଉପରେ ସୂର୍ଯ୍ୟାସ୍ତ ଭବ୍ୟ ଥିଲା.",
+					"as": "সাগৰৰ ওপৰত সূৰ্যাস্তটো অপূৰ্ব আছিল."
 				}
 			},
 			"fauxAmi": false,
@@ -341,27 +358,302 @@
 				"or": "କ୍ଲାନ୍ତ",
 				"as": "ভাগৰুৱা"
 			},
+			"forms": ["fatigué", "fatiguée", "fatigués", "fatiguées"],
 			"example": {
-				"french": "Après le long voyage en train, Rohan était très fatigué.",
-				"englishGloss": "After the long train journey, Rohan was very tired.",
+				"french": "Après le long voyage en train, Harsh était très fatigué.",
+				"englishGloss": "After the long train journey, Harsh was very tired.",
 				"glosses": {
-					"hi": "लंबी ट्रेन यात्रा के बाद रोहन बहुत थका हुआ था।",
-					"en": "After the long train journey, Rohan was very tired.",
-					"bn": "ক্লান্ত",
-					"mr": "लांब ट्रेन प्रवासानंतर रोहन खूप थकला होता.",
-					"gu": "લાંબી ટ્રેન મુસાફરી પછી રોહન ખૂબ થાકેલો હતો.",
-					"pa": "ਲੰਬੇ ਟ੍ਰੇਨ ਸਫ਼ਰ ਤੋਂ ਬਾਅਦ ਰੋਹਨ ਬਹੁਤ ਥੱਕਿਆ ਹੋਇਆ ਸੀ।",
-					"ta": "நீண்ட ரயில் பயணத்திற்குப் பிறகு ரோஹன் மிகவும் சோர்வாக இருந்தான்.",
-					"te": "పొడవైన రైలు ప్రయాణం తర్వాత రోహన్ చాలా అలసిపోయాడు.",
-					"kn": "ದೀರ್ಘ ರೈಲು ಪ್ರಯಾಣದ ನಂತರ ರೋಹನ್ ತುಂಬ ದಣಿದಿದ್ದನು.",
-					"ml": "നീണ്ട ട്രെയിൻ യാത്രയ്ക്ക് ശേഷം രോഹൻ വളരെ ക്ഷീണിതനായിരുന്നു.",
-					"or": "ଲମ୍ବା ଟ୍ରେନ ଯାତ୍ରା ପରେ ରୋହନ ବହୁତ କ୍ଲାନ୍ତ ଥିଲା।",
-					"as": "ৰেলৰ দীঘলীয়া যাত্ৰাৰ পিছত ৰোহন বৰ ভাগৰি পৰিছিল।"
+					"hi": "लंबी ट्रेन यात्रा के बाद हर्ष बहुत थका हुआ था।",
+					"en": "After the long train journey, Harsh was very tired.",
+					"bn": "দীর্ঘ ট্রেন যাত্রার পর হর্ষ খুব ক্লান্ত ছিল.",
+					"mr": "लांब रेल्वे प्रवासानंतर हर्ष खूप थकला होता.",
+					"gu": "લાંબી ટ્રેન મુસાફરી પછી હર્ષ ખૂબ થાકેલો હતો.",
+					"pa": "ਲੰਬੇ ਰੇਲ ਸਫ਼ਰ ਤੋਂ ਬਾਅਦ ਹਰਸ਼ ਬਹੁਤ ਥੱਕਿਆ ਹੋਇਆ ਸੀ.",
+					"ta": "நீண்ட ரயில் பயணத்திற்குப் பிறகு ஹர்ஷ் மிகவும் சோர்வாக இருந்தான்.",
+					"te": "పొడవైన రైలు ప్రయాణం తర్వాత హర్ష్ చాలా అలసిపోయాడు.",
+					"kn": "ದೀರ್ಘ ರೈಲು ಪ್ರಯಾಣದ ನಂತರ ಹರ್ಷ್ ತುಂಬ ದಣಿದಿದ್ದನು.",
+					"ml": "നീണ്ട ട്രെയിൻ യാത്രയ്ക്ക് ശേഷം ഹർഷ് വളരെ ക്ഷീണിതനായിരുന്നു.",
+					"or": "ଲମ୍ବା ଟ୍ରେନ ଯାତ୍ରା ପରେ ହର୍ଷ ବହୁତ କ୍ଲାନ୍ତ ଥିଲା.",
+					"as": "ৰেলৰ দীঘলীয়া যাত্ৰাৰ পিছত হৰ্ষ বৰ ভাগৰি পৰিছিল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
 			"skills": ["reading"]
+		},
+		{
+			"id": "a2-tv-valise",
+			"french": "la valise",
+			"gender": "feminine",
+			"ipa": "la va.liz",
+			"hindiGloss": "सूटकेस",
+			"englishGloss": "the suitcase",
+			"glosses": {
+				"hi": "सूटकेस",
+				"en": "the suitcase",
+				"bn": "স্যুটকেস",
+				"mr": "सूटकेस",
+				"gu": "સૂટકેસ",
+				"pa": "ਸੂਟਕੇਸ",
+				"ta": "பயணப் பெட்டி",
+				"te": "సూట్‌కేస్",
+				"kn": "ಸೂಟ್‌ಕೇಸ್",
+				"ml": "സ്യൂട്ട്കേസ്",
+				"or": "ସୁଟକେସ",
+				"as": "ছ্যুটকেছ"
+			},
+			"forms": ["valise", "valises", "une valise", "faire sa valise"],
+			"example": {
+				"french": "Maya a préparé sa valise la veille du départ.",
+				"englishGloss": "Maya packed her suitcase the evening before leaving.",
+				"glosses": {
+					"hi": "माया ने रवाना होने से एक दिन पहले अपना सूटकेस तैयार किया।",
+					"en": "Maya packed her suitcase the evening before leaving.",
+					"bn": "রওনা হওয়ার আগের দিন সন্ধ্যায় মায়া তার স্যুটকেস গুছিয়েছিল.",
+					"mr": "निघण्याच्या आदल्या दिवशी मायाने तिची सूटकेस भरली.",
+					"gu": "નીકળવાના આગલા દિવસે માયાએ પોતાની સૂટકેસ તૈયાર કરી.",
+					"pa": "ਰਵਾਨਾ ਹੋਣ ਤੋਂ ਇੱਕ ਦਿਨ ਪਹਿਲਾਂ ਮਾਇਆ ਨੇ ਆਪਣਾ ਸੂਟਕੇਸ ਤਿਆਰ ਕੀਤਾ.",
+					"ta": "புறப்படுவதற்கு முந்தைய நாள் மாயா தன் பயணப் பெட்டியைத் தயார் செய்தாள்.",
+					"te": "బయలుదేరే ముందు రోజు మాయ తన సూట్‌కేస్ సర్దుకుంది.",
+					"kn": "ಹೊರಡುವ ಹಿಂದಿನ ದಿನ ಮಾಯಾ ತನ್ನ ಸೂಟ್‌ಕೇಸ್ ಸಿದ್ಧಪಡಿಸಿದಳು.",
+					"ml": "പുറപ്പെടുന്നതിന്റെ തലേന്ന് മായ തന്റെ സ്യൂട്ട്കേസ് തയ്യാറാക്കി.",
+					"or": "ବାହାରିବାର ପୂର୍ବ ଦିନ ମାୟା ନିଜ ସୁଟକେସ ସଜାଡ଼ିଲା.",
+					"as": "ওলাই যোৱাৰ আগদিনা মায়াই নিজৰ ছ্যুটকেছটো সজালে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a2-tv-gare",
+			"french": "la gare",
+			"gender": "feminine",
+			"ipa": "la ɡaʁ",
+			"hindiGloss": "रेलवे स्टेशन",
+			"englishGloss": "the train station",
+			"glosses": {
+				"hi": "रेलवे स्टेशन",
+				"en": "the train station",
+				"bn": "রেল স্টেশন",
+				"mr": "रेल्वे स्थानक",
+				"gu": "રેલવે સ્ટેશન",
+				"pa": "ਰੇਲਵੇ ਸਟੇਸ਼ਨ",
+				"ta": "ரயில் நிலையம்",
+				"te": "రైల్వే స్టేషన్",
+				"kn": "ರೈಲು ನಿಲ್ದಾಣ",
+				"ml": "റെയിൽവേ സ്റ്റേഷൻ",
+				"or": "ରେଳ ଷ୍ଟେସନ",
+				"as": "ৰেল ষ্টেচন"
+			},
+			"forms": ["gare", "gares", "à la gare", "une gare"],
+			"example": {
+				"french": "Il y avait déjà beaucoup de monde à la gare.",
+				"englishGloss": "There were already a lot of people at the train station.",
+				"glosses": {
+					"hi": "रेलवे स्टेशन पर पहले से ही बहुत भीड़ थी।",
+					"en": "There were already a lot of people at the train station.",
+					"bn": "রেল স্টেশনে তখনই অনেক ভিড় ছিল.",
+					"mr": "रेल्वे स्थानकावर आधीच खूप गर्दी होती.",
+					"gu": "રેલવે સ્ટેશન પર પહેલેથી જ ઘણી ભીડ હતી.",
+					"pa": "ਰੇਲਵੇ ਸਟੇਸ਼ਨ ਉੱਤੇ ਪਹਿਲਾਂ ਹੀ ਬਹੁਤ ਭੀੜ ਸੀ.",
+					"ta": "ரயில் நிலையத்தில் ஏற்கனவே நிறைய கூட்டம் இருந்தது.",
+					"te": "రైల్వే స్టేషన్‌లో అప్పటికే చాలా మంది జనం ఉన్నారు.",
+					"kn": "ರೈಲು ನಿಲ್ದಾಣದಲ್ಲಿ ಆಗಲೇ ತುಂಬಾ ಜನರಿದ್ದರು.",
+					"ml": "റെയിൽവേ സ്റ്റേഷനിൽ അപ്പോൾ തന്നെ നല്ല തിരക്കായിരുന്നു.",
+					"or": "ରେଳ ଷ୍ଟେସନରେ ଆଗରୁ ହିଁ ବହୁତ ଭିଡ଼ ଥିଲା.",
+					"as": "ৰেল ষ্টেচনত তেতিয়াই বহুত মানুহ আছিল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["listening", "reading"]
+		},
+		{
+			"id": "a2-tv-hotel",
+			"french": "l'hôtel",
+			"gender": "masculine",
+			"ipa": "lo.tɛl",
+			"hindiGloss": "होटल",
+			"englishGloss": "the hotel",
+			"glosses": {
+				"hi": "होटल",
+				"en": "the hotel",
+				"bn": "হোটেল",
+				"mr": "हॉटेल",
+				"gu": "હોટલ",
+				"pa": "ਹੋਟਲ",
+				"ta": "விடுதி",
+				"te": "హోటల్",
+				"kn": "ಹೋಟೆಲ್",
+				"ml": "ഹോട്ടൽ",
+				"or": "ହୋଟେଲ",
+				"as": "হোটেল"
+			},
+			"forms": ["hôtel", "hôtels", "un hôtel", "à l'hôtel"],
+			"example": {
+				"french": "Notre hôtel à Jaipur était petit mais très accueillant.",
+				"englishGloss": "Our hotel in Jaipur was small but very welcoming.",
+				"glosses": {
+					"hi": "जयपुर में हमारा होटल छोटा लेकिन बहुत स्वागत करने वाला था।",
+					"en": "Our hotel in Jaipur was small but very welcoming.",
+					"bn": "জয়পুরে আমাদের হোটেলটি ছোট কিন্তু খুব আন্তরিক ছিল.",
+					"mr": "जयपूरमधील आमचे हॉटेल लहान पण खूप आपुलकीचे होते.",
+					"gu": "જયપુરમાં અમારી હોટલ નાની પણ ખૂબ ઉષ્માભરી હતી.",
+					"pa": "ਜੈਪੁਰ ਵਿੱਚ ਸਾਡਾ ਹੋਟਲ ਛੋਟਾ ਪਰ ਬਹੁਤ ਨਿੱਘਾ ਸੀ.",
+					"ta": "ஜெய்ப்பூரில் எங்கள் விடுதி சிறியதாகவும் மிகவும் வரவேற்புடனும் இருந்தது.",
+					"te": "జైపూర్‌లో మా హోటల్ చిన్నది కానీ చాలా ఆప్యాయంగా ఉంది.",
+					"kn": "ಜೈಪುರದಲ್ಲಿ ನಮ್ಮ ಹೋಟೆಲ್ ಚಿಕ್ಕದಾದರೂ ತುಂಬಾ ಆತ್ಮೀಯವಾಗಿತ್ತು.",
+					"ml": "ജയ്പൂരിലെ ഞങ്ങളുടെ ഹോട്ടൽ ചെറുതാണെങ്കിലും വളരെ സ്നേഹപൂർണമായിരുന്നു.",
+					"or": "ଜୟପୁରରେ ଆମ ହୋଟେଲଟି ଛୋଟ କିନ୍ତୁ ବହୁତ ଆତିଥ୍ୟପୂର୍ଣ୍ଣ ଥିଲା.",
+					"as": "জয়পুৰত আমাৰ হোটেলখন সৰু কিন্তু বৰ আন্তৰিক আছিল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a2-tv-photo",
+			"french": "la photo",
+			"gender": "feminine",
+			"ipa": "la fɔ.to",
+			"hindiGloss": "फ़ोटो / तस्वीर",
+			"englishGloss": "the photo / photograph",
+			"glosses": {
+				"hi": "फ़ोटो / तस्वीर",
+				"en": "the photo / photograph",
+				"bn": "ছবি / ফটো",
+				"mr": "छायाचित्र / फोटो",
+				"gu": "ફોટો / તસવીર",
+				"pa": "ਤਸਵੀਰ / ਫੋਟੋ",
+				"ta": "புகைப்படம்",
+				"te": "ఛాయాచిత్రం / ఫోటో",
+				"kn": "ಭಾವಚಿತ್ರ / ಫೋಟೋ",
+				"ml": "ചിത്രം / ഫോട്ടോ",
+				"or": "ଫଟୋ / ଚିତ୍ର",
+				"as": "ফটো / ছবি"
+			},
+			"forms": ["photo", "photos", "une photo", "prendre une photo"],
+			"example": {
+				"french": "Nous avons pris beaucoup de photos devant le fort.",
+				"englishGloss": "We took a lot of photos in front of the fort.",
+				"glosses": {
+					"hi": "हमने क़िले के सामने बहुत सारी तस्वीरें लीं।",
+					"en": "We took a lot of photos in front of the fort.",
+					"bn": "আমরা দুর্গের সামনে অনেক ছবি তুলেছিলাম.",
+					"mr": "आम्ही किल्ल्यासमोर खूप फोटो काढले.",
+					"gu": "અમે કિલ્લાની સામે ઘણા ફોટા પાડ્યા.",
+					"pa": "ਅਸੀਂ ਕਿਲ੍ਹੇ ਦੇ ਸਾਹਮਣੇ ਬਹੁਤ ਸਾਰੀਆਂ ਤਸਵੀਰਾਂ ਖਿੱਚੀਆਂ.",
+					"ta": "கோட்டைக்கு முன்னால் நாங்கள் நிறைய புகைப்படங்கள் எடுத்தோம்.",
+					"te": "మేము కోట ముందు చాలా ఫోటోలు తీశాము.",
+					"kn": "ಕೋಟೆಯ ಮುಂದೆ ನಾವು ಸಾಕಷ್ಟು ಫೋಟೋಗಳನ್ನು ತೆಗೆದುಕೊಂಡೆವು.",
+					"ml": "കോട്ടയുടെ മുന്നിൽ നിന്ന് ഞങ്ങൾ ധാരാളം ഫോട്ടോകൾ എടുത്തു.",
+					"or": "ଆମେ ଦୁର୍ଗ ଆଗରେ ବହୁତ ଫଟୋ ଉଠାଇଲୁ.",
+					"as": "আমি দুৰ্গটোৰ আগত বহুত ফটো তুলিলোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenProduction", "writing"]
+		},
+		{
+			"id": "a2-tv-arriver",
+			"french": "arriver",
+			"gender": "none",
+			"ipa": "a.ʁi.ve",
+			"hindiGloss": "पहुँचना",
+			"englishGloss": "to arrive",
+			"glosses": {
+				"hi": "पहुँचना",
+				"en": "to arrive",
+				"bn": "পৌঁছানো",
+				"mr": "पोहोचणे",
+				"gu": "પહોંચવું",
+				"pa": "ਪਹੁੰਚਣਾ",
+				"ta": "வந்தடைதல்",
+				"te": "చేరుకోవడం",
+				"kn": "ತಲುಪುವುದು",
+				"ml": "എത്തിച്ചേരുക",
+				"or": "ପହଞ୍ଚିବା",
+				"as": "উপস্থিত হোৱা / পোৱা"
+			},
+			"forms": [
+				"arrive",
+				"arrives",
+				"arrivons",
+				"arrivez",
+				"arrivent",
+				"arrivé",
+				"arrivée",
+				"arrivés",
+				"arrivées"
+			],
+			"example": {
+				"french": "Quand nous sommes arrivés, le ciel était tout bleu.",
+				"englishGloss": "When we arrived, the sky was completely blue.",
+				"glosses": {
+					"hi": "जब हम पहुँचे, तब आसमान बिल्कुल नीला था।",
+					"en": "When we arrived, the sky was completely blue.",
+					"bn": "আমরা যখন পৌঁছালাম, আকাশটা একদম নীল ছিল.",
+					"mr": "आम्ही पोहोचलो तेव्हा आकाश पूर्ण निळे होते.",
+					"gu": "જ્યારે અમે પહોંચ્યા ત્યારે આકાશ સાવ વાદળી હતું.",
+					"pa": "ਜਦੋਂ ਅਸੀਂ ਪਹੁੰਚੇ, ਅਸਮਾਨ ਬਿਲਕੁਲ ਨੀਲਾ ਸੀ.",
+					"ta": "நாங்கள் வந்தடைந்தபோது வானம் முழுவதும் நீலமாக இருந்தது.",
+					"te": "మేము చేరుకున్నప్పుడు ఆకాశం అంతా నీలంగా ఉంది.",
+					"kn": "ನಾವು ತಲುಪಿದಾಗ ಆಕಾಶವೆಲ್ಲ ನೀಲಿಯಾಗಿತ್ತು.",
+					"ml": "ഞങ്ങൾ എത്തിയപ്പോൾ ആകാശം മുഴുവൻ നീലയായിരുന്നു.",
+					"or": "ଆମେ ପହଞ୍ଚିବା ବେଳକୁ ଆକାଶ ପୁରା ନୀଳ ଥିଲା.",
+					"as": "আমি পোৱাৰ সময়ত আকাশখন সম্পূৰ্ণ নীলা আছিল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenProduction", "reading"]
+		},
+		{
+			"id": "a2-tv-souvenir",
+			"french": "le souvenir",
+			"gender": "masculine",
+			"ipa": "lə suv.niʁ",
+			"hindiGloss": "याद / स्मृति चिह्न",
+			"englishGloss": "the memory / souvenir",
+			"glosses": {
+				"hi": "याद / स्मृति चिह्न",
+				"en": "the memory / souvenir",
+				"bn": "স্মৃতি / স্মারক",
+				"mr": "आठवण / स्मृतिचिन्ह",
+				"gu": "યાદ / સ્મૃતિચિહ્ન",
+				"pa": "ਯਾਦ / ਯਾਦਗਾਰ",
+				"ta": "நினைவு / நினைவுப்பொருள்",
+				"te": "జ్ఞాపకం / గుర్తు",
+				"kn": "ನೆನಪು / ಸ್ಮರಣಿಕೆ",
+				"ml": "ഓർമ / സ്മാരകവസ്തു",
+				"or": "ସ୍ମୃତି / ସ୍ମାରକ",
+				"as": "স্মৃতি / স্মাৰক"
+			},
+			"forms": ["souvenir", "souvenirs", "un souvenir", "se souvenir"],
+			"example": {
+				"french": "Je garde un très bon souvenir de ce voyage au Kerala.",
+				"englishGloss": "I keep a very fond memory of this trip to Kerala.",
+				"glosses": {
+					"hi": "केरल की इस यात्रा की मेरे पास बहुत अच्छी याद है।",
+					"en": "I keep a very fond memory of this trip to Kerala.",
+					"bn": "কেরালায় এই ভ্রমণের খুব সুন্দর স্মৃতি আমার মনে আছে.",
+					"mr": "केरळच्या या प्रवासाची माझ्याकडे खूप छान आठवण आहे.",
+					"gu": "કેરળની આ મુસાફરીની મારી પાસે ખૂબ સરસ યાદ છે.",
+					"pa": "ਕੇਰਲ ਦੀ ਇਸ ਯਾਤਰਾ ਦੀ ਮੇਰੇ ਕੋਲ ਬਹੁਤ ਵਧੀਆ ਯਾਦ ਹੈ.",
+					"ta": "கேரளாவுக்கான இந்தப் பயணத்தின் மிகவும் நல்ல நினைவு என்னிடம் உள்ளது.",
+					"te": "కేరళకు చేసిన ఈ ప్రయాణం నాకు చాలా మంచి జ్ఞాపకంగా మిగిలింది.",
+					"kn": "ಕೇರಳದ ಈ ಪ್ರವಾಸದ ಬಹಳ ಒಳ್ಳೆಯ ನೆನಪು ನನ್ನಲ್ಲಿದೆ.",
+					"ml": "കേരളത്തിലേക്കുള്ള ഈ യാത്രയുടെ വളരെ നല്ലൊരു ഓർമ എനിക്കുണ്ട്.",
+					"or": "କେରଳର ଏହି ଯାତ୍ରାର ଗୋଟିଏ ବହୁତ ଭଲ ସ୍ମୃତି ମୋ ପାଖରେ ଅଛି.",
+					"as": "কেৰালাৰ এই ভ্ৰমণৰ বৰ ভাল স্মৃতি মোৰ মনত আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "writing"]
 		}
 	],
 	"exercises": [
@@ -369,8 +661,8 @@
 			"type": "cloze",
 			"id": "a2-u12-ex1",
 			"cardId": "a2-tv-plage",
-			"hint": "Weather backdrop = imparfait of « faire », il form.",
-			"coachNote": "Narrate a past trip, combining events with descriptions (A2: can tell a simple connected story about a past experience).",
+			"hint": "Weather sets the scene, so use the imparfait of « faire » for « il ».",
+			"coachNote": "Weather expressions in the past almost always take the imparfait: « il faisait beau / chaud / froid ».",
 			"text": "Backdrop then event: « Il {{}} beau quand nous sommes arrivés à Goa. » (faire, imparfait)",
 			"answer": "faisait",
 			"accept": ["faisait"]
@@ -378,8 +670,8 @@
 		{
 			"type": "mcq",
 			"id": "a2-u12-ex2",
-			"hint": "Snapshot event vs ongoing backdrop.",
-			"coachNote": "Narrate a past trip, combining events with descriptions (A2: can tell a simple connected story about a past experience).",
+			"hint": "Pair a single finished action (passé composé) with a background scene (imparfait).",
+			"coachNote": "« Il y avait » (there were) paints the ongoing crowd; « nous avons visité » records the event.",
 			"prompt": "« Nous ___ le fort, et il y ___ beaucoup de touristes. » Which pair is correct?",
 			"options": [
 				"avons visité … avait",
@@ -388,37 +680,37 @@
 				"visitions … avait"
 			],
 			"answerIndex": 0,
-			"explanation": "The single event « visiter » takes the passé composé (avons visité); the background scene « il y avait » (there were) takes the imparfait."
+			"explanation": "The single event « visiter » takes passé composé (avons visité); the background scene « il y avait » takes the imparfait."
 		},
 		{
 			"type": "conjugation",
 			"id": "a2-u12-ex3",
 			"cardId": "a2-tv-partir",
-			"hint": "« partir » uses être; give the auxiliary for « nous ».",
-			"coachNote": "Narrate a past trip, combining events with descriptions (A2: can tell a simple connected story about a past experience).",
+			"hint": "« Partir » takes « être » in the passé composé; give the present form of « être » for « nous ».",
+			"coachNote": "With « être », the past participle agrees with the subject: « nous sommes partis » (masculine/mixed plural).",
 			"verb": "être",
 			"pronoun": "nous",
-			"prompt": "Passé composé auxiliary: Nous ___ partis à six heures. (être, nous form)",
+			"prompt": "Passé composé auxiliary: « Nous ___ partis à six heures. » (être, nous form)",
 			"answer": "sommes",
-			"accept": []
+			"accept": ["sommes"]
 		},
 		{
 			"type": "cloze",
 			"id": "a2-u12-ex4",
 			"cardId": "a2-tv-decouvrir",
-			"hint": "Finished event = passé composé; participle of « visiter ».",
-			"coachNote": "Narrate a past trip, combining events with descriptions (A2: can tell a simple connected story about a past experience).",
-			"text": "Completed event: « Hier, Priya a {{}} Pondichéry. » (visiter, passé composé)",
+			"hint": "Form the past participle of regular -er verb « visiter » by replacing -er with -é.",
+			"coachNote": "After « avoir », regular past participles do not agree with the subject: « Aisha a visité ».",
+			"text": "Completed event: « Hier, Aisha a {{}} Pondichéry. » (visiter, passé composé)",
 			"answer": "visité",
-			"accept": ["visite", "visité"]
+			"accept": ["visité", "visite"]
 		},
 		{
 			"type": "mcq",
 			"id": "a2-u12-ex5",
 			"cardId": "a2-tv-magnifique",
-			"hint": "Description of a scene = which tense?",
-			"coachNote": "Narrate a past trip, combining events with descriptions (A2: can tell a simple connected story about a past experience).",
-			"prompt": "To describe the scene « the sea was magnificent », you say…",
+			"hint": "Scenery and mood descriptions in the past take the imparfait.",
+			"coachNote": "« Était » is the third-person singular imparfait of « être », used constantly to describe places you saw.",
+			"prompt": "To describe the scene \"the sea was magnificent\", you say…",
 			"options": [
 				"la mer était magnifique",
 				"la mer a été magnifique hier soir précisément",
@@ -426,45 +718,160 @@
 				"la mer sera magnifique"
 			],
 			"answerIndex": 0,
-			"explanation": "A background description uses the imparfait: « était » (was). The passé composé « a été » marks a finished change, not an ongoing description."
+			"explanation": "A background description uses the imparfait: « était » (was). Passé composé « a été » signals a bounded event instead."
 		},
 		{
 			"type": "translation",
 			"id": "a2-u12-ex6",
 			"cardId": "a2-tv-billet",
-			"hint": "Passé composé with avoir; « acheter » → acheté.",
-			"coachNote": "Narrate a past trip, combining events with descriptions (A2: can tell a simple connected story about a past experience).",
-			"prompt": "Arjun bought a train ticket.",
+			"hint": "Use passé composé with « avoir »: « acheter » -> « acheté ».",
+			"coachNote": "Keep the link « de » between the item and the transport: « un billet de train ».",
+			"prompt": "Nikhil bought a train ticket.",
 			"direction": "en-fr",
-			"answer": "Arjun a acheté un billet de train",
+			"answer": "Nikhil a acheté un billet de train",
 			"accept": [
-				"arjun a acheté un billet de train",
-				"arjun a acheté un billet de train.",
-				"arjun a achete un billet de train"
+				"nikhil a acheté un billet de train",
+				"nikhil a acheté un billet de train.",
+				"nikhil a achete un billet de train",
+				"nikhil a achete un billet de train."
 			]
 		},
 		{
 			"type": "reorder",
 			"id": "a2-u12-ex7",
-			"hint": "Backdrop (imparfait) + event (passé composé) in one sentence.",
-			"coachNote": "Narrate a past trip, combining events with descriptions (A2: can tell a simple connected story about a past experience).",
-			"prompt": "Build: “It was hot when we arrived.”",
+			"hint": "Place the weather backdrop first, then « quand », then the arrival event.",
+			"coachNote": "« Quand » is a classic bridge connecting imparfait (ongoing weather) to passé composé (sudden arrival).",
+			"prompt": "Build: \"It was hot when we arrived.\"",
 			"words": ["Il", "faisait", "chaud", "quand", "nous", "sommes", "arrivés"]
 		},
 		{
 			"type": "translation",
 			"id": "a2-u12-ex8",
 			"cardId": "a2-tv-voyage",
-			"hint": "Description of the whole trip = imparfait « était ».",
-			"coachNote": "Narrate a past trip, combining events with descriptions (A2: can tell a simple connected story about a past experience).",
+			"hint": "Describe the overall impression of the trip using imparfait « était ».",
+			"coachNote": "« Magnifique » does not change between masculine and feminine singular.",
 			"prompt": "The trip was wonderful.",
 			"direction": "en-fr",
 			"answer": "Le voyage était magnifique",
 			"accept": [
 				"le voyage était magnifique",
 				"le voyage était magnifique.",
-				"le voyage etait magnifique"
+				"le voyage etait magnifique",
+				"le voyage etait magnifique."
 			]
+		},
+		{
+			"type": "gender",
+			"id": "a2-u12-ex9",
+			"cardId": "a2-tv-valise",
+			"hint": "Think of the phrase « faire sa valise » (to pack one's suitcase).",
+			"coachNote": "The possessive « sa » and article « une » mark « valise » as feminine singular.",
+			"noun": "valise",
+			"answer": "feminine",
+			"articleStyle": "indefinite"
+		},
+		{
+			"type": "matching",
+			"id": "a2-u12-ex10",
+			"hint": "Keep each noun paired with its article to remember its gender.",
+			"coachNote": "Watch « l'hôtel » — it starts with a silent h and is masculine (« un hôtel »).",
+			"prompt": "Match each travel word to its English meaning.",
+			"pairs": [
+				{
+					"left": "la valise",
+					"right": "the suitcase"
+				},
+				{
+					"left": "la gare",
+					"right": "the train station"
+				},
+				{
+					"left": "l'hôtel",
+					"right": "the hotel"
+				},
+				{
+					"left": "la photo",
+					"right": "the photo"
+				},
+				{
+					"left": "le souvenir",
+					"right": "the memory / souvenir"
+				},
+				{
+					"left": "la plage",
+					"right": "the beach"
+				}
+			]
+		},
+		{
+			"type": "dictation",
+			"id": "a2-u12-ex11",
+			"cardId": "a2-tv-gare",
+			"hint": "Listen for the plural ending on « arrivés » and the contraction « du » in « lever du soleil ».",
+			"coachNote": "The final -s of « sommes » is silent, and « arrivés » sounds identical to « arrivé » — context gives the plural spelling.",
+			"audioText": "Nous sommes arrivés à la gare avant le lever du soleil.",
+			"answer": "Nous sommes arrivés à la gare avant le lever du soleil.",
+			"accept": [
+				"Nous sommes arrivés à la gare avant le lever du soleil.",
+				"Nous sommes arrivés à la gare avant le lever du soleil",
+				"nous sommes arrives a la gare avant le lever du soleil",
+				"nous sommes arrives a la gare avant le lever du soleil."
+			]
+		},
+		{
+			"type": "listening",
+			"id": "a2-u12-ex12",
+			"cardId": "a2-tv-hotel",
+			"hint": "Listen for « était » used twice to describe both the hotel and the mountain view.",
+			"coachNote": "Notice the elision in « l'hôtel » (/lo.tɛl/) and the clear contrast between « calme » and « superbe ».",
+			"audioText": "L'hôtel était calme et la vue sur la montagne était superbe.",
+			"answer": "L'hôtel était calme et la vue sur la montagne était superbe",
+			"accept": [
+				"L'hôtel était calme et la vue sur la montagne était superbe.",
+				"L'hôtel était calme et la vue sur la montagne était superbe",
+				"l'hotel etait calme et la vue sur la montagne etait superbe",
+				"l'hotel etait calme et la vue sur la montagne etait superbe.",
+				"lhotel etait calme et la vue sur la montagne etait superbe"
+			]
+		},
+		{
+			"type": "reading",
+			"id": "a2-u12-ex13",
+			"cardId": "a2-tv-souvenir",
+			"hint": "Separate the background weather/feelings (imparfait) from the completed events (passé composé).",
+			"coachNote": "Notice how a real postcard weaves both past tenses together in just four sentences.",
+			"passage": "Salut !\nLe week-end dernier, nous sommes partis à Jaipur en train. Quand nous sommes arrivés à la gare, il faisait déjà chaud, mais la ville était superbe. Nous avons visité le fort et nous avons pris beaucoup de photos. Nous sommes rentrés un peu fatigués, mais nous gardons un très bon souvenir de ce voyage.\nÀ bientôt,\nMaya",
+			"questions": [
+				{
+					"prompt": "What was the weather like when they arrived in Jaipur?",
+					"options": [
+						"It was already hot",
+						"It was raining heavily",
+						"It was cold and windy",
+						"It was foggy all morning"
+					],
+					"answerIndex": 0
+				},
+				{
+					"prompt": "How did they feel when they returned home?",
+					"options": [
+						"A bit tired, with very fond memories",
+						"Very angry about the train delay",
+						"Unhappy with the hotel",
+						"Too sick to visit the fort"
+					],
+					"answerIndex": 0
+				}
+			]
+		},
+		{
+			"type": "speak",
+			"id": "a2-u12-ex14",
+			"cardId": "a2-tv-photo",
+			"hint": "Pronounce « faisait » as /fə.zɛ/ (not « fai-zait ») and link « beaucoup de photos » smoothly.",
+			"coachNote": "Pause briefly after « beau » to let the background clause set up the main event.",
+			"phrase": "Il faisait beau, alors nous avons pris beaucoup de photos.",
+			"audioText": "Il faisait beau, alors nous avons pris beaucoup de photos."
 		}
 	]
 }

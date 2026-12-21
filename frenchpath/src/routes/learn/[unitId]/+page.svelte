@@ -339,11 +339,12 @@
 		confidenceAnswered = true;
 		try {
 			if (unitId) {
-				const snapshots = [
-					...((await settingsRepo.getSettings()).confidenceSnapshots ?? []),
-					{ unitId, index, choice }
-				].slice(-20);
-				await settingsRepo.saveSettings({ confidenceSnapshots: snapshots });
+				await settingsRepo.updateSettings((current) => ({
+					confidenceSnapshots: [
+						...(current.confidenceSnapshots ?? []),
+						{ unitId, index, choice }
+					].slice(-20)
+				}));
 			}
 		} catch {
 			// Best-effort reflection pulse: never trap the learner mid-lesson if storage rejects.

@@ -5,224 +5,528 @@
 	"title": "Plus-que-parfait",
 	"objective": "Earlier past events",
 	"bridge": {
-		"title": "Bridge: plus-que-parfait",
-		"body": "**plus-que-parfait** — Hindi learners often map this to patterns they know from English exams. Practise with Indian contexts: Priya in Mumbai, Arjun in Delhi.",
+		"title": "Bridge: Plus-que-parfait (past before the past)",
+		"body": "When narrating a story in the past, French uses the **plus-que-parfait** (imperfect of *avoir* or *être* + past participle) for an event that happened **before** another past event. Hindi learners have a direct match in the *pūrṇa bhūtakāl* (*shurū ho chukī thī*, *nikal gaī thī*): just replace *thā/thī* with *avait/était*. Watch agreement carefully: with *être* (and preceding direct objects with *avoir*), the past participle agrees with the subject or object (*Meera était partie*, *la décision qu'il avait approuvée*). It also drives *si* regrets (*si j'avais su...*) and tense backshift in reported speech (*il a dit qu'il avait reçu le dossier*).",
 		"quiz": {
-			"prompt": "What is the focus of « Plus-que-parfait »?",
-			"options": ["plus-que-parfait", "Ignore grammar entirely", "Only numbers, never verbs"],
+			"prompt": "Why does « Meera était partie » take an extra -e at the end of « partie »?",
+			"options": [
+				"Because with the auxiliary « être », the past participle agrees in gender and number with the subject",
+				"Because all plus-que-parfait verbs always end in -e regardless of auxiliary or subject",
+				"Because « partir » is a regular -er verb that requires -e in the past tense"
+			],
 			"answerIndex": 0
 		}
 	},
 	"cards": [
 		{
 			"id": "b2-u01-c1",
-			"french": "plus-que",
+			"french": "avait déjà commencé",
 			"gender": "none",
-			"hindiGloss": "मुख्य विचार: Plus-que-parfait",
-			"englishGloss": "key idea: Plus-que-parfait",
+			"ipa": "a.vɛ de.ʒa kɔ.mɑ̃.se",
+			"hindiGloss": "पहले ही शुरू हो चुका था",
+			"englishGloss": "had already started",
 			"glosses": {
-				"hi": "मुख्य विचार: Plus-que-parfait",
-				"en": "key idea: Plus-que-parfait",
-				"bn": "মুখ্য ঵িচার: Plus-que-parfait",
-				"mr": "मुख्य विचार: Plus-que-parfait",
-				"gu": "મુખ્ય વિચાર: Plus-que-parfait",
-				"pa": "ਮੁਖ੍ਯ ਵਿਚਾਰ: Plus-que-parfait",
-				"ta": "key idea: Plus-que-parfait",
-				"te": "key idea: Plus-que-parfait",
-				"kn": "key idea: Plus-que-parfait",
-				"ml": "പ്രധാന ആശയം: plus-que-parfait",
-				"or": "ମୁଖ୍ୟ ଧାରଣା: plus-que-parfait",
-				"as": "মূল ধাৰণা: Plus-que-parfait"
+				"hi": "पहले ही शुरू हो चुका था",
+				"en": "had already started",
+				"bn": "আগেই শুরু হয়ে গিয়েছিল",
+				"mr": "आधीच सुरू झाले होते",
+				"gu": "પહેલાથી જ શરૂ થઈ ગયું હતું",
+				"pa": "ਪਹਿਲਾਂ ਹੀ ਸ਼ੁਰੂ ਹੋ ਚੁੱਕਾ ਸੀ",
+				"ta": "ஏற்கனவே தொடங்கியிருந்தது",
+				"te": "అప్పటికే మొదలైపోయింది",
+				"kn": "ಈಗಾಗಲೇ ಆರಂಭವಾಗಿತ್ತು",
+				"ml": "അതിനകം ആരംഭിച്ചിരുന്നു",
+				"or": "ପୂର୍ବରୁ ଆରମ୍ଭ ହୋଇସାରିଥିଲା",
+				"as": "আগতেই আৰম্ভ হৈ গৈছিল"
 			},
+			"forms": [
+				"j'avais commencé",
+				"tu avais commencé",
+				"il avait commencé",
+				"nous avions commencé",
+				"vous aviez commencé",
+				"ils avaient commencé"
+			],
 			"example": {
-				"french": "Cette notion est essentielle pour Priya à Mumbai.",
-				"englishGloss": "This concept is essential for Priya in Mumbai.",
-				"hindiGloss": "यह अवधारणा मुंबई में प्रिया के लिए आवश्यक है।",
+				"french": "Quand Rohan est entré dans la salle à Pune, la réunion avait déjà commencé.",
+				"englishGloss": "When Rohan entered the room in Pune, the meeting had already started.",
+				"hindiGloss": "जब रोहन पुणे में कमरे में दाखिल हुआ, तो बैठक पहले ही शुरू हो चुकी थी।",
 				"glosses": {
-					"hi": "यह अवधारणा मुंबई में प्रिया के लिए आवश्यक है।",
-					"en": "This concept is essential for Priya in Mumbai.",
-					"bn": "যহ অ঵ধারণা মুংবঈ মেং প্রিযা কে লিএ আ঵শ্যক হৈ৤",
-					"mr": "यह अवधारणा मुंबई में प्रिया के लिए आवश्यक है।",
-					"gu": "યહ અવધારણા મુંબઈ મેં પ્રિયા કે લિએ આવશ્યક હૈ૤",
-					"pa": "ਯਹ ਅਵਧਾਰਣਾ ਮੁਂਬਈ ਮੇਂ ਪ੍ਰਿਯਾ ਕੇ ਲਿਏ ਆਵਸ਼੍ਯਕ ਹੈ।",
-					"ta": "This concept is essential for Priya in Mumbai.",
-					"te": "This concept is essential for Priya in Mumbai.",
-					"kn": "This concept is essential for Priya in Mumbai.",
-					"ml": "മുംബൈയിലുള്ള പ്രിയയ്ക്ക് ഈ ആശയം അത്യാവശ്യമാണ്.",
-					"or": "ଏହି ଧାରଣାଟି ମୁମ୍ବାଇରେ ପ୍ରିୟା ପାଇଁ ଅତ୍ୟାବଶ୍ୟକ।",
-					"as": "এই ধাৰণাটো মুম্বাইৰ প্ৰিয়াৰ বাবে অপৰিহাৰ্য।"
+					"hi": "जब रोहन पुणे में कमरे में दाखिल हुआ, तो बैठक पहले ही शुरू हो चुकी थी।",
+					"en": "When Rohan entered the room in Pune, the meeting had already started.",
+					"bn": "রোহন যখন পুনেতে ঘরে ঢুকল, তখন সভা আগেই শুরু হয়ে গিয়েছিল.",
+					"mr": "जेव्हा रोहन पुण्यातील खोलीत शिरला, तेव्हा बैठक आधीच सुरू झाली होती.",
+					"gu": "જ્યારે રોહન પુણેમાં ઓરડામાં પ્રવેશ્યો, ત્યારે બેઠક પહેલાથી જ શરૂ થઈ ગઈ હતી.",
+					"pa": "ਜਦੋਂ ਰੋਹਨ ਪੁਣੇ ਵਿੱਚ ਕਮਰੇ ਅੰਦਰ ਦਾਖਲ ਹੋਇਆ, ਤਾਂ ਮੀਟਿੰਗ ਪਹਿਲਾਂ ਹੀ ਸ਼ੁਰੂ ਹੋ ਚੁੱਕੀ ਸੀ.",
+					"ta": "புனேவில் ரோஹன் அறைக்குள் நுழைந்தபோது, கூட்டம் ஏற்கனவே தொடங்கியிருந்தது.",
+					"te": "రోహన్ పుణేలోని గదిలోకి ప్రవేశించినప్పుడు, సమావేశం అప్పటికే మొదలైపోయింది.",
+					"kn": "ರೋಹನ್ ಪುಣೆಯ ಕೊಠಡಿಗೆ ಪ್ರವೇಶಿಸಿದಾಗ, ಸಭೆ ಈಗಾಗಲೇ ಆರಂಭವಾಗಿತ್ತು.",
+					"ml": "രോഹൻ പൂനെയിലെ മുറിയിലേക്ക് പ്രവേശിച്ചപ്പോൾ യോഗം ഇതിനകം ആരംഭിച്ചിരുന്നു.",
+					"or": "ରୋହନ ଯେତେବେଳେ ପୁଣେର କୋଠରୀ ଭିତରକୁ ପଶିଲା, ବୈଠକ ପୂର୍ବରୁ ଆରମ୍ଭ ହୋଇସାରିଥିଲା.",
+					"as": "ৰোহন যেতিয়া পুনেত কোঠাটোত সোমাল, তেতিয়া বৈঠক আগতেই আৰম্ভ হৈ গৈছিল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["reading", "writing", "spokenInteraction"]
 		},
 		{
 			"id": "b2-u01-c2",
-			"french": "cependant",
+			"french": "était parti",
 			"gender": "none",
-			"hindiGloss": "हालाँकि",
-			"englishGloss": "however",
+			"ipa": "e.tɛ paʁ.ti",
+			"hindiGloss": "जा चुका था / निकल चुका था",
+			"englishGloss": "had left",
 			"glosses": {
-				"hi": "हालाँकि",
-				"en": "however",
-				"bn": "হালাঁকি",
-				"mr": "हालाँकि",
-				"gu": "હાલાઁકિ",
-				"pa": "ਹਾਲਾँਕਿ",
-				"ta": "however",
-				"te": "however",
-				"kn": "however",
-				"ml": "എന്നിരുന്നാലും",
-				"or": "ତଥାପି",
-				"as": "অৱশ্যে"
+				"hi": "जा चुका था / निकल चुका था",
+				"en": "had left",
+				"bn": "চলে গিয়েছিল / রওনা হয়েছিল",
+				"mr": "निघून गेला होता",
+				"gu": "નીકળી ગયો હતો",
+				"pa": "ਜਾ ਚੁੱਕਾ ਸੀ / ਨਿਕਲ ਚੁੱਕਾ ਸੀ",
+				"ta": "புறப்பட்டிருந்தார்",
+				"te": "వెళ్లిపోయి ఉన్నారు",
+				"kn": "ಹೊರಟುಹೋಗಿದ್ದರು",
+				"ml": "പുറപ്പെട്ടിരുന്നു",
+				"or": "ବାହାରି ଯାଇଥିଲା",
+				"as": "ওলাই গৈছিল / গুচি গৈছিল"
 			},
+			"forms": [
+				"était partie",
+				"étaient partis",
+				"étaient parties",
+				"j'étais parti",
+				"nous étions partis",
+				"vous étiez parti"
+			],
 			"example": {
-				"french": "Cependant, Arjun préfère étudier le soir.",
-				"englishGloss": "However, Arjun prefers to study in the evening.",
-				"hindiGloss": "हालाँकि, अर्जुन शाम को पढ़ना पसंद करता है।",
+				"french": "Avant notre appel, Meera était déjà partie prendre le train de Kochi.",
+				"englishGloss": "Before our call, Meera had already left to catch the train from Kochi.",
+				"hindiGloss": "हमारे फोन से पहले, मीरा कोच्चि की ट्रेन पकड़ने के लिए पहले ही निकल चुकी थी।",
 				"glosses": {
-					"hi": "हालाँकि, अर्जुन शाम को पढ़ना पसंद करता है।",
-					"en": "However, Arjun prefers to study in the evening.",
-					"bn": "হালাঁকি, অর্জুন শাম কো পঢ়না পসংদ করতা হৈ৤",
-					"mr": "हालाँकि, अर्जुन शाम को पढ़ना पसंद करता है।",
-					"gu": "હાલાઁકિ, અર્જુન શામ કો પઢ઼ના પસંદ કરતા હૈ૤",
-					"pa": "ਹਾਲਾँਕਿ, ਅਰ੍ਜੁਨ ਸ਼ਾਮ ਕੋ ਪਢ़ਨਾ ਪਸਂਦ ਕਰਤਾ ਹੈ।",
-					"ta": "However, Arjun prefers to study in the evening.",
-					"te": "However, Arjun prefers to study in the evening.",
-					"kn": "However, Arjun prefers to study in the evening.",
-					"ml": "എന്നിരുന്നാലും, വൈകുന്നേരം പഠിക്കാനാണ് അർജുന് ഇഷ്ടം.",
-					"or": "ତଥାପି, ଅର୍ଜୁନ ସନ୍ଧ୍ୟାରେ ପଢ଼ିବାକୁ ପସନ୍ଦ କରେ।",
-					"as": "অৱশ্যে, অৰ্জুনে সন্ধিয়া পঢ়িবলৈ বেছি ভাল পায়।"
+					"hi": "हमारे फोन से पहले, मीरा कोच्चि की ट्रेन पकड़ने के लिए पहले ही निकल चुकी थी।",
+					"en": "Before our call, Meera had already left to catch the train from Kochi.",
+					"bn": "আমাদের ফোনের আগেই মীরা কোচির ট্রেন ধরার জন্য বেরিয়ে গিয়েছিল.",
+					"mr": "आमच्या फोनआधीच मीरा कोचीची गाडी पकडण्यासाठी निघून गेली होती.",
+					"gu": "અમારા ફોન પહેલાં જ મીરા કોચીની ટ્રેન પકડવા નીકળી ગઈ હતી.",
+					"pa": "ਸਾਡੀ ਕਾਲ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਮੀਰਾ ਕੋਚੀ ਦੀ ਗੱਡੀ ਫੜਨ ਲਈ ਨਿਕਲ ਚੁੱਕੀ ਸੀ.",
+					"ta": "எங்கள் அழைப்பிற்கு முன்பே கொச்சி ரயிலைப் பிடிக்க மீரா புறப்பட்டிருந்தார்.",
+					"te": "మా కాల్‌కు ముందే కొచ్చి రైలు అందుకోవడానికి మీరా వెళ్లిపోయి ఉన్నారు.",
+					"kn": "ನಮ್ಮ ಕರೆಗೂ ಮುನ್ನವೇ ಕೊಚ್ಚಿ ರೈಲು ಹಿಡಿಯಲು ಮೀರಾ ಹೊರಟುಹೋಗಿದ್ದರು.",
+					"ml": "ഞങ്ങൾ വിളിക്കുന്നതിന് മുമ്പേ കൊച്ചി ട്രെയിൻ പിടിക്കാൻ മീര പുറപ്പെട്ടിരുന്നു.",
+					"or": "ଆମ ଫୋନ ପୂର୍ବରୁ ହିଁ ମୀରା କୋଚି ଟ୍ରେନ ଧରିବାକୁ ବାହାରି ଯାଇଥିଲା.",
+					"as": "আমাৰ ফোনৰ আগতেই মীৰা কোচিৰ ৰে'ল ধৰিবলৈ ওলাই গৈছিল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["reading", "listening", "writing"]
 		},
 		{
 			"id": "b2-u01-c3",
-			"french": "en outre",
+			"french": "s'était trompé",
 			"gender": "none",
-			"hindiGloss": "इसके अलावा",
-			"englishGloss": "furthermore",
+			"ipa": "se.tɛ tʁɔ̃.pe",
+			"hindiGloss": "गलती कर बैठा था",
+			"englishGloss": "had made a mistake",
 			"glosses": {
-				"hi": "इसके अलावा",
-				"en": "furthermore",
-				"bn": "ইসকে অলা঵া",
-				"mr": "इसके अलावा",
-				"gu": "ઇસકે અલાવા",
-				"pa": "ਇਸਕੇ ਅਲਾਵਾ",
-				"ta": "furthermore",
-				"te": "furthermore",
-				"kn": "furthermore",
-				"ml": "ഇതിനുപുറമെ",
-				"or": "ଅଧିକନ୍ତୁ",
-				"as": "ইয়াৰ উপৰিও"
+				"hi": "गलती कर बैठा था",
+				"en": "had made a mistake",
+				"bn": "ভুল করেছিল",
+				"mr": "चुकला होता / चूक केली होती",
+				"gu": "ભૂલ કરી બેઠો હતો",
+				"pa": "ਗ਼ਲਤੀ ਕਰ ਬੈਠਾ ਸੀ",
+				"ta": "தவறு செய்திருந்தார்",
+				"te": "తప్పు చేసి ఉన్నారు",
+				"kn": "ತಪ್ಪು ಮಾಡಿದ್ದರು",
+				"ml": "തെറ്റ് പറ്റിയിരുന്നു",
+				"or": "ଭୁଲ କରିଥିଲା",
+				"as": "ভুল কৰিছিল"
 			},
+			"forms": [
+				"s'était trompée",
+				"s'étaient trompés",
+				"s'étaient trompées",
+				"je m'étais trompé",
+				"nous nous étions trompés"
+			],
 			"example": {
-				"french": "En outre, nous devons pratiquer chaque jour.",
-				"englishGloss": "Furthermore, we must practise every day.",
-				"hindiGloss": "इसके अलावा, हमें हर दिन अभ्यास करना चाहिए।",
+				"french": "Farhan a reconnu qu'il s'était trompé sur la date de l'entretien à Lyon.",
+				"englishGloss": "Farhan admitted that he had got the date of the interview in Lyon wrong.",
+				"hindiGloss": "फरहान ने स्वीकार किया कि वह ल्यों में साक्षात्कार की तारीख में गलती कर बैठा था।",
 				"glosses": {
-					"hi": "इसके अलावा, हमें हर दिन अभ्यास करना चाहिए।",
-					"en": "Furthermore, we must practise every day.",
-					"bn": "ইসকে অলা঵া, হমেং হর দিন অভ্যাস করনা চাহিএ৤",
-					"mr": "इसके अलावा, हमें हर दिन अभ्यास करना चाहिए।",
-					"gu": "ઇસકે અલાવા, હમેં હર દિન અભ્યાસ કરના ચાહિએ૤",
-					"pa": "ਇਸਕੇ ਅਲਾਵਾ, ਹਮੇਂ ਹਰ ਦਿਨ ਅਭ੍ਯਾਸ ਕਰਨਾ ਚਾਹਿਏ।",
-					"ta": "Furthermore, we must practise every day.",
-					"te": "Furthermore, we must practise every day.",
-					"kn": "Furthermore, we must practise every day.",
-					"ml": "ഇതിനുപുറമെ, നമ്മൾ എല്ലാ ദിവസവും പരിശീലിക്കണം.",
-					"or": "ଅଧିକନ୍ତୁ, ଆମକୁ ପ୍ରତିଦିନ ଅଭ୍ୟାସ କରିବାକୁ ପଡ଼ିବ।",
-					"as": "ইয়াৰ উপৰিও, আমি প্ৰতিদিনে অনুশীলন কৰিব লাগিব।"
+					"hi": "फरहान ने स्वीकार किया कि वह ल्यों में साक्षात्कार की तारीख में गलती कर बैठा था।",
+					"en": "Farhan admitted that he had got the date of the interview in Lyon wrong.",
+					"bn": "ফারহান স্বীকার করেছিল যে লিয়ঁতে সাক্ষাৎকারের তারিখ নিয়ে সে ভুল করেছিল.",
+					"mr": "फरहानने कबूल केले की लिओमधील मुलाखतीच्या तारखेबाबत त्याची चूक झाली होती.",
+					"gu": "ફરહાને કબૂલ કર્યું કે લ્યોનમાં મુલાકાતની તારીખમાં તેનાથી ભૂલ થઈ ગઈ હતી.",
+					"pa": "ਫਰਹਾਨ ਨੇ ਮੰਨਿਆ ਕਿ ਉਹ ਲਿਓਂ ਵਿੱਚ ਇੰਟਰਵਿਊ ਦੀ ਤਾਰੀਖ਼ ਬਾਰੇ ਗ਼ਲਤੀ ਕਰ ਬੈਠਾ ਸੀ.",
+					"ta": "லியோனில் நடந்த நேர்காணல் தேதியில் தான் தவறு செய்திருந்ததாக பர்ஹான் ஒப்புக்கொண்டார்.",
+					"te": "లియోన్‌లోని ఇంటర్వ్యూ తేదీ విషయంలో తాను తప్పు చేశానని ఫర్హాన్ అంగీకరించారు.",
+					"kn": "ಲಿಯಾನ್‌ನ ಸಂದರ್ಶನದ ದಿನಾಂಕದ ಬಗ್ಗೆ ತಾನು ತಪ್ಪು ಮಾಡಿದ್ದಾಗಿ ಫರ್ಹಾನ್ ಒಪ್ಪಿಕೊಂಡರು.",
+					"ml": "ലിയോണിലെ അഭിമുഖത്തിന്റെ തീയതിയിൽ തനിക്ക് തെറ്റ് പറ്റിയിരുന്നുവെന്ന് ഫർഹാൻ സമ്മതിച്ചു.",
+					"or": "ଲିଓଁରେ ସାକ୍ଷାତକାରର ତାରିଖ ବିଷୟରେ ସେ ଭୁଲ କରିଥିବା ଫରହାନ ସ୍ୱୀକାର କଲା.",
+					"as": "ফাৰহানে স্বীকাৰ কৰিলে যে লিয়ঁত সাক্ষাৎকাৰৰ তাৰিখটোত তাৰ ভুল হৈছিল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["reading", "spokenInteraction", "writing"]
 		},
 		{
 			"id": "b2-u01-c4",
-			"french": "néanmoins",
+			"french": "auparavant",
 			"gender": "none",
-			"hindiGloss": "फिर भी",
-			"englishGloss": "nevertheless",
+			"ipa": "o.pa.ʁa.vɑ̃",
+			"hindiGloss": "इससे पहले / पूर्व में",
+			"englishGloss": "previously / beforehand",
 			"glosses": {
-				"hi": "फिर भी",
-				"en": "nevertheless",
-				"bn": "ফির ভী",
-				"mr": "फिर भी",
-				"gu": "ફિર ભી",
-				"pa": "ਫਿਰ ਭੀ",
-				"ta": "nevertheless",
-				"te": "nevertheless",
-				"kn": "nevertheless",
-				"ml": "അങ്ങനെയാണെങ്കിലും",
-				"or": "ସେଥିସତ୍ତ୍ୱେ",
-				"as": "তথাপিও"
+				"hi": "इससे पहले / पूर्व में",
+				"en": "previously / beforehand",
+				"bn": "ইতিপূর্বে / আগে",
+				"mr": "यापूर्वी / आधी",
+				"gu": "અગાઉ / પહેલાં",
+				"pa": "ਇਸ ਤੋਂ ਪਹਿਲਾਂ / ਅਗੇਤਰੇ",
+				"ta": "இதற்கு முன்பு / முன்னதாக",
+				"te": "అంతకు ముందు / పూర్వం",
+				"kn": "ಈ ಹಿಂದೆ / ಮುಂಚಿತವಾಗಿ",
+				"ml": "മുമ്പ് / മുൻകാലത്ത്",
+				"or": "ପୂର୍ବରୁ / ଆଗରୁ",
+				"as": "ইতিপূৰ্বে / আগতে"
 			},
+			"forms": ["auparavant"],
 			"example": {
-				"french": "Néanmoins, le cours reste accessible.",
-				"englishGloss": "Nevertheless, the course remains accessible.",
-				"hindiGloss": "फिर भी, कोर्स सुलभ रहता है।",
+				"french": "Auparavant, Ananya avait enseigné le français dans une école à Kolkata.",
+				"englishGloss": "Previously, Ananya had taught French in a school in Kolkata.",
+				"hindiGloss": "इससे पहले अनन्या ने कोलकाता के एक स्कूल में फ़्रेंच पढ़ाई थी।",
 				"glosses": {
-					"hi": "फिर भी, कोर्स सुलभ रहता है।",
-					"en": "Nevertheless, the course remains accessible.",
-					"bn": "ফির ভী, কোর্স সুলভ রহতা হৈ৤",
-					"mr": "फिर भी, कोर्स सुलभ रहता है।",
-					"gu": "ફિર ભી, કોર્સ સુલભ રહતા હૈ૤",
-					"pa": "ਫਿਰ ਭੀ, ਕੋਰ੍ਸ ਸੁਲਭ ਰਹਤਾ ਹੈ।",
-					"ta": "Nevertheless, the course remains accessible.",
-					"te": "Nevertheless, the course remains accessible.",
-					"kn": "Nevertheless, the course remains accessible.",
-					"ml": "അങ്ങനെയാണെങ്കിലും, കോഴ്സ് ഇപ്പോഴും എളുപ്പം മനസ്സിലാക്കാവുന്നതാണ്.",
-					"or": "ସେଥିସତ୍ତ୍ୱେ, ପାଠ୍ୟକ୍ରମଟି ସହଜବୋଧ୍ୟ ରହେ।",
-					"as": "তথাপিও, পাঠ্যক্ৰমটো সহজবোধ্য হৈয়ে থাকে।"
+					"hi": "इससे पहले अनन्या ने कोलकाता के एक स्कूल में फ़्रेंच पढ़ाई थी।",
+					"en": "Previously, Ananya had taught French in a school in Kolkata.",
+					"bn": "ইতিপূর্বে অনন্যা কলকাতার একটি বিদ্যালয়ে ফরাসি পড়িয়েছিলেন.",
+					"mr": "यापूर्वी अनन्याने कोलकातामधील एका शाळेत फ्रेंच शिकवले होते.",
+					"gu": "અગાઉ અનન્યાએ કોલકાતાની એક શાળામાં ફ્રેન્ચ ભણાવ્યું હતું.",
+					"pa": "ਇਸ ਤੋਂ ਪਹਿਲਾਂ ਅਨਨਿਆ ਨੇ ਕੋਲਕਾਤਾ ਦੇ ਇੱਕ ਸਕੂਲ ਵਿੱਚ ਫ਼ਰਾਂਸੀਸੀ ਪੜ੍ਹਾਈ ਸੀ.",
+					"ta": "இதற்கு முன்பு அனன்யா கொல்கத்தாவில் உள்ள ஒரு பள்ளியில் பிரெஞ்சு கற்பித்திருந்தார்.",
+					"te": "అంతకు ముందు అనన్య కోల్‌కతాలోని ఒక పాఠశాలలో ఫ్రెంచ్ బోధించి ఉన్నారు.",
+					"kn": "ಈ ಹಿಂದೆ ಅನನ್ಯಾ ಕೋಲ್ಕತ್ತಾದ ಶಾಲೆಯೊಂದರಲ್ಲಿ ಫ್ರೆಂಚ್ ಕಲಿಸಿದ್ದರು.",
+					"ml": "മുമ്പ് അനന്യ കൊൽക്കത്തയിലെ ഒരു സ്കൂളിൽ ഫ്രഞ്ച് പഠിപ്പിച്ചിരുന്നു.",
+					"or": "ପୂର୍ବରୁ ଅନନ୍ୟା କୋଲକାତାର ଏକ ବିଦ୍ୟାଳୟରେ ଫରାସୀ ପଢ଼ାଉଥିଲେ.",
+					"as": "ইতিপূৰ্বে অনন্যাই কলকাতাৰ এখন বিদ্যালয়ত ফৰাচী ভাষা পঢ়াইছিল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["reading", "writing"]
 		},
 		{
 			"id": "b2-u01-c5",
-			"french": "discours",
-			"gender": "masculine",
-			"hindiGloss": "भाषण / प्रवचन",
-			"englishGloss": "speech / discourse",
+			"french": "dès que",
+			"gender": "none",
+			"ipa": "dɛ kə",
+			"hindiGloss": "जैसे ही",
+			"englishGloss": "as soon as",
 			"glosses": {
-				"hi": "भाषण / प्रवचन",
-				"en": "speech / discourse",
-				"bn": "ভাষণ / প্র঵চন",
-				"mr": "भाषण / प्रवचन",
-				"gu": "ભાષણ / પ્રવચન",
-				"pa": "ਭਾ਷ਣ / ਪ੍ਰਵਚਨ",
-				"ta": "speech / discourse",
-				"te": "speech / discourse",
-				"kn": "speech / discourse",
-				"ml": "പ്രസംഗം / പ്രഭാഷണം",
-				"or": "ଭାଷଣ / ବକ୍ତବ୍ୟ",
-				"as": "ভাষণ / বক্তব্য"
+				"hi": "जैसे ही",
+				"en": "as soon as",
+				"bn": "যেইমাত্র / যেই না",
+				"mr": "ज्याक्षणी / जसेच",
+				"gu": "જેવું જ / તરત જ",
+				"pa": "ਜਿਵੇਂ ਹੀ",
+				"ta": "உடனேயே",
+				"te": "వెంటనే / అందిన వెంటనే",
+				"kn": "ತಕ್ಷಣವೇ / ಕೂಡಲೇ",
+				"ml": "ഉടൻ തന്നെ",
+				"or": "ଯେମିତି ହିଁ / ସଙ୍ଗେ ସଙ୍ଗେ",
+				"as": "যেইমাত্ৰ / লগে লগে"
 			},
+			"forms": ["dès qu'il", "dès qu'elle", "dès qu'on", "dès qu'ils"],
 			"example": {
-				"french": "Le discours de Priya était clair et structuré.",
-				"englishGloss": "Priya's speech was clear and structured.",
-				"hindiGloss": "प्रिया का भाषण स्पष्ट और संरचित था।",
+				"french": "Dès qu'il avait lu le message, Vikram a réservé son billet pour Jaipur.",
+				"englishGloss": "As soon as he had read the message, Vikram booked his ticket to Jaipur.",
+				"hindiGloss": "जैसे ही उसने संदेश पढ़ लिया था, विक्रम ने जयपुर के लिए अपना टिकट बुक कर लिया।",
 				"glosses": {
-					"hi": "प्रिया का भाषण स्पष्ट और संरचित था।",
-					"en": "Priya's speech was clear and structured.",
-					"bn": "প্রিযা কা ভাষণ স্পষ্ট ঔর সংরচিত থা৤",
-					"mr": "प्रिया का भाषण स्पष्ट और संरचित था।",
-					"gu": "પ્રિયા કા ભાષણ સ્પષ્ટ ઔર સંરચિત થા૤",
-					"pa": "ਪ੍ਰਿਯਾ ਕਾ ਭਾ਷ਣ ਸ੍ਪ਷੍ਟ ਔਰ ਸਂਰਚਿਤ ਥਾ।",
-					"ta": "Priya's speech was clear and structured.",
-					"te": "Priya's speech was clear and structured.",
-					"kn": "Priya's speech was clear and structured.",
-					"ml": "പ്രിയയുടെ പ്രസംഗം വ്യക്തവും ചിട്ടയുള്ളതുമായിരുന്നു.",
-					"or": "ପ୍ରିୟାର ଭାଷଣ ସ୍ପଷ୍ଟ ଓ ସୁସଂଗଠିତ ଥିଲା।",
-					"as": "প্ৰিয়াৰ ভাষণটো স্পষ্ট আৰু সুসংগঠিত আছিল।"
+					"hi": "जैसे ही उसने संदेश पढ़ लिया था, विक्रम ने जयपुर के लिए अपना टिकट बुक कर लिया।",
+					"en": "As soon as he had read the message, Vikram booked his ticket to Jaipur.",
+					"bn": "বার্তাটি পড়ামাত্রই বিক্রম জয়পুরের জন্য তার টিকিট কেটে নিল.",
+					"mr": "संदेश वाचून होताच विक्रमने जयपूरचे तिकीट आरक्षित केले.",
+					"gu": "સંદેશો વાંચી લીધો કે તરત જ વિક્રમે જયપુર માટે પોતાની ટિકિટ બુક કરી લીધી.",
+					"pa": "ਜਿਵੇਂ ਹੀ ਉਸ ਨੇ ਸੁਨੇਹਾ ਪੜ੍ਹ ਲਿਆ ਸੀ, ਵਿਕਰਮ ਨੇ ਜੈਪੁਰ ਲਈ ਆਪਣੀ ਟਿਕਟ ਬੁੱਕ ਕਰ ਲਈ.",
+					"ta": "செய்தியைப் படித்த உடனேயே விக்ரம் ஜெய்ப்பூருக்கான பயணச்சீட்டை முன்பதிவு செய்தார்.",
+					"te": "సందేశం చదివిన వెంటనే విక్రమ్ జైపూర్‌కు తన టికెట్ బుక్ చేసుకున్నారు.",
+					"kn": "ಸಂದೇಶ ಓದಿದ ತಕ್ಷಣವೇ ವಿಕ್ರಮ್ ಜೈಪುರಕ್ಕೆ ತಮ್ಮ ಟಿಕೆಟ್ ಕಾಯ್ದಿರಿಸಿದರು.",
+					"ml": "സന്ദേശം വായിച്ച ഉടൻ തന്നെ വിക്രം ജയ്പൂരിലേക്കുള്ള ടിക്കറ്റ് ബുക്ക് ചെയ്തു.",
+					"or": "ସନ୍ଦେଶ ପଢ଼ିସାରିବା ମାତ୍ରେ ବିକ୍ରମ ଜୟପୁର ପାଇଁ ଟିକେଟ ବୁକ କରିନେଲା.",
+					"as": "বাৰ্তাটো পঢ়াৰ লগে লগেই বিক্ৰমে জয়পুৰলৈ নিজৰ টিকট সংৰক্ষণ কৰিলে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["reading", "listening", "spokenInteraction"]
+		},
+		{
+			"id": "b2-u01-c6",
+			"french": "après que",
+			"gender": "none",
+			"ipa": "a.pʁɛ kə",
+			"hindiGloss": "के बाद",
+			"englishGloss": "after",
+			"glosses": {
+				"hi": "के बाद",
+				"en": "after",
+				"bn": "পরে / পর",
+				"mr": "नंतर / झाल्यावर",
+				"gu": "પછી / બાદ",
+				"pa": "ਤੋਂ ਬਾਅਦ",
+				"ta": "பிறகு",
+				"te": "తర్వాత",
+				"kn": "ನಂತರ",
+				"ml": "ശേഷം",
+				"or": "ପରେ",
+				"as": "পাছত"
+			},
+			"forms": ["après qu'il", "après qu'elle", "après qu'on"],
+			"example": {
+				"french": "Après que la pluie avait cessé, les rues de Guwahati brillaient sous le soleil.",
+				"englishGloss": "After the rain had stopped, the streets of Guwahati shone in the sun.",
+				"hindiGloss": "बारिश थम जाने के बाद गुवाहाटी की सड़कें धूप में चमक रही थीं।",
+				"glosses": {
+					"hi": "बारिश थम जाने के बाद गुवाहाटी की सड़कें धूप में चमक रही थीं।",
+					"en": "After the rain had stopped, the streets of Guwahati shone in the sun.",
+					"bn": "বৃষ্টি থেমে যাওয়ার পর গুয়াহাটির রাস্তাগুলো রোদে ঝলমল করছিল.",
+					"mr": "पाऊस थांबल्यानंतर गुवाहाटीचे रस्ते उन्हात चमकत होते.",
+					"gu": "વરસાદ બંધ થયા પછી ગુવાહાટીના રસ્તાઓ તડકામાં ચમકતા હતા.",
+					"pa": "ਮੀਂਹ ਰੁਕਣ ਤੋਂ ਬਾਅਦ ਗੁਵਾਹਾਟੀ ਦੀਆਂ ਸੜਕਾਂ ਧੁੱਪ ਵਿੱਚ ਚਮਕ ਰਹੀਆਂ ਸਨ.",
+					"ta": "மழை நின்ற பிறகு குவஹாத்தியின் சாலைகள் வெயிலில் மின்னின.",
+					"te": "వర్షం ఆగిపోయిన తర్వాత గువాహాటి వీధులు ఎండలో మెరుస్తున్నాయి.",
+					"kn": "ಮಳೆ ನಿಂತ ನಂತರ ಗುವಾಹಟಿಯ ಬೀದಿಗಳು ಬಿಸಿಲಿನಲ್ಲಿ ಹೊಳೆಯುತ್ತಿದ್ದವು.",
+					"ml": "മഴ തോർന്നതിന് ശേഷം ഗുവാഹത്തിയിലെ തെരുവുകൾ വെയിലിൽ തിളങ്ങുകയായിരുന്നു.",
+					"or": "ବର୍ଷା ଥମିଯିବା ପରେ ଗୌହାଟୀର ରାସ୍ତାଗୁଡ଼ିକ ଖରାରେ ଚମକୁଥିଲା.",
+					"as": "বৰষুণ এৰাৰ পাছত গুৱাহাটীৰ ৰাস্তাবোৰ ৰ'দত জিলিকি আছিল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "b2-u01-c7",
+			"french": "la veille",
+			"gender": "feminine",
+			"ipa": "la vɛj",
+			"hindiGloss": "एक दिन पहले / पूर्व संध्या",
+			"englishGloss": "the day before / the eve",
+			"glosses": {
+				"hi": "एक दिन पहले / पूर्व संध्या",
+				"en": "the day before / the eve",
+				"bn": "আগের দিন",
+				"mr": "आदल्या दिवशी / पूर्वसंध्येला",
+				"gu": "આગલો દિવસ / પૂર્વસંધ્યા",
+				"pa": "ਇੱਕ ਦਿਨ ਪਹਿਲਾਂ",
+				"ta": "முந்தைய நாள்",
+				"te": "ముందు రోజు",
+				"kn": "ಹಿಂದಿನ ದಿನ",
+				"ml": "തലേദിവസം",
+				"or": "ପୂର୍ବ ଦିନ / ଆଗ ଦିନ",
+				"as": "আগৰ দিনা"
+			},
+			"forms": ["la veille de", "les veilles"],
+			"example": {
+				"french": "La veille de la soutenance, Zoya avait relu tout son mémoire à Montréal.",
+				"englishGloss": "The day before the thesis defence, Zoya had reread her entire dissertation in Montreal.",
+				"hindiGloss": "शोध-रक्षा से एक दिन पहले ज़ोया ने मॉन्ट्रियल में अपना पूरा शोध प्रबंध दोबारा पढ़ लिया था।",
+				"glosses": {
+					"hi": "शोध-रक्षा से एक दिन पहले ज़ोया ने मॉन्ट्रियल में अपना पूरा शोध प्रबंध दोबारा पढ़ लिया था।",
+					"en": "The day before the thesis defence, Zoya had reread her entire dissertation in Montreal.",
+					"bn": "গবেষণাপত্র উপস্থাপনের আগের দিন জোয়া মন্ট্রিলে তার পুরো প্রবন্ধটি আবার পড়ে নিয়েছিল.",
+					"mr": "प्रबंध सादरीकरणाच्या आदल्या दिवशी झोयाने मॉन्ट्रियलमध्ये तिचा संपूर्ण प्रबंध पुन्हा वाचला होता.",
+					"gu": "શોધનિબંધની રજૂઆતના આગલા દિવસે ઝોયાએ મોન્ટ્રિયલમાં પોતાનો આખો નિબંધ ફરી વાંચી લીધો હતો.",
+					"pa": "ਖੋਜ-ਪੱਤਰ ਦੀ ਪੇਸ਼ਕਾਰੀ ਤੋਂ ਇੱਕ ਦਿਨ ਪਹਿਲਾਂ ਜ਼ੋਇਆ ਨੇ ਮਾਂਟਰੀਅਲ ਵਿੱਚ ਆਪਣਾ ਪੂਰਾ ਲੇਖ ਦੁਬਾਰਾ ਪੜ੍ਹ ਲਿਆ ਸੀ.",
+					"ta": "ஆய்வுரை விளக்கத்திற்கு முந்தைய நாள் மாண்ட்ரீலில் ஜோயா தனது முழு ஆய்வுரையையும் மீண்டும் படித்திருந்தார்.",
+					"te": "సిద్ధాంత వ్యాస సమర్పణకు ముందు రోజు జోయా మాంట్రియల్‌లో తన పూర్తి వ్యాసాన్ని మళ్లీ చదివి ఉన్నారు.",
+					"kn": "ಸಂಶೋಧನಾ ಪ್ರಬಂಧ ಮಂಡನೆಯ ಹಿಂದಿನ ದಿನ ಜೋಯಾ ಮಾಂಟ್ರಿಯಲ್‌ನಲ್ಲಿ ತಮ್ಮ ಇಡೀ ಪ್ರಬಂಧವನ್ನು ಮತ್ತೆ ಓದಿದ್ದರು.",
+					"ml": "പ്രബന്ധാവതരണത്തിന്റെ തലേദിവസം മോൺട്രിയലിൽ വെച്ച് സോയ തന്റെ മുഴുവൻ പ്രബന്ധവും വീണ്ടും വായിച്ചിരുന്നു.",
+					"or": "ଗବେଷଣା ଉପସ୍ଥାପନାର ପୂର୍ବ ଦିନ ଜୋୟା ମଣ୍ଟ୍ରିଆଲରେ ନିଜର ସମ୍ପୂର୍ଣ୍ଣ ପ୍ରବନ୍ଧ ପୁଣି ପଢ଼ିସାରିଥିଲା.",
+					"as": "গৱেষণাপত্ৰ উপস্থাপনৰ আগৰ দিনা জয়াই মণ্ট্ৰিয়েলত নিজৰ গোটেই গৱেষণাপত্ৰখন আকৌ পঢ়িছিল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["reading", "listening", "writing"]
+		},
+		{
+			"id": "b2-u01-c8",
+			"french": "antérieur",
+			"gender": "none",
+			"ipa": "ɑ̃.te.ʁjœʁ",
+			"hindiGloss": "पूर्ववर्ती / पहले का",
+			"englishGloss": "earlier / prior",
+			"glosses": {
+				"hi": "पूर्ववर्ती / पहले का",
+				"en": "earlier / prior",
+				"bn": "পূর্ববর্তী / আগের",
+				"mr": "आधीचा / पूर्ववर्ती",
+				"gu": "પહેલાંનું / પૂર્વવર્તી",
+				"pa": "ਪਹਿਲਾਂ ਦਾ / ਪੂਰਵਵਰਤੀ",
+				"ta": "முந்தைய",
+				"te": "మునుపటి / పూర్వపు",
+				"kn": "ಹಿಂದಿನ / ಪೂರ್ವದ",
+				"ml": "മുൻകാല / നേരത്തെയുള്ള",
+				"or": "ପୂର୍ବବର୍ତ୍ତୀ",
+				"as": "পূৰ্বৱৰ্তী / আগৰ"
+			},
+			"forms": ["antérieure", "antérieurs", "antérieures"],
+			"example": {
+				"french": "Le texte fait référence à une décision antérieure que le comité avait déjà approuvée.",
+				"englishGloss": "The text refers to an earlier decision that the committee had already approved.",
+				"hindiGloss": "यह पाठ पहले के एक ऐसे निर्णय का उल्लेख करता है जिसे समिति पहले ही स्वीकृत कर चुकी थी।",
+				"glosses": {
+					"hi": "यह पाठ पहले के एक ऐसे निर्णय का उल्लेख करता है जिसे समिति पहले ही स्वीकृत कर चुकी थी।",
+					"en": "The text refers to an earlier decision that the committee had already approved.",
+					"bn": "এই পাঠটি পূর্ববর্তী এমন একটি সিদ্ধান্তের উল্লেখ করে যা কমিটি আগেই অনুমোদন করেছিল.",
+					"mr": "या मजकुरात समितीने आधीच मंजूर केलेल्या एका पूर्वीच्या निर्णयाचा उल्लेख आहे.",
+					"gu": "આ લખાણ પહેલાંના એવા નિર્ણયનો ઉલ્લેખ કરે છે જેને સમિતિએ અગાઉથી જ મંજૂર કર્યો હતો.",
+					"pa": "ਇਹ ਲਿਖਤ ਪਹਿਲਾਂ ਦੇ ਇੱਕ ਅਜਿਹੇ ਫ਼ੈਸਲੇ ਦਾ ਜ਼ਿਕਰ ਕਰਦੀ ਹੈ ਜਿਸ ਨੂੰ ਕਮੇਟੀ ਪਹਿਲਾਂ ਹੀ ਮਨਜ਼ੂਰ ਕਰ ਚੁੱਕੀ ਸੀ.",
+					"ta": "குழு ஏற்கனவே ஒப்புதல் அளித்த முந்தைய முடிவை இந்த உரை குறிப்பிடுகிறது.",
+					"te": "కమిటీ అప్పటికే ఆమోదించిన మునుపటి నిర్ణయాన్ని ఈ పాఠం ప్రస్తావిస్తోంది.",
+					"kn": "ಸಮಿತಿ ಈಗಾಗಲೇ ಅನುಮೋದಿಸಿದ್ದ ಹಿಂದಿನ ನಿರ್ಧಾರವನ್ನು ಈ ಪಠ್ಯ ಉಲ್ಲೇಖಿಸುತ್ತದೆ.",
+					"ml": "കമ്മിറ്റി നേരത്തെ അംഗീകരിച്ച മുൻകാല തീരുമാനത്തെയാണ് ഈ പാഠം പരാമർശിക്കുന്നത്.",
+					"or": "କମିଟି ପୂର୍ବରୁ ଅନୁମୋଦନ କରିସାରିଥିବା ଏକ ପୂର୍ବବର୍ତ୍ତୀ ନିଷ୍ପତ୍ତିକୁ ଏହି ପାଠ୍ୟ ଉଲ୍ଲେଖ କରୁଛି.",
+					"as": "সমিতিয়ে আগতেই অনুমোদন জনোৱা এটা পূৰ্বৱৰ্তী সিদ্ধান্তৰ কথা এই পাঠটোত উল্লেখ আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "b2-u01-c9",
+			"french": "avoir eu lieu",
+			"gender": "none",
+			"ipa": "a.vwaʁ y ljø",
+			"hindiGloss": "हो चुका होना / घटित हुआ होना",
+			"englishGloss": "to have taken place",
+			"glosses": {
+				"hi": "हो चुका होना / घटित हुआ होना",
+				"en": "to have taken place",
+				"bn": "অনুষ্ঠিত হয়ে যাওয়া / ঘটে যাওয়া",
+				"mr": "घडून गेलेले असणे / पार पडलेले असणे",
+				"gu": "યોજાઈ ગયું હોવું / બની ગયું હોવું",
+				"pa": "ਵਾਪਰ ਚੁੱਕਾ ਹੋਣਾ / ਹੋ ਚੁੱਕਾ ਹੋਣਾ",
+				"ta": "நடைபெற்றிருப்பது",
+				"te": "జరిగిపోయి ఉండటం",
+				"kn": "ನಡೆದುಹೋಗಿರುವುದು",
+				"ml": "നടന്നിരിക്കുക",
+				"or": "ଘଟିସାରିଥିବା / ଅନୁଷ୍ଠିତ ହୋଇସାରିଥିବା",
+				"as": "সংঘটিত হৈ যোৱা / অনুষ্ঠিত হৈ যোৱা"
+			},
+			"forms": ["avait eu lieu", "avaient eu lieu", "a eu lieu"],
+			"example": {
+				"french": "Le colloque avait déjà eu lieu lorsque l'équipe de Bengaluru est arrivée.",
+				"englishGloss": "The symposium had already taken place when the team from Bengaluru arrived.",
+				"hindiGloss": "बेंगलुरु की टीम के पहुँचने तक संगोष्ठी पहले ही हो चुकी थी।",
+				"glosses": {
+					"hi": "बेंगलुरु की टीम के पहुँचने तक संगोष्ठी पहले ही हो चुकी थी।",
+					"en": "The symposium had already taken place when the team from Bengaluru arrived.",
+					"bn": "বেঙ্গালুরুর দল পৌঁছানোর সময় সম্মেলনটি আগেই অনুষ্ঠিত হয়ে গিয়েছিল.",
+					"mr": "बंगळुरूचा संघ पोहोचेपर्यंत चर्चासत्र आधीच पार पडले होते.",
+					"gu": "બેંગલુરુની ટીમ પહોંચી ત્યાં સુધીમાં પરિસંવાદ પહેલાથી જ યોજાઈ ગયો હતો.",
+					"pa": "ਬੈਂਗਲੁਰੂ ਦੀ ਟੀਮ ਦੇ ਪਹੁੰਚਣ ਤੱਕ ਗੋਸ਼ਠੀ ਪਹਿਲਾਂ ਹੀ ਹੋ ਚੁੱਕੀ ਸੀ.",
+					"ta": "பெங்களூரு குழு வந்தபோது கருத்தரங்கம் ஏற்கனவே நடைபெற்றிருந்தது.",
+					"te": "బెంగళూరు బృందం చేరుకునే సమయానికి సదస్సు అప్పటికే జరిగిపోయింది.",
+					"kn": "ಬೆಂಗಳೂರು ತಂಡ ತಲುಪುವಷ್ಟರಲ್ಲಿ ವಿಚಾರಸಂಕಿರಣ ಈಗಾಗಲೇ ನಡೆದುಹೋಗಿತ್ತು.",
+					"ml": "ബെംഗളൂരു ടീം എത്തിയപ്പോഴേക്കും സമ്മേളനം ഇതിനകം നടന്നിരുന്നു.",
+					"or": "ବେଙ୍ଗାଲୁରୁ ଦଳ ପହଞ୍ଚିବା ବେଳକୁ ଆଲୋଚନାଚକ୍ର ପୂର୍ବରୁ ଶେଷ ହୋଇସାରିଥିଲା.",
+					"as": "বেংগালুৰুৰ দলটো পোৱাৰ সময়লৈকে আলোচনাসভা আগতেই অনুষ্ঠিত হৈ গৈছিল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "b2-u01-c10",
+			"french": "si j'avais su",
+			"gender": "none",
+			"ipa": "si ʒa.vɛ sy",
+			"hindiGloss": "अगर मुझे पता होता",
+			"englishGloss": "if I had known",
+			"glosses": {
+				"hi": "अगर मुझे पता होता",
+				"en": "if I had known",
+				"bn": "আমি যদি জানতাম",
+				"mr": "मला जर माहीत असते तर",
+				"gu": "જો મને ખબર હોત",
+				"pa": "ਜੇ ਮੈਨੂੰ ਪਤਾ ਹੁੰਦਾ",
+				"ta": "எனக்குத் தெரிந்திருந்தால்",
+				"te": "నాకు తెలిసి ఉంటే",
+				"kn": "ನನಗೆ ತಿಳಿದಿದ್ದರೆ",
+				"ml": "എനിക്ക് അറിയാമായിരുന്നുവെങ്കിൽ",
+				"or": "ଯଦି ମୁଁ ଜାଣିଥାଆନ୍ତି",
+				"as": "মই যদি জানিলোঁহেঁতেন"
+			},
+			"forms": ["si tu avais su", "s'il avait su", "si nous avions su"],
+			"example": {
+				"french": "Si j'avais su que tu venais à Bhopal, j'aurais préparé le dîner.",
+				"englishGloss": "If I had known that you were coming to Bhopal, I would have cooked dinner.",
+				"hindiGloss": "अगर मुझे पता होता कि तुम भोपाल आ रहे हो, तो मैं रात का खाना बना देता।",
+				"glosses": {
+					"hi": "अगर मुझे पता होता कि तुम भोपाल आ रहे हो, तो मैं रात का खाना बना देता।",
+					"en": "If I had known that you were coming to Bhopal, I would have cooked dinner.",
+					"bn": "আমি যদি জানতাম তুমি ভোপালে আসছ, তাহলে রাতের খাবার তৈরি করে রাখতাম.",
+					"mr": "तू भोपाळला येत आहेस हे मला माहीत असते, तर मी रात्रीचे जेवण बनवले असते.",
+					"gu": "જો મને ખબર હોત કે તું ભોપાલ આવે છે, તો મેં રાતનું ભોજન બનાવ્યું હોત.",
+					"pa": "ਜੇ ਮੈਨੂੰ ਪਤਾ ਹੁੰਦਾ ਕਿ ਤੂੰ ਭੋਪਾਲ ਆ ਰਿਹਾ ਹੈਂ, ਤਾਂ ਮੈਂ ਰਾਤ ਦਾ ਖਾਣਾ ਤਿਆਰ ਕਰ ਦਿੰਦਾ.",
+					"ta": "நீங்கள் போபாலுக்கு வருகிறீர்கள் என்று தெரிந்திருந்தால், நான் இரவு உணவு சமைத்திருப்பேன்.",
+					"te": "మీరు భోపాల్‌కు వస్తున్నారని తెలిసి ఉంటే, నేను రాత్రి భోజనం సిద్ధం చేసి ఉండేవాడిని.",
+					"kn": "ನೀವು ಭೋಪಾಲ್‌ಗೆ ಬರುತ್ತೀರಿ ಎಂದು ತಿಳಿದಿದ್ದರೆ, ನಾನು ರಾತ್ರಿ ಊಟ ಸಿದ್ಧಪಡಿಸುತ್ತಿದ್ದೆ.",
+					"ml": "നീ ഭോപ്പാലിലേക്ക് വരുന്നുണ്ടെന്ന് അറിഞ്ഞിരുന്നെങ്കിൽ ഞാൻ അത്താഴം തയ്യാറാക്കുമായിരുന്നു.",
+					"or": "ତୁମେ ଭୋପାଳ ଆସୁଛ ବୋଲି ଜାଣିଥିଲେ ମୁଁ ରାତି ଖାଦ୍ୟ ପ୍ରସ୍ତୁତ କରିଥାଆନ୍ତି.",
+					"as": "তুমি ভূপাললৈ আহিছা বুলি জনা হ'লে মই ৰাতিৰ আহাৰ সাজু কৰি থ'লোঁহেঁতেন."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["spokenInteraction", "writing"]
+		},
+		{
+			"id": "b2-u01-c11",
+			"french": "pourtant",
+			"gender": "none",
+			"ipa": "puʁ.tɑ̃",
+			"hindiGloss": "फिर भी / हालाँकि",
+			"englishGloss": "yet / however",
+			"glosses": {
+				"hi": "फिर भी / हालाँकि",
+				"en": "yet / however",
+				"bn": "অথচ / তবুও",
+				"mr": "तरीही / तथापि",
+				"gu": "છતાં પણ / તેમ છતાં",
+				"pa": "ਫਿਰ ਵੀ / ਤਾਂ ਵੀ",
+				"ta": "இருப்பினும் / ஆனாலும்",
+				"te": "అయినప్పటికీ / అయినా",
+				"kn": "ಆದರೂ / ಆದಾಗ್ಯೂ",
+				"ml": "എന്നിട്ടും / എങ്കിലും",
+				"or": "ତଥାପି / ତଥାଚ",
+				"as": "তথাপি / তথাপিও"
+			},
+			"forms": ["pourtant"],
+			"example": {
+				"french": "Neha avait pourtant vérifié chaque adresse avant d'envoyer les colis.",
+				"englishGloss": "Yet Neha had checked every address before sending the parcels.",
+				"hindiGloss": "पार्सल भेजने से पहले नेहा ने फिर भी हर पते की जाँच कर ली थी।",
+				"glosses": {
+					"hi": "पार्सल भेजने से पहले नेहा ने फिर भी हर पते की जाँच कर ली थी।",
+					"en": "Yet Neha had checked every address before sending the parcels.",
+					"bn": "পার্সেল পাঠানোর আগে নেহা অথচ প্রতিটি ঠিকানা যাচাই করে নিয়েছিল.",
+					"mr": "पार्सल पाठवण्याआधी नेहाने तरीही प्रत्येक पत्ता तपासला होता.",
+					"gu": "પાર્સલ મોકલતા પહેલાં નેહાએ તેમ છતાં દરેક સરનામું ચકાસી લીધું હતું.",
+					"pa": "ਪਾਰਸਲ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਨੇਹਾ ਨੇ ਫਿਰ ਵੀ ਹਰ ਪਤਾ ਜਾਂਚ ਲਿਆ ਸੀ.",
+					"ta": "பொதிகளை அனுப்புவதற்கு முன்பே நேஹா ஒவ்வொரு முகவரியையும் சரிபார்த்திருந்தார்.",
+					"te": "పార్సెళ్లు పంపే ముందు నేహా ప్రతి చిరునామాను తనిఖీ చేసి ఉన్నారు.",
+					"kn": "ಪಾರ್ಸೆಲ್ ಕಳುಹಿಸುವ ಮುನ್ನ ನೇಹಾ ಪ್ರತಿಯೊಂದು ವಿಳಾಸವನ್ನೂ ಪರಿಶೀಲಿಸಿದ್ದರು.",
+					"ml": "പാഴ്സലുകൾ അയയ്ക്കുന്നതിന് മുമ്പ് നേഹ എല്ലാ വിലാസവും പരിശോധിച്ചിരുന്നു.",
+					"or": "ପାର୍ସଲ ପଠାଇବା ପୂର୍ବରୁ ନେହା ତଥାପି ପ୍ରତ୍ୟେକ ଠିକଣା ଯାଞ୍ଚ କରିଥିଲା.",
+					"as": "পাৰ্চেল পঠোৱাৰ আগতে নেহাই তথাপি প্ৰতিটো ঠিকনা পৰীক্ষা কৰিছিল."
 				}
 			},
 			"fauxAmi": false,
@@ -230,47 +534,49 @@
 			"skills": ["reading", "spokenInteraction"]
 		},
 		{
-			"id": "b2-u01-c6",
-			"french": "nuance",
-			"gender": "feminine",
-			"hindiGloss": "सूक्ष्म अंतर",
-			"englishGloss": "nuance",
+			"id": "b2-u01-c12",
+			"french": "confirmer",
+			"gender": "none",
+			"ipa": "kɔ̃.fiʁ.me",
+			"hindiGloss": "पुष्टि करना",
+			"englishGloss": "to confirm",
 			"glosses": {
-				"hi": "सूक्ष्म अंतर",
-				"en": "nuance",
-				"bn": "সূক্ষ্ম অংতর",
-				"mr": "सूक्ष्म अंतर",
-				"gu": "સૂક્ષ્મ અંતર",
-				"pa": "ਸੂਕ੍਷੍ਮ ਅਂਤਰ",
-				"ta": "nuance",
-				"te": "nuance",
-				"kn": "nuance",
-				"ml": "സൂക്ഷ്മഭേദം",
-				"or": "ସୂକ୍ଷ୍ମ ପାର୍ଥକ୍ୟ",
-				"as": "সূক্ষ্ম পাৰ্থক্য"
+				"hi": "पुष्टि करना",
+				"en": "to confirm",
+				"bn": "নিশ্চিত করা",
+				"mr": "पुष्टी करणे / खात्री देणे",
+				"gu": "પુષ્ટિ કરવી / ખાતરી આપવી",
+				"pa": "ਪੁਸ਼ਟੀ ਕਰਨਾ",
+				"ta": "உறுதிப்படுத்த",
+				"te": "నిర్ధారించడం",
+				"kn": "ದೃಢೀಕರಿಸಲು",
+				"ml": "സ്ഥിരീകരിക്കുക",
+				"or": "ନିଶ୍ଚିତ କରିବା",
+				"as": "নিশ্চিত কৰা"
 			},
+			"forms": ["confirme", "confirmé", "confirmée", "confirmons", "confirmait"],
 			"example": {
-				"french": "Il faut comprendre chaque nuance du texte.",
-				"englishGloss": "One must understand each nuance of the text.",
-				"hindiGloss": "पाठ की प्रत्येक बारीकी को समझना चाहिए।",
+				"french": "Le responsable a confirmé qu'il avait bien reçu notre dossier la semaine précédente.",
+				"englishGloss": "The manager confirmed that he had indeed received our file the previous week.",
+				"hindiGloss": "प्रबंधक ने पुष्टि की कि उन्हें पिछले सप्ताह हमारी फ़ाइल सचमुच मिल गई थी।",
 				"glosses": {
-					"hi": "पाठ की प्रत्येक बारीकी को समझना चाहिए।",
-					"en": "One must understand each nuance of the text.",
-					"bn": "পাঠ কী প্রত্যেক বারীকী কো সমঝনা চাহিএ৤",
-					"mr": "पाठ की प्रत्येक बारीकी को समझना चाहिए।",
-					"gu": "પાઠ કી પ્રત્યેક બારીકી કો સમઝના ચાહિએ૤",
-					"pa": "ਪਾਠ ਕੀ ਪ੍ਰਤ੍ਯੇਕ ਬਾਰੀਕੀ ਕੋ ਸਮਝਨਾ ਚਾਹਿਏ।",
-					"ta": "One must understand each nuance of the text.",
-					"te": "One must understand each nuance of the text.",
-					"kn": "One must understand each nuance of the text.",
-					"ml": "പാഠഭാഗത്തിലെ ഓരോ സൂക്ഷ്മഭേദവും മനസ്സിലാക്കണം.",
-					"or": "ପାଠ୍ୟର ପ୍ରତ୍ୟେକ ସୂକ୍ଷ୍ମ ପାର୍ଥକ୍ୟ ବୁଝିବା ଆବଶ୍ୟକ।",
-					"as": "লেখাটোৰ প্ৰতিটো সূক্ষ্ম পাৰ্থক্য বুজিব লাগে।"
+					"hi": "प्रबंधक ने पुष्टि की कि उन्हें पिछले सप्ताह हमारी फ़ाइल सचमुच मिल गई थी।",
+					"en": "The manager confirmed that he had indeed received our file the previous week.",
+					"bn": "ব্যবস্থাপক নিশ্চিত করলেন যে তিনি আগের সপ্তাহেই আমাদের নথি পেয়েছিলেন.",
+					"mr": "व्यवस्थापकांनी पुष्टी केली की त्यांना आधीच्या आठवड्यात आमची फाईल मिळाली होती.",
+					"gu": "મેનેજરે પુષ્ટિ કરી કે તેમને આગલા અઠવાડિયે અમારી ફાઇલ મળી ગઈ હતી.",
+					"pa": "ਪ੍ਰਬੰਧਕ ਨੇ ਪੁਸ਼ਟੀ ਕੀਤੀ ਕਿ ਉਸ ਨੂੰ ਪਿਛਲੇ ਹਫ਼ਤੇ ਸਾਡੀ ਫ਼ਾਈਲ ਮਿਲ ਗਈ ਸੀ.",
+					"ta": "முந்தைய வாரமே எங்கள் கோப்பைப் பெற்றதாக மேலாளர் உறுதிப்படுத்தினார்.",
+					"te": "మునుపటి వారమే తమకు మా ఫైల్ అందిందని మేనేజర్ నిర్ధారించారు.",
+					"kn": "ಹಿಂದಿನ ವಾರವೇ ನಮ್ಮ ಕಡತ ತಲುಪಿದೆ ಎಂದು ವ್ಯವಸ್ಥಾಪಕರು ದೃಢೀಕರಿಸಿದರು.",
+					"ml": "കഴിഞ്ഞ ആഴ്ച തന്നെ ഞങ്ങളുടെ ഫയൽ ലഭിച്ചിരുന്നതായി മാനേജർ സ്ഥിരീകരിച്ചു.",
+					"or": "ପୂର୍ବ ସପ୍ତାହରେ ଆମ ଫାଇଲ ପାଇସାରିଥିବା କଥା ପରିଚାଳକ ନିଶ୍ଚିତ କଲେ.",
+					"as": "পৰিচালকজনে নিশ্চিত কৰিলে যে তেওঁ আগৰ সপ্তাহতেই আমাৰ ফাইলটো পাইছিল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["reading", "listening", "writing"]
 		}
 	],
 	"exercises": [
@@ -278,81 +584,190 @@
 			"type": "mcq",
 			"id": "b2-u01-mcq1",
 			"cardId": "b2-u01-c1",
-			"hint": "Think about plus-que-parfait and unit vocabulary.",
-			"coachNote": "plus-que-parfait unlocks more natural French at B2.",
-			"prompt": "Which sentence best shows plus-que-parfait?",
-			"options": [
-				"Cependant, Arjun préfère étudier le soir.",
-				"Je hier aller marché.",
-				"Il mange hier le passé.",
-				"Nous suis content."
-			],
+			"hint": "Identify which action happened earlier in the past and check whether « partir » uses « avoir » or « être ».",
+			"coachNote": "Verbs of movement like « partir » form the plus-que-parfait with the imperfect of « être » plus a past participle agreeing with the subject.",
+			"prompt": "Complétez pour marquer l'antériorité : « Quand nous sommes arrivés à la gare, le train ___ déjà ___. »",
+			"options": ["était ... parti", "est ... parti", "partait ... déjà", "sera ... parti"],
 			"answerIndex": 0,
-			"explanation": "Correct usage reflects plus-que-parfait."
+			"explanation": "The train left before our arrival, so we need the plus-que-parfait of « partir » with « être »: « était parti »."
 		},
 		{
 			"type": "cloze",
 			"id": "b2-u01-cloze1",
 			"cardId": "b2-u01-c2",
-			"hint": "Think about plus-que-parfait and unit vocabulary.",
-			"coachNote": "Earlier past events",
-			"text": "Il {{}} déjà terminé quand nous sommes arrivés.",
-			"answer": "avait",
-			"accept": ["avait"]
+			"hint": "Notice the feminine ending « partie » — which auxiliary does it require in the imperfect?",
+			"coachNote": "Choose « était » for third-person singular with movement and reflexive verbs.",
+			"text": "Quand Kabir est rentré, sa sœur {{}} déjà partie pour l'aéroport.",
+			"answer": "était",
+			"accept": ["était", "etait"]
 		},
 		{
 			"type": "translation",
 			"id": "b2-u01-trans1",
-			"cardId": "b2-u01-c3",
-			"hint": "Look for cognates and tense markers.",
-			"coachNote": "Earlier past events",
-			"prompt": "En outre, nous devons pratiquer chaque jour.",
+			"cardId": "b2-u01-c4",
+			"hint": "Translate « auparavant » as a time adverb and « avait enseigné » with the English past perfect.",
+			"coachNote": "French plus-que-parfait usually maps directly to English 'had + past participle'.",
+			"prompt": "Auparavant, Ananya avait enseigné le français dans une école à Kolkata.",
 			"direction": "fr-en",
-			"answer": "Furthermore, we must practise every day.",
-			"accept": []
+			"answer": "Previously, Ananya had taught French in a school in Kolkata.",
+			"accept": [
+				"Previously, Ananya had taught French in a school in Kolkata.",
+				"Previously Ananya had taught French in a school in Kolkata",
+				"Beforehand, Ananya had taught French in a school in Kolkata.",
+				"Previously, Ananya had taught French at a school in Kolkata.",
+				"Earlier, Ananya had taught French in a school in Kolkata."
+			]
 		},
 		{
 			"type": "matching",
 			"id": "b2-u01-match1",
-			"hint": "Think about plus-que-parfait and unit vocabulary.",
-			"coachNote": "Earlier past events",
-			"prompt": "Match the French word to its meaning",
+			"hint": "Pair each French expression with its closest English meaning.",
+			"coachNote": "Time connectors like « la veille » and « auparavant » signal an earlier past frame.",
+			"prompt": "Match each French phrase to its English equivalent",
 			"pairs": [
 				{
-					"left": "plus-que",
-					"right": "key idea: Plus-que-parfait"
+					"left": "la veille",
+					"right": "the day before"
 				},
 				{
-					"left": "cependant",
-					"right": "however"
+					"left": "auparavant",
+					"right": "previously"
 				},
 				{
-					"left": "en outre",
-					"right": "furthermore"
+					"left": "s'était trompé",
+					"right": "had made a mistake"
 				},
 				{
-					"left": "néanmoins",
-					"right": "nevertheless"
+					"left": "si j'avais su",
+					"right": "if I had known"
+				},
+				{
+					"left": "avoir eu lieu",
+					"right": "to have taken place"
 				}
 			]
 		},
 		{
 			"type": "dictation",
 			"id": "b2-u01-dict1",
-			"cardId": "b2-u01-c1",
-			"hint": "Listen for verb endings and liaisons.",
-			"coachNote": "Earlier past events",
-			"audioText": "Néanmoins, le cours reste accessible.",
-			"answer": "Néanmoins, le cours reste accessible.",
-			"accept": ["néanmoins, le cours reste accessible."]
+			"cardId": "b2-u01-c7",
+			"hint": "Listen closely for the feminine noun « veille » and the liaison in « tout son mémoire ».",
+			"coachNote": "Check the silent -e in « soutenance » and the acute accent on « Montréal ».",
+			"audioText": "La veille de la soutenance, Zoya avait relu tout son mémoire à Montréal.",
+			"answer": "La veille de la soutenance, Zoya avait relu tout son mémoire à Montréal.",
+			"accept": [
+				"La veille de la soutenance, Zoya avait relu tout son mémoire à Montréal.",
+				"la veille de la soutenance, zoya avait relu tout son memoire a montreal.",
+				"la veille de la soutenance zoya avait relu tout son memoire a montreal"
+			]
 		},
 		{
 			"type": "reorder",
 			"id": "b2-u01-reorder1",
-			"hint": "Think about plus-que-parfait and unit vocabulary.",
-			"coachNote": "Earlier past events",
-			"prompt": "Build a correct sentence",
-			"words": ["Bien", "que", "fatigué", ",", "Arjun", "a", "continué", "."]
+			"cardId": "b2-u01-c8",
+			"hint": "Place the relative clause modifying « le rapport » before the main verb « était ».",
+			"coachNote": "Notice that « rédigé » stays masculine singular because « que » refers back to « le rapport ».",
+			"prompt": "Rebuild the sentence about the report written the previous day",
+			"words": ["Le", "rapport", "qu'elle", "avait", "rédigé", "la", "veille", "était", "complet."]
+		},
+		{
+			"type": "conjugation",
+			"id": "b2-u01-conj1",
+			"cardId": "b2-u01-c1",
+			"verb": "terminer",
+			"pronoun": "nous",
+			"prompt": "Conjuguez au plus-que-parfait (imparfait d'avoir + participe passé).",
+			"hint": "Imperfect of « avoir » for « nous » is « avions ».",
+			"coachNote": "Do not confuse « avions » (plus-que-parfait) with « avons » (passé composé).",
+			"answer": "avions terminé",
+			"accept": ["avions terminé", "avions termine", "nous avions terminé", "nous avions termine"]
+		},
+		{
+			"type": "cloze",
+			"id": "b2-u01-cloze2",
+			"cardId": "b2-u01-c10",
+			"hint": "In past hypothetical clauses, « si » takes the plus-que-parfait, never the conditional.",
+			"coachNote": "Pattern: Si + plus-que-parfait, conditionnel passé (« nous serions partis »).",
+			"text": "Si nous {{}} su que la route était fermée, nous serions partis plus tôt.",
+			"answer": "avions",
+			"accept": ["avions"]
+		},
+		{
+			"type": "listening",
+			"id": "b2-u01-listen1",
+			"cardId": "b2-u01-c12",
+			"hint": "Listen for the reported-speech backshift from « a reçu » to « avait reçu ».",
+			"coachNote": "After a past reporting verb (« a confirmé »), earlier actions move into the plus-que-parfait.",
+			"audioText": "Le directeur a confirmé qu'il avait déjà reçu les documents.",
+			"answer": "Le directeur a confirmé qu'il avait déjà reçu les documents.",
+			"accept": [
+				"Le directeur a confirmé qu'il avait déjà reçu les documents.",
+				"le directeur a confirme qu'il avait deja recu les documents.",
+				"le directeur a confirme qu'il avait deja recu les documents"
+			]
+		},
+		{
+			"type": "reading",
+			"id": "b2-u01-read1",
+			"cardId": "b2-u01-c9",
+			"hint": "Track the timeline: what happened before Meera arrived at the workshop?",
+			"coachNote": "Separate the main storyline (passé composé) from background preparation (plus-que-parfait).",
+			"passage": "Lorsqu'elle est arrivée à l'atelier de design à Lyon, Meera était très inquiète. La veille, la compagnie aérienne avait égaré sa valise contenant ses échantillons de tissus venus de Kochi. Pourtant, dès qu'elle est entrée dans la salle, elle a souri : les organisateurs avaient déjà reçu son courriel et avaient préparé du matériel de rechange. La présentation d'ouverture n'avait pas encore commencé, si bien qu'elle a pu s'installer calmement. Elle a compris plus tard que l'équipe avait travaillé toute la soirée pour que tout soit prêt.",
+			"questions": [
+				{
+					"prompt": "Pourquoi Meera était-elle inquiète en arrivant à l'atelier ?",
+					"options": [
+						"La compagnie aérienne avait perdu sa valise avec ses échantillons la veille",
+						"La présentation d'ouverture avait déjà pris fin avant son vol",
+						"Les organisateurs avaient annulé son intervention sans la prévenir"
+					],
+					"answerIndex": 0
+				},
+				{
+					"prompt": "Qu'avaient fait les organisateurs avant son entrée dans la salle ?",
+					"options": [
+						"Ils avaient préparé du matériel de rechange après avoir lu son courriel",
+						"Ils avaient renvoyé sa valise à Kochi",
+						"Ils avaient fermé l'atelier jusqu'au lendemain"
+					],
+					"answerIndex": 0
+				},
+				{
+					"prompt": "Que montre la phrase « La présentation n'avait pas encore commencé » ?",
+					"options": [
+						"Meera est arrivée à temps pour s'installer sans précipitation",
+						"Meera a manqué toute la première partie de la conférence",
+						"L'atelier avait été déplacé dans une autre ville"
+					],
+					"answerIndex": 0
+				}
+			]
+		},
+		{
+			"type": "productive",
+			"id": "b2-u01-prod1",
+			"cardId": "b2-u01-c10",
+			"hint": "Pair at least one « avoir » and one « être » plus-que-parfait verb with a clear time marker.",
+			"coachNote": "End with a concise « si + plus-que-parfait » regret to complete the B2 narrative arc.",
+			"prompt": "Écrivez un court récit (4 à 5 phrases) sur un imprévu de voyage ou de travail qu'un événement antérieur explique. Utilisez au moins deux verbes au plus-que-parfait (un avec « avoir », un avec « être »), un marqueur temporel (« la veille » ou « auparavant ») et une hypothèse avec « si + plus-que-parfait ».",
+			"modelAnswer": "Samedi dernier, je suis arrivé à la gare de Jaipur pour prendre le train du matin. Malheureusement, la veille, j'avais noté le mauvais horaire et le train était déjà parti quand j'ai atteint le quai. Le guichetier a confirmé que la compagnie avait modifié les horaires une semaine auparavant. Heureusement, un ami m'a réservé une place dans le bus suivant. Si j'avais vérifié mon billet avant de partir, je n'aurais pas perdu deux heures.",
+			"rubric": [
+				"Uses at least one correct plus-que-parfait verb with « avoir » (e.g., avait noté, avait modifié)",
+				"Uses at least one correct plus-que-parfait verb with « être » and proper agreement (e.g., était parti/e)",
+				"Includes a past time marker such as « la veille » or « auparavant » accurately",
+				"Includes a well-formed « si + plus-que-parfait, conditionnel passé » sentence",
+				"Keeps chronological sequence coherent between passé composé and plus-que-parfait across 4–5 sentences"
+			],
+			"minChecks": 3
+		},
+		{
+			"type": "speak",
+			"id": "b2-u01-speak1",
+			"cardId": "b2-u01-c3",
+			"hint": "Link « qu'il s'était » smoothly and pronounce the nasal vowel in « trompé ».",
+			"coachNote": "Keep « relu » clear and crisp with rounded French /y/.",
+			"phrase": "Il a admis qu'il s'était trompé parce qu'il n'avait pas relu le message envoyé la veille.",
+			"audioText": "Il a admis qu'il s'était trompé parce qu'il n'avait pas relu le message envoyé la veille."
 		}
 	]
 }

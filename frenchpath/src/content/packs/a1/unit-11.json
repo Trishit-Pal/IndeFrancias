@@ -5,14 +5,15 @@
 	"title": "Quel temps fait-il ? — Weather & small talk",
 	"objective": "Talk about the weather and seasons and make simple small talk (A1: can describe today's weather and the seasons in short, simple phrases).",
 	"bridge": {
-		"title": "Bridge from Hindi / English: French says « il fait chaud » = literally “it makes hot”",
-		"body": "To describe the weather, French uses **il fait** + adjective: **il fait chaud** (it's hot), **il fait froid** (it's cold), **il fait beau** (it's nice), **il fait mauvais** (it's bad weather). Word-for-word this is “it makes hot”, not “it is hot”. Hindi says गरमी है / ठंड है and English says “it IS hot” — so treat **il fait** as a fixed weather phrase to memorise, an analogy not a rule. For rain and snow, French uses one verb: **il pleut** (it's raining), **il neige** (it's snowing). To ask, use **quel** (masc.) / **quelle** (fem.): **Quel temps fait-il ?** = “What's the weather like?”",
+		"title": "Bridge from Hindi / English: French says « il fait chaud » = literally \"it makes hot\"",
+		"body": "To describe the weather, French uses **il fait** + adjective: **il fait chaud** (it is hot), **il fait froid** (it is cold), **il fait beau** (it is nice), **il fait mauvais** (it is bad weather). Word-for-word this means \"it makes hot\", not \"it is hot\". Hindi says गरमी है / ठंड है and English says \"it IS hot\" — so treat **il fait** as a fixed weather phrase. For rain and snow, French uses a single verb: **il pleut** (it is raining), **il neige** (it is snowing). To ask, use **quel** (masc.) / **quelle** (fem.): **Quel temps fait-il ?** = \"What is the weather like?\"",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"Quel temps fait-il ? — Weather & small talk\"?",
+			"prompt": "Which sentence correctly describes hot weather in French?",
 			"options": [
-				"Focus on: « il fait chaud » literally means “it makes hot”",
-				"Weather always uses the verb « être » like English",
-				"French has no word for rain"
+				"Il fait chaud à Nagpur aujourd'hui.",
+				"Il est chaud à Nagpur aujourd'hui.",
+				"Il a chaud à Nagpur aujourd'hui.",
+				"C'est faire chaud à Nagpur aujourd'hui."
 			],
 			"answerIndex": 0
 		}
@@ -41,10 +42,10 @@
 			},
 			"example": {
 				"french": "Quel temps fait-il à Mumbai aujourd'hui ?",
-				"englishGloss": "What's the weather like in Mumbai today?",
+				"englishGloss": "What is the weather like in Mumbai today?",
 				"glosses": {
 					"hi": "आज मुंबई में मौसम कैसा है?",
-					"en": "What's the weather like in Mumbai today?",
+					"en": "What is the weather like in Mumbai today?",
 					"bn": "আজ মুম্বইয়ে আবহাওয়া কেমন?",
 					"mr": "आज मुंबईत हवामान कसे आहे?",
 					"gu": "આજે મુંબઈમાં હવામાન કેવું છે?",
@@ -59,7 +60,7 @@
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["spokenInteraction"]
+			"skills": ["spokenInteraction", "listening"]
 		},
 		{
 			"id": "a1-we-beau",
@@ -88,21 +89,21 @@
 				"glosses": {
 					"hi": "आज दिल्ली में मौसम अच्छा है।",
 					"en": "Today the weather is nice in Delhi.",
-					"bn": "আবহাওয়া সুন্দর",
+					"bn": "আজ দিল্লিতে আবহাওয়া খুব সুন্দর.",
 					"mr": "आज दिल्लीत हवामान छान आहे.",
 					"gu": "આજે દિલ્હીમાં હવામાન સરસ છે.",
-					"pa": "ਅੱਜ ਦਿੱਲੀ ਵਿੱਚ ਮੌਸਮ ਵਧੀਆ ਹੈ।",
+					"pa": "ਅੱਜ ਦਿੱਲੀ ਵਿੱਚ ਮੌਸਮ ਵਧੀਆ ਹੈ.",
 					"ta": "இன்று டெல்லியில் வானிலை நன்றாக உள்ளது.",
 					"te": "ఈరోజు ఢిల్లీలో వాతావరణం బాగుంది.",
 					"kn": "ಇಂದು ದೆಹಲಿಯಲ್ಲಿ ಹವಾಮಾನ ಚೆನ್ನಾಗಿದೆ.",
 					"ml": "ഇന്ന് ഡൽഹിയിൽ കാലാവസ്ഥ നല്ലതാണ്.",
-					"or": "ଆଜି ଦିଲ୍ଲୀରେ ପାଣିପାଗ ଭଲ ଅଛି।",
-					"as": "আজি দিল্লীত বতৰ ভাল।"
+					"or": "ଆଜି ଦିଲ୍ଲୀରେ ପାଣିପାଗ ଭଲ ଅଛି.",
+					"as": "আজি দিল্লীত বতৰ ভাল."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["spokenProduction"]
+			"skills": ["spokenProduction", "reading"]
 		},
 		{
 			"id": "a1-we-chaud",
@@ -131,21 +132,21 @@
 				"glosses": {
 					"hi": "गर्मियों में दिल्ली में बहुत गरमी होती है।",
 					"en": "In summer, it is very hot in Delhi.",
-					"bn": "গরম পড়ছে",
+					"bn": "গ্রীষ্মকালে দিল্লিতে খুব গরম পড়ে.",
 					"mr": "उन्हाळ्यात दिल्लीत खूप गरमी असते.",
 					"gu": "ઉનાળામાં દિલ્હીમાં ખૂબ ગરમી હોય છે.",
-					"pa": "ਗਰਮੀਆਂ ਵਿੱਚ ਦਿੱਲੀ ਵਿੱਚ ਬਹੁਤ ਗਰਮੀ ਹੁੰਦੀ ਹੈ।",
+					"pa": "ਗਰਮੀਆਂ ਵਿੱਚ ਦਿੱਲੀ ਵਿੱਚ ਬਹੁਤ ਗਰਮੀ ਹੁੰਦੀ ਹੈ.",
 					"ta": "கோடையில் டெல்லியில் மிகவும் வெப்பமாக இருக்கும்.",
 					"te": "వేసవిలో ఢిల్లీలో చాలా వేడిగా ఉంటుంది.",
 					"kn": "ಬೇಸಿಗೆಯಲ್ಲಿ ದೆಹಲಿಯಲ್ಲಿ ತುಂಬಾ ಸೆಕೆ ಇರುತ್ತದೆ.",
 					"ml": "വേനൽക്കാലത്ത് ഡൽഹിയിൽ കടുത്ത ചൂടാണ്.",
-					"or": "ଖରାଦିନେ ଦିଲ୍ଲୀରେ ବହୁତ ଗରମ ହୁଏ।",
-					"as": "গ্ৰীষ্মকালত দিল্লীত বহুত গৰম পৰে।"
+					"or": "ଖରାଦିନେ ଦିଲ୍ଲୀରେ ବହୁତ ଗରମ ହୁଏ.",
+					"as": "গ্ৰীষ্মকালত দিল্লীত বহুত গৰম পৰে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["spokenProduction"]
+			"skills": ["spokenProduction", "listening"]
 		},
 		{
 			"id": "a1-we-froid",
@@ -174,21 +175,21 @@
 				"glosses": {
 					"hi": "सर्दियों में सुबह दिल्ली में ठंड होती है।",
 					"en": "In winter, it is cold in Delhi in the morning.",
-					"bn": "ঠান্ডা পড়ছে",
+					"bn": "শীতকালে সকালে দিল্লিতে বেশ ঠান্ডা পড়ে.",
 					"mr": "हिवाळ्यात सकाळी दिल्लीत थंडी असते.",
 					"gu": "શિયાળામાં સવારે દિલ્હીમાં ઠંડી હોય છે.",
-					"pa": "ਸਰਦੀਆਂ ਵਿੱਚ ਸਵੇਰੇ ਦਿੱਲੀ ਵਿੱਚ ਠੰਢ ਹੁੰਦੀ ਹੈ।",
+					"pa": "ਸਰਦੀਆਂ ਵਿੱਚ ਸਵੇਰੇ ਦਿੱਲੀ ਵਿੱਚ ਠੰਢ ਹੁੰਦੀ ਹੈ.",
 					"ta": "குளிர்காலத்தில் காலையில் டெல்லியில் குளிராக இருக்கும்.",
 					"te": "శీతాకాలంలో ఉదయం ఢిల్లీలో చలిగా ఉంటుంది.",
 					"kn": "ಚಳಿಗಾಲದಲ್ಲಿ ಬೆಳಿಗ್ಗೆ ದೆಹಲಿಯಲ್ಲಿ ಚಳಿ ಇರುತ್ತದೆ.",
 					"ml": "മഞ്ഞുകാലത്ത് ഡൽഹിയിൽ രാവിലെ തണുപ്പാണ്.",
-					"or": "ଶୀତଦିନେ ଦିଲ୍ଲୀରେ ସକାଳେ ଥଣ୍ଡା ହୁଏ।",
-					"as": "শীতকালত দিল্লীত ৰাতিপুৱা জাৰ পৰে।"
+					"or": "ଶୀତଦିନେ ଦିଲ୍ଲୀରେ ସକାଳେ ଥଣ୍ଡା ହୁଏ.",
+					"as": "শীতকালত দিল্লীত ৰাতিপুৱা জাৰ পৰে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["spokenProduction"]
+			"skills": ["spokenProduction", "reading"]
 		},
 		{
 			"id": "a1-we-pleut",
@@ -217,21 +218,21 @@
 				"glosses": {
 					"hi": "मुंबई में मानसून के दौरान बहुत बारिश होती है।",
 					"en": "It rains a lot during the monsoon in Mumbai.",
-					"bn": "বৃষ্টি হচ্ছে",
+					"bn": "বর্ষাকালে মুম্বইয়ে প্রচুর বৃষ্টি হয়.",
 					"mr": "मुंबईत पावसाळ्यात खूप पाऊस पडतो.",
 					"gu": "મુંબઈમાં ચોમાસા દરમિયાન ખૂબ વરસાદ પડે છે.",
-					"pa": "ਮੁੰਬਈ ਵਿੱਚ ਮੌਨਸੂਨ ਦੌਰਾਨ ਬਹੁਤ ਮੀਂਹ ਪੈਂਦਾ ਹੈ।",
+					"pa": "ਮੁੰਬਈ ਵਿੱਚ ਮੌਨਸੂਨ ਦੌਰਾਨ ਬਹੁਤ ਮੀਂਹ ਪੈਂਦਾ ਹੈ.",
 					"ta": "மும்பையில் பருவமழை காலத்தில் அதிக மழை பெய்யும்.",
 					"te": "ముంబైలో వర్షాకాలంలో చాలా వర్షం పడుతుంది.",
 					"kn": "ಮುಂಬೈನಲ್ಲಿ ಮಳೆಗಾಲದಲ್ಲಿ ತುಂಬಾ ಮಳೆ ಬರುತ್ತದೆ.",
 					"ml": "മൺസൂൺ കാലത്ത് മുംബൈയിൽ ധാരാളം മഴ പെയ്യും.",
-					"or": "ମୌସୁମୀ ସମୟରେ ମୁମ୍ବାଇରେ ବହୁତ ବର୍ଷା ହୁଏ।",
-					"as": "বাৰিষাৰ সময়ত মুম্বাইত বহুত বৰষুণ দিয়ে।"
+					"or": "ମୌସୁମୀ ସମୟରେ ମୁମ୍ବାଇରେ ବହୁତ ବର୍ଷା ହୁଏ.",
+					"as": "বাৰিষাৰ সময়ত মুম্বাইত বহুত বৰষুণ দিয়ে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "listening"]
 		},
 		{
 			"id": "a1-we-mousson",
@@ -243,38 +244,39 @@
 			"glosses": {
 				"hi": "मानसून / वर्षा ऋतु",
 				"en": "the monsoon",
-				"bn": "বর্ষা / মৌসুমি",
+				"bn": "বর্ষাকাল / মৌসুমি বায়ু",
 				"mr": "पावसाळा / मान्सून",
-				"gu": "ચોમાસું / મોસમ",
+				"gu": "ચોમાસું",
 				"pa": "ਮੌਨਸੂਨ / ਬਰਸਾਤ",
 				"ta": "பருவமழை / மழைக்காலம்",
 				"te": "వర్షాకాలం / రుతుపవనాలు",
 				"kn": "ಮಳೆಗಾಲ / ಮಾನ್ಸೂನ್",
 				"ml": "മൺസൂൺ / കാലവർഷം",
-				"or": "ମୌସୁମୀ",
+				"or": "ମୌସୁମୀ / ବର୍ଷା ଋତୁ",
 				"as": "বাৰিষা / মৌচুমী"
 			},
+			"forms": ["mousson", "moussons"],
 			"example": {
-				"french": "Priya aime le chai quand il y a la mousson.",
-				"englishGloss": "Priya likes chai when there is the monsoon.",
+				"french": "Aisha aime le thé chaud pendant la mousson.",
+				"englishGloss": "Aisha likes hot tea during the monsoon.",
 				"glosses": {
-					"hi": "प्रिया को मानसून के समय चाय पसंद है।",
-					"en": "Priya likes chai when it is monsoon season.",
-					"bn": "বর্ষা / মৌসুমি",
-					"mr": "प्रियाला पावसाळ्यात चहा आवडतो.",
-					"gu": "પ્રિયાને ચોમાસામાં ચા ગમે છે.",
-					"pa": "ਪ੍ਰਿਯਾ ਨੂੰ ਮੌਨਸੂਨ ਵੇਲੇ ਚਾਹ ਪਸੰਦ ਹੈ।",
-					"ta": "பருவமழை நேரத்தில் பிரியாவுக்கு தேநீர் பிடிக்கும்.",
-					"te": "వర్షాకాలంలో ప్రియకు చాయ్ ఇష్టం.",
-					"kn": "ಮಳೆಗಾಲದಲ್ಲಿ ಪ್ರಿಯಾಗೆ ಚಾ ಇಷ್ಟ.",
-					"ml": "മൺസൂൺ കാലത്ത് പ്രിയയ്ക്ക് ചായ ഇഷ്ടമാണ്.",
-					"or": "ମୌସୁମୀ ସମୟରେ ପ୍ରିୟା ଚା ପସନ୍ଦ କରେ।",
-					"as": "বাৰিষাৰ দিনত প্ৰিয়াই চাহ ভাল পায়।"
+					"hi": "आयशा को मानसून के दौरान गरम चाय पसंद है।",
+					"en": "Aisha likes hot tea during the monsoon.",
+					"bn": "বর্ষাকালে আয়েশা গরম চা পছন্দ করে.",
+					"mr": "पावसाळ्यात आयशाला गरम चहा आवडतो.",
+					"gu": "ચોમાસામાં આયેશાને ગરમ ચા ગમે છે.",
+					"pa": "ਬਰਸਾਤ ਵਿੱਚ ਆਇਸ਼ਾ ਨੂੰ ਗਰਮ ਚਾਹ ਪਸੰਦ ਹੈ.",
+					"ta": "பருவமழை காலத்தில் ஆயிஷாவுக்கு சூடான தேநீர் பிடிக்கும்.",
+					"te": "వర్షాకాలంలో ఆయేషాకు వేడి టీ ఇష్టం.",
+					"kn": "ಮಳೆಗಾಲದಲ್ಲಿ ಆಯೇಷಾಗೆ ಬಿಸಿ ಚಹಾ ಇಷ್ಟ.",
+					"ml": "മൺസൂൺ കാലത്ത് ആയിഷയ്ക്ക് ചൂട് ചായ ഇഷ്ടമാണ്.",
+					"or": "ବର୍ଷା ଋତୁରେ ଆୟେଶାଙ୍କୁ ଗରମ ଚା ପସନ୍ଦ.",
+					"as": "বাৰিষাৰ সময়ত আয়েশাই গৰম চাহ ভাল পায়."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenProduction"]
 		},
 		{
 			"id": "a1-we-ete",
@@ -297,27 +299,28 @@
 				"or": "ଗ୍ରୀଷ୍ମ / ଖରାଦିନ",
 				"as": "গ্ৰীষ্মকাল"
 			},
+			"forms": ["été", "étés"],
 			"example": {
-				"french": "En été, Arjun boit beaucoup d'eau.",
-				"englishGloss": "In summer, Arjun drinks a lot of water.",
+				"french": "En été, Dev boit beaucoup d'eau fraîche.",
+				"englishGloss": "In summer, Dev drinks a lot of cool water.",
 				"glosses": {
-					"hi": "गर्मियों में अर्जुन बहुत पानी पीता है।",
-					"en": "In summer, Arjun drinks a lot of water.",
-					"bn": "গ্রীষ্মকাল",
-					"mr": "उन्हाळ्यात अर्जुन खूप पाणी पितो.",
-					"gu": "ઉનાળામાં અર્જુન ખૂબ પાણી પીવે છે.",
-					"pa": "ਗਰਮੀਆਂ ਵਿੱਚ ਅਰਜੁਨ ਬਹੁਤ ਪਾਣੀ ਪੀਂਦਾ ਹੈ।",
-					"ta": "கோடையில் அர்ஜுன் அதிக தண்ணீர் குடிக்கிறான்.",
-					"te": "వేసవిలో అర్జున్ చాలా నీళ్లు తాగుతాడు.",
-					"kn": "ಬೇಸಿಗೆಯಲ್ಲಿ ಅರ್ಜುನ್ ತುಂಬಾ ನೀರು ಕುಡಿಯುತ್ತಾನೆ.",
-					"ml": "വേനൽക്കാലത്ത് അർജുൻ ധാരാളം വെള്ളം കുടിക്കും.",
-					"or": "ଖରାଦିନେ ଅର୍ଜୁନ ବହୁତ ପାଣି ପିଏ।",
-					"as": "গ্ৰীষ্মকালত অৰ্জুনে বহুত পানী খায়।"
+					"hi": "गर्मियों में देव बहुत ठंडा पानी पीता है।",
+					"en": "In summer, Dev drinks a lot of cool water.",
+					"bn": "গ্রীষ্মকালে দেব প্রচুর ঠান্ডা জল পান করে.",
+					"mr": "उन्हाळ्यात देव खूप थंड पाणी पितो.",
+					"gu": "ઉનાળામાં દેવ ખૂબ ઠંડું પાણી પીવે છે.",
+					"pa": "ਗਰਮੀਆਂ ਵਿੱਚ ਦੇਵ ਬਹੁਤ ਠੰਢਾ ਪਾਣੀ ਪੀਂਦਾ ਹੈ.",
+					"ta": "கோடையில் தேவ் அதிக குளிர்ந்த தண்ணீர் குடிக்கிறான்.",
+					"te": "వేసవిలో దేవ్ చాలా చల్లని నీళ్లు తాగుతాడు.",
+					"kn": "ಬೇಸಿಗೆಯಲ್ಲಿ ದೇವ್ ತುಂಬಾ ತಣ್ಣೀರು ಕುಡಿಯುತ್ತಾನೆ.",
+					"ml": "വേനൽക്കാലത്ത് ദേവ് ധാരാളം തണുത്ത വെള്ളം കുടിക്കുന്നു.",
+					"or": "ଖରାଦିନେ ଦେବ ବହୁତ ଥଣ୍ଡା ପାଣି ପିଅନ୍ତି.",
+					"as": "গ্ৰীষ্মকালত দেৱে বহুত ঠাণ্ডা পানী খায়."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "writing"]
 		},
 		{
 			"id": "a1-we-hiver",
@@ -340,27 +343,288 @@
 				"or": "ଶୀତ / ଶୀତଦିନ",
 				"as": "শীতকাল"
 			},
+			"forms": ["hiver", "hivers"],
 			"example": {
 				"french": "En hiver, il neige à Shimla mais pas à Chennai.",
 				"englishGloss": "In winter, it snows in Shimla but not in Chennai.",
 				"glosses": {
-					"hi": "सर्दियों में शिमला में बर्फ गिरती है पर चेन्नई में नहीं।",
+					"hi": "सर्दियों में शिमला में बर्फ़ गिरती है पर चेन्नई में नहीं।",
 					"en": "In winter, it snows in Shimla but not in Chennai.",
-					"bn": "শীতকাল",
+					"bn": "শীতকালে শিমলায় তুষারপাত হয়, কিন্তু চেন্নাইয়ে নয়.",
 					"mr": "हिवाळ्यात शिमल्यात बर्फ पडतो पण चेन्नईत नाही.",
 					"gu": "શિયાળામાં શિમલામાં બરફ પડે છે પણ ચેન્નઈમાં નહીં.",
-					"pa": "ਸਰਦੀਆਂ ਵਿੱਚ ਸ਼ਿਮਲੇ ਵਿੱਚ ਬਰਫ਼ ਪੈਂਦੀ ਹੈ ਪਰ ਚੇਨਈ ਵਿੱਚ ਨਹੀਂ।",
+					"pa": "ਸਰਦੀਆਂ ਵਿੱਚ ਸ਼ਿਮਲੇ ਵਿੱਚ ਬਰਫ਼ ਪੈਂਦੀ ਹੈ ਪਰ ਚੇਨਈ ਵਿੱਚ ਨਹੀਂ.",
 					"ta": "குளிர்காலத்தில் ஷிம்லாவில் பனி பெய்யும் ஆனால் சென்னையில் இல்லை.",
 					"te": "శీతాకాలంలో సిమ్లాలో మంచు కురుస్తుంది కానీ చెన్నైలో కాదు.",
 					"kn": "ಚಳಿಗಾಲದಲ್ಲಿ ಶಿಮ್ಲಾದಲ್ಲಿ ಹಿಮ ಬೀಳುತ್ತದೆ ಆದರೆ ಚೆನ್ನೈನಲ್ಲಿ ಇಲ್ಲ.",
 					"ml": "മഞ്ഞുകാലത്ത് ഷിംലയിൽ മഞ്ഞ് പെയ്യും, പക്ഷേ ചെന്നൈയിൽ ഇല്ല.",
-					"or": "ଶୀତଦିନେ ଶିମଲାରେ ବରଫ ପଡ଼େ କିନ୍ତୁ ଚେନ୍ନାଇରେ ନୁହେଁ।",
-					"as": "শীতকালত চিমলাত বৰফ পৰে, কিন্তু চেন্নাইত নপৰে।"
+					"or": "ଶୀତଦିନେ ଶିମଲାରେ ବରଫ ପଡ଼େ କିନ୍ତୁ ଚେନ୍ନାଇରେ ନୁହେଁ.",
+					"as": "শীতকালত চিমলাত বৰফ পৰে, কিন্তু চেন্নাইত নপৰে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a1-we-mauvais",
+			"french": "il fait mauvais",
+			"gender": "none",
+			"ipa": "il fɛ mɔ.vɛ",
+			"hindiGloss": "मौसम ख़राब है",
+			"englishGloss": "the weather is bad",
+			"glosses": {
+				"hi": "मौसम ख़राब है",
+				"en": "the weather is bad",
+				"bn": "আবহাওয়া খারাপ",
+				"mr": "हवामान खराब आहे",
+				"gu": "હવામાન ખરાબ છે",
+				"pa": "ਮੌਸਮ ਖ਼ਰਾਬ ਹੈ",
+				"ta": "வானிலை மோசமாக உள்ளது",
+				"te": "వాతావరణం బాగాలేదు",
+				"kn": "ಹವಾಮಾನ ಕೆಟ್ಟದಾಗಿದೆ",
+				"ml": "കാലാവസ്ഥ മോശമാണ്",
+				"or": "ପାଣିପାଗ ଖରାପ ଅଛି",
+				"as": "বতৰ বেয়া"
+			},
+			"example": {
+				"french": "Aujourd'hui, il fait mauvais et le ciel est gris.",
+				"englishGloss": "Today, the weather is bad and the sky is grey.",
+				"glosses": {
+					"hi": "आज मौसम ख़राब है और आसमान सलेटी है।",
+					"en": "Today, the weather is bad and the sky is grey.",
+					"bn": "আজ আবহাওয়া খারাপ এবং আকাশ মেঘলা ধূসর.",
+					"mr": "आज हवामान खराब आहे आणि आकाश करडे आहे.",
+					"gu": "આજે હવામાન ખરાબ છે અને આકાશ રાખોડી છે.",
+					"pa": "ਅੱਜ ਮੌਸਮ ਖ਼ਰਾਬ ਹੈ ਅਤੇ ਅਸਮਾਨ ਸਲੇਟੀ ਹੈ.",
+					"ta": "இன்று வானிலை மோசமாக உள்ளது, வானம் சாம்பல் நிறத்தில் உள்ளது.",
+					"te": "ఈరోజు వాతావరణం బాగాలేదు మరియు ఆకాశం మబ్బుగా ఉంది.",
+					"kn": "ಇಂದು ಹವಾಮಾನ ಕೆಟ್ಟದಾಗಿದೆ ಮತ್ತು ಆಕಾಶ ಬೂದು ಬಣ್ಣದಲ್ಲಿದೆ.",
+					"ml": "ഇന്ന് കാലാവസ്ഥ മോശമാണ്, ആകാശം ചാരനിറമാണ്.",
+					"or": "ଆଜି ପାଣିପାଗ ଖରାପ ଅଛି ଏବଂ ଆକାଶ ମେଘୁଆ ଅଛି.",
+					"as": "আজি বতৰ বেয়া আৰু আকাশখন ধোঁৱাৱৰণীয়া."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenInteraction"]
+		},
+		{
+			"id": "a1-we-neige",
+			"french": "il neige",
+			"gender": "none",
+			"ipa": "il nɛʒ",
+			"hindiGloss": "बर्फ़ गिर रही है",
+			"englishGloss": "it is snowing",
+			"glosses": {
+				"hi": "बर्फ़ गिर रही है",
+				"en": "it is snowing",
+				"bn": "তুষারপাত হচ্ছে",
+				"mr": "बर्फ पडत आहे",
+				"gu": "બરફ પડી રહ્યો છે",
+				"pa": "ਬਰਫ਼ ਪੈ ਰਹੀ ਹੈ",
+				"ta": "பனி பெய்கிறது",
+				"te": "మంచు కురుస్తోంది",
+				"kn": "ಹಿಮ ಬೀಳುತ್ತಿದೆ",
+				"ml": "മഞ്ഞ് പെയ്യുന്നു",
+				"or": "ବରଫ ପଡ଼ୁଛି",
+				"as": "বৰফ পৰি আছে"
+			},
+			"example": {
+				"french": "En janvier, il neige souvent dans les montagnes.",
+				"englishGloss": "In January, it often snows in the mountains.",
+				"glosses": {
+					"hi": "जनवरी में पहाड़ों में अक्सर बर्फ़ गिरती है।",
+					"en": "In January, it often snows in the mountains.",
+					"bn": "জানুয়ারিতে পাহাড়ে প্রায়ই তুষারপাত হয়.",
+					"mr": "जानेवारीत डोंगरांमध्ये अनेकदा बर्फ पडतो.",
+					"gu": "જાન્યુઆરીમાં પર્વતોમાં વારંવાર બરફ પડે છે.",
+					"pa": "ਜਨਵਰੀ ਵਿੱਚ ਪਹਾੜਾਂ ਵਿੱਚ ਅਕਸਰ ਬਰਫ਼ ਪੈਂਦੀ ਹੈ.",
+					"ta": "ஜனவரியில் மலைகளில் அடிக்கடி பனி பெய்யும்.",
+					"te": "జనవరిలో పర్వతాలలో తరచుగా మంచు కురుస్తుంది.",
+					"kn": "ಜನವರಿಯಲ್ಲಿ ಬೆಟ್ಟಗಳಲ್ಲಿ ಆಗಾಗ್ಗೆ ಹಿಮ ಬೀಳುತ್ತದೆ.",
+					"ml": "ജനുവരിയിൽ മലകളിൽ പലപ്പോഴും മഞ്ഞ് പെയ്യുന്നു.",
+					"or": "ଜାନୁଆରୀରେ ପାହାଡ଼ରେ ପ୍ରାୟତଃ ବରଫ ପଡ଼େ.",
+					"as": "জানুৱাৰীত পাহাৰত প্ৰায়ে বৰফ পৰে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a1-we-vent",
+			"french": "le vent",
+			"gender": "masculine",
+			"ipa": "lə vɑ̃",
+			"hindiGloss": "हवा / तेज़ हवा",
+			"englishGloss": "the wind",
+			"glosses": {
+				"hi": "हवा / तेज़ हवा",
+				"en": "the wind",
+				"bn": "বাতাস / হাওয়া",
+				"mr": "वारा",
+				"gu": "પવન",
+				"pa": "ਹਵਾ",
+				"ta": "காற்று",
+				"te": "గాలి",
+				"kn": "ಗಾಳಿ",
+				"ml": "കാറ്റ്",
+				"or": "ପବନ",
+				"as": "বতাহ"
+			},
+			"forms": ["vent", "vents"],
+			"example": {
+				"french": "Il y a beaucoup de vent sur la plage de Pondichéry.",
+				"englishGloss": "It is very windy on the beach in Puducherry.",
+				"glosses": {
+					"hi": "पुदुचेरी के समुद्र तट पर बहुत तेज़ हवा चल रही है।",
+					"en": "It is very windy on the beach in Puducherry.",
+					"bn": "পুদুচেরির সমুদ্রসৈকতে খুব বাতাস বইছে.",
+					"mr": "पुदुच्चेरीच्या समुद्रकिनाऱ्यावर खूप वारा आहे.",
+					"gu": "પુડુચેરીના દરિયાકિનારે ખૂબ પવન છે.",
+					"pa": "ਪੁਡੂਚੇਰੀ ਦੇ ਸਮੁੰਦਰੀ ਕੰਢੇ 'ਤੇ ਬਹੁਤ ਹਵਾ ਚੱਲ ਰਹੀ ਹੈ.",
+					"ta": "புதுச்சேரி கடற்கரையில் மிகவும் காற்று வீசுகிறது.",
+					"te": "పుదుచ్చేరి బీచ్‌లో చాలా గాలి వీస్తోంది.",
+					"kn": "ಪುದುಚೇರಿಯ ಕಡಲತೀರದಲ್ಲಿ ತುಂಬಾ ಗಾಳಿ ಬೀಸುತ್ತಿದೆ.",
+					"ml": "പുതുച്ചേരി കടൽത്തീരത്ത് നല്ല കാറ്റുണ്ട്.",
+					"or": "ପୁଡୁଚେରୀ ସମୁଦ୍ରକୂଳରେ ବହୁତ ପବନ ବହୁଛି.",
+					"as": "পুডুচেৰীৰ সমুদ্ৰতীৰত বহুত বতাহ বলি আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a1-we-soleil",
+			"french": "le soleil",
+			"gender": "masculine",
+			"ipa": "lə sɔ.lɛj",
+			"hindiGloss": "सूरज / धूप",
+			"englishGloss": "the sun",
+			"glosses": {
+				"hi": "सूरज / धूप",
+				"en": "the sun",
+				"bn": "সূর্য / রোদ",
+				"mr": "सूर्य / ऊन",
+				"gu": "સૂર્ય / તડકો",
+				"pa": "ਸੂਰਜ / ਧੁੱਪ",
+				"ta": "சூரியன் / வெயில்",
+				"te": "సూర్యుడు / ఎండ",
+				"kn": "ಸೂರ್ಯ / ಬಿಸಿಲು",
+				"ml": "സൂര്യൻ / വെയിൽ",
+				"or": "ସୂର୍ଯ୍ୟ / ଖରା",
+				"as": "সূৰ্য / ৰ'দ"
+			},
+			"example": {
+				"french": "Le matin, le soleil brille sur les toits de Jaipur.",
+				"englishGloss": "In the morning, the sun shines on the rooftops of Jaipur.",
+				"glosses": {
+					"hi": "सुबह जयपुर की छतों पर सूरज चमकता है।",
+					"en": "In the morning, the sun shines on the rooftops of Jaipur.",
+					"bn": "সকালে জয়পুরের ছাদের ওপর সূর্য ঝলমল করে.",
+					"mr": "सकाळी जयपूरच्या छपरांवर सूर्य चमकतो.",
+					"gu": "સવારે જયપુરની છતો પર સૂર્ય ચમકે છે.",
+					"pa": "ਸਵੇਰੇ ਜੈਪੁਰ ਦੀਆਂ ਛੱਤਾਂ 'ਤੇ ਸੂਰਜ ਚਮਕਦਾ ਹੈ.",
+					"ta": "காலையில் ஜெய்ப்பூரின் கூரைகளில் சூரியன் பிரகாசிக்கிறது.",
+					"te": "ఉదయం జైపూర్ పైకప్పులపై సూర్యుడు ప్రకాశిస్తాడు.",
+					"kn": "ಬೆಳಗ್ಗೆ ಜೈಪುರದ ಛಾವಣಿಗಳ ಮೇಲೆ ಸೂರ್ಯ ಹೊಳೆಯುತ್ತಾನೆ.",
+					"ml": "രാവിലെ ജയ്പൂരിലെ മേൽക്കൂരകളിൽ സൂര്യൻ പ്രകാശിക്കുന്നു.",
+					"or": "ସକାଳେ ଜୟପୁରର ଛାତ ଉପରେ ସୂର୍ଯ୍ୟ ଚମକେ.",
+					"as": "ৰাতিপুৱা জয়পুৰৰ ছাদবোৰত ৰ'দ জিলিকি উঠে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a1-we-printemps",
+			"french": "le printemps",
+			"gender": "masculine",
+			"ipa": "lə pʁɛ̃.tɑ̃",
+			"hindiGloss": "वसंत ऋतु",
+			"englishGloss": "the spring",
+			"glosses": {
+				"hi": "वसंत ऋतु",
+				"en": "the spring",
+				"bn": "বসন্তকাল",
+				"mr": "वसंत ऋतू",
+				"gu": "વસંત ઋતુ",
+				"pa": "ਬਸੰਤ ਰੁੱਤ",
+				"ta": "வசந்த காலம்",
+				"te": "వసంత కాలం",
+				"kn": "ವಸಂತ ಕಾಲ",
+				"ml": "വസന്തകാലം",
+				"or": "ବସନ୍ତ ଋତୁ",
+				"as": "বসন্ত কাল"
+			},
+			"example": {
+				"french": "Au printemps, les jardins de Bengaluru sont pleins de fleurs.",
+				"englishGloss": "In spring, the gardens of Bengaluru are full of flowers.",
+				"glosses": {
+					"hi": "वसंत में बेंगलुरु के बगीचे फूलों से भर जाते हैं।",
+					"en": "In spring, the gardens of Bengaluru are full of flowers.",
+					"bn": "বসন্তকালে বেঙ্গালুরুর বাগানগুলো ফুলে ভরে থাকে.",
+					"mr": "वसंत ऋतूत बेंगळुरूच्या बागा फुलांनी भरलेल्या असतात.",
+					"gu": "વસંતમાં બેંગલુરુના બગીચા ફૂલોથી ભરેલા હોય છે.",
+					"pa": "ਬਸੰਤ ਵਿੱਚ ਬੈਂਗਲੁਰੂ ਦੇ ਬਾਗ਼ ਫੁੱਲਾਂ ਨਾਲ ਭਰੇ ਹੁੰਦੇ ਹਨ.",
+					"ta": "வசந்த காலத்தில் பெங்களூரு தோட்டங்கள் பூக்களால் நிரம்பி இருக்கும்.",
+					"te": "వసంత కాలంలో బెంగళూరు తోటలు పూలతో నిండి ఉంటాయి.",
+					"kn": "ವಸಂತ ಕಾಲದಲ್ಲಿ ಬೆಂಗಳೂರಿನ ಉದ್ಯಾನಗಳು ಹೂವುಗಳಿಂದ ತುಂಬಿರುತ್ತವೆ.",
+					"ml": "വസന്തകാലത്ത് ബെംഗളൂരുവിലെ പൂന്തോട്ടങ്ങൾ പൂക്കൾ കൊണ്ട് നിറയുന്നു.",
+					"or": "ବସନ୍ତରେ ବେଙ୍ଗାଲୁରୁର ବଗିଚା ଫୁଲରେ ଭରିଯାଏ.",
+					"as": "বসন্তত বেংগালুৰুৰ বাগিচাবোৰ ফুলেৰে ভৰি পৰে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a1-we-automne",
+			"french": "l'automne",
+			"gender": "masculine",
+			"ipa": "l‿o.tɔn",
+			"hindiGloss": "पतझड़ / शरद ऋतु",
+			"englishGloss": "the autumn",
+			"glosses": {
+				"hi": "पतझड़ / शरद ऋतु",
+				"en": "the autumn",
+				"bn": "শরৎকাল",
+				"mr": "शरद ऋतू / पानगळ",
+				"gu": "શરદ ઋતુ / પાનખર",
+				"pa": "ਪੱਤਝੜ",
+				"ta": "இலையுதிர் காலம்",
+				"te": "శరత్కాలం",
+				"kn": "ಶರತ್ಕಾಲ",
+				"ml": "ശരത്കാലം",
+				"or": "ଶରତ ଋତୁ",
+				"as": "শৰৎ কাল"
+			},
+			"forms": ["automne", "automnes"],
+			"example": {
+				"french": "En automne, l'air devient plus doux le soir.",
+				"englishGloss": "In autumn, the air becomes milder in the evening.",
+				"glosses": {
+					"hi": "शरद ऋतु में शाम को हवा सुहानी हो जाती है।",
+					"en": "In autumn, the air becomes milder in the evening.",
+					"bn": "শরৎকালে সন্ধ্যায় বাতাস বেশ মনোরম হয়ে ওঠে.",
+					"mr": "शरद ऋतूत संध्याकाळी हवा आल्हाददायक होते.",
+					"gu": "શરદ ઋતુમાં સાંજે હવા ખુશનુમા બને છે.",
+					"pa": "ਪੱਤਝੜ ਵਿੱਚ ਸ਼ਾਮ ਨੂੰ ਹਵਾ ਸੁਹਾਵਣੀ ਹੋ ਜਾਂਦੀ ਹੈ.",
+					"ta": "இலையுதிர் காலத்தில் மாலையில் காற்று இதமாக மாறுகிறது.",
+					"te": "శరత్కాలంలో సాయంత్రం గాలి ఆహ్లాదకరంగా మారుతుంది.",
+					"kn": "ಶರತ್ಕಾಲದಲ್ಲಿ ಸಂಜೆ ಗಾಳಿ ಹಿತವಾಗಿರುತ್ತದೆ.",
+					"ml": "ശരത്കാലത്ത് വൈകുന്നേരം കാറ്റ് കൂടുതൽ സുഖകരമാകുന്നു.",
+					"or": "ଶରତରେ ସନ୍ଧ୍ୟାବେଳେ ପବନ ବେଶ୍ ସୁନ୍ଦର ହୁଏ.",
+					"as": "শৰৎ কালত সন্ধিয়া বতাহ বেছ কোমল হয়."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "writing"]
 		}
 	],
 	"exercises": [
@@ -368,29 +632,29 @@
 			"type": "mcq",
 			"id": "a1-u11-ex1",
 			"cardId": "a1-we-chaud",
-			"hint": "Remember: French weather uses « il fait » + adjective.",
-			"coachNote": "Talk about the weather and seasons and make simple small talk (A1: can describe today's weather and the seasons in short, simple phrases).",
-			"prompt": "How do you say “it is hot” about the weather in French?",
+			"hint": "French weather expressions use « il fait » + adjective.",
+			"coachNote": "Reserve « il a chaud » for a person feeling hot; for weather always use « il fait chaud ».",
+			"prompt": "How do you say \"it is hot\" about the weather in French?",
 			"options": ["Il fait chaud", "Il est chaud", "Il a chaud", "C'est chaud"],
 			"answerIndex": 0,
-			"explanation": "Weather takes « il fait » + adjective, literally “it makes hot”, not « il est »."
+			"explanation": "Weather takes « il fait » + adjective, literally \"it makes hot\", not « il est »."
 		},
 		{
 			"type": "cloze",
 			"id": "a1-u11-ex2",
 			"cardId": "a1-we-froid",
-			"hint": "Same fixed weather verb as « il fait chaud ».",
-			"coachNote": "Talk about the weather and seasons and make simple small talk (A1: can describe today's weather and the seasons in short, simple phrases).",
+			"hint": "Same weather verb as in « il fait chaud ».",
+			"coachNote": "In weather phrases, « il » is impersonal (it does not refer to a person) and pairs with « fait ».",
 			"text": "En hiver à Delhi, il {{}} froid.",
 			"answer": "fait",
 			"accept": ["fait"],
 			"rubricRules": [
 				{
-					"id": "chaud-etre",
-					"match": "\\bje suis chaud\\b",
-					"hint": "For feeling hot, French uses avoir: “j’ai chaud”, not “je suis chaud” (which means something else!).",
+					"id": "weather-etre",
+					"match": "\\best\\b",
+					"hint": "For weather, French uses « il fait froid », not « il est froid ».",
 					"hintByLang": {
-						"hi": "गर्मी महसूस करने के लिए avoir इस्तेमाल होता है: “j’ai chaud”, “je suis chaud” नहीं।"
+						"hi": "मौसम बताने के लिए « il fait froid » का प्रयोग करें, « il est froid » नहीं।"
 					},
 					"severity": "correction"
 				}
@@ -400,28 +664,28 @@
 			"type": "translation",
 			"id": "a1-u11-ex3",
 			"cardId": "a1-we-pleut",
-			"hint": "Rain uses one verb, not « il fait ».",
-			"coachNote": "Talk about the weather and seasons and make simple small talk (A1: can describe today's weather and the seasons in short, simple phrases).",
+			"hint": "Rain uses the single verb « pleuvoir » (« il pleut »), not « il fait ».",
+			"coachNote": "Remember « à » with the grave accent for cities: « à Mumbai ».",
 			"prompt": "It is raining in Mumbai.",
 			"direction": "en-fr",
 			"answer": "Il pleut à Mumbai",
-			"accept": ["il pleut a mumbai", "il pleut à mumbai"]
+			"accept": ["il pleut a mumbai", "il pleut à mumbai", "il pleut à mumbai."]
 		},
 		{
 			"type": "reorder",
 			"id": "a1-u11-ex4",
 			"cardId": "a1-we-temps",
-			"hint": "Start with the question word « Quel ».",
-			"coachNote": "Talk about the weather and seasons and make simple small talk (A1: can describe today's weather and the seasons in short, simple phrases).",
-			"prompt": "Build the question: “What's the weather like?”",
+			"hint": "Open with « Quel » because « temps » is masculine singular.",
+			"coachNote": "The inverted form « fait-il » makes a tidy, standard weather question.",
+			"prompt": "Build the question: \"What is the weather like?\"",
 			"words": ["Quel", "temps", "fait-il"]
 		},
 		{
 			"type": "matching",
 			"id": "a1-u11-ex5",
-			"hint": "Match each French weather phrase to its English meaning.",
-			"coachNote": "Talk about the weather and seasons and make simple small talk (A1: can describe today's weather and the seasons in short, simple phrases).",
-			"prompt": "Match the weather phrase to English.",
+			"hint": "Match each French weather expression to its English meaning.",
+			"coachNote": "Separate « il fait » phrases from single-verb expressions like « il pleut » and « il neige ».",
+			"prompt": "Match the weather phrases to English.",
 			"pairs": [
 				{
 					"left": "il fait beau",
@@ -438,6 +702,10 @@
 				{
 					"left": "la mousson",
 					"right": "the monsoon"
+				},
+				{
+					"left": "le soleil",
+					"right": "the sun"
 				}
 			]
 		},
@@ -445,9 +713,9 @@
 			"type": "mcq",
 			"id": "a1-u11-ex6",
 			"cardId": "a1-we-hiver",
-			"hint": "« quel » agrees with the noun's gender.",
-			"coachNote": "Talk about the weather and seasons and make simple small talk (A1: can describe today's weather and the seasons in short, simple phrases).",
-			"prompt": "« saison » is feminine. Which asks “Which season?”",
+			"hint": "« quel » must match the gender and number of « saison ».",
+			"coachNote": "All four forms of « quel » sound identical aloud, so check the noun gender in writing.",
+			"prompt": "« saison » is feminine singular. Which asks \"Which season?\"",
 			"options": ["Quelle saison ?", "Quel saison ?", "Quels saison ?", "Quelles saison ?"],
 			"answerIndex": 0,
 			"explanation": "« saison » is feminine and singular, so use « quelle »."
@@ -456,8 +724,8 @@
 			"type": "cloze",
 			"id": "a1-u11-ex7",
 			"cardId": "a1-we-mousson",
-			"hint": "Recycle « il y a » = there is.",
-			"coachNote": "Talk about the weather and seasons and make simple small talk (A1: can describe today's weather and the seasons in short, simple phrases).",
+			"hint": "Feminine noun for the Indian rainy season.",
+			"coachNote": "Notice the double -ss- in « mousson » to keep the crisp /s/ sound.",
 			"text": "À Mumbai en juillet, il y a la {{}} et il pleut beaucoup.",
 			"answer": "mousson",
 			"accept": ["mousson"]
@@ -466,16 +734,81 @@
 			"type": "translation",
 			"id": "a1-u11-ex8",
 			"cardId": "a1-we-beau",
-			"hint": "Use « il fait » + adjective for “nice weather”.",
-			"coachNote": "Talk about the weather and seasons and make simple small talk (A1: can describe today's weather and the seasons in short, simple phrases).",
+			"hint": "« il fait beau » describes pleasant weather.",
+			"coachNote": "Avoid translating « il fait » literally as \"it makes\" in natural English.",
 			"prompt": "Aujourd'hui il fait beau à Delhi.",
 			"direction": "fr-en",
-			"answer": "Today the weather is nice in Delhi",
+			"answer": "Today the weather is nice in Delhi.",
 			"accept": [
-				"today it is nice in delhi",
 				"today the weather is nice in delhi",
-				"today it's nice in delhi"
+				"today it is nice in delhi",
+				"today it's nice in delhi",
+				"today the weather is fine in delhi"
 			]
+		},
+		{
+			"type": "gender",
+			"id": "a1-u11-ex9",
+			"cardId": "a1-we-soleil",
+			"hint": "Recall the phrase « le soleil brille ».",
+			"coachNote": "Nouns ending in -eil (soleil, réveil, conseil) are masculine.",
+			"noun": "soleil",
+			"answer": "masculine",
+			"articleStyle": "definite"
+		},
+		{
+			"type": "gender",
+			"id": "a1-u11-ex10",
+			"cardId": "a1-we-mousson",
+			"hint": "Check « pendant la mousson ».",
+			"coachNote": "Unlike many -on nouns, « la mousson » and « la saison » are feminine.",
+			"noun": "mousson",
+			"answer": "feminine",
+			"articleStyle": "definite"
+		},
+		{
+			"type": "conjugation",
+			"id": "a1-u11-ex11",
+			"cardId": "a1-we-chaud",
+			"hint": "Third-person singular present form of « faire ».",
+			"coachNote": "Silent final -t in « fait »: pronounce it /fɛ/.",
+			"verb": "faire",
+			"pronoun": "il",
+			"prompt": "Weather: En mai, il ___ très chaud.",
+			"answer": "fait",
+			"accept": ["fait"]
+		},
+		{
+			"type": "cloze",
+			"id": "a1-u11-ex12",
+			"cardId": "a1-we-printemps",
+			"hint": "Use the contracted preposition for « à + le ».",
+			"coachNote": "Three seasons start with vowels and take « en » (en été, en automne, en hiver), but spring takes « au ».",
+			"text": "On dit « en été », « en hiver », mais « {{}} printemps ».",
+			"answer": "au",
+			"accept": ["au"]
+		},
+		{
+			"type": "dictation",
+			"id": "a1-u11-ex13",
+			"cardId": "a1-we-vent",
+			"hint": "Listen for « Il y a du vent » (it is windy) plus « il pleut ».",
+			"coachNote": "The final -t in « vent » and « pleut » are both silent.",
+			"audioText": "Il y a du vent et il pleut aujourd'hui.",
+			"answer": "Il y a du vent et il pleut aujourd'hui.",
+			"accept": [
+				"Il y a du vent et il pleut aujourd'hui.",
+				"Il y a du vent et il pleut aujourd'hui",
+				"il y a du vent et il pleut aujourdhui"
+			]
+		},
+		{
+			"type": "speak",
+			"id": "a1-u11-ex14",
+			"cardId": "a1-we-temps",
+			"hint": "Make a smooth link in « fait-il »: /fɛ.til/.",
+			"coachNote": "The -p- and -s- in « temps » stay silent; pronounce only /tɑ̃/.",
+			"phrase": "Quel temps fait-il aujourd'hui à Jaipur ?"
 		}
 	]
 }

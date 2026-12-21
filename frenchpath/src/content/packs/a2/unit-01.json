@@ -6,13 +6,14 @@
 	"objective": "Recount recent past events using the passé composé with avoir (A2: can describe past activities and personal experiences).",
 	"bridge": {
 		"title": "Bridge from Hindi / English: “have + done” = avoir + past participle",
-		"body": "The passé composé is built like the English present perfect: **avoir** (present) + a **past participle**. Regular -er verbs form their participle in **-é**: manger → **mangé**, visiter → **visité**. So *j'ai mangé* = “I ate / I have eaten”. Hindi marks the past with separate forms (मैंने खाया), so focus on the two-part French structure: helper verb + participle.",
+		"body": "The passé composé is built like the English present perfect: **avoir** (present) + a **past participle**. Regular -er verbs form their participle in **-é** (manger → **mangé**, visiter → **visité**), while common irregular verbs need memorizing (boire → **bu**, voir → **vu**, prendre → **pris**, faire → **fait**). So *j'ai mangé* means “I ate / I have eaten”. Hindi marks completed actions with separate verb endings (मैंने खाया), so focus on keeping both French parts together: helper verb + participle.",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"Le passé composé (avoir) — Talking about the past\"?",
+			"prompt": "Which two parts form the passé composé for most French verbs such as manger, voir and prendre?",
 			"options": [
-				"Focus on: “have + done” = avoir + past participle",
-				"Ignore grammar gender entirely",
-				"Only practise numbers, never verbs"
+				"Present tense of avoir + past participle",
+				"Present tense of aller + infinitive verb",
+				"Subject pronoun + imparfait stem only",
+				"Infinitive verb + present ending -ent"
 			],
 			"answerIndex": 0
 		}
@@ -28,10 +29,10 @@
 			"glosses": {
 				"hi": "कल (बीता हुआ)",
 				"en": "yesterday",
-				"bn": "কল (বীতা হুআ)",
-				"mr": "कल (बीता हुआ)",
-				"gu": "કલ (બીતા હુઆ)",
-				"pa": "ਕਲ (ਬੀਤਾ ਹੁਆ)",
+				"bn": "গতকাল",
+				"mr": "काल (गेलेला दिवस)",
+				"gu": "ગઈકાલે",
+				"pa": "ਕੱਲ੍ਹ (ਬੀਤਿਆ ਹੋਇਆ)",
 				"ta": "நேற்று",
 				"te": "నిన్న",
 				"kn": "ನಿನ್ನೆ",
@@ -39,27 +40,28 @@
 				"or": "ଗତକାଲି",
 				"as": "যোৱাকালি"
 			},
+			"forms": ["avant-hier", "hier soir", "hier matin"],
 			"example": {
-				"french": "Hier, j'ai visité un temple.",
-				"englishGloss": "Yesterday, I visited a temple.",
+				"french": "Hier, j'ai visité un temple ancien avec Meera.",
+				"englishGloss": "Yesterday, I visited an old temple with Meera.",
 				"glosses": {
-					"hi": "कल (बीता हुआ)",
-					"en": "Yesterday, I visited a temple.",
-					"bn": "কল (বীতা হুআ)",
-					"mr": "कल (बीता हुआ)",
-					"gu": "કલ (બીતા હુઆ)",
-					"pa": "ਕਲ (ਬੀਤਾ ਹੁਆ)",
-					"ta": "நேற்று, நான் ஒரு கோயிலைப் பார்வையிட்டேன்.",
-					"te": "నిన్న, నేను ఒక ఆలయం సందర్శించాను.",
-					"kn": "ನಿನ್ನೆ, ನಾನು ಒಂದು ದೇವಾಲಯ ಭೇಟಿ ಮಾಡಿದೆ.",
-					"ml": "ഇന്നലെ ഞാൻ ഒരു ക്ഷേത്രം സന്ദർശിച്ചു.",
-					"or": "ଗତକାଲି ମୁଁ ଗୋଟିଏ ମନ୍ଦିର ପରିଦର୍ଶନ କଲି।",
-					"as": "যোৱাকালি মই এটা মন্দিৰ দৰ্শন কৰিলোঁ।"
+					"hi": "कल मैंने मीरा के साथ एक पुराना मंदिर देखा।",
+					"en": "Yesterday, I visited an old temple with Meera.",
+					"bn": "গতকাল আমি মীরার সাথে একটি পুরোনো মন্দির ঘুরে দেখেছি.",
+					"mr": "काल मी मीरासोबत एका जुन्या मंदिराला भेट दिली।",
+					"gu": "ગઈકાલે મેં મીરા સાથે એક જૂના મંદિરની મુલાકાત લીધી.",
+					"pa": "ਕੱਲ੍ਹ ਮੈਂ ਮੀਰਾ ਨਾਲ ਇੱਕ ਪੁਰਾਣੇ ਮੰਦਰ ਦੀ ਸੈਰ ਕੀਤੀ.",
+					"ta": "நேற்று நான் மீராவுடன் ஒரு பழைய கோயிலைப் பார்வையிட்டேன்.",
+					"te": "నిన్న నేను మీరాతో కలిసి ఒక పురాతన ఆలయాన్ని సందర్శించాను.",
+					"kn": "ನಿನ್ನೆ ನಾನು ಮೀರಾ ಜೊತೆ ಒಂದು ಹಳೆಯ ದೇವಾಲಯಕ್ಕೆ ಭೇಟಿ ನೀಡಿದೆ.",
+					"ml": "ഇന്നലെ ഞാൻ മീരയോടൊപ്പം ഒരു പഴയ ക്ഷേത്രം സന്ദർശിച്ചു.",
+					"or": "ଗତକାଲି ମୁଁ ମୀରାଙ୍କ ସହିତ ଗୋଟିଏ ପୁରୁଣା ମନ୍ଦିର ବୁଲି ଦେଖିଲି.",
+					"as": "যোৱাকালি মই মীৰাৰ সৈতে এটা পুৰণি মন্দিৰ দৰ্শন কৰিলোঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "listening"]
 		},
 		{
 			"id": "a2-pc-manger",
@@ -71,81 +73,83 @@
 			"glosses": {
 				"hi": "खाना",
 				"en": "to eat (past participle: mangé)",
-				"bn": "খানা",
-				"mr": "खाना",
-				"gu": "ખાના",
-				"pa": "ਖਾਨਾ",
+				"bn": "খাওয়া",
+				"mr": "खाणे",
+				"gu": "ખાવું",
+				"pa": "ਖਾਣਾ",
 				"ta": "சாப்பிடுதல்",
 				"te": "తినడం",
 				"kn": "ತಿನ್ನುವುದು",
-				"ml": "കഴിക്കുക (ഭൂതകാല രൂപം: mangé)",
-				"or": "ଖାଇବା (ଅତୀତ କୃଦନ୍ତ: mangé)",
-				"as": "খোৱা (অতীত কৃদন্ত: mangé)"
+				"ml": "കഴിക്കുക",
+				"or": "ଖାଇବା",
+				"as": "খোৱা"
 			},
+			"forms": ["mangé", "mange", "manges", "mangeons", "mangez", "mangent"],
 			"example": {
-				"french": "J'ai mangé un thali.",
-				"englishGloss": "I ate a thali.",
+				"french": "Ce midi, j'ai mangé un thali épicé près de la gare.",
+				"englishGloss": "This afternoon, I ate a spicy thali near the station.",
 				"glosses": {
-					"hi": "खाना",
-					"en": "I ate a thali.",
-					"bn": "খানা",
-					"mr": "खाना",
-					"gu": "ખાના",
-					"pa": "ਖਾਨਾ",
-					"ta": "நான் ஒரு தாலி சாப்பிட்டேன்.",
-					"te": "నేను ఒక తాలీ తిన్నాను.",
-					"kn": "ನಾನು ಒಂದು ತಾಲಿ ತಿಂದೆ.",
-					"ml": "ഞാൻ ഒരു താലി ഊണ് കഴിച്ചു.",
-					"or": "ମୁଁ ଗୋଟିଏ ଥାଳି ଖାଇଲି।",
-					"as": "মই এখন থালি খালোঁ।"
+					"hi": "आज दोपहर मैंने स्टेशन के पास एक मसालेदार थाली खाई।",
+					"en": "This afternoon, I ate a spicy thali near the station.",
+					"bn": "আজ দুপুরে আমি স্টেশনের কাছে একটি মশলাদার থালি খেয়েছি.",
+					"mr": "आज दुपारी मी स्थानकाजवळ एक मसालेदार थाळी खाल्ली।",
+					"gu": "આજે બપોરે મેં સ્ટેશન પાસે એક મસાલેદાર થાળી ખાધી.",
+					"pa": "ਅੱਜ ਦੁਪਹਿਰ ਮੈਂ ਸਟੇਸ਼ਨ ਦੇ ਕੋਲ ਇੱਕ ਮਸਾਲੇਦਾਰ ਥਾਲੀ ਖਾਧੀ.",
+					"ta": "இன்று மதியம் நான் ரயில் நிலையத்தின் அருகே காரமான தாலி சாப்பிட்டேன்.",
+					"te": "ఈరోజు మధ్యాహ్నం నేను స్టేషన్ దగ్గర కారంగా ఉన్న భోజనం తిన్నాను.",
+					"kn": "ಇಂದು ಮಧ್ಯಾಹ್ನ ನಾನು ನಿಲ್ದಾಣದ ಬಳಿ ಮಸಾಲೆಯುಕ್ತ ಊಟ ತಿಂದೆ.",
+					"ml": "ഇന്ന് ഉച്ചയ്ക്ക് ഞാൻ സ്റ്റേഷന് സമീപം എരിവുള്ള താലി ഊണ് കഴിച്ചു.",
+					"or": "ଆଜି ମଧ୍ୟାହ୍ନରେ ମୁଁ ଷ୍ଟେସନ ପାଖରେ ଗୋଟିଏ ମସଲାଯୁକ୍ତ ଥାଳି ଖାଇଲି.",
+					"as": "আজি দুপৰীয়া মই ষ্টেচনৰ ওচৰত এখন মচলাদাৰ থালি খালোঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["spokenProduction"]
+			"skills": ["spokenProduction", "writing"]
 		},
 		{
 			"id": "a2-pc-visiter",
 			"french": "visiter",
 			"gender": "none",
 			"ipa": "vi.zi.te",
-			"hindiGloss": "घूमने जाना (किसी जगह)",
+			"hindiGloss": "घूमना / किसी जगह जाना",
 			"englishGloss": "to visit (a place)",
 			"glosses": {
-				"hi": "घूमने जाना (किसी जगह)",
+				"hi": "घूमना / किसी जगह जाना",
 				"en": "to visit (a place)",
-				"bn": "ঘূমনে জানা (কিসী জগহ)",
-				"mr": "घूमने जाना (किसी जगह)",
-				"gu": "ઘૂમને જાના (કિસી જગહ)",
-				"pa": "ਘੂਮਨੇ ਜਾਨਾ (ਕਿਸੀ ਜਗਹ)",
-				"ta": "பார்வையிடுதல் / சுற்றிப் பார்த்தல்",
-				"te": "సందర్శించడం",
-				"kn": "ಭೇಟಿ ಮಾಡುವುದು",
-				"ml": "സന്ദർശിക്കുക (ഒരു സ്ഥലം)",
-				"or": "ପରିଦର୍ଶନ କରିବା (କୌଣସି ସ୍ଥାନ)",
-				"as": "ভ্ৰমণ কৰা (কোনো ঠাই)"
+				"bn": "পরিদর্শন করা / ঘুরে দেখা",
+				"mr": "एखाद्या ठिकाणाला भेट देणे",
+				"gu": "સ્થળની મુલાકાત લેવી",
+				"pa": "ਕਿਸੇ ਥਾਂ ਦੀ ਸੈਰ ਕਰਨੀ",
+				"ta": "ஒரு இடத்தைப் பார்வையிடுதல்",
+				"te": "ఒక ప్రదేశాన్ని సందర్శించడం",
+				"kn": "ಒಂದು ಸ್ಥಳಕ್ಕೆ ಭೇಟಿ ನೀಡುವುದು",
+				"ml": "ഒരു സ്ഥലം സന്ദർശിക്കുക",
+				"or": "କୌଣସି ସ୍ଥାନ ପରିଦର୍ଶନ କରିବା",
+				"as": "কোনো ঠাই ভ্ৰমণ কৰা"
 			},
+			"forms": ["visité", "visite", "visites", "visitons", "visitez", "visitent"],
 			"example": {
-				"french": "Nous avons visité Jaipur.",
-				"englishGloss": "We visited Jaipur.",
+				"french": "En hiver, nous avons visité le fort d'Amber à Jaipur.",
+				"englishGloss": "In winter, we visited Amber Fort in Jaipur.",
 				"glosses": {
-					"hi": "घूमने जाना (किसी जगह)",
-					"en": "We visited Jaipur.",
-					"bn": "ঘূমনে জানা (কিসী জগহ)",
-					"mr": "घूमने जाना (किसी जगह)",
-					"gu": "ઘૂમને જાના (કિસી જગહ)",
-					"pa": "ਘੂਮਨੇ ਜਾਨਾ (ਕਿਸੀ ਜਗਹ)",
-					"ta": "நாங்கள் Jaipur பார்வையிட்டோம்.",
-					"te": "మేము Jaipur సందర్శించాం.",
-					"kn": "ನಾವು Jaipur ಭೇಟಿ ಮಾಡಿದೆವು.",
-					"ml": "ഞങ്ങൾ ജയ്പൂർ സന്ദർശിച്ചു.",
-					"or": "ଆମେ ଜୟପୁର ପରିଦର୍ଶନ କଲୁ।",
-					"as": "আমি জয়পুৰ ভ্ৰমণ কৰিলোঁ।"
+					"hi": "सर्दियों में हमने जयपुर में आमेर का किला घूमा।",
+					"en": "In winter, we visited Amber Fort in Jaipur.",
+					"bn": "শীতকালে আমরা জয়পুরের আম্বের দুর্গ ঘুরে দেখেছি.",
+					"mr": "हिवाळ्यात आम्ही जयपूरमधील आमेर किल्ल्याला भेट दिली।",
+					"gu": "શિયાળામાં અમે જયપુરમાં આમેરનો કિલ્લો જોયો.",
+					"pa": "ਸਰਦੀਆਂ ਵਿੱਚ ਅਸੀਂ ਜੈਪੁਰ ਵਿੱਚ ਆਮੇਰ ਦਾ ਕਿਲ੍ਹਾ ਵੇਖਿਆ.",
+					"ta": "குளிர்காலத்தில் நாங்கள் ஜெய்ப்பூரில் உள்ள ஆம்பர் கோட்டையைப் பார்வையிட்டோம்.",
+					"te": "శీతాకాలంలో మేము జైపూర్‌లోని ఆంబర్ కోటను సందర్శించాము.",
+					"kn": "ಚಳಿಗಾಲದಲ್ಲಿ ನಾವು ಜೈಪುರದ ಆಂಬರ್ ಕೋಟೆಗೆ ಭೇಟಿ ನೀಡಿದೆವು.",
+					"ml": "മഞ്ഞുകാലത്ത് ഞങ്ങൾ ജയ്പൂരിലെ ആംബർ കോട്ട സന്ദർശിച്ചു.",
+					"or": "ଶୀତଦିନେ ଆମେ ଜୟପୁରର ଆମ୍ବେର ଦୁର୍ଗ ପରିଦର୍ଶନ କଲୁ.",
+					"as": "শীতকালত আমি জয়পুৰৰ আম্বেৰ দুৰ্গ ভ্ৰমণ কৰিলোঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenInteraction"]
 		},
 		{
 			"id": "a2-pc-acheter",
@@ -157,38 +161,39 @@
 			"glosses": {
 				"hi": "खरीदना",
 				"en": "to buy (past participle: acheté)",
-				"bn": "খরীদনা",
-				"mr": "खरीदना",
-				"gu": "ખરીદના",
-				"pa": "ਖਰੀਦਨਾ",
+				"bn": "কেনা",
+				"mr": "विकत घेणे",
+				"gu": "ખરીદવું",
+				"pa": "ਖਰੀਦਣਾ",
 				"ta": "வாங்குதல்",
 				"te": "కొనుగోలు చేయడం",
 				"kn": "ಕೊಳ್ಳುವುದು",
-				"ml": "വാങ്ങുക (ഭൂതകാല രൂപം: acheté)",
-				"or": "କିଣିବା (ଅତୀତ କୃଦନ୍ତ: acheté)",
-				"as": "কিনা (অতীত কৃদন্ত: acheté)"
+				"ml": "വാങ്ങുക",
+				"or": "କିଣିବା",
+				"as": "কিনা"
 			},
+			"forms": ["acheté", "achète", "achètes", "achetons", "achetez", "achètent"],
 			"example": {
-				"french": "Elle a acheté un sari.",
-				"englishGloss": "She bought a sari.",
+				"french": "Ananya a acheté un sari en soie pour sa mère.",
+				"englishGloss": "Ananya bought a silk sari for her mother.",
 				"glosses": {
-					"hi": "खरीदना",
-					"en": "She bought a sari.",
-					"bn": "খরীদনা",
-					"mr": "खरीदना",
-					"gu": "ખરીદના",
-					"pa": "ਖਰੀਦਨਾ",
-					"ta": "அவள் ஒரு saree வாங்கினாள்.",
-					"te": "ఆమె ఒక saree కొన్నది.",
-					"kn": "ಅವಳು ಒಂದು saree ಕೊಂಡಿದ್ದಾಳೆ.",
-					"ml": "അവൾ ഒരു സാരി വാങ്ങി.",
-					"or": "ସେ ଗୋଟିଏ ଶାଢ଼ୀ କିଣିଲା।",
-					"as": "তেওঁ এখন শাৰী কিনিলে।"
+					"hi": "अनन्या ने अपनी माँ के लिए एक रेशमी साड़ी खरीदी।",
+					"en": "Ananya bought a silk sari for her mother.",
+					"bn": "অনন্যা তার মায়ের জন্য একটি রেশমি শাড়ি কিনেছে.",
+					"mr": "अनन्याने तिच्या आईसाठी एक रेशमी साडी विकत घेतली।",
+					"gu": "અનન્યાએ તેની માતા માટે રેશમી સાડી ખરીદી.",
+					"pa": "ਅਨੰਨਿਆ ਨੇ ਆਪਣੀ ਮਾਂ ਲਈ ਇੱਕ ਰੇਸ਼ਮੀ ਸਾੜੀ ਖਰੀਦੀ.",
+					"ta": "அனன்யா தன் அம்மாவுக்காக ஒரு பட்டுப் புடவை வாங்கினாள்.",
+					"te": "అనన్య తన తల్లి కోసం ఒక పట్టు చీర కొన్నది.",
+					"kn": "ಅನನ್ಯಾ ತನ್ನ ತಾಯಿಗಾಗಿ ಒಂದು ರೇಷ್ಮೆ ಸೀರೆ ಕೊಂಡಳು.",
+					"ml": "അനന്യ തന്റെ അമ്മയ്ക്കായി ഒരു പട്ടുസാരി വാങ്ങി.",
+					"or": "ଅନନ୍ୟା ନିଜ ମାଆଙ୍କ ପାଇଁ ଗୋଟିଏ ପାଟ ଶାଢ଼ୀ କିଣିଲା.",
+					"as": "অনন্যাই নিজৰ মাকৰ বাবে এখন পাটৰ শাৰী কিনিলে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenProduction"]
 		},
 		{
 			"id": "a2-pc-semaine",
@@ -200,38 +205,435 @@
 			"glosses": {
 				"hi": "पिछले हफ़्ते",
 				"en": "last week",
-				"bn": "পিছলে হফ়্তে",
-				"mr": "पिछले हफ़्ते",
-				"gu": "પિછલે હફ઼્તે",
-				"pa": "ਪਿਛਲੇ ਹਫ़੍ਤੇ",
+				"bn": "গত সপ্তাহে",
+				"mr": "मागच्या आठवड्यात",
+				"gu": "ગયા અઠવાડિયે",
+				"pa": "ਪਿਛਲੇ ਹਫ਼ਤੇ",
 				"ta": "கடந்த வாரம்",
 				"te": "గత వారం",
 				"kn": "ಕಳೆದ ವಾರ",
 				"ml": "കഴിഞ്ഞ ആഴ്ച",
-				"or": "ଗତ ସପ୍ତାହ",
-				"as": "যোৱা সপ্তাহ"
+				"or": "ଗତ ସପ୍ତାହରେ",
+				"as": "যোৱা সপ্তাহত"
 			},
+			"forms": ["le mois dernier", "l'année dernière"],
 			"example": {
-				"french": "La semaine dernière, j'ai voyagé à Goa.",
-				"englishGloss": "Last week, I travelled to Goa.",
+				"french": "La semaine dernière, j'ai voyagé à Goa avec Kabir.",
+				"englishGloss": "Last week, I travelled to Goa with Kabir.",
 				"glosses": {
-					"hi": "पिछले हफ़्ते",
-					"en": "Last week, I travelled to Goa.",
-					"bn": "পিছলে হফ়্তে",
-					"mr": "पिछले हफ़्ते",
-					"gu": "પિછલે હફ઼્તે",
-					"pa": "ਪਿਛਲੇ ਹਫ़੍ਤੇ",
-					"ta": "கடந்த வாரம், நான் Goa பயணம் செய்தேன்.",
-					"te": "గత వారం, నేను Goa ప్రయాణించాను.",
-					"kn": "ಕಳೆದ ವಾರ, ನಾನು Goa ಪ್ರಯಾಣಿಸಿದೆ.",
-					"ml": "കഴിഞ്ഞ ആഴ്ച ഞാൻ ഗോവയിലേക്ക് യാത്ര ചെയ്തു.",
-					"or": "ଗତ ସପ୍ତାହରେ ମୁଁ ଗୋଆ ଯାତ୍ରା କଲି।",
-					"as": "যোৱা সপ্তাহত মই গোৱালৈ ভ্ৰমণ কৰিলোঁ।"
+					"hi": "पिछले हफ़्ते मैं कबीर के साथ गोवा घूमने गया।",
+					"en": "Last week, I travelled to Goa with Kabir.",
+					"bn": "গত সপ্তাহে আমি কবীরের সাথে গোয়ায় বেড়াতে গিয়েছিলাম.",
+					"mr": "मागच्या आठवड्यात मी कबीरसोबत गोव्याला प्रवास केला।",
+					"gu": "ગયા અઠવાડિયે મેં કબીર સાથે ગોવાનો પ્રવાસ કર્યો.",
+					"pa": "ਪਿਛਲੇ ਹਫ਼ਤੇ ਮੈਂ ਕਬੀਰ ਨਾਲ ਗੋਆ ਦੀ ਯਾਤਰਾ ਕੀਤੀ.",
+					"ta": "கடந்த வாரம் நான் கபீருடன் கோவாவிற்குப் பயணம் செய்தேன்.",
+					"te": "గత వారం నేను కబీర్‌తో కలిసి గోవాకు ప్రయాణించాను.",
+					"kn": "ಕಳೆದ ವಾರ ನಾನು ಕಬೀರ್ ಜೊತೆ ಗೋವಾಗೆ ಪ್ರಯಾಣಿಸಿದೆ.",
+					"ml": "കഴിഞ്ഞ ആഴ്ച ഞാൻ കബീറിനോടൊപ്പം ഗോവയിലേക്ക് യാത്ര ചെയ്തു.",
+					"or": "ଗତ ସପ୍ତାହରେ ମୁଁ କବୀରଙ୍କ ସହିତ ଗୋଆ ଯାତ୍ରା କଲି.",
+					"as": "যোৱা সপ্তাহত মই কবীৰৰ সৈতে গোৱালৈ ভ্ৰমণ কৰিলোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a2-pc-boire",
+			"french": "boire",
+			"gender": "none",
+			"ipa": "bwaʁ",
+			"hindiGloss": "पीना",
+			"englishGloss": "to drink (past participle: bu)",
+			"glosses": {
+				"hi": "पीना",
+				"en": "to drink (past participle: bu)",
+				"bn": "পান করা",
+				"mr": "पिणे",
+				"gu": "પીવું",
+				"pa": "ਪੀਣਾ",
+				"ta": "குடித்தல்",
+				"te": "తాగడం",
+				"kn": "ಕುಡಿಯುವುದು",
+				"ml": "കുടിക്കുക",
+				"or": "ପିଇବା",
+				"as": "খোৱা / পান কৰা"
+			},
+			"forms": ["bu", "bois", "boit", "buvons", "buvez", "boivent"],
+			"example": {
+				"french": "Avant le concert, nous avons bu un chai chaud.",
+				"englishGloss": "Before the concert, we drank a hot chai.",
+				"glosses": {
+					"hi": "संगीत कार्यक्रम से पहले हमने गर्म चाय पी।",
+					"en": "Before the concert, we drank a hot chai.",
+					"bn": "গানের অনুষ্ঠানের আগে আমরা গরম চা পান করেছি.",
+					"mr": "संगीत कार्यक्रमापूर्वी आम्ही गरम चहा प्यायलो।",
+					"gu": "સંગીત કાર્યક્રમ પહેલાં અમે ગરમ ચા પીધી.",
+					"pa": "ਸੰਗੀਤ ਸਮਾਰੋਹ ਤੋਂ ਪਹਿਲਾਂ ਅਸੀਂ ਗਰਮ ਚਾਹ ਪੀਤੀ.",
+					"ta": "இசை நிகழ்ச்சிக்கு முன் நாங்கள் சூடான தேநீர் குடித்தோம்.",
+					"te": "సంగీత కచేరీకి ముందు మేము వేడి టీ తాగాము.",
+					"kn": "ಸಂಗೀತ ಕಾರ್ಯಕ್ರಮದ ಮೊದಲು ನಾವು ಬಿಸಿ ಚಹಾ ಕುಡಿದೆವು.",
+					"ml": "സംഗീതപരിപാടിക്ക് മുമ്പ് ഞങ്ങൾ ചൂടുചായ കുടിച്ചു.",
+					"or": "ସଙ୍ଗୀତ କାର୍ଯ୍ୟକ୍ରମ ପୂର୍ବରୁ ଆମେ ଗରମ ଚା ପିଇଲୁ.",
+					"as": "সংগীতানুষ্ঠানৰ আগতে আমি গৰম চাহ খালোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["listening", "spokenProduction"]
+		},
+		{
+			"id": "a2-pc-voir",
+			"french": "voir",
+			"gender": "none",
+			"ipa": "vwaʁ",
+			"hindiGloss": "देखना",
+			"englishGloss": "to see (past participle: vu)",
+			"glosses": {
+				"hi": "देखना",
+				"en": "to see (past participle: vu)",
+				"bn": "দেখা",
+				"mr": "पाहणे",
+				"gu": "જોવું",
+				"pa": "ਵੇਖਣਾ",
+				"ta": "பார்த்தல்",
+				"te": "చూడడం",
+				"kn": "ನೋಡುವುದು",
+				"ml": "കാണുക",
+				"or": "ଦେଖିବା",
+				"as": "দেখা"
+			},
+			"forms": ["vu", "vois", "voit", "voyons", "voyez", "voient"],
+			"example": {
+				"french": "Hier soir, ils ont vu un film tamoul au cinéma.",
+				"englishGloss": "Last night, they saw a Tamil film at the cinema.",
+				"glosses": {
+					"hi": "कल शाम उन्होंने सिनेमाघर में एक तमिल फ़िल्म देखी।",
+					"en": "Last night, they saw a Tamil film at the cinema.",
+					"bn": "গতকাল সন্ধ্যায় তারা সিনেমা হলে একটি তামিল ছবি দেখেছে.",
+					"mr": "काल संध्याकाळी त्यांनी चित्रपटगृहात एक तमिळ चित्रपट पाहिला।",
+					"gu": "ગઈકાલે સાંજે તેમણે સિનેમાઘરમાં એક તમિલ ફિલ્મ જોઈ.",
+					"pa": "ਕੱਲ੍ਹ ਸ਼ਾਮ ਉਨ੍ਹਾਂ ਨੇ ਸਿਨੇਮਾਘਰ ਵਿੱਚ ਇੱਕ ਤਮਿਲ ਫ਼ਿਲਮ ਵੇਖੀ.",
+					"ta": "நேற்று இரவு அவர்கள் திரையரங்கில் ஒரு தமிழ் படம் பார்த்தார்கள்.",
+					"te": "నిన్న రాత్రి వారు థియేటర్‌లో ఒక తమిళ సినిమా చూశారు.",
+					"kn": "ನಿನ್ನೆ ರಾತ್ರಿ ಅವರು ಚಿತ್ರಮಂದಿರದಲ್ಲಿ ಒಂದು ತಮಿಳು ಚಲನಚಿತ್ರ ನೋಡಿದರು.",
+					"ml": "ഇന്നലെ രാത്രി അവർ തിയേറ്ററിൽ ഒരു തമിഴ് സിനിമ കണ്ടു.",
+					"or": "ଗତକାଲି ସନ୍ଧ୍ୟାରେ ସେମାନେ ସିନେମା ହଲରେ ଗୋଟିଏ ତାମିଲ ଚଳଚ୍ଚିତ୍ର ଦେଖିଲେ.",
+					"as": "যোৱাকালি সন্ধিয়া তেওঁলোকে চিনেমা হলত এখন তামিল ছবি চালে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a2-pc-faire",
+			"french": "faire",
+			"gender": "none",
+			"ipa": "fɛʁ",
+			"hindiGloss": "करना",
+			"englishGloss": "to do / to make (past participle: fait)",
+			"glosses": {
+				"hi": "करना",
+				"en": "to do / to make (past participle: fait)",
+				"bn": "করা / বানানো",
+				"mr": "करणे",
+				"gu": "કરવું / બનાવવું",
+				"pa": "ਕਰਨਾ / ਬਣਾਉਣਾ",
+				"ta": "செய்தல்",
+				"te": "చేయడం",
+				"kn": "ಮಾಡುವುದು",
+				"ml": "ചെയ്യുക",
+				"or": "କରିବା",
+				"as": "কৰা"
+			},
+			"forms": ["fait", "fais", "faisons", "faites", "font"],
+			"example": {
+				"french": "Samedi, Rohan a fait une longue promenade sur le bord de mer.",
+				"englishGloss": "On Saturday, Rohan took a long walk along the seafront.",
+				"glosses": {
+					"hi": "शनिवार को रोहन ने समुद्र किनारे लंबी सैर की।",
+					"en": "On Saturday, Rohan took a long walk along the seafront.",
+					"bn": "শনিবার রোহন সমুদ্রতীরে দীর্ঘক্ষণ হাঁটতে গিয়েছিল.",
+					"mr": "शनिवारी रोहनने समुद्रकिनाऱ्यावर लांब फेरफटका मारला।",
+					"gu": "શનિવારે રોહને દરિયાકિનારે લાંબી લટાર મારી.",
+					"pa": "ਸ਼ਨੀਵਾਰ ਨੂੰ ਰੋਹਨ ਨੇ ਸਮੁੰਦਰ ਕਿਨਾਰੇ ਲੰਬੀ ਸੈਰ ਕੀਤੀ.",
+					"ta": "சனிக்கிழமை ரோஹன் கடற்கரையில் நீண்ட நடைப்பயணம் செய்தான்.",
+					"te": "శనివారం రోహన్ సముద్రతీరం వెంబడి చాలా దూరం నడిచాడు.",
+					"kn": "ಶನಿವಾರ ರೋಹನ್ ಸಮುದ್ರತೀರದಲ್ಲಿ ದೀರ್ಘ ನಡಿಗೆ ಮಾಡಿದನು.",
+					"ml": "ശനിയാഴ്ച രോഹൻ കടൽത്തീരത്തിലൂടെ ദൂരം നടന്നു.",
+					"or": "ଶନିବାର ଦିନ ରୋହନ ସମୁଦ୍ରକୂଳରେ ବହୁତ ବାଟ ବୁଲିଲେ.",
+					"as": "শনিবাৰে ৰোহনে সাগৰৰ পাৰত দীঘলীয়াকৈ খোজ কাঢ়িলে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenProduction", "writing"]
+		},
+		{
+			"id": "a2-pc-prendre",
+			"french": "prendre",
+			"gender": "none",
+			"ipa": "pʁɑ̃dʁ",
+			"hindiGloss": "लेना",
+			"englishGloss": "to take (past participle: pris)",
+			"glosses": {
+				"hi": "लेना",
+				"en": "to take (past participle: pris)",
+				"bn": "নেওয়া",
+				"mr": "घेणे",
+				"gu": "લેવું",
+				"pa": "ਲੈਣਾ",
+				"ta": "எடுத்தல்",
+				"te": "తీసుకోవడం",
+				"kn": "ತೆಗೆದುಕೊಳ್ಳುವುದು",
+				"ml": "എടുക്കുക",
+				"or": "ନେବା",
+				"as": "লোৱা"
+			},
+			"forms": ["pris", "prends", "prend", "prenons", "prenez", "prennent"],
+			"example": {
+				"french": "Nous avons pris le métro tôt le matin.",
+				"englishGloss": "We took the metro early in the morning.",
+				"glosses": {
+					"hi": "हमने सुबह जल्दी मेट्रो ली।",
+					"en": "We took the metro early in the morning.",
+					"bn": "আমরা সকালে তাড়াতাড়ি মেট্রো ধরেছি.",
+					"mr": "आम्ही सकाळी लवकर मेट्रो पकडली।",
+					"gu": "અમે સવારે વહેલી મેટ્રો પકડી.",
+					"pa": "ਅਸੀਂ ਸਵੇਰੇ ਜਲਦੀ ਮੈਟਰੋ ਫੜੀ.",
+					"ta": "நாங்கள் காலையில் சீக்கிரமாக மெட்ரோ ரயிலில் ஏறினோம்.",
+					"te": "మేము ఉదయాన్నే మెట్రో రైలు ఎక్కాము.",
+					"kn": "ನಾವು ಬೆಳಿಗ್ಗೆ ಬೇಗ ಮೆಟ್ರೋ ರೈಲು ಹತ್ತಿದೆವು.",
+					"ml": "ഞങ്ങൾ അതിരാവിലെ മെട്രോയിൽ കയറി.",
+					"or": "ଆମେ ସକାଳୁ ଶୀଘ୍ର ମେଟ୍ରୋ ଧରିଲୁ.",
+					"as": "আমি ৰাতিপুৱা সোনকালে মেট্ৰ' ধৰিলোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenInteraction", "reading"]
+		},
+		{
+			"id": "a2-pc-lire",
+			"french": "lire",
+			"gender": "none",
+			"ipa": "liʁ",
+			"hindiGloss": "पढ़ना",
+			"englishGloss": "to read (past participle: lu)",
+			"glosses": {
+				"hi": "पढ़ना",
+				"en": "to read (past participle: lu)",
+				"bn": "পড়া",
+				"mr": "वाचणे",
+				"gu": "વાંચવું",
+				"pa": "ਪੜ੍ਹਨਾ",
+				"ta": "படித்தல்",
+				"te": "చదవడం",
+				"kn": "ಓದುವುದು",
+				"ml": "വായിക്കുക",
+				"or": "ପଢ଼ିବା",
+				"as": "পঢ়া"
+			},
+			"forms": ["lu", "lis", "lit", "lisons", "lisez", "lisent"],
+			"example": {
+				"french": "Dans le train, Kavya a lu un roman passionnant.",
+				"englishGloss": "On the train, Kavya read an exciting novel.",
+				"glosses": {
+					"hi": "ट्रेन में काव्या ने एक रोमांचक उपन्यास पढ़ा।",
+					"en": "On the train, Kavya read an exciting novel.",
+					"bn": "ট্রেনে কাব্য একটি রোমাঞ্চকর উপন্যাস পড়েছে.",
+					"mr": "रेल्वेत काव्याने एक रंजक कादंबरी वाचली।",
+					"gu": "ટ્રેનમાં કાવ્યાએ એક રસપ્રદ નવલકથા વાંચી.",
+					"pa": "ਰੇਲਗੱਡੀ ਵਿੱਚ ਕਾਵਿਆ ਨੇ ਇੱਕ ਦਿਲਚਸਪ ਨਾਵਲ ਪੜ੍ਹਿਆ.",
+					"ta": "ரயிலில் காவ்யா ஒரு விறுவிறுப்பான நாவலைப் படித்தாள்.",
+					"te": "రైలులో కావ్య ఒక ఆసక్తికరమైన నవలను చదివింది.",
+					"kn": "ರೈಲಿನಲ್ಲಿ ಕಾವ್ಯಾ ಒಂದು ಕುತೂಹಲಕಾರಿ ಕಾದಂಬರಿಯನ್ನು ಓದಿದಳು.",
+					"ml": "ട്രെയിനിൽ വെച്ച് കാവ്യ ഒരു ആവേശകരമായ നോവൽ വായിച്ചു.",
+					"or": "ଟ୍ରେନରେ କାବ୍ୟା ଗୋଟିଏ ରୋମାଞ୍ଚକର ଉପନ୍ୟାସ ପଢ଼ିଲେ.",
+					"as": "ৰে'লত কাব্যাই এখন ৰোমাঞ্চকৰ উপন্যাস পঢ়িলে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
 			"skills": ["reading"]
+		},
+		{
+			"id": "a2-pc-ecrire",
+			"french": "écrire",
+			"gender": "none",
+			"ipa": "e.kʁiʁ",
+			"hindiGloss": "लिखना",
+			"englishGloss": "to write (past participle: écrit)",
+			"glosses": {
+				"hi": "लिखना",
+				"en": "to write (past participle: écrit)",
+				"bn": "লেখা",
+				"mr": "लिहिणे",
+				"gu": "લખવું",
+				"pa": "ਲਿਖਣਾ",
+				"ta": "எழுதுதல்",
+				"te": "రాయడం",
+				"kn": "ಬರೆಯುವುದು",
+				"ml": "എഴുതുക",
+				"or": "ଲେଖିବା",
+				"as": "লিখা"
+			},
+			"forms": ["écrit", "écris", "écrivons", "écrivez", "écrivent"],
+			"example": {
+				"french": "J'ai écrit un message à mon collègue à Lyon.",
+				"englishGloss": "I wrote a message to my colleague in Lyon.",
+				"glosses": {
+					"hi": "मैंने ल्योन में अपने सहकर्मी को एक संदेश लिखा।",
+					"en": "I wrote a message to my colleague in Lyon.",
+					"bn": "আমি লিয়োঁতে থাকা আমার সহকর্মীকে একটি বার্তা লিখেছি.",
+					"mr": "मी लिऑनमधील माझ्या सहकाऱ्याला एक संदेश लिहिला।",
+					"gu": "મેં લિયોનમાં રહેતા મારા સહકર્મીને એક સંદેશ લખ્યો.",
+					"pa": "ਮੈਂ ਲਿਓਨ ਵਿੱਚ ਆਪਣੇ ਸਹਿਕਰਮੀ ਨੂੰ ਇੱਕ ਸੁਨੇਹਾ ਲਿਖਿਆ.",
+					"ta": "நான் லியோனில் உள்ள என் சக ஊழியருக்கு ஒரு செய்தி எழுதினேன்.",
+					"te": "నేను లియోన్‌లోని నా సహోద్యోగికి ఒక సందేశం రాశాను.",
+					"kn": "ನಾನು ಲಿಯೋನ್‌ನಲ್ಲಿರುವ ನನ್ನ ಸಹೋದ್ಯೋಗಿಗೆ ಒಂದು ಸಂದೇಶ ಬರೆದೆನು.",
+					"ml": "ഞാൻ ലിയോണിലുള്ള എന്റെ സഹപ്രവർത്തകന് ഒരു സന്ദേശം എഴുതി.",
+					"or": "ମୁଁ ଲିଓନରେ ଥିବା ମୋ ସହକର୍ମୀଙ୍କୁ ଗୋଟିଏ ବାର୍ତ୍ତା ଲେଖିଲି.",
+					"as": "মই লিয়নত থকা মোৰ সহকৰ্মীলৈ এটা বাৰ্তা লিখিলোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["writing"]
+		},
+		{
+			"id": "a2-pc-weekend",
+			"french": "le week-end",
+			"gender": "masculine",
+			"ipa": "lə wi.kɛnd",
+			"hindiGloss": "सप्ताहांत",
+			"englishGloss": "the weekend",
+			"glosses": {
+				"hi": "सप्ताहांत",
+				"en": "the weekend",
+				"bn": "সপ্তাহান্ত",
+				"mr": "आठवड्याचा शेवट",
+				"gu": "અઠવાડિયાનો અંત",
+				"pa": "ਹਫ਼ਤੇ ਦਾ ਅੰਤ",
+				"ta": "வார இறுதி",
+				"te": "వారాంతం",
+				"kn": "ವಾರಾಂತ್ಯ",
+				"ml": "വാരാന്ത്യം",
+				"or": "ସପ୍ତାହାନ୍ତ",
+				"as": "সপ্তাহান্ত"
+			},
+			"forms": ["le week-end dernier", "les week-ends"],
+			"example": {
+				"french": "Le week-end dernier, Dev a préparé un dîner pour ses amis.",
+				"englishGloss": "Last weekend, Dev prepared dinner for his friends.",
+				"glosses": {
+					"hi": "पिछले सप्ताहांत देव ने अपने दोस्तों के लिए रात का खाना बनाया।",
+					"en": "Last weekend, Dev prepared dinner for his friends.",
+					"bn": "গত সপ্তাহান্তে দেব তার বন্ধুদের জন্য রাতের খাবার রান্না করেছে.",
+					"mr": "मागच्या आठवड्याच्या शेवटी देवने त्याच्या मित्रांसाठी रात्रीचे जेवण बनवले।",
+					"gu": "ગયા અઠવાડિયાના અંતે દેવે તેના મિત્રો માટે રાતનું ભોજન બનાવ્યું.",
+					"pa": "ਪਿਛਲੇ ਹਫ਼ਤੇ ਦੇ ਅੰਤ ਵਿੱਚ ਦੇਵ ਨੇ ਆਪਣੇ ਦੋਸਤਾਂ ਲਈ ਰਾਤ ਦਾ ਖਾਣਾ ਬਣਾਇਆ.",
+					"ta": "கடந்த வார இறுதியில் தேவ் தன் நண்பர்களுக்காக இரவு உணவு சமைத்தான்.",
+					"te": "గత వారాంతంలో దేవ్ తన స్నేహితుల కోసం రాత్రి భోజనం సిద్ధం చేశాడు.",
+					"kn": "ಕಳೆದ ವಾರಾಂತ್ಯದಲ್ಲಿ ದೇವ್ ತನ್ನ ಸ್ನೇಹಿತರಿಗಾಗಿ ರಾತ್ರಿ ಊಟ ತಯಾರಿಸಿದನು.",
+					"ml": "കഴിഞ്ഞ വാരാന്ത്യത്തിൽ ദേവ് തന്റെ സുഹൃത്തുക്കൾക്കായി അത്താഴം തയ്യാറാക്കി.",
+					"or": "ଗତ ସପ୍ତାହାନ୍ତରେ ଦେବ ନିଜ ସାଙ୍ଗମାନଙ୍କ ପାଇଁ ରାତ୍ରୀଭୋଜନ ପ୍ରସ୍ତୁତ କଲେ.",
+					"as": "যোৱা সপ্তাহান্তত দেৱে নিজৰ বন্ধুসকলৰ বাবে নিশাৰ আহাৰ ৰান্ধিলে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a2-pc-plage",
+			"french": "la plage",
+			"gender": "feminine",
+			"ipa": "la plaʒ",
+			"hindiGloss": "समुद्र तट",
+			"englishGloss": "the beach",
+			"glosses": {
+				"hi": "समुद्र तट",
+				"en": "the beach",
+				"bn": "সমুদ্রসৈকত",
+				"mr": "समुद्रकिनारा",
+				"gu": "દરિયાકિનારો",
+				"pa": "ਸਮੁੰਦਰੀ ਤਟ",
+				"ta": "கடற்கரை",
+				"te": "సముద్రతీరం",
+				"kn": "ಕಡಲತೀರ",
+				"ml": "കടൽത്തീരം",
+				"or": "ବେଳାଭୂମି",
+				"as": "সাগৰৰ পাৰ"
+			},
+			"forms": ["les plages", "à la plage"],
+			"example": {
+				"french": "Nous avons passé l'après-midi sur la plage à Pondichéry.",
+				"englishGloss": "We spent the afternoon on the beach in Pondicherry.",
+				"glosses": {
+					"hi": "हमने पुडुचेरी के समुद्र तट पर दोपहर बिताई।",
+					"en": "We spent the afternoon on the beach in Pondicherry.",
+					"bn": "আমরা পন্ডিচেরির সমুদ্রসৈকতে বিকেল কাটিয়েছি.",
+					"mr": "आम्ही पुद्दुचेरीच्या समुद्रकिनाऱ्यावर दुपार घालवली।",
+					"gu": "અમે પોંડિચેરીના દરિયાકિનારે બપોર વિતાવી.",
+					"pa": "ਅਸੀਂ ਪੁੱਡੂਚੇਰੀ ਦੇ ਸਮੁੰਦਰੀ ਤਟ ਤੇ ਦੁਪਹਿਰ ਬਿਤਾਈ.",
+					"ta": "நாங்கள் புதுச்சேரி கடற்கரையில் மதியப் பொழுதைக் கழித்தோம்.",
+					"te": "మేము పుదుచ్చేరి సముద్రతీరంలో మధ్యాహ్నం గడిపాము.",
+					"kn": "ನಾವು ಪುದುಚೇರಿಯ ಕಡಲತೀರದಲ್ಲಿ ಮಧ್ಯಾಹ್ನ ಕಳೆದೆವು.",
+					"ml": "ഞങ്ങൾ പുതുച്ചേരിയിലെ കടൽത്തീരത്ത് ഉച്ചയ്ക്ക് ശേഷം ചെലവഴിച്ചു.",
+					"or": "ଆମେ ପୁଡୁଚେରୀ ବେଳାଭୂମିରେ ଅପରାହ୍ନ କଟାଇଲୁ.",
+					"as": "আমি পুডুচেৰীৰ সাগৰৰ পাৰত আবেলি কটালোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a2-pc-billet",
+			"french": "le billet",
+			"gender": "masculine",
+			"ipa": "lə bi.jɛ",
+			"hindiGloss": "टिकट",
+			"englishGloss": "the ticket",
+			"glosses": {
+				"hi": "टिकट",
+				"en": "the ticket",
+				"bn": "টিকিট",
+				"mr": "तिकीट",
+				"gu": "ટિકિટ",
+				"pa": "ਟਿਕਟ",
+				"ta": "பயணச்சீட்டு",
+				"te": "టికెట్",
+				"kn": "ಟಿಕೆಟ್",
+				"ml": "ടിക്കറ്റ്",
+				"or": "ଟିକେଟ",
+				"as": "টিকিট"
+			},
+			"forms": ["les billets", "un billet de train"],
+			"example": {
+				"french": "Zoya a réservé son billet de train sur Internet.",
+				"englishGloss": "Zoya booked her train ticket online.",
+				"glosses": {
+					"hi": "ज़ोया ने इंटरनेट पर अपना ट्रेन का टिकट बुक किया।",
+					"en": "Zoya booked her train ticket online.",
+					"bn": "জোয়া ইন্টারনেটে তার ট্রেনের টিকিট বুক করেছে.",
+					"mr": "झोयाने इंटरनेटवर तिचे रेल्वेचे तिकीट आरक्षित केले।",
+					"gu": "ઝોયાએ ઇન્ટરનેટ પર તેની ટ્રેનની ટિકિટ બુક કરી.",
+					"pa": "ਜ਼ੋਇਆ ਨੇ ਇੰਟਰਨੈੱਟ ਉੱਤੇ ਆਪਣੀ ਰੇਲ ਟਿਕਟ ਬੁੱਕ ਕੀਤੀ.",
+					"ta": "ஸோயா இணையத்தில் தன் ரயில் பயணச்சீட்டை முன்பதிவு செய்தாள்.",
+					"te": "జోయా ఇంటర్నెట్‌లో తన రైలు టికెట్ బుక్ చేసింది.",
+					"kn": "ಜೋಯಾ ಅಂತರ್ಜಾಲದಲ್ಲಿ ತನ್ನ ರೈಲು ಟಿಕೆಟ್ ಕಾಯ್ದಿರಿಸಿದಳು.",
+					"ml": "സോയ ഇന്റർനെറ്റിൽ തന്റെ ട്രെയിൻ ടിക്കറ്റ് ബുക്ക് ചെയ്തു.",
+					"or": "ଜୋୟା ଇଣ୍ଟରନେଟରେ ନିଜ ଟ୍ରେନ ଟିକେଟ ବୁକ କଲେ.",
+					"as": "জয়াই ইণ্টাৰনেটত নিজৰ ৰে'লৰ টিকিট বুক কৰিলে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "writing"]
 		}
 	],
 	"exercises": [
@@ -239,8 +641,8 @@
 			"type": "cloze",
 			"id": "a2-u1-ex1",
 			"cardId": "a2-pc-manger",
-			"hint": "Past participle of manger (-er → -é).",
-			"coachNote": "Recount recent past events using the passé composé with avoir (present avoir + past participle).",
+			"hint": "Regular -er verbs drop -er and add -é.",
+			"coachNote": "Pair present-tense avoir (ai) with the past participle mangé; regular -er participles end in -é.",
 			"text": "Yesterday I ate a biryani: « Hier, j'ai {{}} un biryani. »",
 			"answer": "mangé",
 			"accept": ["mange", "mangé"]
@@ -248,8 +650,8 @@
 		{
 			"type": "mcq",
 			"id": "a2-u1-ex2",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Recount recent past events using the passé composé with avoir (present avoir + past participle).",
+			"hint": "Remember the two-part structure shown in the bridge note.",
+			"coachNote": "Most verbs take avoir, while a small group of movement and reflexive verbs take être.",
 			"prompt": "The passé composé is formed with…",
 			"options": [
 				"avoir/être (present) + past participle",
@@ -263,20 +665,20 @@
 		{
 			"type": "conjugation",
 			"id": "a2-u1-ex3",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Recount recent past events using the passé composé with avoir (present avoir + past participle).",
+			"hint": "Think of the present-tense tu form of avoir.",
+			"coachNote": "Memorize all six present forms of avoir (ai, as, a, avons, avez, ont) — they power most past sentences.",
 			"verb": "avoir",
 			"pronoun": "tu",
 			"prompt": "Auxiliary « avoir »: Tu ___ acheté un sari.",
 			"answer": "as",
-			"accept": []
+			"accept": ["as"]
 		},
 		{
 			"type": "cloze",
 			"id": "a2-u1-ex4",
 			"cardId": "a2-pc-visiter",
-			"hint": "Past participle of visiter.",
-			"coachNote": "Recount recent past events using the passé composé with avoir (present avoir + past participle).",
+			"hint": "Drop -er from visiter and add -é.",
+			"coachNote": "Use visiter for places and monuments; for people, French uses rendre visite à.",
 			"text": "We visited the Taj Mahal: « Nous avons {{}} le Taj Mahal. »",
 			"answer": "visité",
 			"accept": ["visite", "visité"]
@@ -284,8 +686,9 @@
 		{
 			"type": "reorder",
 			"id": "a2-u1-ex5",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Recount recent past events using the passé composé with avoir (present avoir + past participle).",
+			"cardId": "a2-pc-manger",
+			"hint": "Start with the elided subject J', then the helper verb ai.",
+			"coachNote": "Nothing slips between J' and ai in an affirmative sentence; the participle sits right after avoir.",
 			"prompt": "Build: “I ate a thali.”",
 			"words": ["J'", "ai", "mangé", "un", "thali"]
 		},
@@ -293,12 +696,122 @@
 			"type": "translation",
 			"id": "a2-u1-ex6",
 			"cardId": "a2-pc-semaine",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Recount recent past events using the passé composé with avoir (present avoir + past participle).",
+			"hint": "Semaine is feminine, so dernière takes the feminine -ère ending.",
+			"coachNote": "Place time expressions like la semaine dernière at the start or end of a past narrative.",
 			"prompt": "last week",
 			"direction": "en-fr",
 			"answer": "la semaine dernière",
-			"accept": ["la semaine derniere"]
+			"accept": ["la semaine derniere", "la semaine dernière"]
+		},
+		{
+			"type": "matching",
+			"id": "a2-u1-ex7",
+			"hint": "Watch out for the short irregular participles ending in -u, -is, -it.",
+			"coachNote": "Grouping irregular participles by ending (-u, -is, -it) speeds up recall.",
+			"prompt": "Match each infinitive to its past participle.",
+			"pairs": [
+				{ "left": "boire", "right": "bu" },
+				{ "left": "voir", "right": "vu" },
+				{ "left": "prendre", "right": "pris" },
+				{ "left": "écrire", "right": "écrit" },
+				{ "left": "faire", "right": "fait" }
+			]
+		},
+		{
+			"type": "conjugation",
+			"id": "a2-u1-ex8",
+			"cardId": "a2-pc-prendre",
+			"hint": "Use avons + the irregular past participle of prendre.",
+			"coachNote": "Write both parts: helper verb avons plus pris (never prendé).",
+			"verb": "prendre",
+			"pronoun": "nous",
+			"prompt": "Passé composé of « prendre »: Nous ___ le métro. (two words)",
+			"answer": "avons pris",
+			"accept": ["avons pris"]
+		},
+		{
+			"type": "gender",
+			"id": "a2-u1-ex9",
+			"cardId": "a2-pc-plage",
+			"hint": "Think of the phrase « à la plage ».",
+			"coachNote": "Most nouns ending in -age are masculine, so plage is an important feminine exception to remember.",
+			"noun": "plage",
+			"answer": "feminine",
+			"articleStyle": "definite"
+		},
+		{
+			"type": "dictation",
+			"id": "a2-u1-ex10",
+			"cardId": "a2-pc-boire",
+			"hint": "Listen for the nasal vowel in un and the crisp participle bu.",
+			"coachNote": "The final -t of chaud is silent, and bu keeps a single rounded vowel sound.",
+			"audioText": "Hier, j'ai bu un chai chaud.",
+			"answer": "Hier, j'ai bu un chai chaud.",
+			"accept": [
+				"Hier, j'ai bu un chai chaud.",
+				"Hier j'ai bu un chai chaud",
+				"hier j'ai bu un chai chaud",
+				"hier j ai bu un chai chaud"
+			]
+		},
+		{
+			"type": "listening",
+			"id": "a2-u1-ex11",
+			"cardId": "a2-pc-billet",
+			"hint": "Focus on the verb bought/booked and the masculine noun billet.",
+			"coachNote": "In fast speech, Zoya a blends slightly; listen for the auxiliary before acheté.",
+			"audioText": "Zoya a acheté un billet de train pour Pune.",
+			"answer": "Zoya a acheté un billet de train pour Pune.",
+			"accept": [
+				"Zoya a acheté un billet de train pour Pune.",
+				"Zoya a achete un billet de train pour Pune",
+				"zoya a achete un billet de train pour pune",
+				"zoya a acheté un billet de train pour pune"
+			]
+		},
+		{
+			"type": "reading",
+			"id": "a2-u1-ex12",
+			"cardId": "a2-pc-weekend",
+			"hint": "Scan the verbs after avoir to spot each completed action.",
+			"coachNote": "Track the sequence of events by matching each time marker to its avoir + participle pair.",
+			"passage": "Le week-end dernier, Siddharth et Nisha ont pris le train pour Pondichéry. Samedi matin, ils ont visité le quartier français et ils ont bu un café dans une petite cour. L'après-midi, ils ont fait une longue promenade sur la plage. Le soir, Nisha a acheté deux livres et Siddharth a écrit une carte postale à ses parents.",
+			"questions": [
+				{
+					"prompt": "How did Siddharth and Nisha travel to Pondicherry?",
+					"options": ["By train", "By bus", "By plane", "By bicycle"],
+					"answerIndex": 0
+				},
+				{
+					"prompt": "What did Nisha buy on Saturday evening?",
+					"options": ["A silk sari", "Two books", "Train tickets", "Postcards"],
+					"answerIndex": 1
+				}
+			]
+		},
+		{
+			"type": "mcq",
+			"id": "a2-u1-ex13",
+			"cardId": "a2-pc-voir",
+			"hint": "With avoir, the past participle does not change just because the subject is plural.",
+			"coachNote": "Unlike être verbs, avoir verbs leave the participle unchanged when the subject is plural (ils ont vu).",
+			"prompt": "Choose the correct passé composé sentence.",
+			"options": [
+				"Ils ont vu un film tamoul.",
+				"Ils ont vus un film tamoul.",
+				"Ils sont vu un film tamoul.",
+				"Ils ont voir un film tamoul."
+			],
+			"answerIndex": 0,
+			"explanation": "With avoir, the past participle does not agree with the subject, so it stays vu."
+		},
+		{
+			"type": "speak",
+			"id": "a2-u1-ex14",
+			"cardId": "a2-pc-lire",
+			"hint": "Keep j'ai crisp and link j'ai écrit smoothly without pausing.",
+			"coachNote": "Pronounce j'ai as a clean closed é sound and keep lu short with rounded lips.",
+			"phrase": "Hier, j'ai lu un livre et j'ai écrit un message."
 		}
 	]
 }

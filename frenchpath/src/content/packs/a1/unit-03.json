@@ -6,13 +6,14 @@
 	"objective": "Count, ask and tell the time, and name the days of the week (A1: can handle numbers, quantities and time).",
 	"bridge": {
 		"title": "Bridge from Hindi / English: telling time with « il est … heures »",
-		"body": "French tells the time impersonally: **Il est trois heures** = “It is three o’clock” (literally “It is three hours”). English uses “o’clock”; Hindi uses तीन बजे (teen baje). Numbers 1–16 are unique words to memorise (like Hindi एक, दो, तीन…), then they become regular. Don’t forget the silent letters: **deux** sounds like /dø/ (the x is silent).",
+		"body": "French tells the time impersonally: **Il est trois heures** = \"It is three o'clock\" (literally \"It is three hours\"). Hindi uses तीन बजे (teen baje) and English uses \"o'clock\". Use the singular feminine form **Il est une heure** for 1:00, and add **-s** (**heures**) from 2:00 onward. For noon and midnight, omit *heure*: **Il est midi** / **Il est minuit**. Watch silent letters: the **x** in **deux**, the **s** in **trois**, the **p** in **sept**, and **gt** in **vingt** are not pronounced.",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"Les nombres et l'heure — Numbers, days & time\"?",
+			"prompt": "How do you say \"It is one o'clock\" in French?",
 			"options": [
-				"Focus on: telling time with « il est … heures »",
-				"Ignore grammar gender entirely",
-				"Only practise numbers, never verbs"
+				"Il est une heure.",
+				"Il est un heure.",
+				"Il est une heures.",
+				"C'est une heures."
 			],
 			"answerIndex": 0
 		}
@@ -24,13 +25,13 @@
 			"gender": "none",
 			"ipa": "dø",
 			"hindiGloss": "दो (2)",
-			"englishGloss": "two",
+			"englishGloss": "two (2)",
 			"glosses": {
 				"hi": "दो (2)",
-				"en": "two",
-				"bn": "দো (2)",
-				"mr": "दो (2)",
-				"gu": "દો (2)",
+				"en": "two (2)",
+				"bn": "দুই (2)",
+				"mr": "दोन (2)",
+				"gu": "બે (2)",
 				"pa": "ਦੋ (2)",
 				"ta": "இரண்டு (2)",
 				"te": "రెండు (2)",
@@ -43,18 +44,18 @@
 				"french": "J'ai deux frères.",
 				"englishGloss": "I have two brothers.",
 				"glosses": {
-					"hi": "दो (2)",
+					"hi": "मेरे दो भाई हैं।",
 					"en": "I have two brothers.",
-					"bn": "দো (2)",
-					"mr": "दो (2)",
-					"gu": "દો (2)",
-					"pa": "ਦੋ (2)",
-					"ta": "எனக்கு இரண்டு சகோதரர்கள்.",
-					"te": "నాకు రెండు సోదరులు.",
-					"kn": "ನನಗೆ ಎರಡು ಸಹೋದರರು.",
+					"bn": "আমার দুই ভাই আছে.",
+					"mr": "माझे दोन भाऊ आहेत.",
+					"gu": "મારે બે ભાઈઓ છે.",
+					"pa": "ਮੇਰੇ ਦੋ ਭਰਾ ਹਨ.",
+					"ta": "எனக்கு இரண்டு சகோதரர்கள் உள்ளனர்.",
+					"te": "నాకు ఇద్దరు సోదరులు ఉన్నారు.",
+					"kn": "ನನಗೆ ಇಬ್ಬರು ಸಹೋದರರಿದ್ದಾರೆ.",
 					"ml": "എനിക്ക് രണ്ട് സഹോദരന്മാരുണ്ട്.",
-					"or": "ମୋର ଦୁଇଜଣ ଭାଇ ଅଛନ୍ତି।",
-					"as": "মোৰ দুজন ভাই আছে।"
+					"or": "ମୋର ଦୁଇଜଣ ଭାଇ ଅଛନ୍ତି.",
+					"as": "মোৰ দুজন ভাই আছে."
 				}
 			},
 			"fauxAmi": false,
@@ -67,14 +68,14 @@
 			"gender": "none",
 			"ipa": "sɛ̃k",
 			"hindiGloss": "पाँच (5)",
-			"englishGloss": "five",
+			"englishGloss": "five (5)",
 			"glosses": {
 				"hi": "पाँच (5)",
-				"en": "five",
+				"en": "five (5)",
 				"bn": "পাঁচ (5)",
-				"mr": "पाँच (5)",
-				"gu": "પાઁચ (5)",
-				"pa": "ਪਾँਚ (5)",
+				"mr": "पाच (5)",
+				"gu": "પાંચ (5)",
+				"pa": "ਪੰਜ (5)",
 				"ta": "ஐந்து (5)",
 				"te": "ఐదు (5)",
 				"kn": "ಐದು (5)",
@@ -86,18 +87,18 @@
 				"french": "Le thé coûte cinq roupies.",
 				"englishGloss": "The tea costs five rupees.",
 				"glosses": {
-					"hi": "पाँच (5)",
+					"hi": "चाय की कीमत पाँच रुपये है।",
 					"en": "The tea costs five rupees.",
-					"bn": "পাঁচ (5)",
-					"mr": "पाँच (5)",
-					"gu": "પાઁચ (5)",
-					"pa": "ਪਾँਚ (5)",
-					"ta": "தேநீர் ஐந்து ரூபாய்.",
-					"te": "టీ ఐదు రూపాయలు.",
-					"kn": "ಟೀ ಐದು ರೂಪಾಯಿ.",
+					"bn": "চায়ের দাম পাঁচ টাকা.",
+					"mr": "चहाची किंमत पाच रुपये आहे.",
+					"gu": "ચાની કિંમત પાંચ રૂપિયા છે.",
+					"pa": "ਚਾਹ ਦੀ ਕੀਮਤ ਪੰਜ ਰੁਪਏ ਹੈ.",
+					"ta": "தேநீரின் விலை ஐந்து ரூபாய்.",
+					"te": "టీ ధర ఐదు రూపాయలు.",
+					"kn": "ಚಹಾದ ಬೆಲೆ ಐದು ರೂಪಾಯಿ.",
 					"ml": "ചായയ്ക്ക് അഞ്ച് രൂപയാണ് വില.",
-					"or": "ଚା'ର ଦାମ ପାଞ୍ଚ ଟଙ୍କା।",
-					"as": "চাহৰ দাম পাঁচ টকা।"
+					"or": "ଚାର ଦାମ ପାଞ୍ଚ ଟଙ୍କା.",
+					"as": "চাহৰ দাম পাঁচ টকা."
 				}
 			},
 			"fauxAmi": false,
@@ -110,12 +111,12 @@
 			"gender": "none",
 			"ipa": "dis",
 			"hindiGloss": "दस (10)",
-			"englishGloss": "ten",
+			"englishGloss": "ten (10)",
 			"glosses": {
 				"hi": "दस (10)",
-				"en": "ten",
-				"bn": "দস (10)",
-				"mr": "दस (10)",
+				"en": "ten (10)",
+				"bn": "দশ (10)",
+				"mr": "दहा (10)",
 				"gu": "દસ (10)",
 				"pa": "ਦਸ (10)",
 				"ta": "பத்து (10)",
@@ -129,18 +130,18 @@
 				"french": "Il est dix heures.",
 				"englishGloss": "It is ten o'clock.",
 				"glosses": {
-					"hi": "दस (10)",
+					"hi": "दस बजे हैं।",
 					"en": "It is ten o'clock.",
-					"bn": "দস (10)",
-					"mr": "दस (10)",
-					"gu": "દસ (10)",
-					"pa": "ਦਸ (10)",
-					"ta": "பத்து மணி.",
-					"te": "పది గంటలు.",
-					"kn": "ಹತ್ತು ಗಂಟೆ.",
+					"bn": "এখন দশটা বাজে.",
+					"mr": "दहा वाजले आहेत.",
+					"gu": "દસ વાગ્યા છે.",
+					"pa": "ਦਸ ਵਜੇ ਹਨ.",
+					"ta": "இப்போது பத்து மணி.",
+					"te": "ఇప్పుడు పది గంటలు అయింది.",
+					"kn": "ಈಗ ಹತ್ತು ಗಂಟೆ ಆಗಿದೆ.",
 					"ml": "ഇപ്പോൾ പത്ത് മണിയാണ്.",
-					"or": "ଦଶଟା ବାଜିଛି।",
-					"as": "এতিয়া দহ বাজিছে।"
+					"or": "ଏବେ ଦଶଟା ବାଜିଛି.",
+					"as": "এতিয়া দহ বাজিছে."
 				}
 			},
 			"fauxAmi": false,
@@ -157,10 +158,10 @@
 			"glosses": {
 				"hi": "घंटा / समय",
 				"en": "the hour / time",
-				"bn": "ঘংটা / সময",
-				"mr": "घंटा / समय",
-				"gu": "ઘંટા / સમય",
-				"pa": "ਘਂਟਾ / ਸਮਯ",
+				"bn": "ঘণ্টা / সময়",
+				"mr": "तास / वेळ",
+				"gu": "કલાક / સમય",
+				"pa": "ਘੰਟਾ / ਸਮਾਂ",
 				"ta": "மணி / நேரம்",
 				"te": "గంట / సమయం",
 				"kn": "ಗಂಟೆ / ಸಮಯ",
@@ -168,19 +169,20 @@
 				"or": "ଘଣ୍ଟା / ସମୟ",
 				"as": "ঘণ্টা / সময়"
 			},
+			"forms": ["heure", "heures"],
 			"example": {
 				"french": "Quelle heure est-il ?",
 				"englishGloss": "What time is it?",
 				"glosses": {
-					"hi": "घंटा / समय",
+					"hi": "कितने बजे हैं?",
 					"en": "What time is it?",
-					"bn": "ঘংটা / সময",
-					"mr": "घंटा / समय",
-					"gu": "ઘંટા / સમય",
-					"pa": "ਘਂਟਾ / ਸਮਯ",
-					"ta": "என்ன நேரம்?",
-					"te": "ఎంత సమయం?",
-					"kn": "ಎಷ್ಟು ಗಂಟೆ?",
+					"bn": "কটা বাজে?",
+					"mr": "किती वाजले आहेत?",
+					"gu": "કેટલા વાગ્યા છે?",
+					"pa": "ਕਿੰਨੇ ਵਜੇ ਹਨ?",
+					"ta": "என்ன நேரம் ஆகிறது?",
+					"te": "సమయం ఎంత అయింది?",
+					"kn": "ಎಷ್ಟು ಗಂಟೆ ಆಗಿದೆ?",
 					"ml": "സമയം എത്രയായി?",
 					"or": "କେତେଟା ବାଜିଛି?",
 					"as": "এতিয়া কিমান বাজিছে?"
@@ -200,33 +202,33 @@
 			"glosses": {
 				"hi": "दोपहर (12 बजे)",
 				"en": "noon / midday",
-				"bn": "দোপহর (12 বজে)",
-				"mr": "दोपहर (12 बजे)",
-				"gu": "દોપહર (12 બજે)",
-				"pa": "ਦੋਪਹਰ (12 ਬਜੇ)",
-				"ta": "மத்தியானம் (12 மணி)",
+				"bn": "দুপুর (12টা)",
+				"mr": "दुपार (12 वाजता)",
+				"gu": "બપોર (12 વાગ્યે)",
+				"pa": "ਦੁਪਹਿਰ (12 ਵਜੇ)",
+				"ta": "நண்பகல் (12 மணி)",
 				"te": "మధ్యాహ్నం (12 గంటలు)",
 				"kn": "ಮಧ್ಯಾಹ್ನ (12 ಗಂಟೆ)",
-				"ml": "ഉച്ച / മധ്യാഹ്നം",
-				"or": "ମଧ୍ୟାହ୍ନ / ଦ୍ୱିପ୍ରହର",
-				"as": "দুপৰীয়া / মধ্যাহ্ন"
+				"ml": "ഉച്ച (12 മണി)",
+				"or": "ମଧ୍ୟାହ୍ନ (12ଟା)",
+				"as": "দুপৰীয়া (12 বজা)"
 			},
 			"example": {
 				"french": "On déjeune à midi.",
 				"englishGloss": "We have lunch at noon.",
 				"glosses": {
-					"hi": "दोपहर (12 बजे)",
+					"hi": "हम दोपहर बारह बजे खाना खाते हैं।",
 					"en": "We have lunch at noon.",
-					"bn": "দোপহর (12 বজে)",
-					"mr": "दोपहर (12 बजे)",
-					"gu": "દોપહર (12 બજે)",
-					"pa": "ਦੋਪਹਰ (12 ਬਜੇ)",
-					"ta": "மத்தியானம் நாங்கள் மதிய உணவு சாப்பிடுகிறோம்.",
-					"te": "మధ్యాహ్నం మేము మధ్యాహ్న భోజనం చేస్తాం.",
-					"kn": "ಮಧ್ಯಾಹ್ನ ನಾವು ಮಧ್ಯಾಹ್ನ ಊಟ ಮಾಡುತ್ತೇವೆ.",
-					"ml": "ഞങ്ങൾ ഉച്ചയ്ക്ക് ഊണ് കഴിക്കുന്നു.",
-					"or": "ଆମେ ଦ୍ୱିପ୍ରହରରେ ମଧ୍ୟାହ୍ନ ଭୋଜନ କରୁ।",
-					"as": "আমি দুপৰীয়া বাৰ বজাত আহাৰ খাওঁ।"
+					"bn": "আমরা দুপুর বারোটায় খাবার খাই.",
+					"mr": "आम्ही दुपारी बारा वाजता जेवतो.",
+					"gu": "અમે બપોરે બાર વાગ્યે જમીએ છીએ.",
+					"pa": "ਅਸੀਂ ਦੁਪਹਿਰ ਬਾਰਾਂ ਵਜੇ ਖਾਣਾ ਖਾਂਦੇ ਹਾਂ.",
+					"ta": "நாங்கள் நண்பகல் பன்னிரண்டு மணிக்கு மதிய உணவு சாப்பிடுகிறோம்.",
+					"te": "మేము మధ్యాహ్నం పన్నెండు గంటలకు భోజనం చేస్తాము.",
+					"kn": "ನಾವು ಮಧ್ಯಾಹ್ನ ಹನ್ನೆರಡು ಗಂಟೆಗೆ ಊಟ ಮಾಡುತ್ತೇವೆ.",
+					"ml": "ഞങ്ങൾ ഉച്ചയ്ക്ക് പന്ത്രണ്ട് മണിക്ക് ഊണ് കഴിക്കുന്നു.",
+					"or": "ଆମେ ମଧ୍ୟାହ୍ନ ବାରଟାରେ ଖାଦ୍ୟ ଖାଉ.",
+					"as": "আমি দুপৰীয়া বাৰ বজাত আহাৰ খাওঁ."
 				}
 			},
 			"fauxAmi": false,
@@ -243,11 +245,11 @@
 			"glosses": {
 				"hi": "सोमवार",
 				"en": "Monday",
-				"bn": "সোম঵ার",
+				"bn": "সোমবার",
 				"mr": "सोमवार",
 				"gu": "સોમવાર",
 				"pa": "ਸੋਮਵਾਰ",
-				"ta": "திங்கள்",
+				"ta": "திங்கள்கிழமை",
 				"te": "సోమవారం",
 				"kn": "ಸೋಮವಾರ",
 				"ml": "തിങ്കളാഴ്ച",
@@ -255,26 +257,416 @@
 				"as": "সোমবাৰ"
 			},
 			"example": {
-				"french": "Lundi, je vais au bureau à Bangalore.",
-				"englishGloss": "On Monday, I go to the office in Bangalore.",
+				"french": "Lundi, je vais au bureau à Bengaluru.",
+				"englishGloss": "On Monday, I go to the office in Bengaluru.",
 				"glosses": {
-					"hi": "सोमवार",
-					"en": "On Monday, I go to the office in Bangalore.",
-					"bn": "সোম঵ার",
-					"mr": "सोमवार",
-					"gu": "સોમવાર",
-					"pa": "ਸੋਮਵਾਰ",
-					"ta": "திங்கட்கிழமை, நான் Bangalore அலுவலகத்திற்குப் போகிறேன்.",
-					"te": "సోమవారం, నేను Bangalore ఆఫీస్‌కు వెళ్తాను.",
-					"kn": "ಸೋಮವಾರ, ನಾನು Bangalore ಆಫೀಸಿಗೆ ಹೋಗುತ್ತೇನೆ.",
-					"ml": "തിങ്കളാഴ്ച ഞാൻ ബാംഗ്ലൂരിലെ ഓഫീസിലേക്ക് പോകുന്നു.",
-					"or": "ସୋମବାର ଦିନ ମୁଁ ବାଙ୍ଗାଲୋରରେ ଅଫିସ ଯାଏ।",
-					"as": "সোমবাৰে মই বাংগালোৰত অফিচলৈ যাওঁ।"
+					"hi": "सोमवार को मैं बेंगलुरु के दफ्तर जाता हूँ।",
+					"en": "On Monday, I go to the office in Bengaluru.",
+					"bn": "সোমবার আমি বেঙ্গালুরুর অফিসে যাই.",
+					"mr": "सोमवारी मी बंगळुरूच्या कार्यालयात जातो.",
+					"gu": "સોમવારે હું બેંગલુરુની ઓફિસમાં જાઉં છું.",
+					"pa": "ਸੋਮਵਾਰ ਨੂੰ ਮੈਂ ਬੈਂਗਲੁਰੂ ਦੇ ਦਫ਼ਤਰ ਜਾਂਦਾ ਹਾਂ.",
+					"ta": "திங்கள்கிழமை நான் பெங்களூரு அலுவலகத்திற்குச் செல்கிறேன்.",
+					"te": "సోమవారం నేను బెంగళూరులోని ఆఫీసుకు వెళ్తాను.",
+					"kn": "ಸೋಮವಾರ ನಾನು ಬೆಂಗಳೂರಿನ ಕಚೇರಿಗೆ ಹೋಗುತ್ತೇನೆ.",
+					"ml": "തിങ്കളാഴ്ച ഞാൻ ബെംഗളൂരുവിലെ ഓഫീസിലേക്ക് പോകുന്നു.",
+					"or": "ସୋମବାର ମୁଁ ବେଙ୍ଗାଲୁରୁ ଅଫିସକୁ ଯାଏ.",
+					"as": "সোমবাৰে মই বেংগালুৰুৰ কাৰ্যালয়লৈ যাওঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
 			"skills": ["reading"]
+		},
+		{
+			"id": "a1-num-un",
+			"french": "un",
+			"gender": "none",
+			"ipa": "œ̃",
+			"hindiGloss": "एक (1)",
+			"englishGloss": "one (1)",
+			"glosses": {
+				"hi": "एक (1)",
+				"en": "one (1)",
+				"bn": "এক (1)",
+				"mr": "एक (1)",
+				"gu": "એક (1)",
+				"pa": "ਇੱਕ (1)",
+				"ta": "ஒன்று (1)",
+				"te": "ఒకటి (1)",
+				"kn": "ಒಂದು (1)",
+				"ml": "ഒന്ന് (1)",
+				"or": "ଏକ (1)",
+				"as": "এক (1)"
+			},
+			"forms": ["une"],
+			"example": {
+				"french": "Il est une heure.",
+				"englishGloss": "It is one o'clock.",
+				"glosses": {
+					"hi": "एक बजा है।",
+					"en": "It is one o'clock.",
+					"bn": "এখন একটা বাজে.",
+					"mr": "एक वाजला आहे.",
+					"gu": "એક વાગ્યો છે.",
+					"pa": "ਇੱਕ ਵਜਿਆ ਹੈ.",
+					"ta": "இப்போது ஒரு மணி.",
+					"te": "ఇప్పుడు ఒంటి గంట అయింది.",
+					"kn": "ಈಗ ಒಂದು ಗಂಟೆ ಆಗಿದೆ.",
+					"ml": "ഇപ്പോൾ ഒരു മണിയാണ്.",
+					"or": "ଏବେ ଗୋଟାଏ ବାଜିଛି.",
+					"as": "এতিয়া এক বাজিছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["listening", "spokenProduction"]
+		},
+		{
+			"id": "a1-num-trois",
+			"french": "trois",
+			"gender": "none",
+			"ipa": "tʁwa",
+			"hindiGloss": "तीन (3)",
+			"englishGloss": "three (3)",
+			"glosses": {
+				"hi": "तीन (3)",
+				"en": "three (3)",
+				"bn": "তিন (3)",
+				"mr": "तीन (3)",
+				"gu": "ત્રણ (3)",
+				"pa": "ਤਿੰਨ (3)",
+				"ta": "மூன்று (3)",
+				"te": "మూడు (3)",
+				"kn": "ಮೂರು (3)",
+				"ml": "മൂന്ന് (3)",
+				"or": "ତିନି (3)",
+				"as": "তিনি (3)"
+			},
+			"example": {
+				"french": "Rohan achète trois billets de train.",
+				"englishGloss": "Rohan buys three train tickets.",
+				"glosses": {
+					"hi": "रोहन ट्रेन के तीन टिकट खरीदता है।",
+					"en": "Rohan buys three train tickets.",
+					"bn": "রোহন ট্রেনের তিনটি টিকিট কেনে.",
+					"mr": "रोहन रेल्वेची तीन तिकिटे विकत घेतो.",
+					"gu": "રોહન ટ્રેનની ત્રણ ટિકિટ ખરીદે છે.",
+					"pa": "ਰੋਹਨ ਰੇਲਗੱਡੀ ਦੀਆਂ ਤਿੰਨ ਟਿਕਟਾਂ ਖਰੀਦਦਾ ਹੈ.",
+					"ta": "ரோஹன் மூன்று ரயில் டிக்கெட்டுகள் வாங்குகிறான்.",
+					"te": "రోహన్ మూడు రైలు టికెట్లు కొంటాడు.",
+					"kn": "ರೋಹನ್ ಮೂರು ರೈಲು ಟಿಕೆಟ್‌ಗಳನ್ನು ಖರೀದಿಸುತ್ತಾನೆ.",
+					"ml": "രോഹൻ മൂന്ന് ട്രെയിൻ ടിക്കറ്റുകൾ വാങ്ങുന്നു.",
+					"or": "ରୋହନ ତିନୋଟି ଟ୍ରେନ ଟିକେଟ କିଣେ.",
+					"as": "ৰোহনে তিনিটা ৰে'ল টিকট কিনে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a1-num-sept",
+			"french": "sept",
+			"gender": "none",
+			"ipa": "sɛt",
+			"hindiGloss": "सात (7)",
+			"englishGloss": "seven (7)",
+			"glosses": {
+				"hi": "सात (7)",
+				"en": "seven (7)",
+				"bn": "সাত (7)",
+				"mr": "सात (7)",
+				"gu": "સાત (7)",
+				"pa": "ਸੱਤ (7)",
+				"ta": "ஏழு (7)",
+				"te": "ఏడు (7)",
+				"kn": "ಏಳು (7)",
+				"ml": "ഏഴ് (7)",
+				"or": "ସାତ (7)",
+				"as": "সাত (7)"
+			},
+			"example": {
+				"french": "La semaine compte sept jours.",
+				"englishGloss": "The week has seven days.",
+				"glosses": {
+					"hi": "सप्ताह में सात दिन होते हैं।",
+					"en": "The week has seven days.",
+					"bn": "সপ্তাহে সাত দিন থাকে.",
+					"mr": "आठवड्यात सात दिवस असतात.",
+					"gu": "અઠવાડિયામાં સાત દિવસ હોય છે.",
+					"pa": "ਹਫ਼ਤੇ ਵਿੱਚ ਸੱਤ ਦਿਨ ਹੁੰਦੇ ਹਨ.",
+					"ta": "வாரத்தில் ஏழு நாட்கள் உள்ளன.",
+					"te": "వారానికి ఏడు రోజులు ఉంటాయి.",
+					"kn": "ವಾರದಲ್ಲಿ ಏಳು ದಿನಗಳಿರುತ್ತವೆ.",
+					"ml": "ഒരാഴ്ചയിൽ ഏഴ് ദിവസങ്ങളുണ്ട്.",
+					"or": "ସପ୍ତାହରେ ସାତ ଦିନ ଥାଏ.",
+					"as": "সপ্তাহত সাত দিন থাকে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a1-num-vingt",
+			"french": "vingt",
+			"gender": "none",
+			"ipa": "vɛ̃",
+			"hindiGloss": "बीस (20)",
+			"englishGloss": "twenty (20)",
+			"glosses": {
+				"hi": "बीस (20)",
+				"en": "twenty (20)",
+				"bn": "কুড়ি (20)",
+				"mr": "वीस (20)",
+				"gu": "વીસ (20)",
+				"pa": "ਵੀਹ (20)",
+				"ta": "இருபது (20)",
+				"te": "ఇరవై (20)",
+				"kn": "ಇಪ್ಪತ್ತು (20)",
+				"ml": "ഇരുപത് (20)",
+				"or": "କୋଡ଼ିଏ (20)",
+				"as": "বিশ (20)"
+			},
+			"example": {
+				"french": "Il y a vingt élèves dans la classe.",
+				"englishGloss": "There are twenty students in the class.",
+				"glosses": {
+					"hi": "कक्षा में बीस छात्र हैं।",
+					"en": "There are twenty students in the class.",
+					"bn": "শ্রেণিতে কুড়িজন ছাত্রছাত্রী আছে.",
+					"mr": "वर्गात वीस विद्यार्थी आहेत.",
+					"gu": "વર્ગમાં વીસ વિદ્યાર્થીઓ છે.",
+					"pa": "ਜਮਾਤ ਵਿੱਚ ਵੀਹ ਵਿਦਿਆਰਥੀ ਹਨ.",
+					"ta": "வகுப்பில் இருபது மாணவர்கள் உள்ளனர்.",
+					"te": "తరగతిలో ఇరవై మంది విద్యార్థులు ఉన్నారు.",
+					"kn": "ತರಗತಿಯಲ್ಲಿ ಇಪ್ಪತ್ತು ವಿದ್ಯಾರ್ಥಿಗಳಿದ್ದಾರೆ.",
+					"ml": "ക്ലാസിൽ ഇരുപത് വിദ്യാർത്ഥികളുണ്ട്.",
+					"or": "ଶ୍ରେଣୀରେ କୋଡ଼ିଏ ଜଣ ଛାତ୍ରଛାତ୍ରୀ ଅଛନ୍ତି.",
+					"as": "শ্ৰেণীত বিশজন ছাত্ৰ-ছাত্ৰী আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a1-time-minuit",
+			"french": "minuit",
+			"gender": "masculine",
+			"ipa": "mi.nɥi",
+			"hindiGloss": "आधी रात (12 बजे)",
+			"englishGloss": "midnight",
+			"glosses": {
+				"hi": "आधी रात (12 बजे)",
+				"en": "midnight",
+				"bn": "মাঝরাত (12টা)",
+				"mr": "मध्यरात्र (12 वाजता)",
+				"gu": "મધ્યરાત (12 વાગ્યે)",
+				"pa": "ਅੱਧੀ ਰਾਤ (12 ਵਜੇ)",
+				"ta": "நள்ளிரவு (12 மணி)",
+				"te": "అర్ధరాత్రి (12 గంటలు)",
+				"kn": "ಮಧ್ಯರಾತ್ರಿ (12 ಗಂಟೆ)",
+				"ml": "അർദ്ധരാത്രി (12 മണി)",
+				"or": "ମଧ୍ୟରାତ୍ରି (12ଟା)",
+				"as": "মাজনিশা (12 বজা)"
+			},
+			"example": {
+				"french": "Le train arrive à minuit.",
+				"englishGloss": "The train arrives at midnight.",
+				"glosses": {
+					"hi": "ट्रेन आधी रात को पहुँचती है।",
+					"en": "The train arrives at midnight.",
+					"bn": "ট্রেনটি মাঝরাতে পৌঁছায়.",
+					"mr": "रेल्वे मध्यरात्री पोहोचते.",
+					"gu": "ટ્રેન મધ્યરાતે પહોંચે છે.",
+					"pa": "ਰੇਲਗੱਡੀ ਅੱਧੀ ਰਾਤ ਨੂੰ ਪਹੁੰਚਦੀ ਹੈ.",
+					"ta": "ரயில் நள்ளிரவில் வருகிறது.",
+					"te": "రైలు అర్ధరాత్రికి వస్తుంది.",
+					"kn": "ರೈಲು ಮಧ್ಯರಾತ್ರಿ ಬರುತ್ತದೆ.",
+					"ml": "ട്രെയിൻ അർദ്ധരാത്രിയിൽ എത്തുന്നു.",
+					"or": "ଟ୍ରେନଟି ମଧ୍ୟରାତ୍ରିରେ ପହଞ୍ଚେ.",
+					"as": "ৰে'লখন মাজনিশা আহি পায়."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a1-time-demie",
+			"french": "et demie",
+			"gender": "none",
+			"ipa": "e dmi",
+			"hindiGloss": "साढ़े (आधा घंटा बाद)",
+			"englishGloss": "half past",
+			"glosses": {
+				"hi": "साढ़े (आधा घंटा बाद)",
+				"en": "half past",
+				"bn": "সাড়ে (আধ ঘণ্টা পর)",
+				"mr": "साडे (अर्धा तास)",
+				"gu": "સાડા (અડધો કલાક)",
+				"pa": "ਸਾਢੇ (ਅੱਧਾ ਘੰਟਾ)",
+				"ta": "அரை (மணிக்கு மேல்)",
+				"te": "అరగంట (తర్వాత)",
+				"kn": "ಅರ್ಧ (ಗಂಟೆಯ ನಂತರ)",
+				"ml": "അര (കഴിഞ്ഞ്)",
+				"or": "ସାଢ଼େ (ଅଧ ଘଣ୍ଟା)",
+				"as": "চাৰে (আধা ঘণ্টা)"
+			},
+			"forms": ["demi", "demie"],
+			"example": {
+				"french": "Il est huit heures et demie.",
+				"englishGloss": "It is half past eight.",
+				"glosses": {
+					"hi": "साढ़े आठ बजे हैं।",
+					"en": "It is half past eight.",
+					"bn": "এখন সাড়ে আটটা বাজে.",
+					"mr": "साडेआठ वाजले आहेत.",
+					"gu": "સાડા આઠ વાગ્યા છે.",
+					"pa": "ਸਾਢੇ ਅੱਠ ਵਜੇ ਹਨ.",
+					"ta": "இப்போது எட்டரை மணி.",
+					"te": "ఇప్పుడు ఎనిమిదిన్నర అయింది.",
+					"kn": "ಈಗ ಎಂಟುವರೆ ಗಂಟೆ ಆಗಿದೆ.",
+					"ml": "ഇപ്പോൾ എട്ടര മണിയാണ്.",
+					"or": "ଏବେ ସାଢ଼େ ଆଠଟା ବାଜିଛି.",
+					"as": "এতিয়া চাৰে আঠটা বাজিছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenInteraction", "listening"]
+		},
+		{
+			"id": "a1-time-minute",
+			"french": "la minute",
+			"gender": "feminine",
+			"ipa": "la mi.nyt",
+			"hindiGloss": "मिनट",
+			"englishGloss": "the minute",
+			"glosses": {
+				"hi": "मिनट",
+				"en": "the minute",
+				"bn": "মিনিট",
+				"mr": "मिनिट",
+				"gu": "મિનિટ",
+				"pa": "ਮਿੰਟ",
+				"ta": "நிமிடம்",
+				"te": "నిమిషం",
+				"kn": "ನಿಮಿಷ",
+				"ml": "മിനിറ്റ്",
+				"or": "ମିନିଟ୍",
+				"as": "মিনিট"
+			},
+			"forms": ["minute", "minutes"],
+			"example": {
+				"french": "Le bus arrive dans cinq minutes.",
+				"englishGloss": "The bus arrives in five minutes.",
+				"glosses": {
+					"hi": "बस पाँच मिनट में आती है।",
+					"en": "The bus arrives in five minutes.",
+					"bn": "বাস পাঁচ মিনিটে আসছে.",
+					"mr": "बस पाच मिनिटांत येते.",
+					"gu": "બસ પાંચ મિનિટમાં આવે છે.",
+					"pa": "ਬੱਸ ਪੰਜ ਮਿੰਟਾਂ ਵਿੱਚ ਆਉਂਦੀ ਹੈ.",
+					"ta": "பேருந்து ஐந்து நிமிடங்களில் வருகிறது.",
+					"te": "బస్సు ఐదు నిమిషాల్లో వస్తుంది.",
+					"kn": "ಬಸ್ ಐದು ನಿಮಿಷಗಳಲ್ಲಿ ಬರುತ್ತದೆ.",
+					"ml": "ബസ് അഞ്ച് മിനിറ്റിനുള്ളിൽ എത്തും.",
+					"or": "ବସ ପାଞ୍ଚ ମିନିଟରେ ପହଞ୍ଚିବ.",
+					"as": "বাছখন পাঁচ মিনিটত আহিব."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["listening", "reading"]
+		},
+		{
+			"id": "a1-day-mardi",
+			"french": "mardi",
+			"gender": "masculine",
+			"ipa": "maʁ.di",
+			"hindiGloss": "मंगलवार",
+			"englishGloss": "Tuesday",
+			"glosses": {
+				"hi": "मंगलवार",
+				"en": "Tuesday",
+				"bn": "মঙ্গলবার",
+				"mr": "मंगळवार",
+				"gu": "મંગળવાર",
+				"pa": "ਮੰਗਲਵਾਰ",
+				"ta": "செவ்வாய்க்கிழமை",
+				"te": "మంగళవారం",
+				"kn": "ಮಂಗಳವಾರ",
+				"ml": "ചൊവ്വാഴ്ച",
+				"or": "ମଙ୍ଗଳବାର",
+				"as": "মঙলবাৰ"
+			},
+			"example": {
+				"french": "Mardi, Meera a cours de français.",
+				"englishGloss": "On Tuesday, Meera has a French class.",
+				"glosses": {
+					"hi": "मंगलवार को मीरा की फ्रेंच कक्षा है।",
+					"en": "On Tuesday, Meera has a French class.",
+					"bn": "মঙ্গলবার মীরার ফরাসি ক্লাস আছে.",
+					"mr": "मंगळवारी मीराचा फ्रेंच वर्ग आहे.",
+					"gu": "મંગળવારે મીરાનો ફ્રેન્ચ વર્ગ છે.",
+					"pa": "ਮੰਗਲਵਾਰ ਨੂੰ ਮੀਰਾ ਦੀ ਫ੍ਰੈਂਚ ਕਲਾਸ ਹੈ.",
+					"ta": "செவ்வாய்க்கிழமை மீராவுக்கு பிரெஞ்சு வகுப்பு உள்ளது.",
+					"te": "మంగళవారం మీరాకు ఫ్రెంచ్ తరగతి ఉంది.",
+					"kn": "ಮಂಗಳವಾರ ಮೀರಾಳಿಗೆ ಫ್ರೆಂಚ್ ತರಗತಿ ಇದೆ.",
+					"ml": "ചൊവ്വാഴ്ച മീരയ്ക്ക് ഫ്രഞ്ച് ക്ലാസ്സുണ്ട്.",
+					"or": "ମଙ୍ଗଳବାର ମୀରାର ଫରାସୀ କ୍ଲାସ ଅଛି.",
+					"as": "মঙলবাৰে মীৰাৰ ফৰাচী শ্ৰেণী আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenInteraction"]
+		},
+		{
+			"id": "a1-day-dimanche",
+			"french": "dimanche",
+			"gender": "masculine",
+			"ipa": "di.mɑ̃ʃ",
+			"hindiGloss": "रविवार",
+			"englishGloss": "Sunday",
+			"glosses": {
+				"hi": "रविवार",
+				"en": "Sunday",
+				"bn": "রবিবার",
+				"mr": "रविवार",
+				"gu": "રવિવાર",
+				"pa": "ਐਤਵਾਰ",
+				"ta": "ஞாயிற்றுக்கிழமை",
+				"te": "ఆదివారం",
+				"kn": "ಭಾನುವಾರ",
+				"ml": "ഞായറാഴ്ച",
+				"or": "ରବିବାର",
+				"as": "দেওবাৰ"
+			},
+			"example": {
+				"french": "Dimanche, nous rendons visite à notre famille.",
+				"englishGloss": "On Sunday, we visit our family.",
+				"glosses": {
+					"hi": "रविवार को हम अपने परिवार से मिलने जाते हैं।",
+					"en": "On Sunday, we visit our family.",
+					"bn": "রবিবার আমরা আমাদের পরিবারের সাথে দেখা করতে যাই.",
+					"mr": "रविवारी आम्ही आमच्या कुटुंबाला भेटायला जातो.",
+					"gu": "રવિવારે અમે અમારા પરિવારને મળવા જઈએ છીએ.",
+					"pa": "ਐਤਵਾਰ ਨੂੰ ਅਸੀਂ ਆਪਣੇ ਪਰਿਵਾਰ ਨੂੰ ਮਿਲਣ ਜਾਂਦੇ ਹਾਂ.",
+					"ta": "ஞாயிற்றுக்கிழமை நாங்கள் எங்கள் குடும்பத்தைப் பார்க்கச் செல்கிறோம்.",
+					"te": "ఆదివారం మేము మా కుటుంబాన్ని కలవడానికి వెళ్తాము.",
+					"kn": "ಭಾನುವಾರ ನಾವು ನಮ್ಮ ಕುಟುಂಬವನ್ನು ಭೇಟಿಯಾಗಲು ಹೋಗುತ್ತೇವೆ.",
+					"ml": "ഞായറാഴ്ച ഞങ്ങൾ ഞങ്ങളുടെ കുടുംബത്തെ കാണാൻ പോകുന്നു.",
+					"or": "ରବିବାର ଆମେ ଆମ ପରିବାରକୁ ଭେଟିବାକୁ ଯାଉ.",
+					"as": "দেওবাৰে আমি আমাৰ পৰিয়ালক দেখা কৰিবলৈ যাওঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenProduction"]
 		}
 	],
 	"exercises": [
@@ -282,17 +674,18 @@
 			"type": "dictation",
 			"id": "a1-u3-ex1",
 			"cardId": "a1-num-dix",
-			"hint": "A number between 9 and 11.",
-			"coachNote": "Count, ask and tell the time, and name the days of the week (A1: can handle numbers, quantities and time).",
+			"hint": "Spell the French word for the number 10 (it ends in x).",
+			"coachNote": "Standing alone, « dix » is pronounced /dis/ with a clear /s/ sound at the end.",
 			"audioText": "dix",
 			"answer": "dix",
-			"accept": []
+			"accept": ["dix", "dix.", "Dix"]
 		},
 		{
 			"type": "mcq",
 			"id": "a1-u3-ex2",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Count, ask and tell the time, and name the days of the week (A1: can handle numbers, quantities and time).",
+			"cardId": "a1-time-heure",
+			"hint": "Pick the question containing « heure » (hour/time).",
+			"coachNote": "« Quelle » is feminine to agree with « heure », and « est-il » inverts subject and verb.",
 			"prompt": "How do you ask « What time is it? » in French?",
 			"options": [
 				"Quelle heure est-il ?",
@@ -301,23 +694,24 @@
 				"Où est-il ?"
 			],
 			"answerIndex": 0,
-			"explanation": "« Quelle heure est-il ? » literally: which hour is it?"
+			"explanation": "« Quelle heure est-il ? » literally means \"Which hour is it?\"."
 		},
 		{
 			"type": "cloze",
 			"id": "a1-u3-ex3",
 			"cardId": "a1-time-heure",
-			"hint": "Plural of l'heure after a number > 1.",
-			"coachNote": "Count, ask and tell the time, and name the days of the week (A1: can handle numbers, quantities and time).",
+			"hint": "Use the plural form of « heure » after any number greater than 1.",
+			"coachNote": "French adds -s for plural hours (« deux heures »), though the s is silent unless linked to a vowel.",
 			"text": "It is two o'clock: « Il est deux {{}}. »",
 			"answer": "heures",
-			"accept": ["heures"]
+			"accept": ["heures", "heures."]
 		},
 		{
 			"type": "matching",
 			"id": "a1-u3-ex4",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Count, ask and tell the time, and name the days of the week (A1: can handle numbers, quantities and time).",
+			"cardId": "a1-num-deux",
+			"hint": "Match each French number word to its digit.",
+			"coachNote": "Notice the silent final letters in deux (x), trois (s), and the silent p in sept.",
 			"prompt": "Match each French number to its digit.",
 			"pairs": [
 				{
@@ -325,8 +719,16 @@
 					"right": "2"
 				},
 				{
+					"left": "trois",
+					"right": "3"
+				},
+				{
 					"left": "cinq",
 					"right": "5"
+				},
+				{
+					"left": "sept",
+					"right": "7"
 				},
 				{
 					"left": "dix",
@@ -338,23 +740,153 @@
 			"type": "translation",
 			"id": "a1-u3-ex5",
 			"cardId": "a1-day-lundi",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Count, ask and tell the time, and name the days of the week (A1: can handle numbers, quantities and time).",
+			"hint": "Days of the week start with a lowercase letter in French.",
+			"coachNote": "All seven days of the week are masculine and lowercase in French: lundi, mardi, mercredi...",
 			"prompt": "Monday",
 			"direction": "en-fr",
 			"answer": "lundi",
-			"accept": []
+			"accept": ["lundi", "lundi.", "le lundi"]
 		},
 		{
 			"type": "mcq",
 			"id": "a1-u3-ex6",
 			"cardId": "a1-time-midi",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Count, ask and tell the time, and name the days of the week (A1: can handle numbers, quantities and time).",
+			"hint": "Contrast « midi » (day) with « minuit » (night).",
+			"coachNote": "Neither « midi » nor « minuit » takes the word « heure »: say « à midi », not « à midi heure ».",
 			"prompt": "« On déjeune à midi » — at what time is lunch?",
 			"options": ["At noon", "At midnight", "In the morning", "In the evening"],
 			"answerIndex": 0,
-			"explanation": "midi = noon; minuit = midnight."
+			"explanation": "midi = noon (12:00 p.m.); minuit = midnight (12:00 a.m.)."
+		},
+		{
+			"type": "cloze",
+			"id": "a1-u3-ex7",
+			"cardId": "a1-num-un",
+			"hint": "Because « heure » is feminine and singular, use the feminine form of « un ».",
+			"coachNote": "One o'clock is the only hour without -s: « Il est une heure ».",
+			"text": "It is one o'clock: « Il est {{}} heure. »",
+			"answer": "une",
+			"accept": ["une"]
+		},
+		{
+			"type": "gender",
+			"id": "a1-u3-ex8",
+			"cardId": "a1-time-minute",
+			"hint": "Nouns ending in -ute are typically feminine.",
+			"coachNote": "Both « une heure » and « une minute » are feminine time nouns.",
+			"noun": "minute",
+			"answer": "feminine",
+			"articleStyle": "indefinite"
+		},
+		{
+			"type": "reorder",
+			"id": "a1-u3-ex9",
+			"cardId": "a1-time-demie",
+			"hint": "Start with « Il est », then the hour, then « et demie ».",
+			"coachNote": "After plural « heures », « demie » takes a feminine -e: « trois heures et demie ».",
+			"prompt": "Build: \"It is half past three.\"",
+			"words": ["Il", "est", "trois", "heures", "et", "demie"]
+		},
+		{
+			"type": "dictation",
+			"id": "a1-u3-ex10",
+			"cardId": "a1-time-minuit",
+			"hint": "Listen for the verb « part » (leaves) and the word for midnight.",
+			"coachNote": "Remember the grave accent on « à » when it means \"at\".",
+			"audioText": "Le train part à minuit.",
+			"answer": "Le train part à minuit",
+			"accept": [
+				"le train part a minuit",
+				"le train part à minuit",
+				"le train part à minuit.",
+				"le train part a minuit."
+			]
+		},
+		{
+			"type": "mcq",
+			"id": "a1-u3-ex11",
+			"cardId": "a1-num-sept",
+			"hint": "Think of the pronunciation rule in the unit bridge.",
+			"coachNote": "In « sept », the p is completely silent while the final t is clearly pronounced.",
+			"prompt": "How is « sept » (7) pronounced in French?",
+			"options": [
+				"/sɛt/ — the p is silent, the t is heard",
+				"/sɛpt/ — both p and t are heard",
+				"/sɛ/ — both p and t are silent",
+				"/sɛp/ — the t is silent, the p is heard"
+			],
+			"answerIndex": 0,
+			"explanation": "Say « set » (/sɛt/): never pronounce the letter p in « sept »."
+		},
+		{
+			"type": "matching",
+			"id": "a1-u3-ex12",
+			"cardId": "a1-day-dimanche",
+			"hint": "Check « lundi », « mardi », and « dimanche » alongside noon and midnight.",
+			"coachNote": "Use « lundi » without a preposition for \"on Monday\" in simple statements: « Lundi, je travaille ».",
+			"prompt": "Match the French days and times to English.",
+			"pairs": [
+				{
+					"left": "lundi",
+					"right": "Monday"
+				},
+				{
+					"left": "mardi",
+					"right": "Tuesday"
+				},
+				{
+					"left": "dimanche",
+					"right": "Sunday"
+				},
+				{
+					"left": "midi",
+					"right": "noon"
+				},
+				{
+					"left": "minuit",
+					"right": "midnight"
+				}
+			]
+		},
+		{
+			"type": "translation",
+			"id": "a1-u3-ex13",
+			"cardId": "a1-num-vingt",
+			"hint": "Use « nous avons » (or « on a ») + 20 + plural « minutes ».",
+			"coachNote": "In « vingt », both g and t are silent when it stands before a consonant like « minutes ».",
+			"prompt": "We have twenty minutes.",
+			"direction": "en-fr",
+			"answer": "Nous avons vingt minutes",
+			"accept": [
+				"nous avons vingt minutes",
+				"nous avons vingt minutes.",
+				"on a vingt minutes",
+				"on a vingt minutes."
+			]
+		},
+		{
+			"type": "speak",
+			"id": "a1-u3-ex14",
+			"cardId": "a1-time-heure",
+			"hint": "Link « heure » and « est » smoothly together when you speak.",
+			"coachNote": "Standard spoken rhythm connects « Quelle heure_est-il ? » into one flowing phrase.",
+			"phrase": "Quelle heure est-il ?"
+		},
+		{
+			"type": "listening",
+			"id": "a1-u3-ex15",
+			"cardId": "a1-day-mardi",
+			"hint": "Listen for the day of the week and the hour after « à ».",
+			"coachNote": "Before « heures », the x in « dix » sounds like /z/ in liaison: « dix_heures » (/di.zœʁ/).",
+			"audioText": "Mardi, j'ai cours à dix heures.",
+			"answer": "Mardi, j'ai cours à dix heures",
+			"accept": [
+				"mardi, j'ai cours à dix heures",
+				"mardi, j'ai cours à dix heures.",
+				"mardi j'ai cours a dix heures",
+				"mardi j ai cours a dix heures",
+				"mardi, j'ai cours à 10 heures"
+			]
 		}
 	]
 }

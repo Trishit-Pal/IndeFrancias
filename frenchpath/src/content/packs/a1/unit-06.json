@@ -6,14 +6,10 @@
 	"objective": "Use the four essential irregular verbs in the present (A1: can use high-frequency verbs to handle basic needs).",
 	"bridge": {
 		"title": "Bridge from Hindi / English: French says “I HAVE hunger”, not “I am hungry”",
-		"body": "For states like hunger, thirst and age, French uses **avoir**, not **être**: **j'ai faim** (lit. “I have hunger”), **j'ai 20 ans** (lit. “I have 20 years”). English uses “to be”, which trips up learners — ✗ *je suis faim*, ✗ *je suis 20 ans*. Hindi actually helps here: मुझे भूख है (“to me there is hunger”) and मेरी उम्र 20 साल है both avoid “I am”, just like French. Memorise the four verbs — they appear everywhere.",
+		"body": "For states like hunger, thirst, heat, cold and age, French uses **avoir**, not **être**: **j'ai faim** (lit. “I have hunger”), **j'ai 20 ans** (lit. “I have 20 years”). English uses “to be”, which causes errors such as *je suis faim* or *je suis 20 ans*. Hindi actually matches French instinct better here: मुझे भूख है (“to me there is hunger”) and मेरी उम्र 20 साल है both avoid “I am”. Learn all four present-tense tables early — **être**, **avoir**, **aller** and **faire** appear in almost every conversation.",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"Être, avoir, aller, faire — Key irregular verbs\"?",
-			"options": [
-				"Focus on: French says “I HAVE hunger”, not “I am hungry”",
-				"Ignore grammar gender entirely",
-				"Only practise numbers, never verbs"
-			],
+			"prompt": "Which sentence correctly says “I am 20 years old” in French?",
+			"options": ["J'ai vingt ans.", "Je suis vingt ans.", "Je vais vingt ans."],
 			"answerIndex": 0
 		}
 	},
@@ -28,10 +24,10 @@
 			"glosses": {
 				"hi": "होना",
 				"en": "to be",
-				"bn": "হোনা",
-				"mr": "होना",
-				"gu": "હોના",
-				"pa": "ਹੋਨਾ",
+				"bn": "হওয়া",
+				"mr": "असणे",
+				"gu": "હોવું",
+				"pa": "ਹੋਣਾ",
 				"ta": "இருத்தல்",
 				"te": "ఉండటం",
 				"kn": "ಇರುವುದು",
@@ -39,22 +35,23 @@
 				"or": "ହେବା",
 				"as": "হোৱা"
 			},
+			"forms": ["suis", "es", "est", "sommes", "êtes", "sont"],
 			"example": {
 				"french": "Je suis indien.",
 				"englishGloss": "I am Indian.",
 				"glosses": {
-					"hi": "होना",
+					"hi": "मैं भारतीय हूँ।",
 					"en": "I am Indian.",
-					"bn": "হোনা",
-					"mr": "होना",
-					"gu": "હોના",
-					"pa": "ਹੋਨਾ",
-					"ta": "நான் இந்தியர்.",
-					"te": "నేను భారతీయుడు.",
+					"bn": "আমি ভারতীয়.",
+					"mr": "मी भारतीय आहे.",
+					"gu": "હું ભારતીય છું.",
+					"pa": "ਮੈਂ ਭਾਰਤੀ ਹਾਂ.",
+					"ta": "நான் இந்தியன்.",
+					"te": "నేను భారతీయుడిని.",
 					"kn": "ನಾನು ಭಾರತೀಯ.",
 					"ml": "ഞാൻ ഇന്ത്യക്കാരനാണ്.",
-					"or": "ମୁଁ ଭାରତୀୟ।",
-					"as": "মই ভাৰতীয়।"
+					"or": "ମୁଁ ଭାରତୀୟ.",
+					"as": "মই ভাৰতীয়."
 				}
 			},
 			"fauxAmi": false,
@@ -71,10 +68,10 @@
 			"glosses": {
 				"hi": "होना (पास होना)",
 				"en": "to have",
-				"bn": "হোনা (পাস হোনা)",
-				"mr": "होना (पास होना)",
-				"gu": "હોના (પાસ હોના)",
-				"pa": "ਹੋਨਾ (ਪਾਸ ਹੋਨਾ)",
+				"bn": "থাকা (কাছে থাকা)",
+				"mr": "असणे (जवळ असणे)",
+				"gu": "હોવું (પાસે હોવું)",
+				"pa": "ਹੋਣਾ (ਕੋਲ ਹੋਣਾ)",
 				"ta": "உடையதாக இருத்தல்",
 				"te": "కలిగి ఉండటం",
 				"kn": "ಹೊಂದಿರುವುದು",
@@ -82,22 +79,23 @@
 				"or": "ପାଖରେ ଥିବା",
 				"as": "থকা (অধিকাৰত)"
 			},
+			"forms": ["ai", "as", "a", "avons", "avez", "ont"],
 			"example": {
 				"french": "J'ai faim.",
 				"englishGloss": "I am hungry (lit. I have hunger).",
 				"glosses": {
-					"hi": "होना (पास होना)",
+					"hi": "मुझे भूख लगी है।",
 					"en": "I am hungry (lit. I have hunger).",
-					"bn": "হোনা (পাস হোনা)",
-					"mr": "होना (पास होना)",
-					"gu": "હોના (પાસ હોના)",
-					"pa": "ਹੋਨਾ (ਪਾਸ ਹੋਨਾ)",
-					"ta": "எனக்கு பசிக்கிறது (எனக்கு பசி இருக்கிறது).",
-					"te": "నాకు ఆకలి (నాకు ఆకలి ఉంది).",
-					"kn": "ನನಗೆ ಹಸಿವಾಗಿದೆ (ನನಗೆ ಹಸಿವು ಇದೆ).",
-					"ml": "എനിക്ക് വിശക്കുന്നു (അക്ഷരാർത്ഥം: എനിക്ക് വിശപ്പുണ്ട്).",
-					"or": "ମୋତେ ଭୋକ ଲାଗିଛି (ଶାବ୍ଦିକ ଅର୍ଥ: ମୋ ପାଖରେ ଭୋକ ଅଛି)।",
-					"as": "মোৰ ভোক লাগিছে (আক্ষৰিক অৰ্থত: মোৰ ভোক আছে)।"
+					"bn": "আমার খিদে পেয়েছে.",
+					"mr": "मला भूक लागली आहे.",
+					"gu": "મને ભૂખ લાગી છે.",
+					"pa": "ਮੈਨੂੰ ਭੁੱਖ ਲੱਗੀ ਹੈ.",
+					"ta": "எனக்கு பசிக்கிறது.",
+					"te": "నాకు ఆకలిగా ఉంది.",
+					"kn": "ನನಗೆ ಹಸಿವಾಗಿದೆ.",
+					"ml": "എനിക്ക് വിശക്കുന്നു.",
+					"or": "ମୋତେ ଭୋକ ଲାଗିଛି.",
+					"as": "মোৰ ভোক লাগিছে."
 				}
 			},
 			"fauxAmi": false,
@@ -114,33 +112,34 @@
 			"glosses": {
 				"hi": "जाना",
 				"en": "to go",
-				"bn": "জানা",
-				"mr": "जाना",
-				"gu": "જાના",
-				"pa": "ਜਾਨਾ",
-				"ta": "போவுதல்",
+				"bn": "যাওয়া",
+				"mr": "जाणे",
+				"gu": "જવું",
+				"pa": "ਜਾਣਾ",
+				"ta": "போதல்",
 				"te": "వెళ్ళడం",
 				"kn": "ಹೋಗುವುದು",
 				"ml": "പോകുക",
 				"or": "ଯିବା",
 				"as": "যোৱা"
 			},
+			"forms": ["vais", "vas", "va", "allons", "allez", "vont"],
 			"example": {
 				"french": "Je vais au marché.",
 				"englishGloss": "I am going to the market.",
 				"glosses": {
-					"hi": "जाना",
+					"hi": "मैं बाज़ार जा रहा हूँ।",
 					"en": "I am going to the market.",
-					"bn": "জানা",
-					"mr": "जाना",
-					"gu": "જાના",
-					"pa": "ਜਾਨਾ",
+					"bn": "আমি বাজারে যাচ্ছি.",
+					"mr": "मी बाजारात जात आहे.",
+					"gu": "હું બજારમાં જાઉં છું.",
+					"pa": "ਮੈਂ ਬਾਜ਼ਾਰ ਜਾ ਰਿਹਾ ਹਾਂ.",
 					"ta": "நான் சந்தைக்குப் போகிறேன்.",
 					"te": "నేను మార్కెట్‌కు వెళ్తున్నాను.",
 					"kn": "ನಾನು ಮಾರುಕಟ್ಟೆಗೆ ಹೋಗುತ್ತಿದ್ದೇನೆ.",
 					"ml": "ഞാൻ ചന്തയിലേക്ക് പോകുന്നു.",
-					"or": "ମୁଁ ବଜାରକୁ ଯାଉଛି।",
-					"as": "মই বজাৰলৈ গৈ আছোঁ।"
+					"or": "ମୁଁ ବଜାରକୁ ଯାଉଛି.",
+					"as": "মই বজাৰলৈ গৈ আছোঁ."
 				}
 			},
 			"fauxAmi": false,
@@ -157,89 +156,533 @@
 			"glosses": {
 				"hi": "करना / बनाना",
 				"en": "to do / to make",
-				"bn": "করনা / বনানা",
-				"mr": "करना / बनाना",
-				"gu": "કરના / બનાના",
-				"pa": "ਕਰਨਾ / ਬਨਾਨਾ",
+				"bn": "করা / তৈরি করা",
+				"mr": "करणे / बनवणे",
+				"gu": "કરવું / બનાવવું",
+				"pa": "ਕਰਨਾ / ਬਣਾਉਣਾ",
 				"ta": "செய்தல் / சமைத்தல்",
-				"te": "చేయడం",
-				"kn": "ಮಾಡುವುದು",
+				"te": "చేయడం / తయారు చేయడం",
+				"kn": "ಮಾಡುವುದು / ತಯಾರಿಸುವುದು",
 				"ml": "ചെയ്യുക / ഉണ്ടാക്കുക",
 				"or": "କରିବା / ତିଆରି କରିବା",
 				"as": "কৰা / বনোৱা"
 			},
+			"forms": ["fais", "fait", "faisons", "faites", "font"],
 			"example": {
 				"french": "Nous faisons la cuisine.",
 				"englishGloss": "We do the cooking.",
 				"glosses": {
-					"hi": "करना / बनाना",
+					"hi": "हम खाना बनाते हैं।",
 					"en": "We do the cooking.",
-					"bn": "করনা / বনানা",
-					"mr": "करना / बनाना",
-					"gu": "કરના / બનાના",
-					"pa": "ਕਰਨਾ / ਬਨਾਨਾ",
+					"bn": "আমরা রান্না করি.",
+					"mr": "आम्ही स्वयंपाक करतो.",
+					"gu": "અમે રસોઈ બનાવીએ છીએ.",
+					"pa": "ਅਸੀਂ ਖਾਣਾ ਬਣਾਉਂਦੇ ਹਾਂ.",
 					"ta": "நாங்கள் சமையல் செய்கிறோம்.",
 					"te": "మేము వంట చేస్తాం.",
 					"kn": "ನಾವು ಅಡುಗೆ ಮಾಡುತ್ತೇವೆ.",
 					"ml": "ഞങ്ങൾ പാചകം ചെയ്യുന്നു.",
-					"or": "ଆମେ ରୋଷେଇ କରୁ।",
-					"as": "আমি ৰন্ধা-বঢ়া কৰোঁ।"
+					"or": "ଆମେ ରୋଷେଇ କରୁ.",
+					"as": "আমি ৰন্ধা-বঢ়া কৰোঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
 			"skills": ["reading"]
+		},
+		{
+			"id": "a1-irr-faim",
+			"french": "avoir faim",
+			"gender": "none",
+			"ipa": "a.vwaʁ fɛ̃",
+			"hindiGloss": "भूख लगना",
+			"englishGloss": "to be hungry",
+			"glosses": {
+				"hi": "भूख लगना",
+				"en": "to be hungry",
+				"bn": "খিদে পাওয়া",
+				"mr": "भूक लागणे",
+				"gu": "ભૂખ લાગવી",
+				"pa": "ਭੁੱਖ ਲੱਗਣਾ",
+				"ta": "பசி எடுத்தல்",
+				"te": "ఆకలి వేయడం",
+				"kn": "ಹಸಿವಾಗುವುದು",
+				"ml": "വിശക്കുക",
+				"or": "ଭୋକ ଲାଗିବା",
+				"as": "ভোক লগা"
+			},
+			"forms": ["j'ai faim", "tu as faim", "il a faim", "nous avons faim"],
+			"example": {
+				"french": "J'ai faim après le cours de français.",
+				"englishGloss": "I am hungry after the French class.",
+				"glosses": {
+					"hi": "फ़्रेंच क्लास के बाद मुझे भूख लगी है।",
+					"en": "I am hungry after the French class.",
+					"bn": "ফরাসি ক্লাসের পরে আমার খিদে পেয়েছে.",
+					"mr": "फ्रेंच वर्गानंतर मला भूक लागली आहे.",
+					"gu": "ફ્રેન્ચ વર્ગ પછી મને ભૂખ લાગી છે.",
+					"pa": "ਫ੍ਰੈਂਚ ਕਲਾਸ ਤੋਂ ਬਾਅਦ ਮੈਨੂੰ ਭੁੱਖ ਲੱਗੀ ਹੈ.",
+					"ta": "பிரெஞ்சு வகுப்புக்குப் பிறகு எனக்கு பசிக்கிறது.",
+					"te": "ఫ్రెంచ్ తరగతి తర్వాత నాకు ఆకలిగా ఉంది.",
+					"kn": "ಫ್ರೆಂಚ್ ತರಗತಿಯ ನಂತರ ನನಗೆ ಹಸಿವಾಗಿದೆ.",
+					"ml": "ഫ്രഞ്ച് ക്ലാസിന് ശേഷം എനിക്ക് വിശക്കുന്നു.",
+					"or": "ଫରାସୀ ଶ୍ରେଣୀ ପରେ ମୋତେ ଭୋକ ଲାଗିଛି.",
+					"as": "ফৰাচী শ্ৰেণীৰ পাছত মোৰ ভোক লাগিছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenInteraction"]
+		},
+		{
+			"id": "a1-irr-soif",
+			"french": "avoir soif",
+			"gender": "none",
+			"ipa": "a.vwaʁ swaf",
+			"hindiGloss": "प्यास लगना",
+			"englishGloss": "to be thirsty",
+			"glosses": {
+				"hi": "प्यास लगना",
+				"en": "to be thirsty",
+				"bn": "তেষ্টা পাওয়া",
+				"mr": "तहान लागणे",
+				"gu": "તરસ લાગવી",
+				"pa": "ਪਿਆਸ ਲੱਗਣਾ",
+				"ta": "தாகம் எடுத்தல்",
+				"te": "దాహం వేయడం",
+				"kn": "ಬಾಯಾರಿಕೆಯಾಗುವುದು",
+				"ml": "ദാഹിക്കുക",
+				"or": "ଶୋଷ ଲାଗିବା",
+				"as": "পিয়াহ লগা"
+			},
+			"forms": ["j'ai soif", "tu as soif", "elle a soif", "nous avons soif"],
+			"example": {
+				"french": "En été à Chennai, nous avons souvent soif.",
+				"englishGloss": "In summer in Chennai, we are often thirsty.",
+				"glosses": {
+					"hi": "चेन्नई में गर्मी में हमें अक्सर प्यास लगती है।",
+					"en": "In summer in Chennai, we are often thirsty.",
+					"bn": "চেন্নাইয়ে গরমের সময় আমাদের প্রায়ই তেষ্টা পায়.",
+					"mr": "चेन्नईत उन्हाळ्यात आम्हाला वारंवार तहान लागते.",
+					"gu": "ચેન્નઈમાં ઉનાળામાં અમને વારંવાર તરસ લાગે છે.",
+					"pa": "ਚੇਨਈ ਵਿੱਚ ਗਰਮੀਆਂ ਵਿੱਚ ਸਾਨੂੰ ਅਕਸਰ ਪਿਆਸ ਲੱਗਦੀ ਹੈ.",
+					"ta": "சென்னையில் கோடைக்காலத்தில் எங்களுக்கு அடிக்கடி தாகம் எடுக்கிறது.",
+					"te": "చెన్నైలో వేసవిలో మాకు తరచుగా దాహం వేస్తుంది.",
+					"kn": "ಚೆನ್ನೈಯಲ್ಲಿ ಬೇಸಿಗೆಯಲ್ಲಿ ನಮಗೆ ಆಗಾಗ ಬಾಯಾರಿಕೆಯಾಗುತ್ತದೆ.",
+					"ml": "ചെന്നൈയിൽ വേനൽക്കാലത്ത് ഞങ്ങൾക്ക് ഇടയ്ക്കിടെ ദാഹിക്കാറുണ്ട്.",
+					"or": "ଚେନ୍ନାଇରେ ଖରାଦିନେ ଆମକୁ ବାରମ୍ବାର ଶୋଷ ଲାଗେ.",
+					"as": "চেন্নাইত গৰমৰ দিনত আমাৰ প্ৰায়ে পিয়াহ লাগে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenInteraction"]
+		},
+		{
+			"id": "a1-irr-avoir-ans",
+			"french": "avoir … ans",
+			"gender": "none",
+			"ipa": "a.vwaʁ ɑ̃",
+			"hindiGloss": "… साल का होना",
+			"englishGloss": "to be … years old",
+			"glosses": {
+				"hi": "… साल का होना",
+				"en": "to be … years old",
+				"bn": "… বছর বয়স হওয়া",
+				"mr": "… वर्षांचा असणे",
+				"gu": "… વર્ષના હોવું",
+				"pa": "… ਸਾਲ ਦਾ ਹੋਣਾ",
+				"ta": "… வயதாக இருத்தல்",
+				"te": "… సంవత్సరాల వయసు ఉండటం",
+				"kn": "… ವರ್ಷ ವಯಸ್ಸಾಗಿರುವುದು",
+				"ml": "… വയസ്സായിരിക്കുക",
+				"or": "… ବର୍ଷ ବୟସ ହେବା",
+				"as": "… বছৰ বয়স হোৱা"
+			},
+			"forms": ["j'ai vingt ans", "tu as dix-huit ans", "il a dix ans", "elle a trente ans"],
+			"example": {
+				"french": "Mon frère a dix-huit ans.",
+				"englishGloss": "My brother is eighteen years old.",
+				"glosses": {
+					"hi": "मेरा भाई अठारह साल का है।",
+					"en": "My brother is eighteen years old.",
+					"bn": "আমার ভাইয়ের বয়স আঠারো বছর.",
+					"mr": "माझा भाऊ अठरा वर्षांचा आहे.",
+					"gu": "મારો ભાઈ અઢાર વર્ષનો છે.",
+					"pa": "ਮੇਰਾ ਭਰਾ ਅਠਾਰਾਂ ਸਾਲ ਦਾ ਹੈ.",
+					"ta": "என் சகோதரனுக்கு பதினெட்டு வயது.",
+					"te": "నా తమ్ముడికి పద్దెనిమిది ఏళ్లు.",
+					"kn": "ನನ್ನ ಸಹೋದರನಿಗೆ ಹದಿನೆಂಟು ವರ್ಷ ವಯಸ್ಸು.",
+					"ml": "എന്റെ സഹോദരന് പതിനെട്ട് വയസ്സാണ്.",
+					"or": "ମୋ ଭାଇକୁ ଅଠର ବର୍ଷ.",
+					"as": "মোৰ ভাইৰ বয়স ওঠৰ বছৰ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenProduction"]
+		},
+		{
+			"id": "a1-irr-chaud",
+			"french": "avoir chaud",
+			"gender": "none",
+			"ipa": "a.vwaʁ ʃo",
+			"hindiGloss": "गर्मी लगना",
+			"englishGloss": "to feel hot",
+			"glosses": {
+				"hi": "गर्मी लगना",
+				"en": "to feel hot",
+				"bn": "গরম লাগা",
+				"mr": "गरम होणे",
+				"gu": "ગરમી લાગવી",
+				"pa": "ਗਰਮੀ ਲੱਗਣਾ",
+				"ta": "வெப்பமாக உணர்தல்",
+				"te": "వేడిగా అనిపించడం",
+				"kn": "ಬಿಸಿ ಅನಿಸುವುದು",
+				"ml": "ചൂട് തോന്നുക",
+				"or": "ଗରମ ଲାଗିବା",
+				"as": "গৰম লগা"
+			},
+			"forms": ["j'ai chaud", "elle a chaud", "nous avons chaud"],
+			"example": {
+				"french": "En mai à Nagpur, nous avons très chaud.",
+				"englishGloss": "In May in Nagpur, we feel very hot.",
+				"glosses": {
+					"hi": "मई में नागपुर में हमें बहुत गर्मी लगती है।",
+					"en": "In May in Nagpur, we feel very hot.",
+					"bn": "মে মাসে নাগপুরে আমাদের খুব গরম লাগে.",
+					"mr": "मे महिन्यात नागपुरात आम्हाला खूप गरम होते.",
+					"gu": "મે મહિનામાં નાગપુરમાં અમને ખૂબ ગરમી લાગે છે.",
+					"pa": "ਮਈ ਵਿੱਚ ਨਾਗਪੁਰ ਵਿੱਚ ਸਾਨੂੰ ਬਹੁਤ ਗਰਮੀ ਲੱਗਦੀ ਹੈ.",
+					"ta": "மே மாதத்தில் நாக்பூரில் எங்களுக்கு மிகவும் வெப்பமாக இருக்கிறது.",
+					"te": "మే నెలలో నాగపూర్‌లో మాకు చాలా వేడిగా ఉంటుంది.",
+					"kn": "ಮೇ ತಿಂಗಳಲ್ಲಿ ನಾಗ್ಪುರದಲ್ಲಿ ನಮಗೆ ತುಂಬಾ ಬಿಸಿ ಅನಿಸುತ್ತದೆ.",
+					"ml": "മേയ് മാസത്തിൽ നാഗ്പൂരിൽ ഞങ്ങൾക്ക് നല്ല ചൂട് തോന്നുന്നു.",
+					"or": "ମେ ମାସରେ ନାଗପୁରରେ ଆମକୁ ବହୁତ ଗରମ ଲାଗେ.",
+					"as": "মে' মাহত নাগপুৰত আমাৰ বৰ গৰম লাগে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenInteraction"]
+		},
+		{
+			"id": "a1-irr-froid",
+			"french": "avoir froid",
+			"gender": "none",
+			"ipa": "a.vwaʁ fʁwa",
+			"hindiGloss": "ठंड लगना",
+			"englishGloss": "to feel cold",
+			"glosses": {
+				"hi": "ठंड लगना",
+				"en": "to feel cold",
+				"bn": "ঠান্ডা লাগা",
+				"mr": "थंडी वाजणे",
+				"gu": "ઠંડી લાગવી",
+				"pa": "ਠੰਢ ਲੱਗਣਾ",
+				"ta": "குளிராக உணர்தல்",
+				"te": "చలి వేయడం",
+				"kn": "ಚಳಿ ಅನಿಸುವುದು",
+				"ml": "തണുപ്പ് തോന്നുക",
+				"or": "ଥଣ୍ଡା ଲାଗିବା",
+				"as": "ঠাণ্ডা লগা"
+			},
+			"forms": ["j'ai froid", "il a froid", "vous avez froid"],
+			"example": {
+				"french": "À Shimla en janvier, nous avons froid.",
+				"englishGloss": "In Shimla in January, we feel cold.",
+				"glosses": {
+					"hi": "जनवरी में शिमला में हमें ठंड लगती है।",
+					"en": "In Shimla in January, we feel cold.",
+					"bn": "জানুয়ারিতে শিমলায় আমাদের ঠান্ডা লাগে.",
+					"mr": "जानेवारीत शिमल्यात आम्हाला थंडी वाजते.",
+					"gu": "જાન્યુઆરીમાં શિમલામાં અમને ઠંડી લાગે છે.",
+					"pa": "ਜਨਵਰੀ ਵਿੱਚ ਸ਼ਿਮਲਾ ਵਿੱਚ ਸਾਨੂੰ ਠੰਢ ਲੱਗਦੀ ਹੈ.",
+					"ta": "ஜனவரியில் சிம்லாவில் எங்களுக்குக் குளிர்கிறது.",
+					"te": "జనవరిలో సిమ్లాలో మాకు చలి వేస్తుంది.",
+					"kn": "ಜನವರಿಯಲ್ಲಿ ಶಿಮ್ಲಾದಲ್ಲಿ ನಮಗೆ ಚಳಿ ಅನಿಸುತ್ತದೆ.",
+					"ml": "ജനുവരിയിൽ ഷിംലയിൽ ഞങ്ങൾക്ക് തണുക്കുന്നു.",
+					"or": "ଜାନୁଆରୀରେ ଶିମଲାରେ ଆମକୁ ଥଣ୍ଡା ଲାଗେ.",
+					"as": "জানুৱাৰীত শিমলাত আমাৰ ঠাণ্ডা লাগে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenInteraction"]
+		},
+		{
+			"id": "a1-irr-daccord",
+			"french": "être d'accord",
+			"gender": "none",
+			"ipa": "ɛtʁ da.kɔʁ",
+			"hindiGloss": "सहमत होना",
+			"englishGloss": "to agree",
+			"glosses": {
+				"hi": "सहमत होना",
+				"en": "to agree",
+				"bn": "একমত হওয়া",
+				"mr": "सहमत असणे",
+				"gu": "સહમત હોવું",
+				"pa": "ਸਹਿਮਤ ਹੋਣਾ",
+				"ta": "சம்மதித்தல்",
+				"te": "అంగీకరించడం",
+				"kn": "ಒಪ್ಪುವುದು",
+				"ml": "സമ്മതിക്കുക",
+				"or": "ରାଜି ହେବା",
+				"as": "সন্মত হোৱা"
+			},
+			"forms": ["je suis d'accord", "tu es d'accord", "nous sommes d'accord"],
+			"example": {
+				"french": "Oui, je suis d'accord avec toi.",
+				"englishGloss": "Yes, I agree with you.",
+				"glosses": {
+					"hi": "हाँ, मैं तुमसे सहमत हूँ।",
+					"en": "Yes, I agree with you.",
+					"bn": "হ্যাঁ, আমি তোমার সাথে একমত.",
+					"mr": "हो, मी तुझ्याशी सहमत आहे.",
+					"gu": "હા, હું તારી સાથે સહમત છું.",
+					"pa": "ਹਾਂ, ਮੈਂ ਤੇਰੇ ਨਾਲ ਸਹਿਮਤ ਹਾਂ.",
+					"ta": "ஆம், நான் உன்னுடன் உடன்படுகிறேன்.",
+					"te": "అవును, నేను నీతో ఏకీభవిస్తున్నాను.",
+					"kn": "ಹೌದು, ನಾನು ನಿನ್ನೊಂದಿಗೆ ಒಪ್ಪುತ್ತೇನೆ.",
+					"ml": "അതെ, ഞാൻ നിന്നോട് യോജിക്കുന്നു.",
+					"or": "ହଁ, ମୁଁ ତୁମ ସହିତ ଏକମତ.",
+					"as": "হয়, মই তোমাৰ সৈতে একমত."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenInteraction"]
+		},
+		{
+			"id": "a1-irr-enretard",
+			"french": "être en retard",
+			"gender": "none",
+			"ipa": "ɛtʁ ɑ̃ ʁə.taʁ",
+			"hindiGloss": "देर होना / लेट होना",
+			"englishGloss": "to be late",
+			"glosses": {
+				"hi": "देर होना / लेट होना",
+				"en": "to be late",
+				"bn": "দেরি হওয়া",
+				"mr": "उशीर होणे",
+				"gu": "મોડું થવું",
+				"pa": "ਦੇਰ ਹੋਣਾ",
+				"ta": "தாமதமாக வருதல்",
+				"te": "ఆలస్యం అవ్వడం",
+				"kn": "ತಡವಾಗುವುದು",
+				"ml": "വൈകുക",
+				"or": "ଡେରି ହେବା",
+				"as": "পলম হোৱা"
+			},
+			"forms": ["je suis en retard", "tu es en retard", "ils sont en retard"],
+			"example": {
+				"french": "Désolé, je suis en retard ce matin.",
+				"englishGloss": "Sorry, I am late this morning.",
+				"glosses": {
+					"hi": "माफ़ कीजिए, आज सुबह मुझे देर हो गई है।",
+					"en": "Sorry, I am late this morning.",
+					"bn": "দুঃখিত, আজ সকালে আমার দেরি হয়ে গেছে.",
+					"mr": "माफ करा, आज सकाळी मला उशीर झाला आहे.",
+					"gu": "માફ કરજો, આજે સવારે મને મોડું થયું છે.",
+					"pa": "ਮਾਫ਼ ਕਰਨਾ, ਅੱਜ ਸਵੇਰੇ ਮੈਨੂੰ ਦੇਰ ਹੋ ਗਈ ਹੈ.",
+					"ta": "மன்னிக்கவும், இன்று காலை எனக்குத் தாமதமாகிவிட்டது.",
+					"te": "క్షమించండి, ఈ రోజు ఉదయం నాకు ఆలస్యమైంది.",
+					"kn": "ಕ್ಷಮಿಸಿ, ಇಂದು ಬೆಳಗ್ಗೆ ನನಗೆ ತಡವಾಗಿದೆ.",
+					"ml": "ക്ഷമിക്കണം, ഇന്ന് രാവിലെ ഞാൻ വൈകിപ്പോയി.",
+					"or": "କ୍ଷମା କରିବେ, ଆଜି ସକାଳେ ମୋର ଡେରି ହୋଇଗଲା.",
+					"as": "ক্ষমা কৰিব, আজি ৰাতিপুৱা মোৰ পলম হৈ গ'ল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenInteraction"]
+		},
+		{
+			"id": "a1-irr-courses",
+			"french": "faire les courses",
+			"gender": "none",
+			"ipa": "fɛʁ le kuʁs",
+			"hindiGloss": "राशन / सब्ज़ी ख़रीदना",
+			"englishGloss": "to do grocery shopping",
+			"glosses": {
+				"hi": "राशन / सब्ज़ी ख़रीदना",
+				"en": "to do grocery shopping",
+				"bn": "বাজার করা",
+				"mr": "किराणा व भाजी आणणे",
+				"gu": "કરિયાણું ને શાકભાજી લેવાં",
+				"pa": "ਘਰ ਦਾ ਰਾਸ਼ਨ ਲੈਣਾ",
+				"ta": "மளிகைப் பொருட்கள் வாங்குதல்",
+				"te": "సరుకులు కొనడం",
+				"kn": "ದಿನಸಿ ತರುವುದು",
+				"ml": "പലചരക്ക് വാങ്ങുക",
+				"or": "ରାସନ କିଣିବା",
+				"as": "ঘৰৰ বজাৰ কৰা"
+			},
+			"forms": ["je fais les courses", "elle fait les courses", "nous faisons les courses"],
+			"example": {
+				"french": "Le samedi, mon père fait les courses au marché.",
+				"englishGloss": "On Saturdays, my father does the grocery shopping at the market.",
+				"glosses": {
+					"hi": "शनिवार को मेरे पिताजी बाज़ार से राशन ख़रीदते हैं।",
+					"en": "On Saturdays, my father does the grocery shopping at the market.",
+					"bn": "শনিবারে আমার বাবা বাজারে বাজার করেন.",
+					"mr": "शनिवारी माझे वडील बाजारातून किराणा आणतात.",
+					"gu": "શનિવારે મારા પિતા બજારમાંથી કરિયાણું લાવે છે.",
+					"pa": "ਸ਼ਨੀਵਾਰ ਨੂੰ ਮੇਰੇ ਪਿਤਾ ਜੀ ਬਾਜ਼ਾਰ ਤੋਂ ਰਾਸ਼ਨ ਲਿਆਉਂਦੇ ਹਨ.",
+					"ta": "சனிக்கிழமை என் அப்பா சந்தையில் மளிகைப் பொருட்கள் வாங்குகிறார்.",
+					"te": "శనివారం మా నాన్న మార్కెట్‌లో సరుకులు కొంటారు.",
+					"kn": "ಶನಿವಾರ ನನ್ನ ತಂದೆ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ದಿನಸಿ ತರುತ್ತಾರೆ.",
+					"ml": "ശനിയാഴ്ചകളിൽ എന്റെ അച്ഛൻ ചന്തയിൽ നിന്ന് സാധനങ്ങൾ വാങ്ങുന്നു.",
+					"or": "ଶନିବାର ଦିନ ମୋ ବାପା ବଜାରରୁ ସାମଗ୍ରୀ କିଣନ୍ତି.",
+					"as": "শনিবাৰে মোৰ দেউতাই বজাৰত সদাই-পাতি কৰে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a1-irr-sport",
+			"french": "faire du sport",
+			"gender": "none",
+			"ipa": "fɛʁ dy spɔʁ",
+			"hindiGloss": "खेल खेलना / व्यायाम करना",
+			"englishGloss": "to do sport / exercise",
+			"glosses": {
+				"hi": "खेल खेलना / व्यायाम करना",
+				"en": "to do sport / exercise",
+				"bn": "খেলাধুলা / ব্যায়াম করা",
+				"mr": "खेळ खेळणे / व्यायाम करणे",
+				"gu": "રમતગમત / કસરત કરવી",
+				"pa": "ਖੇਡਾਂ / ਕਸਰਤ ਕਰਨਾ",
+				"ta": "விளையாட்டு / உடற்பயிற்சி செய்தல்",
+				"te": "క్రీడలు / వ్యాయామం చేయడం",
+				"kn": "ಕ್ರೀಡೆ / ವ್ಯಾಯಾಮ ಮಾಡುವುದು",
+				"ml": "വ്യായാമം ചെയ്യുക / കളിക്കുക",
+				"or": "ଖେଳକୁଦ / ବ୍ୟାୟାମ କରିବା",
+				"as": "খেল-ধেমালি / ব্যায়াম কৰা"
+			},
+			"forms": ["je fais du sport", "tu fais du sport", "ils font du sport"],
+			"example": {
+				"french": "Le matin, Meera fait du sport au parc.",
+				"englishGloss": "In the morning, Meera exercises at the park.",
+				"glosses": {
+					"hi": "सुबह मीरा पार्क में व्यायाम करती है।",
+					"en": "In the morning, Meera exercises at the park.",
+					"bn": "সকালে মীরা পার্কে ব্যায়াম করে.",
+					"mr": "सकाळी मीरा उद्यानात व्यायाम करते.",
+					"gu": "સવારે મીરા બગીચામાં કસરત કરે છે.",
+					"pa": "ਸਵੇਰੇ ਮੀਰਾ ਪਾਰਕ ਵਿੱਚ ਕਸਰਤ ਕਰਦੀ ਹੈ.",
+					"ta": "காலையில் மீரா பூங்காவில் உடற்பயிற்சி செய்கிறாள்.",
+					"te": "ఉదయం మీరా పార్కులో వ్యాయామం చేస్తుంది.",
+					"kn": "ಬೆಳಗ್ಗೆ ಮೀರಾ ಉದ್ಯಾನದಲ್ಲಿ ವ್ಯಾಯಾಮ ಮಾಡುತ್ತಾಳೆ.",
+					"ml": "രാവിലെ മീര പാർക്കിൽ വ്യായാമം ചെയ്യുന്നു.",
+					"or": "ସକାଳେ ମୀରା ପାର୍କରେ ବ୍ୟାୟାମ କରେ.",
+					"as": "ৰাতিপুৱা মীৰাই পাৰ্কত ব্যায়াম কৰে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a1-irr-ecole",
+			"french": "aller à l'école",
+			"gender": "none",
+			"ipa": "a.le a le.kɔl",
+			"hindiGloss": "स्कूल जाना",
+			"englishGloss": "to go to school",
+			"glosses": {
+				"hi": "स्कूल जाना",
+				"en": "to go to school",
+				"bn": "স্কুলে যাওয়া",
+				"mr": "शाळेत जाणे",
+				"gu": "શાળાએ જવું",
+				"pa": "ਸਕੂਲ ਜਾਣਾ",
+				"ta": "பள்ளிக்குச் செல்லுதல்",
+				"te": "పాఠశాలకు వెళ్ళడం",
+				"kn": "ಶಾಲೆಗೆ ಹೋಗುವುದು",
+				"ml": "സ്കൂളിൽ പോകുക",
+				"or": "ସ୍କୁଲକୁ ଯିବା",
+				"as": "স্কুললৈ যোৱা"
+			},
+			"forms": ["je vais à l'école", "tu vas à l'école", "ils vont à l'école"],
+			"example": {
+				"french": "Les enfants vont à l'école en bus.",
+				"englishGloss": "The children go to school by bus.",
+				"glosses": {
+					"hi": "बच्चे बस से स्कूल जाते हैं।",
+					"en": "The children go to school by bus.",
+					"bn": "শিশুরা বাসে করে স্কুলে যায়.",
+					"mr": "मुले बसने शाळेत जातात.",
+					"gu": "બાળકો બસમાં શાળાએ જાય છે.",
+					"pa": "ਬੱਚੇ ਬੱਸ ਰਾਹੀਂ ਸਕੂਲ ਜਾਂਦੇ ਹਨ.",
+					"ta": "குழந்தைகள் பேருந்தில் பள்ளிக்குச் செல்கிறார்கள்.",
+					"te": "పిల్లలు బస్సులో పాఠశాలకు వెళ్తారు.",
+					"kn": "ಮಕ್ಕಳು ಬಸ್‌ನಲ್ಲಿ ಶಾಲೆಗೆ ಹೋಗುತ್ತಾರೆ.",
+					"ml": "കുട്ടികൾ ബസിൽ സ്കൂളിലേക്ക് പോകുന്നു.",
+					"or": "ପିଲାମାନେ ବସ୍‌ରେ ସ୍କୁଲକୁ ଯାଆନ୍ତି.",
+					"as": "ল'ৰা-ছোৱালীবোৰ বাছেৰে স্কুললৈ যায়."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "listening"]
 		}
 	],
 	"exercises": [
 		{
 			"type": "conjugation",
 			"id": "a1-u6-ex1",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Use the four essential irregular verbs in the present (A1: can use high-frequency verbs to handle basic needs).",
+			"cardId": "a1-irr-etre",
+			"hint": "First-person singular of être is completely irregular.",
+			"coachNote": "Memorise je suis (silent final -s) for identity, nationality and profession.",
 			"verb": "être",
 			"pronoun": "je",
 			"prompt": "Conjugate « être »: Je ___ étudiant.",
 			"answer": "suis",
-			"accept": []
+			"accept": ["suis"]
 		},
 		{
 			"type": "conjugation",
 			"id": "a1-u6-ex2",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Use the four essential irregular verbs in the present (A1: can use high-frequency verbs to handle basic needs).",
+			"cardId": "a1-irr-aller",
+			"hint": "Unlike je vais, the nous form keeps the all- stem.",
+			"coachNote": "Aller is regular-looking only in nous allons and vous allez; all other forms start with v-.",
 			"verb": "aller",
 			"pronoun": "nous",
 			"prompt": "Conjugate « aller »: Nous ___ à Goa.",
 			"answer": "allons",
-			"accept": []
+			"accept": ["allons"]
 		},
 		{
 			"type": "mcq",
 			"id": "a1-u6-ex3",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Use the four essential irregular verbs in the present (A1: can use high-frequency verbs to handle basic needs).",
+			"cardId": "a1-irr-faim",
+			"hint": "Hunger, thirst and age pair with avoir rather than être.",
+			"coachNote": "Think of Hindi “मुझे भूख है”: French expresses hunger with the verb to have (j'ai faim).",
 			"prompt": "How do you say “I am hungry” in French?",
 			"options": ["J'ai faim", "Je suis faim", "Je fais faim", "Je vais faim"],
 			"answerIndex": 0,
-			"explanation": "French uses avoir for hunger: « j'ai faim » (I have hunger). « je suis faim » is a classic mistake."
+			"explanation": "French uses avoir for hunger: « j'ai faim » (I have hunger). « je suis faim » is a classic error."
 		},
 		{
 			"type": "cloze",
 			"id": "a1-u6-ex4",
-			"cardId": "a1-irr-avoir",
-			"hint": "Age uses avoir (il/elle form), not être.",
-			"coachNote": "Use the four essential irregular verbs in the present (A1: can use high-frequency verbs to handle basic needs).",
-			"text": "Priya is 20 years old: « Elle {{}} vingt ans. »",
+			"cardId": "a1-irr-avoir-ans",
+			"hint": "Use the third-person singular form of avoir for age.",
+			"coachNote": "For il/elle/on, avoir becomes a (no accent). With an accent, à means to or at.",
+			"text": "Ananya is 20 years old: « Elle {{}} vingt ans. »",
 			"answer": "a",
 			"accept": ["a"],
 			"rubricRules": [
 				{
 					"id": "age-etre-ans",
 					"match": "\\bje suis (\\d+ )?ans\\b",
-					"hint": "Age uses avoir in French: say “j’ai vingt ans”, not “je suis … ans”.",
+					"hint": "Age uses avoir in French: say “j'ai vingt ans”, not “je suis … ans”.",
 					"hintByLang": {
-						"hi": "फ़्रेंच में उम्र के लिए avoir इस्तेमाल होता है: “j’ai vingt ans”, “je suis … ans” नहीं।"
+						"hi": "फ़्रेंच में उम्र के लिए avoir इस्तेमाल होता है: “j'ai vingt ans”, “je suis … ans” नहीं।"
 					},
 					"severity": "correction"
 				}
@@ -249,18 +692,23 @@
 			"type": "translation",
 			"id": "a1-u6-ex5",
 			"cardId": "a1-irr-aller",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Use the four essential irregular verbs in the present (A1: can use high-frequency verbs to handle basic needs).",
+			"hint": "Combine je vais with the contraction au (à + le) before marché.",
+			"coachNote": "Do not write à le marché — à + le always merges into au before masculine singular nouns.",
 			"prompt": "I am going to the market.",
 			"direction": "en-fr",
 			"answer": "Je vais au marché",
-			"accept": ["je vais au marche", "je vais au marché"]
+			"accept": [
+				"je vais au marche",
+				"je vais au marché",
+				"je vais au marche.",
+				"je vais au marché."
+			]
 		},
 		{
 			"type": "matching",
 			"id": "a1-u6-ex6",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Use the four essential irregular verbs in the present (A1: can use high-frequency verbs to handle basic needs).",
+			"hint": "Match each infinitive to its core English meaning.",
+			"coachNote": "Keep all four high-frequency infinitives clear before practising their conjugated stems.",
 			"prompt": "Match each verb to its meaning.",
 			"pairs": [
 				{
@@ -280,6 +728,99 @@
 					"right": "to do/make"
 				}
 			]
+		},
+		{
+			"type": "conjugation",
+			"id": "a1-u6-ex7",
+			"cardId": "a1-irr-faire",
+			"hint": "Faire does not end in -ez for vous; it is a short irregular form.",
+			"coachNote": "Watch this famous trap: vous faites (never *faisez), just like vous êtes and vous dites.",
+			"verb": "faire",
+			"pronoun": "vous",
+			"prompt": "Conjugate « faire »: Vous ___ du sport le dimanche ?",
+			"answer": "faites",
+			"accept": ["faites"]
+		},
+		{
+			"type": "conjugation",
+			"id": "a1-u6-ex8",
+			"cardId": "a1-irr-avoir",
+			"hint": "Third-person plural of avoir rhymes with vont and sont.",
+			"coachNote": "Notice the rhyme trio: ils sont (être), ils ont (avoir), ils vont (aller), ils font (faire).",
+			"verb": "avoir",
+			"pronoun": "ils",
+			"prompt": "Conjugate « avoir »: Ils ___ deux frères.",
+			"answer": "ont",
+			"accept": ["ont"]
+		},
+		{
+			"type": "cloze",
+			"id": "a1-u6-ex9",
+			"cardId": "a1-irr-chaud",
+			"hint": "Use the nous form of avoir to express feeling hot.",
+			"coachNote": "Heat and cold use avoir for people: nous avons chaud (we feel hot).",
+			"text": "En mai à Nagpur, nous {{}} très chaud.",
+			"answer": "avons",
+			"accept": ["avons"]
+		},
+		{
+			"type": "reorder",
+			"id": "a1-u6-ex10",
+			"cardId": "a1-irr-ecole",
+			"hint": "Subject first, then vont, destination à l'école, and transport en bus.",
+			"coachNote": "Use vont (from aller) for plural subjects like les enfants, and en before bus with no article.",
+			"prompt": "Build: “The children go to school by bus.”",
+			"words": ["Les", "enfants", "vont", "à", "l'école", "en", "bus"]
+		},
+		{
+			"type": "gender",
+			"id": "a1-u6-ex11",
+			"cardId": "a1-irr-sport",
+			"hint": "Look at the article inside « faire du sport »: du equals de + le.",
+			"coachNote": "du always reveals a masculine singular noun starting with a consonant, so le sport.",
+			"noun": "sport",
+			"answer": "masculine",
+			"articleStyle": "definite"
+		},
+		{
+			"type": "dictation",
+			"id": "a1-u6-ex12",
+			"cardId": "a1-irr-courses",
+			"hint": "Listen for the plural noun courses and the contraction au before marché.",
+			"coachNote": "In nous faisons, the ai is pronounced like a short schwa (fə.zɔ̃), not like fai in je fais.",
+			"audioText": "Nous faisons les courses au marché.",
+			"answer": "Nous faisons les courses au marché",
+			"accept": [
+				"nous faisons les courses au marche",
+				"nous faisons les courses au marché",
+				"nous faisons les courses au marche.",
+				"nous faisons les courses au marché."
+			]
+		},
+		{
+			"type": "mcq",
+			"id": "a1-u6-ex13",
+			"cardId": "a1-irr-enretard",
+			"hint": "Unlike hunger or cold, being late uses être.",
+			"coachNote": "Expressions with prepositions like en retard and d'accord pair with être: ils sont en retard.",
+			"prompt": "Which sentence correctly says “They are late”?",
+			"options": [
+				"Ils sont en retard",
+				"Ils ont en retard",
+				"Ils vont en retard",
+				"Ils font en retard"
+			],
+			"answerIndex": 0,
+			"explanation": "Being late is « être en retard », so third-person plural is « ils sont en retard »."
+		},
+		{
+			"type": "speak",
+			"id": "a1-u6-ex14",
+			"cardId": "a1-irr-soif",
+			"hint": "Pronounce soif with a clear final -f (swaf) and link vais au smoothly.",
+			"coachNote": "Linking je vais au sounds like /ʒə vɛ zo/, with the silent s of vais voiced as /z/ before au.",
+			"phrase": "J'ai soif et je vais au café.",
+			"audioText": "J'ai soif et je vais au café."
 		}
 	]
 }

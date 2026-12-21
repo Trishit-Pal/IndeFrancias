@@ -46,3 +46,38 @@ test('Speaking pack: a blob: model URL can be fetched in a worker (connect-src)'
 	await page.goto('/');
 	expect(await fetchInBlobWorker(page, 'blob')).toBe('ok');
 });
+
+test('page CSP forbids embedding and cross-origin form posts (frame-src, form-action)', async ({
+	page
+}) => {
+	const violations: string[] = [];
+	page.on('console', (msg) => {
+		if (/content security policy/i.test(msg.text())) violations.push(msg.text());
+	});
+	await page.goto('/');
+
+	const csp = await page
+		.locator('meta[http-equiv="content-security-policy" i]')
+		.getAttribute('content');
+	expect(csp).toContain("frame-src 'none'");
+	expect(csp).toContain("form-action 'self'");
+
+	// An injected iframe must be refused even for a same-origin target.
+	await page.evaluate(() => {
+		const frame = document.createElement('iframe');
+		frame.src = location.origin + '/';
+		document.body.append(frame);
+	});
+	await expect.poll(() => violations.some((v) => /frame-src/i.test(v))).toBe(true);
+
+	// A form pointed at another origin must not be submitted.
+	await page.evaluate(() => {
+		const form = document.createElement('form');
+		form.action = 'https://example.invalid/collect';
+		form.method = 'post';
+		document.body.append(form);
+		form.requestSubmit();
+	});
+	await expect.poll(() => violations.some((v) => /form-action/i.test(v))).toBe(true);
+	expect(page.url()).not.toContain('example.invalid');
+});

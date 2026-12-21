@@ -5,14 +5,15 @@
 	"title": "Les verbes en -er — Regular present tense",
 	"objective": "Describe everyday actions using regular -er verbs (A1: can describe habits and routines in simple terms).",
 	"bridge": {
-		"title": "Bridge from Hindi / English: one pattern for most verbs (and silent endings!)",
-		"body": "About 90% of French verbs end in **-er** and share ONE set of endings: je parl**e**, tu parl**es**, il/elle parl**e**, nous parl**ons**, vous parl**ez**, ils/elles parl**ent**. ⚠️ The **-ent** ending is SILENT: *ils parlent* sounds exactly like *il parle*. Hindi verbs also change with the subject (मैं बोलता/बोलती हूँ), so the idea of agreement is familiar — just learn this one French pattern.",
+		"title": "Bridge from Hindi / English: one pattern for most verbs (and silent endings)",
+		"body": "About 90% of French verbs end in **-er** and share one set of present-tense endings: je parl**e**, tu parl**es**, il/elle parl**e**, nous parl**ons**, vous parl**ez**, ils/elles parl**ent**. The **-e**, **-es**, and **-ent** endings are all silent, so *ils parlent* sounds identical to *il parle*. Hindi verbs also change with the subject (मैं बोलता / बोलती हूँ), so agreement is already familiar. One small spelling tip: verbs ending in **-ger** (*manger*, *voyager*) keep the **e** before **-ons** (**nous mangeons**, **nous voyageons**) to keep the soft /ʒ/ sound.",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"Les verbes en -er — Regular present tense\"?",
+			"prompt": "Why do you write « nous mangeons » instead of « nous mangons »?",
 			"options": [
-				"Focus on: one pattern for most verbs (and silent endings!)",
-				"Ignore grammar gender entirely",
-				"Only practise numbers, never verbs"
+				"The extra e keeps the g soft like /ʒ/ before -ons.",
+				"Every -er verb adds an extra e before -ons.",
+				"The extra e makes the ending silent like -ent.",
+				"It marks the past tense instead of the present."
 			],
 			"answerIndex": 0
 		}
@@ -28,33 +29,34 @@
 			"glosses": {
 				"hi": "बोलना",
 				"en": "to speak / to talk",
-				"bn": "বোলনা",
-				"mr": "बोलना",
-				"gu": "બોલના",
-				"pa": "ਬੋਲਨਾ",
+				"bn": "কথা বলা / বলা",
+				"mr": "बोलणे",
+				"gu": "બોલવું",
+				"pa": "ਬੋਲਣਾ",
 				"ta": "பேசுதல்",
-				"te": "మాట్లాడడం",
+				"te": "మాట్లాడటం",
 				"kn": "ಮಾತನಾಡುವುದು",
-				"ml": "സംസാരിക്കുക / മിണ്ടുക",
+				"ml": "സംസാരിക്കുക",
 				"or": "କହିବା / କଥା ହେବା",
 				"as": "কোৱা / কথা পতা"
 			},
+			"forms": ["parle", "parles", "parlons", "parlez", "parlent"],
 			"example": {
 				"french": "Je parle un peu français.",
 				"englishGloss": "I speak a little French.",
 				"glosses": {
-					"hi": "बोलना",
+					"hi": "मैं थोड़ी फ्रेंच बोलता हूँ।",
 					"en": "I speak a little French.",
-					"bn": "বোলনা",
-					"mr": "बोलना",
-					"gu": "બોલના",
-					"pa": "ਬੋਲਨਾ",
+					"bn": "আমি একটু ফরাসি বলি.",
+					"mr": "मी थोडे फ्रेंच बोलतो.",
+					"gu": "હું થોડું ફ્રેન્ચ બોલું છું.",
+					"pa": "ਮੈਂ ਥੋੜ੍ਹੀ ਫ੍ਰੈਂਚ ਬੋਲਦਾ ਹਾਂ.",
 					"ta": "நான் கொஞ்சம் பிரெஞ்சு பேசுகிறேன்.",
 					"te": "నేను కొంచెం ఫ్రెంచ్ మాట్లాడతాను.",
 					"kn": "ನಾನು ಸ್ವಲ್ಪ ಫ್ರೆಂಚ್ ಮಾತನಾಡುತ್ತೇನೆ.",
 					"ml": "ഞാൻ കുറച്ച് ഫ്രഞ്ച് സംസാരിക്കും.",
-					"or": "ମୁଁ ଟିକେ ଫରାସୀ କହେ।",
-					"as": "মই অলপ ফৰাচী কওঁ।"
+					"or": "ମୁଁ ଟିକେ ଫରାସୀ କହେ.",
+					"as": "মই অলপ ফৰাচী কওঁ."
 				}
 			},
 			"fauxAmi": false,
@@ -71,33 +73,34 @@
 			"glosses": {
 				"hi": "रहना (निवास करना)",
 				"en": "to live (somewhere)",
-				"bn": "রহনা (নি঵াস করনা)",
-				"mr": "रहना (निवास करना)",
-				"gu": "રહના (નિવાસ કરના)",
-				"pa": "ਰਹਨਾ (ਨਿਵਾਸ ਕਰਨਾ)",
-				"ta": "வாழ்தல்",
-				"te": "ఉండటం / నివాసం చేయడం",
-				"kn": "ವಾಸಿಸುವುದು / ನಿವಾಸ ಮಾಡುವುದು",
-				"ml": "താമസിക്കുക (എവിടെയെങ്കിലും)",
-				"or": "(କୌଣସି ସ୍ଥାନରେ) ରହିବା",
-				"as": "বাস কৰা (কোনো ঠাইত)"
+				"bn": "থাকা / বাস করা",
+				"mr": "राहणे (निवास करणे)",
+				"gu": "રહેવું (વસવું)",
+				"pa": "ਰਹਿਣਾ (ਵਸਣਾ)",
+				"ta": "வசித்தல் / வாழ்தல்",
+				"te": "నివసించడం / ఉండటం",
+				"kn": "ವಾಸಿಸುವುದು",
+				"ml": "താമസിക്കുക",
+				"or": "ରହିବା / ବାସ କରିବା",
+				"as": "থকা / বাস কৰা"
 			},
+			"forms": ["habite", "habites", "habitons", "habitez", "habitent"],
 			"example": {
 				"french": "J'habite à Hyderabad.",
 				"englishGloss": "I live in Hyderabad.",
 				"glosses": {
-					"hi": "रहना (निवास करना)",
+					"hi": "मैं हैदराबाद में रहता हूँ।",
 					"en": "I live in Hyderabad.",
-					"bn": "রহনা (নি঵াস করনা)",
-					"mr": "रहना (निवास करना)",
-					"gu": "રહના (નિવાસ કરના)",
-					"pa": "ਰਹਨਾ (ਨਿਵਾਸ ਕਰਨਾ)",
-					"ta": "நான் Hyderabad-இல் வாழ்கிறேன்.",
-					"te": "నేను Hyderabad-లో ఉంటాను.",
-					"kn": "ನಾನು Hyderabad-ನಲ್ಲಿ ವಾಸಿಸುತ್ತೇನೆ.",
+					"bn": "আমি হায়দ্রাবাদে থাকি.",
+					"mr": "मी हैदराबादमध्ये राहतो.",
+					"gu": "હું હૈદરાબાદમાં રહું છું.",
+					"pa": "ਮੈਂ ਹੈਦਰਾਬਾਦ ਵਿੱਚ ਰਹਿੰਦਾ ਹਾਂ.",
+					"ta": "நான் ஹைதராபாத்தில் வசிக்கிறேன்.",
+					"te": "నేను హైదరాబాద్‌లో ఉంటాను.",
+					"kn": "ನಾನು ಹೈದರಾಬಾದ್‌ನಲ್ಲಿ ವಾಸಿಸುತ್ತೇನೆ.",
 					"ml": "ഞാൻ ഹൈദരാബാദിൽ താമസിക്കുന്നു.",
-					"or": "ମୁଁ ହାଇଦ୍ରାବାଦରେ ରହେ।",
-					"as": "মই হায়দৰাবাদত থাকোঁ।"
+					"or": "ମୁଁ ହାଇଦ୍ରାବାଦରେ ରହେ.",
+					"as": "মই হায়দৰাবাদত থাকোঁ."
 				}
 			},
 			"fauxAmi": false,
@@ -114,10 +117,10 @@
 			"glosses": {
 				"hi": "काम करना",
 				"en": "to work",
-				"bn": "কাম করনা",
-				"mr": "काम करना",
-				"gu": "કામ કરના",
-				"pa": "ਕਾਮ ਕਰਨਾ",
+				"bn": "কাজ করা",
+				"mr": "काम करणे",
+				"gu": "કામ કરવું",
+				"pa": "ਕੰਮ ਕਰਨਾ",
 				"ta": "வேலை செய்தல்",
 				"te": "పని చేయడం",
 				"kn": "ಕೆಲಸ ಮಾಡುವುದು",
@@ -125,22 +128,23 @@
 				"or": "କାମ କରିବା",
 				"as": "কাম কৰা"
 			},
+			"forms": ["travaille", "travailles", "travaillons", "travaillez", "travaillent"],
 			"example": {
-				"french": "Arjun travaille dans une banque.",
-				"englishGloss": "Arjun works in a bank.",
+				"french": "Kabir travaille dans une banque.",
+				"englishGloss": "Kabir works in a bank.",
 				"glosses": {
-					"hi": "काम करना",
-					"en": "Arjun works in a bank.",
-					"bn": "কাম করনা",
-					"mr": "काम करना",
-					"gu": "કામ કરના",
-					"pa": "ਕਾਮ ਕਰਨਾ",
-					"ta": "அர்ஜுன் ஒரு வங்கியில் வேலை செய்கிறான்.",
-					"te": "Arjun ఒక బ్యాంకులో పని చేస్తాడు.",
-					"kn": "Arjun ಒಂದು ಬ್ಯಾಂಕಿನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತಾನೆ.",
-					"ml": "അർജുൻ ഒരു ബാങ്കിൽ ജോലി ചെയ്യുന്നു.",
-					"or": "ଅର୍ଜୁନ ଗୋଟିଏ ବ୍ୟାଙ୍କରେ କାମ କରେ।",
-					"as": "অৰ্জুনে এখন বেংকত কাম কৰে।"
+					"hi": "कबीर एक बैंक में काम करता है।",
+					"en": "Kabir works in a bank.",
+					"bn": "কবীর একটি ব্যাঙ্কে কাজ করে.",
+					"mr": "कबीर एका बँकेत काम करतो.",
+					"gu": "કબીર એક બેંકમાં કામ કરે છે.",
+					"pa": "ਕਬੀਰ ਇੱਕ ਬੈਂਕ ਵਿੱਚ ਕੰਮ ਕਰਦਾ ਹੈ.",
+					"ta": "கபீர் ஒரு வங்கியில் வேலை செய்கிறான்.",
+					"te": "కబీర్ ఒక బ్యాంకులో పని చేస్తాడు.",
+					"kn": "ಕಬೀರ್ ಒಂದು ಬ್ಯಾಂಕಿನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತಾನೆ.",
+					"ml": "കബീർ ഒരു ബാങ്കിൽ ജോലി ചെയ്യുന്നു.",
+					"or": "କବୀର ଗୋଟିଏ ବ୍ୟାଙ୍କରେ କାମ କରେ.",
+					"as": "কবীৰে এখন বেংকত কাম কৰে."
 				}
 			},
 			"fauxAmi": false,
@@ -157,33 +161,34 @@
 			"glosses": {
 				"hi": "देखना",
 				"en": "to watch / to look at",
-				"bn": "দেখনা",
-				"mr": "देखना",
-				"gu": "દેખના",
-				"pa": "ਦੇਖਨਾ",
+				"bn": "দেখা",
+				"mr": "पाहणे / बघणे",
+				"gu": "જોવું",
+				"pa": "ਵੇਖਣਾ",
 				"ta": "பார்த்தல்",
-				"te": "చూడడం",
+				"te": "చూడటం",
 				"kn": "ನೋಡುವುದು",
 				"ml": "കാണുക / നോക്കുക",
 				"or": "ଦେଖିବା / ଚାହିଁବା",
-				"as": "চোৱা / দৃষ্টি দিয়া"
+				"as": "চোৱা"
 			},
+			"forms": ["regarde", "regardes", "regardons", "regardez", "regardent"],
 			"example": {
 				"french": "Nous regardons un film hindi.",
 				"englishGloss": "We watch a Hindi film.",
 				"glosses": {
-					"hi": "देखना",
+					"hi": "हम एक हिंदी फ़िल्म देखते हैं।",
 					"en": "We watch a Hindi film.",
-					"bn": "দেখনা",
-					"mr": "देखना",
-					"gu": "દેખના",
-					"pa": "ਦੇਖਨਾ",
+					"bn": "আমরা একটি হিন্দি সিনেমা দেখি.",
+					"mr": "आम्ही एक हिंदी चित्रपट पाहतो.",
+					"gu": "અમે એક હિન્દી ફિલ્મ જોઈએ છીએ.",
+					"pa": "ਅਸੀਂ ਇੱਕ ਹਿੰਦੀ ਫ਼ਿਲਮ ਵੇਖਦੇ ਹਾਂ.",
 					"ta": "நாங்கள் ஒரு ஹிந்தி திரைப்படம் பார்க்கிறோம்.",
-					"te": "మేము ఒక హిందీ సినిమా చూస్తాం.",
-					"kn": "ನಾವು ಒಂದು ಹಿಂದಿ ಚಿತ್ರ ನೋಡುತ್ತೇವೆ.",
+					"te": "మేము ఒక హిందీ సినిమా చూస్తాము.",
+					"kn": "ನಾವು ಒಂದು ಹಿಂದಿ ಚಲನಚಿತ್ರ ನೋಡುತ್ತೇವೆ.",
 					"ml": "ഞങ്ങൾ ഒരു ഹിന്ദി സിനിമ കാണുന്നു.",
-					"or": "ଆମେ ଗୋଟିଏ ହିନ୍ଦୀ ସିନେମା ଦେଖୁ।",
-					"as": "আমি এখন হিন্দী চিনেমা চাওঁ।"
+					"or": "ଆମେ ଗୋଟିଏ ହିନ୍ଦୀ ସିନେମା ଦେଖୁ.",
+					"as": "আমি এখন হিন্দী চিনেমা চাওঁ."
 				}
 			},
 			"fauxAmi": false,
@@ -200,106 +205,669 @@
 			"glosses": {
 				"hi": "पढ़ाई करना",
 				"en": "to study",
-				"bn": "পঢ়াঈ করনা",
-				"mr": "पढ़ाई करना",
-				"gu": "પઢ઼ાઈ કરના",
-				"pa": "ਪਢ़ਾਈ ਕਰਨਾ",
+				"bn": "পড়াশোনা করা",
+				"mr": "अभ्यास करणे",
+				"gu": "અભ્યાસ કરવો",
+				"pa": "ਪੜ੍ਹਾਈ ਕਰਨਾ",
 				"ta": "படித்தல்",
 				"te": "చదువుకోవడం",
-				"kn": "ಓದುವುದು",
+				"kn": "ಅಧ್ಯಯನ ಮಾಡುವುದು",
 				"ml": "പഠിക്കുക",
 				"or": "ପଢ଼ିବା",
 				"as": "পঢ়া / অধ্যয়ন কৰা"
 			},
+			"forms": ["étudie", "étudies", "étudions", "étudiez", "étudient"],
 			"example": {
-				"french": "Priya étudie à Delhi.",
-				"englishGloss": "Priya studies in Delhi.",
+				"french": "Kavya étudie à Delhi.",
+				"englishGloss": "Kavya studies in Delhi.",
 				"glosses": {
-					"hi": "पढ़ाई करना",
-					"en": "Priya studies in Delhi.",
-					"bn": "পঢ়াঈ করনা",
-					"mr": "पढ़ाई करना",
-					"gu": "પઢ઼ાઈ કરના",
-					"pa": "ਪਢ़ਾਈ ਕਰਨਾ",
-					"ta": "Priya Delhi-இல் படிக்கிறாள்.",
-					"te": "Priya Delhi-లో చదువుతుంది.",
-					"kn": "Priya Delhi-ನಲ್ಲಿ ಓದುತ್ತಾಳೆ.",
-					"ml": "പ്രിയ ഡൽഹിയിൽ പഠിക്കുന്നു.",
-					"or": "ପ୍ରିୟା ଦିଲ୍ଲୀରେ ପଢ଼େ।",
-					"as": "প্ৰিয়াই দিল্লীত পঢ়ে।"
+					"hi": "काव्या दिल्ली में पढ़ती है।",
+					"en": "Kavya studies in Delhi.",
+					"bn": "কাব্যা দিল্লিতে পড়াশোনা করে.",
+					"mr": "काव्या दिल्लीमध्ये अभ्यास करते.",
+					"gu": "કાવ્યા દિલ્હીમાં અભ્યાસ કરે છે.",
+					"pa": "ਕਾਵਿਆ ਦਿੱਲੀ ਵਿੱਚ ਪੜ੍ਹਦੀ ਹੈ.",
+					"ta": "காவ்யா டெல்லியில் படிக்கிறாள்.",
+					"te": "కావ్య ఢిల్లీలో చదువుతుంది.",
+					"kn": "ಕಾವ್ಯಾ ದೆಹಲಿಯಲ್ಲಿ ಓದುತ್ತಾಳೆ.",
+					"ml": "കാവ്യ ഡൽഹിയിൽ പഠിക്കുന്നു.",
+					"or": "କାବ୍ୟା ଦିଲ୍ଲୀରେ ପଢ଼େ.",
+					"as": "কাব্যাই দিল্লীত পঢ়ে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A1",
 			"skills": ["reading"]
+		},
+		{
+			"id": "a1-verb-ecouter",
+			"french": "écouter",
+			"gender": "none",
+			"ipa": "e.ku.te",
+			"hindiGloss": "सुनना",
+			"englishGloss": "to listen to",
+			"glosses": {
+				"hi": "सुनना",
+				"en": "to listen to",
+				"bn": "শোনা",
+				"mr": "ऐकणे",
+				"gu": "સાંભળવું",
+				"pa": "ਸੁਣਨਾ",
+				"ta": "கேட்டல்",
+				"te": "వినడం",
+				"kn": "ಆಲಿಸುವುದು / ಕೇಳುವುದು",
+				"ml": "കേൾക്കുക",
+				"or": "ଶୁଣିବା",
+				"as": "শুনা"
+			},
+			"forms": ["écoute", "écoutes", "écoutons", "écoutez", "écoutent"],
+			"example": {
+				"french": "Diya écoute de la musique tamoule.",
+				"englishGloss": "Diya listens to Tamil music.",
+				"glosses": {
+					"hi": "दिया तमिल संगीत सुनती है।",
+					"en": "Diya listens to Tamil music.",
+					"bn": "দিয়া তামিল গান শোনে.",
+					"mr": "दिया तमिळ संगीत ऐकते.",
+					"gu": "દિયા તમિળ સંગીત સાંભળે છે.",
+					"pa": "ਦੀਆ ਤਮਿਲ ਸੰਗੀਤ ਸੁਣਦੀ ਹੈ.",
+					"ta": "தியா தமிழ் இசை கேட்கிறாள்.",
+					"te": "దియా తమిళ సంగీతం వింటుంది.",
+					"kn": "ದಿಯಾ ತಮಿಳು ಸಂಗೀತ ಕೇಳುತ್ತಾಳೆ.",
+					"ml": "ദിയ തമിഴ് സംഗീതം കേൾക്കുന്നു.",
+					"or": "ଦିଆ ତାମିଲ ସଙ୍ଗୀତ ଶୁଣେ.",
+					"as": "দিয়াই তামিল সংগীত শুনে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["listening", "reading"]
+		},
+		{
+			"id": "a1-verb-manger",
+			"french": "manger",
+			"gender": "none",
+			"ipa": "mɑ̃.ʒe",
+			"hindiGloss": "खाना",
+			"englishGloss": "to eat",
+			"glosses": {
+				"hi": "खाना",
+				"en": "to eat",
+				"bn": "খাওয়া",
+				"mr": "खाणे",
+				"gu": "ખાવું",
+				"pa": "ਖਾਣਾ",
+				"ta": "சாப்பிடுதல்",
+				"te": "తినడం",
+				"kn": "ತಿನ್ನುವುದು",
+				"ml": "കഴിക്കുക",
+				"or": "ଖାଇବା",
+				"as": "খোৱা"
+			},
+			"forms": ["mange", "manges", "mangeons", "mangez", "mangent"],
+			"example": {
+				"french": "Nous mangeons ensemble à la cantine.",
+				"englishGloss": "We eat together at the canteen.",
+				"glosses": {
+					"hi": "हम कैंटीन में साथ खाना खाते हैं।",
+					"en": "We eat together at the canteen.",
+					"bn": "আমরা ক্যান্টিনে একসাথে খাই.",
+					"mr": "आम्ही कॅन्टीनमध्ये एकत्र जेवतो.",
+					"gu": "અમે કેન્ટીનમાં સાથે જમીએ છીએ.",
+					"pa": "ਅਸੀਂ ਕੰਟੀਨ ਵਿੱਚ ਇਕੱਠੇ ਖਾਂਦੇ ਹਾਂ.",
+					"ta": "நாங்கள் உணவகத்தில் ஒன்றாகச் சாப்பிடுகிறோம்.",
+					"te": "మేము క్యాంటీన్‌లో కలిసి తింటాము.",
+					"kn": "ನಾವು ಕ್ಯಾಂಟೀನ್‌ನಲ್ಲಿ ಒಟ್ಟಿಗೆ ಊಟ ಮಾಡುತ್ತೇವೆ.",
+					"ml": "ഞങ്ങൾ കാൻ്റീനിൽ ഒരുമിച്ച് ഭക്ഷണം കഴിക്കുന്നു.",
+					"or": "ଆମେ କ୍ୟାଣ୍ଟିନରେ ଏକାଠି ଖାଉ.",
+					"as": "আমি কেণ্টিনত একেলগে খাওঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenProduction", "writing"]
+		},
+		{
+			"id": "a1-verb-marcher",
+			"french": "marcher",
+			"gender": "none",
+			"ipa": "maʁ.ʃe",
+			"hindiGloss": "चलना / पैदल जाना",
+			"englishGloss": "to walk",
+			"glosses": {
+				"hi": "चलना / पैदल जाना",
+				"en": "to walk",
+				"bn": "হাঁটা",
+				"mr": "चालणे",
+				"gu": "ચાલવું",
+				"pa": "ਤੁਰਨਾ",
+				"ta": "நடத்தல்",
+				"te": "నడవడం",
+				"kn": "ನಡೆಯುವುದು",
+				"ml": "നടക്കുക",
+				"or": "ଚାଲିବା",
+				"as": "খোজ কঢ়া"
+			},
+			"forms": ["marche", "marches", "marchons", "marchez", "marchent"],
+			"example": {
+				"french": "Dev marche dans le parc chaque matin.",
+				"englishGloss": "Dev walks in the park every morning.",
+				"glosses": {
+					"hi": "देव हर सुबह पार्क में टहलता है।",
+					"en": "Dev walks in the park every morning.",
+					"bn": "দেব প্রতিদিন সকালে পার্কে হাঁটে.",
+					"mr": "देव दररोज सकाळी उद्यानात चालतो.",
+					"gu": "દેવ દરરોજ સવારે બગીચામાં ચાલે છે.",
+					"pa": "ਦੇਵ ਹਰ ਸਵੇਰ ਪਾਰਕ ਵਿੱਚ ਸੈਰ ਕਰਦਾ ਹੈ.",
+					"ta": "தேவ் தினமும் காலையில் பூங்காவில் நடக்கிறான்.",
+					"te": "దేవ్ ప్రతిరోజూ ఉదయం పార్కులో నడుస్తాడు.",
+					"kn": "ದೇವ್ ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ಉದ್ಯಾನದಲ್ಲಿ ನಡೆಯುತ್ತಾನೆ.",
+					"ml": "ദേവ് എല്ലാ ദിവസവും രാവിലെ പാർക്കിൽ നടക്കുന്നു.",
+					"or": "ଦେବ ପ୍ରତିଦିନ ସକାଳେ ପାର୍କରେ ଚାଲେ.",
+					"as": "দেৱে প্ৰতিদিনে ৰাতিপুৱা উদ্যানত খোজ কাঢ়ে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a1-verb-chercher",
+			"french": "chercher",
+			"gender": "none",
+			"ipa": "ʃɛʁ.ʃe",
+			"hindiGloss": "ढूँढना / खोजना",
+			"englishGloss": "to look for",
+			"glosses": {
+				"hi": "ढूँढना / खोजना",
+				"en": "to look for",
+				"bn": "খোঁজা",
+				"mr": "शोधणे",
+				"gu": "શોધવું",
+				"pa": "ਲੱਭਣਾ",
+				"ta": "தேடுதல்",
+				"te": "వెతకడం",
+				"kn": "ಹುಡುಕುವುದು",
+				"ml": "തിരയുക",
+				"or": "ଖୋଜିବା",
+				"as": "বিচৰা"
+			},
+			"forms": ["cherche", "cherches", "cherchons", "cherchez", "cherchent"],
+			"example": {
+				"french": "Zoya cherche son carnet bleu.",
+				"englishGloss": "Zoya looks for her blue notebook.",
+				"glosses": {
+					"hi": "ज़ोया अपनी नीली नोटबुक ढूँढ रही है।",
+					"en": "Zoya looks for her blue notebook.",
+					"bn": "জোয়া তার নীল নোটবুকটি খুঁজছে.",
+					"mr": "झोया तिची निळी वही शोधत आहे.",
+					"gu": "ઝોયા તેની વાદળી નોટબુક શોધી રહી છે.",
+					"pa": "ਜ਼ੋਇਆ ਆਪਣੀ ਨੀਲੀ ਕਾਪੀ ਲੱਭ ਰਹੀ ਹੈ.",
+					"ta": "ஜோயா தனது நீல நோட்புக்கைத் தேடுகிறாள்.",
+					"te": "జోయా తన నీలి నోట్‌బుక్ కోసం వెతుకుతోంది.",
+					"kn": "ಜೋಯಾ ತನ್ನ ನೀಲಿ ನೋಟ್‌ಬುಕ್ ಹುಡುಕುತ್ತಿದ್ದಾಳೆ.",
+					"ml": "സോയ തൻ്റെ നീല നോട്ട്ബുക്ക് തിരയുകയാണ്.",
+					"or": "ଜୋୟା ତା'ର ନୀଳ ଖାତା ଖୋଜୁଛି.",
+					"as": "জয়াই তাইৰ নীলা টোকাবহীখন বিচাৰি আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "spokenInteraction"]
+		},
+		{
+			"id": "a1-verb-trouver",
+			"french": "trouver",
+			"gender": "none",
+			"ipa": "tʁu.ve",
+			"hindiGloss": "पाना / मिल जाना",
+			"englishGloss": "to find",
+			"glosses": {
+				"hi": "पाना / मिल जाना",
+				"en": "to find",
+				"bn": "খুঁজে পাওয়া",
+				"mr": "सापडणे / मिळणे",
+				"gu": "મળવું / શોધી કાઢવું",
+				"pa": "ਲੱਭ ਜਾਣਾ / ਮਿਲਣਾ",
+				"ta": "கண்டுபிடித்தல்",
+				"te": "కనుగొనడం",
+				"kn": "ಕಂಡುಹಿಡಿಯುವುದು",
+				"ml": "കണ്ടെത്തുക",
+				"or": "ପାଇବା / ଖୋଜି ପାଇବା",
+				"as": "বিচাৰি পোৱা"
+			},
+			"forms": ["trouve", "trouves", "trouvons", "trouvez", "trouvent"],
+			"example": {
+				"french": "Elle trouve la gare facilement.",
+				"englishGloss": "She finds the station easily.",
+				"glosses": {
+					"hi": "उसे स्टेशन आसानी से मिल जाता है।",
+					"en": "She finds the station easily.",
+					"bn": "সে সহজেই স্টেশনটি খুঁজে পায়.",
+					"mr": "तिला स्टेशन सहज सापडते.",
+					"gu": "તેને સ્ટેશન સહેલાઈથી મળી જાય છે.",
+					"pa": "ਉਸਨੂੰ ਸਟੇਸ਼ਨ ਆਸਾਨੀ ਨਾਲ ਲੱਭ ਜਾਂਦਾ ਹੈ.",
+					"ta": "அவள் நிலையத்தை எளிதாகக் கண்டுபிடிக்கிறாள்.",
+					"te": "ఆమె స్టేషన్‌ను సులభంగా కనుగొంటుంది.",
+					"kn": "ಅವಳು ನಿಲ್ದಾಣವನ್ನು ಸುಲಭವಾಗಿ ಕಂಡುಹಿಡಿಯುತ್ತಾಳೆ.",
+					"ml": "അവൾക്ക് സ്റ്റേഷൻ എളുപ്പത്തിൽ കണ്ടെത്താനാകുന്നു.",
+					"or": "ସେ ଷ୍ଟେସନଟି ସହଜରେ ପାଇଯାଏ.",
+					"as": "তাই সহজেই ষ্টেচনটো বিচাৰি পায়."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a1-verb-jouer",
+			"french": "jouer",
+			"gender": "none",
+			"ipa": "ʒwe",
+			"hindiGloss": "खेलना",
+			"englishGloss": "to play",
+			"glosses": {
+				"hi": "खेलना",
+				"en": "to play",
+				"bn": "খেলা",
+				"mr": "खेळणे",
+				"gu": "રમવું",
+				"pa": "ਖੇਡਣਾ",
+				"ta": "விளையாடுதல்",
+				"te": "ఆడటం",
+				"kn": "ಆಡುವುದು",
+				"ml": "കളിക്കുക",
+				"or": "ଖେଳିବା",
+				"as": "খেলা"
+			},
+			"forms": ["joue", "joues", "jouons", "jouez", "jouent"],
+			"example": {
+				"french": "Les enfants jouent au cricket.",
+				"englishGloss": "The children play cricket.",
+				"glosses": {
+					"hi": "बच्चे क्रिकेट खेलते हैं।",
+					"en": "The children play cricket.",
+					"bn": "বাচ্চারা ক্রিকেট খেলে.",
+					"mr": "मुले क्रिकेट खेळतात.",
+					"gu": "બાળકો ક્રિકેટ રમે છે.",
+					"pa": "ਬੱਚੇ ਕ੍ਰਿਕਟ ਖੇਡਦੇ ਹਨ.",
+					"ta": "குழந்தைகள் கிரிக்கெட் விளையாடுகிறார்கள்.",
+					"te": "పిల్లలు క్రికెట్ ఆడతారు.",
+					"kn": "ಮಕ್ಕಳು ಕ್ರಿಕೆಟ್ ಆಡುತ್ತಾರೆ.",
+					"ml": "കുട്ടികൾ ക്രിക്കറ്റ് കളിക്കുന്നു.",
+					"or": "ପିଲାମାନେ କ୍ରିକେଟ ଖେଳନ୍ତି.",
+					"as": "ল'ৰা-ছোৱালীহঁতে ক্ৰিকেট খেলে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["listening", "spokenProduction"]
+		},
+		{
+			"id": "a1-verb-voyager",
+			"french": "voyager",
+			"gender": "none",
+			"ipa": "vwa.ja.ʒe",
+			"hindiGloss": "यात्रा करना",
+			"englishGloss": "to travel",
+			"glosses": {
+				"hi": "यात्रा करना",
+				"en": "to travel",
+				"bn": "ভ্রমণ করা",
+				"mr": "प्रवास करणे",
+				"gu": "પ્રવાસ કરવો",
+				"pa": "ਸਫ਼ਰ ਕਰਨਾ",
+				"ta": "பயணம் செய்தல்",
+				"te": "ప్రయాణం చేయడం",
+				"kn": "ಪ್ರಯಾಣ ಮಾಡುವುದು",
+				"ml": "യാത്ര ചെയ്യുക",
+				"or": "ଭ୍ରମଣ କରିବା / ଯାତ୍ରା କରିବା",
+				"as": "ভ্ৰমণ কৰা"
+			},
+			"forms": ["voyage", "voyages", "voyageons", "voyagez", "voyagent"],
+			"example": {
+				"french": "Nous voyageons souvent en train.",
+				"englishGloss": "We often travel by train.",
+				"glosses": {
+					"hi": "हम अक्सर ट्रेन से यात्रा करते हैं।",
+					"en": "We often travel by train.",
+					"bn": "আমরা প্রায়ই ট্রেনে ভ্রমণ করি.",
+					"mr": "आम्ही अनेकदा रेल्वेने प्रवास करतो.",
+					"gu": "અમે વારંવાર ટ્રેનમાં મુસાફરી કરીએ છીએ.",
+					"pa": "ਅਸੀਂ ਅਕਸਰ ਰੇਲਗੱਡੀ ਰਾਹੀਂ ਸਫ਼ਰ ਕਰਦੇ ਹਾਂ.",
+					"ta": "நாங்கள் அடிக்கடி ரயிலில் பயணம் செய்கிறோம்.",
+					"te": "మేము తరచుగా రైలులో ప్రయాణం చేస్తాము.",
+					"kn": "ನಾವು ಆಗಾಗ್ಗೆ ರೈಲಿನಲ್ಲಿ ಪ್ರಯಾಣಿಸುತ್ತೇವೆ.",
+					"ml": "ഞങ്ങൾ പലപ്പോഴും ട്രെയിനിൽ യാത്ര ചെയ്യുന്നു.",
+					"or": "ଆମେ ପ୍ରାୟତଃ ଟ୍ରେନରେ ଯାତ୍ରା କରୁ.",
+					"as": "আমি প্ৰায়ে ৰে'লেৰে ভ্ৰমণ কৰোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenProduction", "writing"]
+		},
+		{
+			"id": "a1-verb-arriver",
+			"french": "arriver",
+			"gender": "none",
+			"ipa": "a.ʁi.ve",
+			"hindiGloss": "पहुँचना / आना",
+			"englishGloss": "to arrive",
+			"glosses": {
+				"hi": "पहुँचना / आना",
+				"en": "to arrive",
+				"bn": "পৌঁছানো",
+				"mr": "पोहोचणे",
+				"gu": "પહોંચવું",
+				"pa": "ਪਹੁੰਚਣਾ",
+				"ta": "வருகை தருதல் / அடைதல்",
+				"te": "చేరుకోవడం",
+				"kn": "ತಲುಪುವುದು",
+				"ml": "എത്തുക",
+				"or": "ପହଞ୍ଚିବା",
+				"as": "আহি পোৱা"
+			},
+			"forms": ["arrive", "arrives", "arrivons", "arrivez", "arrivent"],
+			"example": {
+				"french": "Le train arrive à huit heures.",
+				"englishGloss": "The train arrives at eight o'clock.",
+				"glosses": {
+					"hi": "ट्रेन आठ बजे पहुँचती है।",
+					"en": "The train arrives at eight o'clock.",
+					"bn": "ট্রেনটি আটটায় পৌঁছায়.",
+					"mr": "रेल्वे आठ वाजता पोहोचते.",
+					"gu": "ટ્રેન આઠ વાગ્યે પહોંચે છે.",
+					"pa": "ਰੇਲਗੱਡੀ ਅੱਠ ਵਜੇ ਪਹੁੰਚਦੀ ਹੈ.",
+					"ta": "ரயில் எட்டு மணிக்கு வருகிறது.",
+					"te": "రైలు ఎనిమిది గంటలకు చేరుకుంటుంది.",
+					"kn": "ರೈಲು ಎಂಟು ಗಂಟೆಗೆ ತಲುಪುತ್ತದೆ.",
+					"ml": "ട്രെയിൻ എട്ട് മണിക്ക് എത്തുന്നു.",
+					"or": "ଟ୍ରେନଟି ଆଠଟାରେ ପହଞ୍ଚେ.",
+					"as": "ৰে'লখন আঠ বজাত আহি পায়."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["listening", "reading"]
+		},
+		{
+			"id": "a1-verb-donner",
+			"french": "donner",
+			"gender": "none",
+			"ipa": "dɔ.ne",
+			"hindiGloss": "देना",
+			"englishGloss": "to give",
+			"glosses": {
+				"hi": "देना",
+				"en": "to give",
+				"bn": "দেওয়া",
+				"mr": "देणे",
+				"gu": "આપવું",
+				"pa": "ਦੇਣਾ",
+				"ta": "கொடுத்தல்",
+				"te": "ఇవ్వడం",
+				"kn": "ಕೊಡುವುದು",
+				"ml": "നൽകുക / കൊടുക്കുക",
+				"or": "ଦେବା",
+				"as": "দিয়া"
+			},
+			"forms": ["donne", "donnes", "donnons", "donnez", "donnent"],
+			"example": {
+				"french": "Farhan donne son numéro à Sneha.",
+				"englishGloss": "Farhan gives his number to Sneha.",
+				"glosses": {
+					"hi": "फ़रहान स्नेहा को अपना नंबर देता है।",
+					"en": "Farhan gives his number to Sneha.",
+					"bn": "ফারহান স্নেহাকে তার নম্বর দেয়.",
+					"mr": "फरहान स्नेहाला त्याचा नंबर देतो.",
+					"gu": "ફરહાન સ્નેહાને તેનો નંબર આપે છે.",
+					"pa": "ਫ਼ਰਹਾਨ ਸਨੇਹਾ ਨੂੰ ਆਪਣਾ ਨੰਬਰ ਦਿੰਦਾ ਹੈ.",
+					"ta": "ஃபர்ஹான் ஸ்னேகாவிடம் தன் எண்ணைக் கொடுக்கிறான்.",
+					"te": "ఫర్హాన్ స్నేహాకు తన నంబర్ ఇస్తాడు.",
+					"kn": "ಫರ್ಹಾನ್ ಸ್ನೇಹಾಗೆ ತನ್ನ ಸಂಖ್ಯೆ ನೀಡುತ್ತಾನೆ.",
+					"ml": "ഫർഹാൻ സ്നേഹയ്ക്ക് തൻ്റെ നമ്പർ നൽകുന്നു.",
+					"or": "ଫରହାନ ସ୍ନେହାକୁ ତା'ର ନମ୍ବର ଦିଏ.",
+					"as": "ফাৰহানে স্নেহাক নিজৰ নম্বৰ দিয়ে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["spokenInteraction", "reading"]
+		},
+		{
+			"id": "a1-verb-chanter",
+			"french": "chanter",
+			"gender": "none",
+			"ipa": "ʃɑ̃.te",
+			"hindiGloss": "गाना",
+			"englishGloss": "to sing",
+			"glosses": {
+				"hi": "गाना",
+				"en": "to sing",
+				"bn": "গান গাওয়া",
+				"mr": "गाणे",
+				"gu": "ગાવું",
+				"pa": "ਗਾਉਣਾ",
+				"ta": "பாடுதல்",
+				"te": "పాడటం",
+				"kn": "ಹಾಡುವುದು",
+				"ml": "പാടുക",
+				"or": "ଗାଇବା",
+				"as": "গান গোৱা"
+			},
+			"forms": ["chante", "chantes", "chantons", "chantez", "chantent"],
+			"example": {
+				"french": "Nous chantons une chanson joyeuse.",
+				"englishGloss": "We sing a happy song.",
+				"glosses": {
+					"hi": "हम एक खुशनुमा गीत गाते हैं।",
+					"en": "We sing a happy song.",
+					"bn": "আমরা একটি আনন্দের গান গাই.",
+					"mr": "आम्ही एक आनंदी गाणे गातो.",
+					"gu": "અમે એક આનંદી ગીત ગાઈએ છીએ.",
+					"pa": "ਅਸੀਂ ਇੱਕ ਖੁਸ਼ੀ ਭਰਿਆ ਗੀਤ ਗਾਉਂਦੇ ਹਾਂ.",
+					"ta": "நாங்கள் ஒரு மகிழ்ச்சியான பாடலைப் பாடுகிறோம்.",
+					"te": "మేము ఒక సంతోషకరమైన పాట పాడతాము.",
+					"kn": "ನಾವು ಒಂದು ಸಂತೋಷದ ಹಾಡನ್ನು ಹಾಡುತ್ತೇವೆ.",
+					"ml": "ഞങ്ങൾ ഒരു സന്തോഷകരമായ പാട്ട് പാടുന്നു.",
+					"or": "ଆମେ ଗୋଟିଏ ଖୁସିର ଗୀତ ଗାଉ.",
+					"as": "আমি এটা আনন্দৰ গীত গাওঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A1",
+			"skills": ["listening", "spokenProduction"]
 		}
 	],
 	"exercises": [
 		{
 			"type": "conjugation",
 			"id": "a1-u5-ex1",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe everyday actions using regular -er verbs (A1: can describe habits and routines in simple terms).",
+			"cardId": "a1-verb-parler",
+			"hint": "Drop -er and add the -e ending for « je ».",
+			"coachNote": "The final -e in « je parle » is silent: pronounce it /paʁl/.",
 			"verb": "parler",
 			"pronoun": "je",
 			"prompt": "Conjugate « parler »: Je ___ anglais.",
 			"answer": "parle",
-			"accept": []
+			"accept": ["parle"]
 		},
 		{
 			"type": "conjugation",
 			"id": "a1-u5-ex2",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe everyday actions using regular -er verbs (A1: can describe habits and routines in simple terms).",
+			"cardId": "a1-verb-habiter",
+			"hint": "Drop -er and add the -ons ending for « nous ».",
+			"coachNote": "For all regular -er verbs, « nous » takes -ons (« nous habitons »).",
 			"verb": "habiter",
 			"pronoun": "nous",
 			"prompt": "Conjugate « habiter »: Nous ___ en Inde.",
 			"answer": "habitons",
-			"accept": []
+			"accept": ["habitons"]
 		},
 		{
 			"type": "mcq",
 			"id": "a1-u5-ex3",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe everyday actions using regular -er verbs (A1: can describe habits and routines in simple terms).",
+			"cardId": "a1-verb-parler",
+			"hint": "Compare the infinitive, « nous », « vous », and « ils » endings.",
+			"coachNote": "The third-person plural -ent is silent: « ils parlent » sounds just like « il parle ».",
 			"prompt": "Which ending is SILENT when spoken?",
-			"options": [
-				"-ent (ils parlent)",
-				"-ons (nous parlons)",
-				"-ez (vous parlez)",
-				"-e (je parle)"
-			],
+			"options": ["-ent (ils parlent)", "-ons (nous parlons)", "-ez (vous parlez)", "-er (parler)"],
 			"answerIndex": 0,
-			"explanation": "The third-person plural -ent is silent: « ils parlent » sounds like « il parle »."
+			"explanation": "-ons sounds like /ɔ̃/, -ez and -er sound like /e/, while third-person plural -ent is silent."
 		},
 		{
 			"type": "cloze",
 			"id": "a1-u5-ex4",
 			"cardId": "a1-verb-travailler",
-			"hint": "Regular -er verb, il/elle form.",
-			"coachNote": "Describe everyday actions using regular -er verbs (A1: can describe habits and routines in simple terms).",
-			"text": "Arjun works: « Il {{}} dans une banque. »",
+			"hint": "Drop -er and add -e for il/elle.",
+			"coachNote": "« Il », « elle », and « on » all share the -e ending in regular -er verbs.",
+			"text": "Kabir works in a bank: « Il {{}} dans une banque. »",
 			"answer": "travaille",
 			"accept": ["travaille"]
 		},
 		{
 			"type": "reorder",
 			"id": "a1-u5-ex5",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe everyday actions using regular -er verbs (A1: can describe habits and routines in simple terms).",
-			"prompt": "Build: “I live in Hyderabad.”",
+			"cardId": "a1-verb-habiter",
+			"hint": "Start with « J' » because « habite » begins with a silent h.",
+			"coachNote": "Use « à » before a city name: « J'habite à Hyderabad ».",
+			"prompt": "Build: \"I live in Hyderabad.\"",
 			"words": ["J'", "habite", "à", "Hyderabad"]
 		},
 		{
 			"type": "translation",
 			"id": "a1-u5-ex6",
 			"cardId": "a1-verb-regarder",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe everyday actions using regular -er verbs (A1: can describe habits and routines in simple terms).",
+			"hint": "Use « Nous » + « regardons » + « un film ».",
+			"coachNote": "« Regarder » needs no preposition for \"to watch\" or \"to look at\".",
 			"prompt": "We watch a film.",
 			"direction": "en-fr",
 			"answer": "Nous regardons un film",
-			"accept": ["nous regardons un film"]
+			"accept": [
+				"nous regardons un film",
+				"nous regardons un film.",
+				"on regarde un film",
+				"on regarde un film."
+			]
+		},
+		{
+			"type": "conjugation",
+			"id": "a1-u5-ex7",
+			"cardId": "a1-verb-manger",
+			"hint": "Keep the letter e after g before adding -ons.",
+			"coachNote": "Without the e, « mangons » would sound like a hard /g/; write « mangeons ».",
+			"verb": "manger",
+			"pronoun": "nous",
+			"prompt": "Conjugate « manger »: Nous ___ à la cantine.",
+			"answer": "mangeons",
+			"accept": ["mangeons"]
+		},
+		{
+			"type": "conjugation",
+			"id": "a1-u5-ex8",
+			"cardId": "a1-verb-etudier",
+			"hint": "Drop -er and add -es for « tu » (keep the acute accent on é).",
+			"coachNote": "The final -es on « tu étudies » is written but silent when spoken.",
+			"verb": "étudier",
+			"pronoun": "tu",
+			"prompt": "Conjugate « étudier »: Tu ___ le français.",
+			"answer": "étudies",
+			"accept": ["étudies", "etudies"]
+		},
+		{
+			"type": "cloze",
+			"id": "a1-u5-ex9",
+			"cardId": "a1-verb-ecouter",
+			"hint": "Use the plural -ent ending for « Elles ».",
+			"coachNote": "Like « regarder », « écouter » already includes the idea of \"to\" — no extra preposition needed.",
+			"text": "They listen to music: « Elles {{}} de la musique. »",
+			"answer": "écoutent",
+			"accept": ["écoutent", "ecoutent"]
+		},
+		{
+			"type": "matching",
+			"id": "a1-u5-ex10",
+			"cardId": "a1-verb-chercher",
+			"hint": "Match each infinitive to its English action.",
+			"coachNote": "« Chercher » and « trouver » are a useful pair: look for vs find.",
+			"prompt": "Match each regular -er verb to its English meaning.",
+			"pairs": [
+				{
+					"left": "chercher",
+					"right": "to look for"
+				},
+				{
+					"left": "trouver",
+					"right": "to find"
+				},
+				{
+					"left": "marcher",
+					"right": "to walk"
+				},
+				{
+					"left": "jouer",
+					"right": "to play"
+				},
+				{
+					"left": "donner",
+					"right": "to give"
+				}
+			]
+		},
+		{
+			"type": "mcq",
+			"id": "a1-u5-ex11",
+			"cardId": "a1-verb-voyager",
+			"hint": "« Voyager » is a -ger verb, just like « manger ».",
+			"coachNote": "Keep the e before -ons so the g stays soft: « nous voyageons ».",
+			"prompt": "How do you say \"We travel by train\" in French?",
+			"options": [
+				"Nous voyageons en train.",
+				"Nous voyagons en train.",
+				"Nous voyagent en train.",
+				"Nous voyagez en train."
+			],
+			"answerIndex": 0,
+			"explanation": "With « nous », -ger verbs add -eons: « nous voyageons »."
+		},
+		{
+			"type": "reorder",
+			"id": "a1-u5-ex12",
+			"cardId": "a1-verb-arriver",
+			"hint": "Subject (« Les étudiants »), then plural verb (« arrivent »), then the time.",
+			"coachNote": "Link « Les_étudiants » with a /z/ sound when reading aloud.",
+			"prompt": "Build: \"The students arrive at nine o'clock.\"",
+			"words": ["Les", "étudiants", "arrivent", "à", "neuf", "heures"]
+		},
+		{
+			"type": "dictation",
+			"id": "a1-u5-ex13",
+			"cardId": "a1-verb-chanter",
+			"hint": "Listen for « Nous chantons » and the final word meaning \"together\".",
+			"coachNote": "Notice the nasal vowels in « chantons », « chanson », and « ensemble ».",
+			"audioText": "Nous chantons une chanson ensemble.",
+			"answer": "Nous chantons une chanson ensemble",
+			"accept": ["nous chantons une chanson ensemble", "nous chantons une chanson ensemble."]
+		},
+		{
+			"type": "translation",
+			"id": "a1-u5-ex14",
+			"cardId": "a1-verb-trouver",
+			"hint": "Use « Elle » + « trouve » + « le livre ».",
+			"coachNote": "« Livre » (book) is masculine, so it takes « le livre ».",
+			"prompt": "She finds the book.",
+			"direction": "en-fr",
+			"answer": "Elle trouve le livre",
+			"accept": ["elle trouve le livre", "elle trouve le livre."]
+		},
+		{
+			"type": "speak",
+			"id": "a1-u5-ex15",
+			"cardId": "a1-verb-parler",
+			"hint": "Keep the final e in « parle » silent and say the language names lowercase.",
+			"coachNote": "Language names after « parler » need no article and start lowercase: « parler français ».",
+			"phrase": "Je parle français et anglais."
 		}
 	]
 }

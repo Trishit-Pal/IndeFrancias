@@ -43,3 +43,6 @@ static/models/
 
 # Build-time generated (scripts/emit-version-json.mjs)
 static/version.json
+
+# Exported native-speaker proofread packets (npm run content:export-review)
+review-packets/

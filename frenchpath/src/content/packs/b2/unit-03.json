@@ -5,224 +5,373 @@
 	"title": "Subjunctive nuances",
 	"objective": "Emotion, doubt, concession",
 	"bridge": {
-		"title": "Bridge: subjunctive triggers",
-		"body": "**subjunctive triggers** — Hindi learners often map this to patterns they know from English exams. Practise with Indian contexts: Priya in Mumbai, Arjun in Delhi.",
+		"title": "Bridge: Subjunctive for doubt, emotion, and concession",
+		"body": "At B2, the **subjonctif** goes far beyond *il faut que*. You trigger it to express **concession** (*bien que*, *quoique*), **condition/warning** (*à moins que*, *avant que*, *craindre que*), **purpose** (*afin que*), **exclusion** (*sans que*), and **doubt** (*douter que*, *il semble que*). Notice the subtle shift from **il semble que** (+ subjunctive, neutral uncertainty) to **il me semble que** (+ indicative, personal impression). Just as Hindi shifts verbs to the subjunctive after *tāki* ('so that') or *shayad* ('perhaps'), French locks the mood to the trigger — except **avoir beau**, which expresses concession with an **infinitive** (*j'ai beau étudier...*).",
 		"quiz": {
-			"prompt": "What is the focus of « Subjunctive nuances »?",
-			"options": ["subjunctive triggers", "Ignore grammar entirely", "Only numbers, never verbs"],
+			"prompt": "Which sentence requires the indicative mood rather than the subjunctive?",
+			"options": [
+				"« Il me semble que ce calendrier est réaliste. »",
+				"« Il semble que ce calendrier soit réaliste. »",
+				"« Bien que ce calendrier soit serré, nous tiendrons nos délais. »"
+			],
 			"answerIndex": 0
 		}
 	},
 	"cards": [
 		{
 			"id": "b2-u03-c1",
-			"french": "subjunct",
+			"french": "bien que",
 			"gender": "none",
-			"hindiGloss": "मुख्य विचार: Subjunctive nuances",
-			"englishGloss": "key idea: Subjunctive nuances",
+			"ipa": "bjɛ̃ kə",
+			"hindiGloss": "हालाँकि / यद्यपि",
+			"englishGloss": "although",
 			"glosses": {
-				"hi": "मुख्य विचार: Subjunctive nuances",
-				"en": "key idea: Subjunctive nuances",
-				"bn": "মুখ্য ঵িচার: Subjunctive nuances",
-				"mr": "मुख्य विचार: Subjunctive nuances",
-				"gu": "મુખ્ય વિચાર: Subjunctive nuances",
-				"pa": "ਮੁਖ੍ਯ ਵਿਚਾਰ: Subjunctive nuances",
-				"ta": "key idea: Subjunctive nuances",
-				"te": "key idea: Subjunctive nuances",
-				"kn": "key idea: Subjunctive nuances",
-				"ml": "പ്രധാന ആശയം: subjonctif — സൂക്ഷ്മഭേദങ്ങൾ",
-				"or": "ମୁଖ୍ୟ ଧାରଣା: subjonctif ର ସୂକ୍ଷ୍ମତା",
-				"as": "মূল ধাৰণা: subjonctif-ৰ সূক্ষ্ম প্ৰয়োগ"
+				"hi": "हालाँकि / यद्यपि",
+				"en": "although",
+				"bn": "যদিও",
+				"mr": "असले तरी / जरी",
+				"gu": "જોકે / તેમ છતાં",
+				"pa": "ਭਾਵੇਂ",
+				"ta": "இருந்தாலும் / என்றாலும்",
+				"te": "అయినప్పటికీ",
+				"kn": "ಆದರೂ / ಆಗಿದ್ದರೂ",
+				"ml": "ആണെങ്കിലും",
+				"or": "ଯଦିଓ",
+				"as": "যদিও"
 			},
+			"forms": ["bien qu'il", "bien qu'elle", "bien qu'on", "bien que nous"],
 			"example": {
-				"french": "Cette notion est essentielle pour Priya à Mumbai.",
-				"englishGloss": "This concept is essential for Priya in Mumbai.",
-				"hindiGloss": "यह अवधारणा मुंबई में प्रिया के लिए आवश्यक है।",
+				"french": "Bien qu'il pleuve fort à Guwahati, Sneha assiste à la conférence sur le climat.",
+				"englishGloss": "Although it is raining heavily in Guwahati, Sneha attends the climate conference.",
+				"hindiGloss": "हालाँकि गुवाहाटी में तेज़ बारिश हो रही है, फिर भी स्नेहा जलवायु सम्मेलन में शामिल हो रही है।",
 				"glosses": {
-					"hi": "यह अवधारणा मुंबई में प्रिया के लिए आवश्यक है।",
-					"en": "This concept is essential for Priya in Mumbai.",
-					"bn": "যহ অ঵ধারণা মুংবঈ মেং প্রিযা কে লিএ আ঵শ্যক হৈ৤",
-					"mr": "यह अवधारणा मुंबई में प्रिया के लिए आवश्यक है।",
-					"gu": "યહ અવધારણા મુંબઈ મેં પ્રિયા કે લિએ આવશ્યક હૈ૤",
-					"pa": "ਯਹ ਅਵਧਾਰਣਾ ਮੁਂਬਈ ਮੇਂ ਪ੍ਰਿਯਾ ਕੇ ਲਿਏ ਆਵਸ਼੍ਯਕ ਹੈ।",
-					"ta": "This concept is essential for Priya in Mumbai.",
-					"te": "This concept is essential for Priya in Mumbai.",
-					"kn": "This concept is essential for Priya in Mumbai.",
-					"ml": "മുംബൈയിലുള്ള പ്രിയയ്ക്ക് ഈ ആശയം അത്യാവശ്യമാണ്.",
-					"or": "ଏହି ଧାରଣାଟି ମୁମ୍ବାଇରେ ପ୍ରିୟା ପାଇଁ ଅତ୍ୟାବଶ୍ୟକ।",
-					"as": "এই ধাৰণাটো মুম্বাইৰ প্ৰিয়াৰ বাবে অপৰিহাৰ্য।"
+					"hi": "हालाँकि गुवाहाटी में तेज़ बारिश हो रही है, फिर भी स्नेहा जलवायु सम्मेलन में शामिल हो रही है।",
+					"en": "Although it is raining heavily in Guwahati, Sneha attends the climate conference.",
+					"bn": "গুয়াহাটিতে প্রবল বৃষ্টি হওয়া সত্ত্বেও স্নেহা জলবায়ু সম্মেলনে যোগ দিচ্ছে.",
+					"mr": "गुवाहाटीमध्ये जोराचा पाऊस पडत असला तरी स्नेहा हवामान परिषदेला उपस्थित राहत आहे.",
+					"gu": "ગુવાહાટીમાં ભારે વરસાદ પડી રહ્યો હોવા છતાં સ્નેહા આબોહવા પરિષદમાં હાજરી આપી રહી છે.",
+					"pa": "ਭਾਵੇਂ ਗੁਵਾਹਾਟੀ ਵਿੱਚ ਤੇਜ਼ ਮੀਂਹ ਪੈ ਰਿਹਾ ਹੈ, ਸਨੇਹਾ ਜਲਵਾਯੂ ਸੰਮੇਲਨ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਰਹੀ ਹੈ.",
+					"ta": "குவஹாத்தியில் பலத்த மழை பெய்தாலும், ஸ்நேகா காலநிலை மாநாட்டில் கலந்துகொள்கிறார்.",
+					"te": "గువాహాటిలో భారీ వర్షం కురుస్తున్నప్పటికీ, స్నేహా వాతావరణ సదస్సుకు హాజరవుతున్నారు.",
+					"kn": "ಗುವಾಹಟಿಯಲ್ಲಿ ಭಾರೀ ಮಳೆಯಾಗುತ್ತಿದ್ದರೂ, ಸ್ನೇಹಾ ಹವಾಮಾನ ಸಮ್ಮೇಳನದಲ್ಲಿ ಭಾಗವಹಿಸುತ್ತಿದ್ದಾರೆ.",
+					"ml": "ഗുവാഹത്തിയിൽ കനത്ത മഴ പെയ്യുന്നുണ്ടെങ്കിലും സ്നേഹ കാലാവസ്ഥാ സമ്മേളനത്തിൽ പങ്കെടുക്കുന്നു.",
+					"or": "ଗୌହାଟୀରେ ପ୍ରବଳ ବର୍ଷା ହେଉଥିବା ସତ୍ତ୍ୱେ ସ୍ନେହା ଜଳବାୟୁ ସମ୍ମିଳନୀରେ ଯୋଗ ଦେଉଛି.",
+					"as": "গুৱাহাটীত প্ৰবল বৰষুণ দি থকাৰ পাছতো স্নেহাই জলবায়ু সন্মিলনত অংশগ্ৰহণ কৰিছে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["reading", "writing", "spokenInteraction"]
 		},
 		{
 			"id": "b2-u03-c2",
-			"french": "cependant",
+			"french": "à moins que",
 			"gender": "none",
-			"hindiGloss": "हालाँकि",
-			"englishGloss": "however",
+			"ipa": "a mwɛ̃ kə",
+			"hindiGloss": "जब तक कि ... न हो",
+			"englishGloss": "unless",
 			"glosses": {
-				"hi": "हालाँकि",
-				"en": "however",
-				"bn": "হালাঁকি",
-				"mr": "हालाँकि",
-				"gu": "હાલાઁકિ",
-				"pa": "ਹਾਲਾँਕਿ",
-				"ta": "however",
-				"te": "however",
-				"kn": "however",
-				"ml": "എന്നിരുന്നാലും",
-				"or": "ତଥାପି",
-				"as": "অৱশ্যে"
+				"hi": "जब तक कि ... न हो",
+				"en": "unless",
+				"bn": "যদি না",
+				"mr": "जोवर ... नाही तोवर / जर नसेल तर",
+				"gu": "સિવાય કે / જો ન થાય તો",
+				"pa": "ਜਦੋਂ ਤੱਕ ... ਨਾ",
+				"ta": "இல்லாவிட்டால் / தவிர",
+				"te": "తప్ప / కాకపోతే",
+				"kn": "ಹೊರತು / ಆಗದಿದ್ದರೆ",
+				"ml": "അല്ലെങ്കിൽ / ഇല്ലെങ്കിൽ",
+				"or": "ଯଦି ନ ହୁଏ / ବିନା",
+				"as": "নহ'লে / যদিহে নহয়"
 			},
+			"forms": ["à moins qu'il", "à moins qu'elle", "à moins que tu"],
 			"example": {
-				"french": "Cependant, Arjun préfère étudier le soir.",
-				"englishGloss": "However, Arjun prefers to study in the evening.",
-				"hindiGloss": "हालाँकि, अर्जुन शाम को पढ़ना पसंद करता है।",
+				"french": "Nous maintiendrons le pique-nique à Lucknow, à moins que l'orage ne se lève.",
+				"englishGloss": "We will keep the picnic in Lucknow unless a storm breaks out.",
+				"hindiGloss": "हम लखनऊ में पिकनिक जारी रखेंगे, जब तक कि तूफ़ान न आ जाए।",
 				"glosses": {
-					"hi": "हालाँकि, अर्जुन शाम को पढ़ना पसंद करता है।",
-					"en": "However, Arjun prefers to study in the evening.",
-					"bn": "হালাঁকি, অর্জুন শাম কো পঢ়না পসংদ করতা হৈ৤",
-					"mr": "हालाँकि, अर्जुन शाम को पढ़ना पसंद करता है।",
-					"gu": "હાલાઁકિ, અર્જુન શામ કો પઢ઼ના પસંદ કરતા હૈ૤",
-					"pa": "ਹਾਲਾँਕਿ, ਅਰ੍ਜੁਨ ਸ਼ਾਮ ਕੋ ਪਢ़ਨਾ ਪਸਂਦ ਕਰਤਾ ਹੈ।",
-					"ta": "However, Arjun prefers to study in the evening.",
-					"te": "However, Arjun prefers to study in the evening.",
-					"kn": "However, Arjun prefers to study in the evening.",
-					"ml": "എന്നിരുന്നാലും, വൈകുന്നേരം പഠിക്കാനാണ് അർജുന് ഇഷ്ടം.",
-					"or": "ତଥାପି, ଅର୍ଜୁନ ସନ୍ଧ୍ୟାରେ ପଢ଼ିବାକୁ ପସନ୍ଦ କରେ।",
-					"as": "অৱশ্যে, অৰ্জুনে সন্ধিয়া পঢ়িবলৈ বেছি ভাল পায়।"
+					"hi": "हम लखनऊ में पिकनिक जारी रखेंगे, जब तक कि तूफ़ान न आ जाए।",
+					"en": "We will keep the picnic in Lucknow unless a storm breaks out.",
+					"bn": "ঝড় না উঠলে আমরা লখনৌতে বনভোজন চালিয়ে যাব.",
+					"mr": "वादळ आले नाही तर आम्ही लखनौमधील सहल ठरल्याप्रमाणेच ठेवू.",
+					"gu": "જો વાવાઝોડું ન આવે, તો અમે લખનૌમાં પિકનિક ચાલુ રાખીશું.",
+					"pa": "ਅਸੀਂ ਲਖਨਊ ਵਿੱਚ ਪਿਕਨਿਕ ਜਾਰੀ ਰੱਖਾਂਗੇ, ਜਦੋਂ ਤੱਕ ਤੂਫ਼ਾਨ ਨਾ ਆ ਜਾਵੇ.",
+					"ta": "புயல் வராவிட்டால், நாங்கள் லக்னோவில் சுற்றுலாவைத் திட்டமிட்டபடி நடத்துவோம்.",
+					"te": "తుఫాను రాకపోతే, మేము లక్నోలో పిక్నిక్‌ను కొనసాగిస్తాము.",
+					"kn": "ಬಿರುಗಾಳಿ ಬರದಿದ್ದರೆ, ನಾವು ಲಕ್ನೋದಲ್ಲಿ ಪಿಕ್ನಿಕ್ ಮುಂದುವರಿಸುತ್ತೇವೆ.",
+					"ml": "കൊടുങ്കാറ്റ് ഉണ്ടായില്ലെങ്കിൽ ഞങ്ങൾ ലഖ്‌നൗവിലെ പിക്നിക് നടത്തും.",
+					"or": "ଝଡ଼ ନ ଉଠିଲେ ଆମେ ଲକ୍ଷ୍ନୌରେ ବଣଭୋଜି ଜାରି ରଖିବୁ.",
+					"as": "ধুমুহা নাহিলে আমি লক্ষ্ণৌত বনভোজ অব্যাহত ৰাখিম."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["reading", "spokenInteraction", "listening"]
 		},
 		{
 			"id": "b2-u03-c3",
-			"french": "en outre",
+			"french": "douter que",
 			"gender": "none",
-			"hindiGloss": "इसके अलावा",
-			"englishGloss": "furthermore",
+			"ipa": "du.te kə",
+			"hindiGloss": "संदेह करना कि",
+			"englishGloss": "to doubt that",
 			"glosses": {
-				"hi": "इसके अलावा",
-				"en": "furthermore",
-				"bn": "ইসকে অলা঵া",
-				"mr": "इसके अलावा",
-				"gu": "ઇસકે અલાવા",
-				"pa": "ਇਸਕੇ ਅਲਾਵਾ",
-				"ta": "furthermore",
-				"te": "furthermore",
-				"kn": "furthermore",
-				"ml": "ഇതിനുപുറമെ",
-				"or": "ଅଧିକନ୍ତୁ",
-				"as": "ইয়াৰ উপৰিও"
+				"hi": "संदेह करना कि",
+				"en": "to doubt that",
+				"bn": "সন্দেহ করা যে",
+				"mr": "शंका असणे की",
+				"gu": "શંકા કરવી કે",
+				"pa": "ਸ਼ੱਕ ਕਰਨਾ ਕਿ",
+				"ta": "சந்தேகித்தல்",
+				"te": "సందేహించడం",
+				"kn": "ಅನುಮಾನಿಸುವುದು",
+				"ml": "സംശയിക്കുക",
+				"or": "ସନ୍ଦେହ କରିବା ଯେ",
+				"as": "সন্দেহ কৰা যে"
 			},
+			"forms": ["je doute que", "il doute que", "nous doutons que", "doute qu'il"],
 			"example": {
-				"french": "En outre, nous devons pratiquer chaque jour.",
-				"englishGloss": "Furthermore, we must practise every day.",
-				"hindiGloss": "इसके अलावा, हमें हर दिन अभ्यास करना चाहिए।",
+				"french": "Kabir doute que cette réforme suffise à résoudre le problème du stationnement.",
+				"englishGloss": "Kabir doubts that this reform is enough to solve the parking problem.",
+				"hindiGloss": "कबीर को संदेह है कि यह सुधार पार्किंग की समस्या हल करने के लिए पर्याप्त होगा।",
 				"glosses": {
-					"hi": "इसके अलावा, हमें हर दिन अभ्यास करना चाहिए।",
-					"en": "Furthermore, we must practise every day.",
-					"bn": "ইসকে অলা঵া, হমেং হর দিন অভ্যাস করনা চাহিএ৤",
-					"mr": "इसके अलावा, हमें हर दिन अभ्यास करना चाहिए।",
-					"gu": "ઇસકે અલાવા, હમેં હર દિન અભ્યાસ કરના ચાહિએ૤",
-					"pa": "ਇਸਕੇ ਅਲਾਵਾ, ਹਮੇਂ ਹਰ ਦਿਨ ਅਭ੍ਯਾਸ ਕਰਨਾ ਚਾਹਿਏ।",
-					"ta": "Furthermore, we must practise every day.",
-					"te": "Furthermore, we must practise every day.",
-					"kn": "Furthermore, we must practise every day.",
-					"ml": "ഇതിനുപുറമെ, നമ്മൾ എല്ലാ ദിവസവും പരിശീലിക്കണം.",
-					"or": "ଅଧିକନ୍ତୁ, ଆମକୁ ପ୍ରତିଦିନ ଅଭ୍ୟାସ କରିବାକୁ ପଡ଼ିବ।",
-					"as": "ইয়াৰ উপৰিও, আমি প্ৰতিদিনে অনুশীলন কৰিব লাগিব।"
+					"hi": "कबीर को संदेह है कि यह सुधार पार्किंग की समस्या हल करने के लिए पर्याप्त होगा।",
+					"en": "Kabir doubts that this reform is enough to solve the parking problem.",
+					"bn": "কবীরের সন্দেহ যে এই সংস্কার পার্কিংয়ের সমস্যা মেটাতে যথেষ্ট হবে.",
+					"mr": "ही सुधारणा पार्किंगची समस्या सोडवण्यास पुरेशी ठरेल याबद्दल कबीरला शंका आहे.",
+					"gu": "કબીરને શંકા છે કે આ સુધારો પાર્કિંગની સમસ્યા ઉકેલવા માટે પૂરતો હશે.",
+					"pa": "ਕਬੀਰ ਨੂੰ ਸ਼ੱਕ ਹੈ ਕਿ ਇਹ ਸੁਧਾਰ ਪਾਰਕਿੰਗ ਦੀ ਸਮੱਸਿਆ ਹੱਲ ਕਰਨ ਲਈ ਕਾਫ਼ੀ ਹੋਵੇਗਾ.",
+					"ta": "வாகன நிறுத்தும் சிக்கலைத் தீர்க்க இந்தச் சீர்திருத்தம் போதுமானதாக இருக்குமா என கபீர் சந்தேகிக்கிறார்.",
+					"te": "పార్కింగ్ సమస్యను పరిష్కరించడానికి ఈ సంస్కరణ సరిపోతుందో లేదో అని కబీర్ సందేహిస్తున్నారు.",
+					"kn": "ಪಾರ್ಕಿಂಗ್ ಸಮಸ್ಯೆಯನ್ನು ಬಗೆಹರಿಸಲು ಈ ಸುಧಾರಣೆ ಸಾಕಾಗುವುದೇ ಎಂದು ಕಬೀರ್ ಅನುಮಾನಿಸುತ್ತಿದ್ದಾರೆ.",
+					"ml": "പാർക്കിംഗ് പ്രശ്നം പരിഹരിക്കാൻ ഈ പരിഷ്കരണം മതിയാകുമെന്ന് കബീറിന് സംശയമുണ്ട്.",
+					"or": "ପାର୍କିଂ ସମସ୍ୟା ସମାଧାନ ପାଇଁ ଏହି ସଂସ୍କାର ଯଥେଷ୍ଟ ହେବ ବୋଲି କବୀର ସନ୍ଦେହ କରୁଛନ୍ତି.",
+					"as": "পাৰ্কিঙৰ সমস্যা সমাধানৰ বাবে এই সংস্কাৰ যথেষ্ট হ'ব বুলি কবীৰৰ সন্দেহ হৈছে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["reading", "writing", "spokenInteraction"]
 		},
 		{
 			"id": "b2-u03-c4",
-			"french": "néanmoins",
+			"french": "regretter que",
 			"gender": "none",
-			"hindiGloss": "फिर भी",
-			"englishGloss": "nevertheless",
+			"ipa": "ʁə.ɡʁe.te kə",
+			"hindiGloss": "खेद प्रकट करना कि",
+			"englishGloss": "to regret that",
 			"glosses": {
-				"hi": "फिर भी",
-				"en": "nevertheless",
-				"bn": "ফির ভী",
-				"mr": "फिर भी",
-				"gu": "ફિર ભી",
-				"pa": "ਫਿਰ ਭੀ",
-				"ta": "nevertheless",
-				"te": "nevertheless",
-				"kn": "nevertheless",
-				"ml": "അങ്ങനെയാണെങ്കിലും",
-				"or": "ସେଥିସତ୍ତ୍ୱେ",
-				"as": "তথাপিও"
+				"hi": "खेद प्रकट करना कि",
+				"en": "to regret that",
+				"bn": "দুঃখ প্রকাশ করা যে",
+				"mr": "खंत वाटणे की / खेद व्यक्त करणे की",
+				"gu": "ખેદ વ્યક્ત કરવો કે",
+				"pa": "ਅਫ਼ਸੋਸ ਕਰਨਾ ਕਿ",
+				"ta": "வருந்துதல்",
+				"te": "విచారం వ్యక్తం చేయడం",
+				"kn": "ವಿಷಾದಿಸುವುದು",
+				"ml": "ഖേദിക്കുക",
+				"or": "ଦୁଃଖ ପ୍ରକାଶ କରିବା ଯେ",
+				"as": "দুখ প্ৰকাশ কৰা যে"
 			},
+			"forms": ["je regrette que", "elle regrette que", "nous regrettons que"],
 			"example": {
-				"french": "Néanmoins, le cours reste accessible.",
-				"englishGloss": "Nevertheless, the course remains accessible.",
-				"hindiGloss": "फिर भी, कोर्स सुलभ रहता है।",
+				"french": "Je regrette sincèrement que vous ne puissiez pas venir à notre exposition.",
+				"englishGloss": "I sincerely regret that you cannot come to our exhibition.",
+				"hindiGloss": "मुझे सचमुच खेद है कि आप हमारी प्रदर्शनी में नहीं आ सकते।",
 				"glosses": {
-					"hi": "फिर भी, कोर्स सुलभ रहता है।",
-					"en": "Nevertheless, the course remains accessible.",
-					"bn": "ফির ভী, কোর্স সুলভ রহতা হৈ৤",
-					"mr": "फिर भी, कोर्स सुलभ रहता है।",
-					"gu": "ફિર ભી, કોર્સ સુલભ રહતા હૈ૤",
-					"pa": "ਫਿਰ ਭੀ, ਕੋਰ੍ਸ ਸੁਲਭ ਰਹਤਾ ਹੈ।",
-					"ta": "Nevertheless, the course remains accessible.",
-					"te": "Nevertheless, the course remains accessible.",
-					"kn": "Nevertheless, the course remains accessible.",
-					"ml": "അങ്ങനെയാണെങ്കിലും, കോഴ്സ് ഇപ്പോഴും എളുപ്പം മനസ്സിലാക്കാവുന്നതാണ്.",
-					"or": "ସେଥିସତ୍ତ୍ୱେ, ପାଠ୍ୟକ୍ରମଟି ସହଜବୋଧ୍ୟ ରହେ।",
-					"as": "তথাপিও, পাঠ্যক্ৰমটো সহজবোধ্য হৈয়ে থাকে।"
+					"hi": "मुझे सचमुच खेद है कि आप हमारी प्रदर्शनी में नहीं आ सकते।",
+					"en": "I sincerely regret that you cannot come to our exhibition.",
+					"bn": "আপনি আমাদের প্রদর্শনীতে আসতে পারছেন না বলে আমি আন্তরিকভাবে দুঃখিত.",
+					"mr": "तुम्ही आमच्या प्रदर्शनाला येऊ शकत नाही याची मला मनापासून खंत आहे.",
+					"gu": "મને ખરેખર ખેદ છે કે તમે અમારા પ્રદર્શનમાં આવી શકતા નથી.",
+					"pa": "ਮੈਨੂੰ ਸੱਚਮੁੱਚ ਅਫ਼ਸੋਸ ਹੈ ਕਿ ਤੁਸੀਂ ਸਾਡੀ ਪ੍ਰਦਰਸ਼ਨੀ ਵਿੱਚ ਨਹੀਂ ਆ ਸਕਦੇ.",
+					"ta": "எங்கள் கண்காட்சிக்கு நீங்கள் வர முடியாதது குறித்து நான் மனதார வருந்துகிறேன்.",
+					"te": "మీరు మా ప్రదర్శనకు రాలేకపోతున్నందుకు నేను హృదయపూర్వకంగా విచారిస్తున్నాను.",
+					"kn": "ನೀವು ನಮ್ಮ ಪ್ರದರ್ಶನಕ್ಕೆ ಬರಲು ಸಾಧ್ಯವಾಗದಿರುವುದಕ್ಕೆ ನನಗೆ ನಿಜವಾಗಿಯೂ ವಿಷಾದವಿದೆ.",
+					"ml": "ഞങ്ങളുടെ പ്രദർശനത്തിന് താങ്കൾക്ക് വരാൻ കഴിയില്ലെന്നതിൽ എനിക്ക് ആത്മാർത്ഥമായ ഖേദമുണ്ട്.",
+					"or": "ଆପଣ ଆମ ପ୍ରଦର୍ଶନୀକୁ ଆସିପାରୁ ନ ଥିବାରୁ ମୁଁ ଆନ୍ତରିକ ଭାବରେ ଦୁଃଖିତ.",
+					"as": "আপুনি আমাৰ প্ৰদৰ্শনীলৈ আহিব নোৱাৰাৰ বাবে মই আন্তৰিকভাৱে দুখিত."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["spokenInteraction", "writing"]
 		},
 		{
 			"id": "b2-u03-c5",
-			"french": "discours",
-			"gender": "masculine",
-			"hindiGloss": "भाषण / प्रवचन",
-			"englishGloss": "speech / discourse",
+			"french": "afin que",
+			"gender": "none",
+			"ipa": "a.fɛ̃ kə",
+			"hindiGloss": "ताकि / जिससे कि",
+			"englishGloss": "so that / in order that",
 			"glosses": {
-				"hi": "भाषण / प्रवचन",
-				"en": "speech / discourse",
-				"bn": "ভাষণ / প্র঵চন",
-				"mr": "भाषण / प्रवचन",
-				"gu": "ભાષણ / પ્રવચન",
-				"pa": "ਭਾ਷ਣ / ਪ੍ਰਵਚਨ",
-				"ta": "speech / discourse",
-				"te": "speech / discourse",
-				"kn": "speech / discourse",
-				"ml": "പ്രസംഗം / പ്രഭാഷണം",
-				"or": "ଭାଷଣ / ବକ୍ତବ୍ୟ",
-				"as": "ভাষণ / বক্তব্য"
+				"hi": "ताकि / जिससे कि",
+				"en": "so that / in order that",
+				"bn": "যাতে / যেন",
+				"mr": "जेणेकरून / यासाठी की",
+				"gu": "જેથી કરીને",
+				"pa": "ਤਾਂ ਜੋ",
+				"ta": "என்பதற்காக / அதனால்",
+				"te": "అందువల్ల / కోసం",
+				"kn": "ಆಗಲಿ ಎಂದು / ಹೀಗಾಗಿ",
+				"ml": "അതിനായി / എന്നതിനാൽ",
+				"or": "ଯେପରି / ଯେମିତି",
+				"as": "যাতে"
 			},
+			"forms": ["afin qu'il", "afin qu'elle", "afin que nous", "afin que vous"],
 			"example": {
-				"french": "Le discours de Priya était clair et structuré.",
-				"englishGloss": "Priya's speech was clear and structured.",
-				"hindiGloss": "प्रिया का भाषण स्पष्ट और संरचित था।",
+				"french": "Les bénévoles distribuent des plans afin que chaque visiteur s'oriente facilement.",
+				"englishGloss": "The volunteers hand out maps so that every visitor can find their way easily.",
+				"hindiGloss": "स्वयंसेवक नक्शे बाँट रहे हैं ताकि हर आगंतुक आसानी से रास्ता खोज सके।",
 				"glosses": {
-					"hi": "प्रिया का भाषण स्पष्ट और संरचित था।",
-					"en": "Priya's speech was clear and structured.",
-					"bn": "প্রিযা কা ভাষণ স্পষ্ট ঔর সংরচিত থা৤",
-					"mr": "प्रिया का भाषण स्पष्ट और संरचित था।",
-					"gu": "પ્રિયા કા ભાષણ સ્પષ્ટ ઔર સંરચિત થા૤",
-					"pa": "ਪ੍ਰਿਯਾ ਕਾ ਭਾ਷ਣ ਸ੍ਪ਷੍ਟ ਔਰ ਸਂਰਚਿਤ ਥਾ।",
-					"ta": "Priya's speech was clear and structured.",
-					"te": "Priya's speech was clear and structured.",
-					"kn": "Priya's speech was clear and structured.",
-					"ml": "പ്രിയയുടെ പ്രസംഗം വ്യക്തവും ചിട്ടയുള്ളതുമായിരുന്നു.",
-					"or": "ପ୍ରିୟାର ଭାଷଣ ସ୍ପଷ୍ଟ ଓ ସୁସଂଗଠିତ ଥିଲା।",
-					"as": "প্ৰিয়াৰ ভাষণটো স্পষ্ট আৰু সুসংগঠিত আছিল।"
+					"hi": "स्वयंसेवक नक्शे बाँट रहे हैं ताकि हर आगंतुक आसानी से रास्ता खोज सके।",
+					"en": "The volunteers hand out maps so that every visitor can find their way easily.",
+					"bn": "স্বেচ্ছাসেবকেরা মানচিত্র বিতরণ করছেন যাতে প্রতিটি দর্শনার্থী সহজেই পথ খুঁজে পান.",
+					"mr": "स्वयंसेवक नकाशे वाटत आहेत, जेणेकरून प्रत्येक पर्यटकाला सहज रस्ता सापडेल.",
+					"gu": "સ્વયંસેવકો નકશા વહેંચે છે જેથી દરેક મુલાકાતી સરળતાથી રસ્તો શોધી શકે.",
+					"pa": "ਵਲੰਟੀਅਰ ਨਕਸ਼ੇ ਵੰਡ ਰਹੇ ਹਨ ਤਾਂ ਜੋ ਹਰ ਸੈਲਾਨੀ ਆਸਾਨੀ ਨਾਲ ਰਾਹ ਲੱਭ ਸਕੇ.",
+					"ta": "ஒவ்வொரு பார்வையாளரும் எளிதாக வழி கண்டறிய தன்னார்வலர்கள் வரைபடங்களை வழங்குகின்றனர்.",
+					"te": "ప్రతి సందర్శకుడు సులభంగా దారి కనుగొనడానికి వాలంటీర్లు మ్యాప్‌లను పంపిణీ చేస్తున్నారు.",
+					"kn": "ಪ್ರತಿ ಸಂದರ್ಶಕರು ಸುಲಭವಾಗಿ ದಾರಿ ಕಂಡುಕೊಳ್ಳಲು ಸ್ವಯಂಸೇವಕರು ನಕ್ಷೆಗಳನ್ನು ಹಂಚುತ್ತಿದ್ದಾರೆ.",
+					"ml": "ഓരോ സന്ദർശകനും എളുപ്പത്തിൽ വഴി കണ്ടെത്താനായി സന്നദ്ധപ്രവർത്തകർ ഭൂപടങ്ങൾ വിതരണം ചെയ്യുന്നു.",
+					"or": "ପ୍ରତ୍ୟେକ ପରିଦର୍ଶକ ସହଜରେ ବାଟ ଖୋଜିପାଇବା ପାଇଁ ସ୍ୱେଚ୍ଛାସେବୀମାନେ ମାନଚିତ୍ର ବାଣ୍ଟୁଛନ୍ତି.",
+					"as": "প্ৰতিজন দৰ্শনাৰ্থীয়ে যাতে সহজে বাট বিচাৰি পায়, তাৰ বাবে স্বেচ্ছাসেৱকসকলে মানচিত্ৰ বিতৰণ কৰি আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "b2-u03-c6",
+			"french": "sans que",
+			"gender": "none",
+			"ipa": "sɑ̃ kə",
+			"hindiGloss": "बिना इस बात के कि",
+			"englishGloss": "without (that)",
+			"glosses": {
+				"hi": "बिना इस बात के कि",
+				"en": "without (that)",
+				"bn": "ছাড়া / না করে",
+				"mr": "शिवाय / न करता",
+				"gu": "વગર / કર્યા વિના",
+				"pa": "ਬਿਨਾਂ ਇਸ ਦੇ ਕਿ",
+				"ta": "இல்லாமல்",
+				"te": "లేకుండా",
+				"kn": "ಇಲ್ಲದೆಯೇ",
+				"ml": "കൂടാതെ / ഇല്ലാതെ",
+				"or": "ବିନା / ନ କରି",
+				"as": "নোহোৱাকৈ / নকৰাকৈ"
+			},
+			"forms": ["sans qu'il", "sans qu'elle", "sans que personne"],
+			"example": {
+				"french": "Tanvi a réglé le litige calmement, sans que personne ne hausse le ton.",
+				"englishGloss": "Tanvi settled the dispute calmly, without anyone raising their voice.",
+				"hindiGloss": "तन्वी ने विवाद को शांति से सुलझा लिया, बिना किसी के आवाज़ ऊँची किए।",
+				"glosses": {
+					"hi": "तन्वी ने विवाद को शांति से सुलझा लिया, बिना किसी के आवाज़ ऊँची किए।",
+					"en": "Tanvi settled the dispute calmly, without anyone raising their voice.",
+					"bn": "কারও গলা না চড়িয়েই তানভি শান্তভাবে বিবাদটি মিটিয়ে ফেলল.",
+					"mr": "कोणीही आवाज न चढवता तन्वीने वाद शांतपणे मिटवला.",
+					"gu": "કોઈએ અવાજ ઊંચો કર્યા વિના તન્વીએ વિવાદ શાંતિથી ઉકેલી લીધો.",
+					"pa": "ਤਨਵੀ ਨੇ ਬਿਨਾਂ ਕਿਸੇ ਦੇ ਉੱਚੀ ਬੋਲਿਆਂ ਝਗੜਾ ਸ਼ਾਂਤੀ ਨਾਲ ਸੁਲਝਾ ਲਿਆ.",
+					"ta": "யாரும் குரலை உயர்த்தாமல் தன்வி அமைதியாகச் சர்ச்சையைத் தீர்த்தார்.",
+					"te": "ఎవరూ గొంతు పెంచకుండానే తన్వీ వివాదాన్ని ప్రశాంతంగా పరిష్కరించారు.",
+					"kn": "ಯಾರೂ ಧ್ವನಿ ಏರಿಸದೆ ತನ್ವಿ ವಿವಾದವನ್ನು ಶಾಂತವಾಗಿ ಬಗೆಹರಿಸಿದರು.",
+					"ml": "ആരും ശബ്ദമുയർത്താതെ തന്നെ തൻവി തർക്കം ശാന്തമായി പരിഹരിച്ചു.",
+					"or": "କେହି ସ୍ୱର ନ ଉଠାଇ ତନ୍ୱୀ ଶାନ୍ତ ଭାବରେ ବିବାଦର ସମାଧାନ କଲା.",
+					"as": "কোনেও মাত ডাঙৰ নকৰাকৈয়ে তন্বীয়ে শান্তভাৱে বিবাদটো মীমাংসা কৰিলে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "b2-u03-c7",
+			"french": "avant que",
+			"gender": "none",
+			"ipa": "a.vɑ̃ kə",
+			"hindiGloss": "इससे पहले कि",
+			"englishGloss": "before",
+			"glosses": {
+				"hi": "इससे पहले कि",
+				"en": "before",
+				"bn": "আগেই / পূর্বে",
+				"mr": "अगोदर / यापूर्वी की",
+				"gu": "પહેલાં કે",
+				"pa": "ਇਸ ਤੋਂ ਪਹਿਲਾਂ ਕਿ",
+				"ta": "முன்பு / முன்னதாக",
+				"te": "ముందు",
+				"kn": "ಮೊದಲು",
+				"ml": "മുമ്പ്",
+				"or": "ପୂର୍ବରୁ",
+				"as": "আগতে / পূৰ্বে"
+			},
+			"forms": ["avant qu'il", "avant qu'elle", "avant que nous", "avant que les"],
+			"example": {
+				"french": "Vérifions le matériel audio avant que les intervenants de Bruxelles n'arrivent.",
+				"englishGloss": "Let us check the audio equipment before the speakers from Brussels arrive.",
+				"hindiGloss": "ब्रसेल्स से वक्ताओं के आने से पहले आइए ऑडियो उपकरण जाँच लें।",
+				"glosses": {
+					"hi": "ब्रसेल्स से वक्ताओं के आने से पहले आइए ऑडियो उपकरण जाँच लें।",
+					"en": "Let us check the audio equipment before the speakers from Brussels arrive.",
+					"bn": "ব্রাসেলসের বক্তারা আসার আগেই চলুন অডিও সরঞ্জামগুলো পরীক্ষা করে নিই.",
+					"mr": "ब्रुसेल्समधील वक्ते येण्यापूर्वी आपण ध्वनी यंत्रणा तपासून घेऊया.",
+					"gu": "બ્રસેલ્સના વક્તાઓ આવે તે પહેલાં આપણે ઓડિયો સાધનો ચકાસી લઈએ.",
+					"pa": "ਬਰੱਸਲਜ਼ ਦੇ ਬੁਲਾਰਿਆਂ ਦੇ ਆਉਣ ਤੋਂ ਪਹਿਲਾਂ ਆਓ ਆਡੀਓ ਉਪਕਰਨ ਜਾਂਚ ਲਈਏ.",
+					"ta": "பிரஸ்ஸல்ஸ் பேச்சாளர்கள் வருவதற்கு முன்பே ஒலி உபகரணங்களைச் சரிபார்ப்போம்.",
+					"te": "బ్రస్సెల్స్ వక్తలు వచ్చేలోపు ఆడియో పరికరాలను తనిఖీ చేద్దాం.",
+					"kn": "ಬ್ರಸೆಲ್ಸ್ ಭಾಷಣಕಾರರು ಬರುವ ಮೊದಲೇ ಆಡಿಯೋ ಉಪಕರಣಗಳನ್ನು ಪರಿಶೀಲಿಸೋಣ.",
+					"ml": "ബ്രസ്സൽസിൽ നിന്നുള്ള പ്രഭാഷകർ എത്തുന്നതിന് മുമ്പ് ഓഡിയോ ഉപകരണങ്ങൾ പരിശോധിക്കാം.",
+					"or": "ବ୍ରସେଲ୍ସରୁ ବକ୍ତାମାନେ ଆସିବା ପୂର୍ବରୁ ଆସନ୍ତୁ ଅଡିଓ ଉପକରଣ ଯାଞ୍ଚ କରିବା.",
+					"as": "ব্ৰাছেলছৰ বক্তাসকল অহাৰ আগতেই আহক অডিঅ' সঁজুলিবোৰ পৰীক্ষা কৰি লওঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["spokenInteraction", "listening"]
+		},
+		{
+			"id": "b2-u03-c8",
+			"french": "craindre que",
+			"gender": "none",
+			"ipa": "kʁɛ̃dʁ kə",
+			"hindiGloss": "डर होना / आशंका होना कि",
+			"englishGloss": "to fear that",
+			"glosses": {
+				"hi": "डर होना / आशंका होना कि",
+				"en": "to fear that",
+				"bn": "আশঙ্কা করা যে / ভয় পাওয়া যে",
+				"mr": "भीती वाटणे की",
+				"gu": "ડર લાગવો કે",
+				"pa": "ਡਰ ਹੋਣਾ ਕਿ / ਖ਼ਦਸ਼ਾ ਹੋਣਾ ਕਿ",
+				"ta": "அஞ்சுதல் / பயப்படுதல்",
+				"te": "భయపడటం / ఆందోళన చెందడం",
+				"kn": "ಭಯಪಡುವುದು / ಆತಂಕಪಡುವುದು",
+				"ml": "ഭയപ്പെടുക / ആശങ്കപ്പെടുക",
+				"or": "ଆଶଙ୍କା କରିବା ଯେ / ଡରିବା",
+				"as": "আশংকা কৰা যে / ভয় খোৱা"
+			},
+			"forms": ["je crains que", "il craint que", "nous craignons que"],
+			"example": {
+				"french": "Adil craint que son vol ne soit retardé à cause du brouillard matinal.",
+				"englishGloss": "Adil fears that his flight may be delayed because of the morning fog.",
+				"hindiGloss": "आदिल को आशंका है कि सुबह के कोहरे के कारण उसकी उड़ान देर से चलेगी।",
+				"glosses": {
+					"hi": "आदिल को आशंका है कि सुबह के कोहरे के कारण उसकी उड़ान देर से चलेगी।",
+					"en": "Adil fears that his flight may be delayed because of the morning fog.",
+					"bn": "সকালের কুয়াশার কারণে ফ্লাইট দেরি হতে পারে বলে আদিল আশঙ্কা করছে.",
+					"mr": "सकाळच्या धुक्यामुळे आपले विमान उशिरा सुटेल अशी आदिलला भीती वाटत आहे.",
+					"gu": "સવારના ધુમ્મસને કારણે પોતાની ફ્લાઇટ મોડી પડશે તેવો આદિલને ડર છે.",
+					"pa": "ਆਦਿਲ ਨੂੰ ਖ਼ਦਸ਼ਾ ਹੈ ਕਿ ਸਵੇਰ ਦੀ ਧੁੰਦ ਕਰਕੇ ਉਸ ਦੀ ਉਡਾਣ ਲੇਟ ਹੋ ਸਕਦੀ ਹੈ.",
+					"ta": "காலை மூடுபனி காரணமாக தனது விமானம் தாமதமாகலாம் என்று ஆதில் அஞ்சுகிறார்.",
+					"te": "ఉదయపు పొగమంచు వల్ల తన విమానం ఆలస్యమవుతుందేమోనని ఆదిల్ ఆందోళన చెందుతున్నారు.",
+					"kn": "ಬೆಳಗಿನ ಮಂಜಿನ ಕಾರಣ ತನ್ನ ವಿಮಾನ ವಿಳಂಬವಾಗಬಹುದೆಂದು ಆದಿಲ್ ಆತಂಕಗೊಂಡಿದ್ದಾರೆ.",
+					"ml": "രാവിലത്തെ മൂടൽമഞ്ഞ് കാരണം തന്റെ വിമാനം വൈകിയേക്കുമെന്ന് ആദിൽ ആശങ്കപ്പെടുന്നു.",
+					"or": "ସକାଳ କୁହୁଡ଼ି ଯୋଗୁଁ ତାଙ୍କ ବିମାନ ବିଳମ୍ବିତ ହୋଇପାରେ ବୋଲି ଆଦିଲ ଆଶଙ୍କା କରୁଛନ୍ତି.",
+					"as": "ৰাতিপুৱাৰ কুঁৱলীৰ বাবে তেওঁৰ বিমান পলম হ'ব পাৰে বুলি আদিলে আশংকা কৰিছে."
 				}
 			},
 			"fauxAmi": false,
@@ -230,47 +379,184 @@
 			"skills": ["reading", "spokenInteraction"]
 		},
 		{
-			"id": "b2-u03-c6",
-			"french": "nuance",
-			"gender": "feminine",
-			"hindiGloss": "सूक्ष्म अंतर",
-			"englishGloss": "nuance",
+			"id": "b2-u03-c9",
+			"french": "avoir beau",
+			"gender": "none",
+			"ipa": "a.vwaʁ bo",
+			"hindiGloss": "कितना भी ... क्यों न",
+			"englishGloss": "no matter how much",
 			"glosses": {
-				"hi": "सूक्ष्म अंतर",
-				"en": "nuance",
-				"bn": "সূক্ষ্ম অংতর",
-				"mr": "सूक्ष्म अंतर",
-				"gu": "સૂક્ષ્મ અંતર",
-				"pa": "ਸੂਕ੍਷੍ਮ ਅਂਤਰ",
-				"ta": "nuance",
-				"te": "nuance",
-				"kn": "nuance",
-				"ml": "സൂക്ഷ്മഭേദം",
-				"or": "ସୂକ୍ଷ୍ମ ପାର୍ଥକ୍ୟ",
-				"as": "সূক্ষ্ম পাৰ্থক্য"
+				"hi": "कितना भी ... क्यों न",
+				"en": "no matter how much",
+				"bn": "যতই চেষ্টা করা হোক না কেন",
+				"mr": "कितीही केले तरी",
+				"gu": "ગમે તેટલું કરીએ તો પણ",
+				"pa": "ਭਾਵੇਂ ਕਿੰਨਾ ਵੀ",
+				"ta": "எவ்வளவுதான் முயன்றாலும்",
+				"te": "ఎంత చేసినా",
+				"kn": "ಎಷ್ಟೇ ಪ್ರಯತ್ನಿಸಿದರೂ",
+				"ml": "എത്രയൊക്കെ ചെയ്തിട്ടും",
+				"or": "ଯେତେ ଚେଷ୍ଟା କଲେ ବି",
+				"as": "যিমানেই নকৰক কিয়"
 			},
+			"forms": ["j'ai beau", "tu as beau", "il a beau", "nous avons beau"],
 			"example": {
-				"french": "Il faut comprendre chaque nuance du texte.",
-				"englishGloss": "One must understand each nuance of the text.",
-				"hindiGloss": "पाठ की प्रत्येक बारीकी को समझना चाहिए।",
+				"french": "Harpreet a beau réviser toute la nuit, le subjonctif de « savoir » lui échappe encore.",
+				"englishGloss": "No matter how much Harpreet revises all night, the subjunctive of 'savoir' still escapes her.",
+				"hindiGloss": "हरप्रीत रात भर कितना भी दोहरा ले, फिर भी उसे 'सावुआर' का संभाव्य रूप भूल जाता है।",
 				"glosses": {
-					"hi": "पाठ की प्रत्येक बारीकी को समझना चाहिए।",
-					"en": "One must understand each nuance of the text.",
-					"bn": "পাঠ কী প্রত্যেক বারীকী কো সমঝনা চাহিএ৤",
-					"mr": "पाठ की प्रत्येक बारीकी को समझना चाहिए।",
-					"gu": "પાઠ કી પ્રત્યેક બારીકી કો સમઝના ચાહિએ૤",
-					"pa": "ਪਾਠ ਕੀ ਪ੍ਰਤ੍ਯੇਕ ਬਾਰੀਕੀ ਕੋ ਸਮਝਨਾ ਚਾਹਿਏ।",
-					"ta": "One must understand each nuance of the text.",
-					"te": "One must understand each nuance of the text.",
-					"kn": "One must understand each nuance of the text.",
-					"ml": "പാഠഭാഗത്തിലെ ഓരോ സൂക്ഷ്മഭേദവും മനസ്സിലാക്കണം.",
-					"or": "ପାଠ୍ୟର ପ୍ରତ୍ୟେକ ସୂକ୍ଷ୍ମ ପାର୍ଥକ୍ୟ ବୁଝିବା ଆବଶ୍ୟକ।",
-					"as": "লেখাটোৰ প্ৰতিটো সূক্ষ্ম পাৰ্থক্য বুজিব লাগে।"
+					"hi": "हरप्रीत रात भर कितना भी दोहरा ले, फिर भी उसे 'सावुआर' का संभाव्य रूप भूल जाता है।",
+					"en": "No matter how much Harpreet revises all night, the subjunctive of 'savoir' still escapes her.",
+					"bn": "হরপ্রীত সারারাত যতই পড়াশোনা করুক না কেন, ওই ক্রিয়ার বিশেষ রূপটি তার বারবার ভুলে যাচ্ছে.",
+					"mr": "हरप्रीतने रात्रभर कितीही उजळणी केली, तरी तिला त्या क्रियापदाचे संभाव्य रूप अजूनही लक्षात राहत नाही.",
+					"gu": "હરપ્રીત આખી રાત ગમે તેટલું પુનરાવર્તન કરે, છતાં તેને એ ક્રિયાપદનું સંભાવનાર્થ રૂપ યાદ રહેતું નથી.",
+					"pa": "ਹਰਪ੍ਰੀਤ ਸਾਰੀ ਰਾਤ ਭਾਵੇਂ ਕਿੰਨੀ ਵੀ ਦੁਹਰਾਈ ਕਰੇ, ਫਿਰ ਵੀ ਉਹ ਕਿਰਿਆ ਦਾ ਇਹ ਰੂਪ ਭੁੱਲ ਜਾਂਦੀ ਹੈ.",
+					"ta": "ஹர்பிரீத் இரவு முழுவதும் எவ்வளவுதான் பயிற்சி செய்தாலும் அந்த வினைச்சொல்லின் வடிவம் இன்னும் மறந்துவிடுகிறது.",
+					"te": "హర్‌ప్రీత్ రాత్రంతా ఎంత పునశ్చరణ చేసినా, ఆ క్రియారూపం ఇంకా గుర్తుండటం లేదు.",
+					"kn": "ಹರ್‌ಪ್ರೀತ್ ರಾತ್ರಿಯಿಡೀ ಎಷ್ಟೇ ಅಭ್ಯಾಸ ಮಾಡಿದರೂ, ಆ ಕ್ರಿಯಾಪದದ ರೂಪ ಇನ್ನೂ ಮರೆತುಹೋಗುತ್ತಿದೆ.",
+					"ml": "ഹർപ്രീത് രാത്രി മുഴുവൻ എത്ര പഠിച്ചിട്ടും ആ ക്രിയാപദത്തിന്റെ രൂപം വീണ്ടും മറന്നുപോകുന്നു.",
+					"or": "ହରପ୍ରୀତ ରାତିସାରା ଯେତେ ଅଭ୍ୟାସ କଲେ ବି ସେହି କ୍ରିୟାର ରୂପଟି ତାଙ୍କର ମନେ ରହୁନାହିଁ.",
+					"as": "হৰপ্ৰীতে গোটেই ৰাতি যিমানেই অভ্যাস নকৰক, সেই ক্ৰিয়াপদৰ ৰূপটো তথাপি পাহৰি গৈছে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "B2",
-			"skills": ["reading", "spokenInteraction"]
+			"skills": ["spokenInteraction", "reading"]
+		},
+		{
+			"id": "b2-u03-c10",
+			"french": "le doute",
+			"gender": "masculine",
+			"ipa": "lə dut",
+			"hindiGloss": "संदेह / शक",
+			"englishGloss": "doubt",
+			"glosses": {
+				"hi": "संदेह / शक",
+				"en": "doubt",
+				"bn": "সন্দেহ",
+				"mr": "शंका / संदेह",
+				"gu": "શંકા / સંદેહ",
+				"pa": "ਸ਼ੱਕ / ਸੰਦੇਹ",
+				"ta": "சந்தேகம்",
+				"te": "సందేహం",
+				"kn": "ಅನುಮಾನ / ಸಂದೇಹ",
+				"ml": "സംശയം",
+				"or": "ସନ୍ଦେହ / ଆଶଙ୍କା",
+				"as": "সন্দেহ"
+			},
+			"forms": ["un doute", "des doutes", "sans aucun doute"],
+			"example": {
+				"french": "Il subsiste un doute sur la date exacte, bien que le contrat soit déjà signé.",
+				"englishGloss": "A doubt remains about the exact date, although the contract is already signed.",
+				"hindiGloss": "सटीक तारीख़ को लेकर एक संदेह बना हुआ है, हालाँकि अनुबंध पर पहले ही हस्ताक्षर हो चुके हैं।",
+				"glosses": {
+					"hi": "सटीक तारीख़ को लेकर एक संदेह बना हुआ है, हालाँकि अनुबंध पर पहले ही हस्ताक्षर हो चुके हैं।",
+					"en": "A doubt remains about the exact date, although the contract is already signed.",
+					"bn": "চুক্তিটি ইতিমধ্যেই স্বাক্ষরিত হলেও সঠিক তারিখ নিয়ে একটি সন্দেহ রয়ে গেছে.",
+					"mr": "करारावर आधीच स्वाक्षरी झाली असली तरी अचूक तारखेबाबत शंका कायम आहे.",
+					"gu": "કરાર પર અગાઉથી જ હસ્તાક્ષર થઈ ગયા હોવા છતાં ચોક્કસ તારીખ અંગે શંકા રહેલી છે.",
+					"pa": "ਭਾਵੇਂ ਇਕਰਾਰਨਾਮੇ ਉੱਤੇ ਪਹਿਲਾਂ ਹੀ ਦਸਤਖ਼ਤ ਹੋ ਚੁੱਕੇ ਹਨ, ਪਰ ਸਹੀ ਤਾਰੀਖ਼ ਬਾਰੇ ਸ਼ੱਕ ਬਣਿਆ ਹੋਇਆ ਹੈ.",
+					"ta": "ஒப்பந்தம் ஏற்கனவே கையொப்பமிடப்பட்டிருந்தாலும், சரியான தேதி குறித்து சந்தேகம் உள்ளது.",
+					"te": "ఒప్పందంపై అప్పటికే సంతకం జరిగినప్పటికీ, ఖచ్చితమైన తేదీపై సందేహం ఉంది.",
+					"kn": "ಒಪ್ಪಂದಕ್ಕೆ ಈಗಾಗಲೇ ಸಹಿ ಹಾಕಲಾಗಿದ್ದರೂ, ನಿಖರವಾದ ದಿನಾಂಕದ ಬಗ್ಗೆ ಅನುಮಾನ ಉಳಿದಿದೆ.",
+					"ml": "കരാറിൽ ഇതിനകം ഒപ്പുവെച്ചിട്ടുണ്ടെങ്കിലും കൃത്യമായ തീയതി സംബന്ധിച്ച് സംശയം നിലനിൽക്കുന്നു.",
+					"or": "ଚୁକ୍ତିନାମାରେ ପୂର୍ବରୁ ସ୍ୱାକ୍ଷର ହୋଇସାରିଥିଲେ ମଧ୍ୟ ସଠିକ ତାରିଖକୁ ନେଇ ସନ୍ଦେହ ରହିଛି.",
+					"as": "চুক্তিত আগতেই স্বাক্ষৰ হোৱাৰ পাছতো সঠিক তাৰিখটোক লৈ এটা সন্দেহ থাকি গৈছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "b2-u03-c11",
+			"french": "la concession",
+			"gender": "feminine",
+			"ipa": "la kɔ̃.sɛ.sjɔ̃",
+			"hindiGloss": "रियायत / स्वीकारोक्ति",
+			"englishGloss": "concession",
+			"glosses": {
+				"hi": "रियायत / स्वीकारोक्ति",
+				"en": "concession",
+				"bn": "ছাড় / মেনে নেওয়া",
+				"mr": "तडजोड / सवलत",
+				"gu": "બાંધછોડ / છૂટ",
+				"pa": "ਰਿਆਇਤ / ਸਮਝੌਤਾ",
+				"ta": "விட்டுக்கொடுத்தல் / சலுகை",
+				"te": "రాజీ / రాయితీ",
+				"kn": "ರಿಯಾಯಿತಿ / ಹೊಂದಾಣಿಕೆ",
+				"ml": "ഇളവ് / വിട്ടുവീഴ്ച",
+				"or": "ଛାଡ଼ / ସାମାନ୍ୟ ସ୍ୱୀକୃତି",
+				"as": "ৰেহাই / মানি লোৱা"
+			},
+			"forms": ["une concession", "des concessions"],
+			"example": {
+				"french": "Dans son débat, Ritu a fait une concession importante pour convaincre l'auditoire.",
+				"englishGloss": "In her debate, Ritu made an important concession to persuade the audience.",
+				"hindiGloss": "अपनी बहस में ऋतु ने श्रोताओं को समझाने के लिए एक महत्वपूर्ण रियायत दी।",
+				"glosses": {
+					"hi": "अपनी बहस में ऋतु ने श्रोताओं को समझाने के लिए एक महत्वपूर्ण रियायत दी।",
+					"en": "In her debate, Ritu made an important concession to persuade the audience.",
+					"bn": "বিতর্কে দর্শকদের রাজি করাতে ঋতু একটি গুরুত্বপূর্ণ ছাড় দিয়েছিল.",
+					"mr": "आपल्या वादविवादात श्रोत्यांना पटवून देण्यासाठी रितूने एक महत्त्वाची तडजोड केली.",
+					"gu": "પોતાની ચર્ચામાં શ્રોતાઓને સમજાવવા માટે ઋતુએ એક મહત્વની બાંધછોડ કરી.",
+					"pa": "ਆਪਣੀ ਬਹਿਸ ਵਿੱਚ ਰਿਤੂ ਨੇ ਸਰੋਤਿਆਂ ਨੂੰ ਮਨਾਉਣ ਲਈ ਇੱਕ ਅਹਿਮ ਰਿਆਇਤ ਦਿੱਤੀ.",
+					"ta": "பார்வையாளர்களைச் சம்மதிக்க வைக்க விவாதத்தில் ரிது ஒரு முக்கிய விட்டுக்கொடுத்தலைச் செய்தார்.",
+					"te": "శ్రోతలను ఒప్పించడానికి తన చర్చలో రితు ఒక ముఖ్యమైన రాజీ చేసుకున్నారు.",
+					"kn": "ಸಭಿಕರನ್ನು ಮನವೊಲಿಸಲು ತಮ್ಮ ಚರ್ಚೆಯಲ್ಲಿ ರಿತು ಮಹತ್ವದ ಹೊಂದಾಣಿಕೆ ಮಾಡಿಕೊಂಡರು.",
+					"ml": "സദസ്സിനെ ബോധ്യപ്പെടുത്താൻ തന്റെ സംവാദത്തിൽ ഋതു ഒരു പ്രധാന വിട്ടുവീഴ്ച ചെയ്തു.",
+					"or": "ଶ୍ରୋତାମାନଙ୍କୁ ବୁଝାଇବା ପାଇଁ ନିଜ ବିତର୍କରେ ଋତୁ ଏକ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଛାଡ଼ ଦେଲେ.",
+					"as": "শ্ৰোতাসকলক পতিয়ন নিয়াবলৈ নিজৰ তৰ্কত ঋতুৱে এটা গুৰুত্বপূৰ্ণ এৰাধৰা কৰিলে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "b2-u03-c12",
+			"french": "il semble que",
+			"gender": "none",
+			"ipa": "il sɑ̃bl kə",
+			"hindiGloss": "ऐसा प्रतीत होता है कि",
+			"englishGloss": "it seems that",
+			"glosses": {
+				"hi": "ऐसा प्रतीत होता है कि",
+				"en": "it seems that",
+				"bn": "মনে হয় যে",
+				"mr": "असे दिसते की",
+				"gu": "એવું લાગે છે કે",
+				"pa": "ਇੰਝ ਲੱਗਦਾ ਹੈ ਕਿ",
+				"ta": "தோன்றுகிறது",
+				"te": "అనిపిస్తోంది",
+				"kn": "ಎಂದು ತೋರುತ್ತದೆ",
+				"ml": "തോന്നുന്നു",
+				"or": "ମନେହୁଏ ଯେ",
+				"as": "যেন লাগে / মনে হয় যে"
+			},
+			"forms": ["il semble qu'il", "il semble qu'elle", "il semble qu'on"],
+			"example": {
+				"french": "Il semble que l'équipe d'Indore ait trouvé une solution plus durable.",
+				"englishGloss": "It seems that the team from Indore has found a more sustainable solution.",
+				"hindiGloss": "ऐसा लगता है कि इंदौर की टीम ने एक अधिक टिकाऊ समाधान खोज लिया है।",
+				"glosses": {
+					"hi": "ऐसा लगता है कि इंदौर की टीम ने एक अधिक टिकाऊ समाधान खोज लिया है।",
+					"en": "It seems that the team from Indore has found a more sustainable solution.",
+					"bn": "মনে হচ্ছে ইন্দোরের দলটি আরও টেকসই একটি সমাধান খুঁজে পেয়েছে.",
+					"mr": "इंदूरच्या संघाने अधिक शाश्वत उपाय शोधला आहे असे दिसते.",
+					"gu": "એવું લાગે છે કે ઇન્દોરની ટીમે વધુ ટકાઉ ઉકેલ શોધી લીધો છે.",
+					"pa": "ਇੰਝ ਲੱਗਦਾ ਹੈ ਕਿ ਇੰਦੌਰ ਦੀ ਟੀਮ ਨੇ ਇੱਕ ਵਧੇਰੇ ਟਿਕਾਊ ਹੱਲ ਲੱਭ ਲਿਆ ਹੈ.",
+					"ta": "இந்தூர் குழு இன்னும் நிலையான தீர்வைக் கண்டறிந்துள்ளது போல் தெரிகிறது.",
+					"te": "ఇండోర్ బృందం మరింత స్థిరమైన పరిష్కారాన్ని కనుగొన్నట్లు కనిపిస్తోంది.",
+					"kn": "ಇಂದೋರ್ ತಂಡ ಹೆಚ್ಚು ಸುಸ್ಥಿರ ಪರಿಹಾರವನ್ನು ಕಂಡುಕೊಂಡಿದೆ ಎಂದು ತೋರುತ್ತದೆ.",
+					"ml": "ഇൻഡോറിൽ നിന്നുള്ള സംഘം കൂടുതൽ സുസ്ഥിരമായ ഒരു പരിഹാരം കണ്ടെത്തിയെന്ന് തോന്നുന്നു.",
+					"or": "ଇନ୍ଦୋର ଦଳ ଏକ ଅଧିକ ସ୍ଥାୟୀ ସମାଧାନ ପାଇସାରିଛି ବୋଲି ମନେହୁଏ.",
+					"as": "ইন্দোৰৰ দলটোৱে এটা অধিক বহনক্ষম সমাধান বিচাৰি পাইছে যেন লাগে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "B2",
+			"skills": ["reading", "listening", "writing"]
 		}
 	],
 	"exercises": [
@@ -278,81 +564,195 @@
 			"type": "mcq",
 			"id": "b2-u03-mcq1",
 			"cardId": "b2-u03-c1",
-			"hint": "Think about subjunctive triggers and unit vocabulary.",
-			"coachNote": "subjunctive triggers unlocks more natural French at B2.",
-			"prompt": "Which sentence best shows subjunctive triggers?",
-			"options": [
-				"Cependant, Arjun préfère étudier le soir.",
-				"Je hier aller marché.",
-				"Il mange hier le passé.",
-				"Nous suis content."
-			],
+			"hint": "« Bien que » expresses concession and always triggers the subjunctive mood.",
+			"coachNote": "The present subjunctive of « être » for « il » is « soit ».",
+			"prompt": "Choisissez la forme verbale correcte : « Bien qu'il ___ très tard, les bibliothécaires ont aidé Sneha. »",
+			"options": ["soit", "est", "sera", "était"],
 			"answerIndex": 0,
-			"explanation": "Correct usage reflects subjunctive triggers."
+			"explanation": "Concessive « bien que » requires the subjunctive (« soit »), never the indicative."
 		},
 		{
 			"type": "cloze",
 			"id": "b2-u03-cloze1",
-			"cardId": "b2-u03-c2",
-			"hint": "Think about subjunctive triggers and unit vocabulary.",
-			"coachNote": "Emotion, doubt, concession",
-			"text": "Il {{}} déjà terminé quand nous sommes arrivés.",
-			"answer": "avait",
-			"accept": ["avait"]
+			"cardId": "b2-u03-c4",
+			"hint": "Emotion verbs like « regretter que » require the subjunctive of « pouvoir ».",
+			"coachNote": "Subjunctive stem of « pouvoir » is « puiss- »: « que vous puissiez ».",
+			"text": "Je regrette que vous ne {{}} pas rester jusqu'à la fin du concert.",
+			"answer": "puissiez",
+			"accept": ["puissiez"]
 		},
 		{
 			"type": "translation",
 			"id": "b2-u03-trans1",
-			"cardId": "b2-u03-c3",
-			"hint": "Look for cognates and tense markers.",
-			"coachNote": "Emotion, doubt, concession",
-			"prompt": "En outre, nous devons pratiquer chaque jour.",
+			"cardId": "b2-u03-c5",
+			"hint": "Translate « afin que » as 'so that' or 'in order that'.",
+			"coachNote": "French uses « afin que » + subjunctive when the two clauses have different subjects.",
+			"prompt": "Les bénévoles distribuent des plans afin que chaque visiteur s'oriente facilement.",
 			"direction": "fr-en",
-			"answer": "Furthermore, we must practise every day.",
-			"accept": []
+			"answer": "The volunteers hand out maps so that every visitor can find their way easily.",
+			"accept": [
+				"The volunteers hand out maps so that every visitor can find their way easily.",
+				"The volunteers hand out maps so that every visitor finds their way easily.",
+				"The volunteers distribute maps so that every visitor can orient themselves easily.",
+				"Volunteers hand out maps so that each visitor finds their way easily."
+			]
 		},
 		{
 			"type": "matching",
 			"id": "b2-u03-match1",
-			"hint": "Think about subjunctive triggers and unit vocabulary.",
-			"coachNote": "Emotion, doubt, concession",
-			"prompt": "Match the French word to its meaning",
+			"hint": "Check which conjunctions take the subjunctive and which single expression takes the infinitive.",
+			"coachNote": "Remember: « bien que » takes the subjunctive, while « avoir beau » takes an infinitive.",
+			"prompt": "Match each French trigger to its English meaning",
 			"pairs": [
 				{
-					"left": "subjunct",
-					"right": "key idea: Subjunctive nuances"
+					"left": "bien que",
+					"right": "although (+ subjunctive)"
 				},
 				{
-					"left": "cependant",
-					"right": "however"
+					"left": "à moins que",
+					"right": "unless (+ subjunctive)"
 				},
 				{
-					"left": "en outre",
-					"right": "furthermore"
+					"left": "avant que",
+					"right": "before (+ subjunctive)"
 				},
 				{
-					"left": "néanmoins",
-					"right": "nevertheless"
+					"left": "avoir beau",
+					"right": "no matter how much (+ infinitive)"
+				},
+				{
+					"left": "sans que",
+					"right": "without (+ subjunctive)"
 				}
 			]
 		},
 		{
 			"type": "dictation",
 			"id": "b2-u03-dict1",
-			"cardId": "b2-u03-c1",
-			"hint": "Listen for verb endings and liaisons.",
-			"coachNote": "Emotion, doubt, concession",
-			"audioText": "Néanmoins, le cours reste accessible.",
-			"answer": "Néanmoins, le cours reste accessible.",
-			"accept": ["néanmoins, le cours reste accessible."]
+			"cardId": "b2-u03-c12",
+			"hint": "Notice the past subjunctive « ait trouvé » after « il semble que ».",
+			"coachNote": "Listen carefully for the subjunctive « ait » (/ɛ/) before « trouvé ».",
+			"audioText": "Il semble que l'équipe d'Indore ait trouvé une solution plus durable.",
+			"answer": "Il semble que l'équipe d'Indore ait trouvé une solution plus durable.",
+			"accept": [
+				"Il semble que l'équipe d'Indore ait trouvé une solution plus durable.",
+				"il semble que l'equipe d'indore ait trouve une solution plus durable.",
+				"il semble que l'equipe d'indore ait trouve une solution plus durable"
+			]
 		},
 		{
 			"type": "reorder",
 			"id": "b2-u03-reorder1",
-			"hint": "Think about subjunctive triggers and unit vocabulary.",
-			"coachNote": "Emotion, doubt, concession",
-			"prompt": "Build a correct sentence",
-			"words": ["Bien", "que", "fatigué", ",", "Arjun", "a", "continué", "."]
+			"cardId": "b2-u03-c3",
+			"hint": "Start with the doubt trigger « Je doute que », then subject, subjunctive verb, and complement.",
+			"coachNote": "« Douter que » signals uncertainty and triggers « soit ».",
+			"prompt": "Rebuild the sentence expressing doubt",
+			"words": ["Je", "doute", "que", "cette", "mesure", "soit", "suffisante", "pour", "tous."]
+		},
+		{
+			"type": "conjugation",
+			"id": "b2-u03-conj1",
+			"cardId": "b2-u03-c8",
+			"verb": "savoir",
+			"pronoun": "qu'elle",
+			"prompt": "Conjuguez au subjonctif présent (déclencheur : « je crains que »).",
+			"hint": "« Savoir » is irregular in the subjunctive — its stem is « sach- ».",
+			"coachNote": "Never write « save »; learn the irregular quartet « sache, fasse, soit, ait ».",
+			"answer": "sache",
+			"accept": ["sache", "qu'elle sache"]
+		},
+		{
+			"type": "mcq",
+			"id": "b2-u03-mcq2",
+			"cardId": "b2-u03-c9",
+			"hint": "Compare personal impression (« il me semble que ») against impersonal uncertainty (« il semble que »).",
+			"coachNote": "Adding the indirect pronoun « me » shifts the mood from subjunctive to indicative.",
+			"prompt": "Dans quelle phrase l'indicatif est-il attendu et non le subjonctif ?",
+			"options": [
+				"Il me semble que ce projet est viable.",
+				"Bien que ce projet soit coûteux, nous le soutenons.",
+				"Je doute que ce projet soit prêt en mai.",
+				"Il faut que ce projet respecte la charte."
+			],
+			"answerIndex": 0,
+			"explanation": "« Il me semble que » expresses a personal certainty/opinion and takes the indicative (« est »)."
+		},
+		{
+			"type": "listening",
+			"id": "b2-u03-listen1",
+			"cardId": "b2-u03-c2",
+			"hint": "Listen for the formal expletive « ne » inside « à moins que l'orage ne se lève ».",
+			"coachNote": "Expletive « ne » does not make the clause negative — it is purely stylistic after « à moins que » and « craindre que ».",
+			"audioText": "Nous maintiendrons le pique-nique à Lucknow, à moins que l'orage ne se lève.",
+			"answer": "Nous maintiendrons le pique-nique à Lucknow, à moins que l'orage ne se lève.",
+			"accept": [
+				"Nous maintiendrons le pique-nique à Lucknow, à moins que l'orage ne se lève.",
+				"nous maintiendrons le pique-nique a lucknow, a moins que l'orage ne se leve.",
+				"nous maintiendrons le pique nique a lucknow a moins que l'orage ne se leve"
+			]
+		},
+		{
+			"type": "reading",
+			"id": "b2-u03-read1",
+			"cardId": "b2-u03-c11",
+			"hint": "Notice how each subjunctive trigger marks the writer's stance: concession, regret, uncertainty, and purpose.",
+			"coachNote": "Spotting mood shifts helps you read nuance in French editorials.",
+			"passage": "Tribune du conseil étudiant à Thiruvananthapuram. Bien que le projet de panneaux solaires soit très utile pour réduire nos dépenses d'électricité, nous regrettons que la direction envisage d'abattre deux arbres centenaires dans la cour. Il semble que personne n'ait encore étudié la possibilité d'installer ces panneaux sur le toit du gymnase. Nous demandons un dialogue ouvert avant que la décision finale ne soit prise, afin que l'écologie et la préservation du patrimoine naturel avancent ensemble.",
+			"questions": [
+				{
+					"prompt": "Quelle concession le conseil étudiant fait-il au début de sa tribune ?",
+					"options": [
+						"Il reconnaît que les panneaux solaires sont utiles pour réduire les factures",
+						"Il accepte d'abattre les deux arbres dès ce week-end",
+						"Il affirme que la cour n'a pas besoin d'ombre"
+					],
+					"answerIndex": 0
+				},
+				{
+					"prompt": "Quelle solution alternative les étudiants proposent-ils ?",
+					"options": [
+						"Installer les panneaux solaires sur le toit du gymnase",
+						"Supprimer totalement l'électricité du campus",
+						"Déplacer le conseil étudiant dans une autre ville"
+					],
+					"answerIndex": 0
+				},
+				{
+					"prompt": "Pourquoi l'expression « il semble que personne n'ait encore étudié » utilise-t-elle « ait » ?",
+					"options": [
+						"Parce que « il semble que » déclenche le subjonctif (ici passé)",
+						"Parce que « personne » impose toujours le conditionnel",
+						"Parce que l'action aura lieu l'année prochaine"
+					],
+					"answerIndex": 0
+				}
+			]
+		},
+		{
+			"type": "productive",
+			"id": "b2-u03-prod1",
+			"cardId": "b2-u03-c1",
+			"hint": "Weave three different subjunctive triggers into one coherent argument, then add « avoir beau + infinitif ».",
+			"coachNote": "Keep the register polite and analytical, as in a DELF B2 letter to the editor.",
+			"prompt": "Répondez (4 à 5 phrases) à une proposition municipale visant à interdire les voitures privées dans un quartier historique. Employez au moins trois déclencheurs du subjonctif différents (« bien que », « afin que », « craindre que », « regretter que » ou « à moins que ») et une phrase avec « avoir beau + infinitif ».",
+			"modelAnswer": "Bien que je soutienne la création de zones piétonnes, je crains que cette interdiction brutale ne pénalise les commerçants locaux. Je regrette que la mairie n'ait pas prévu davantage de navettes électriques avant que la mesure n'entre en vigueur. Les habitants ont beau utiliser le vélo pendant la saison sèche, la mousson rend ce choix difficile pour les personnes âgées. Nous devrions ouvrir une concertation publique afin que chaque quartier trouve un équilibre réaliste.",
+			"rubric": [
+				"Uses at least three distinct subjunctive triggers accurately (e.g., bien que, craindre que, regretter que, avant que, afin que)",
+				"Conjugates the subordinate verbs accurately in the present or past subjunctive",
+				"Includes one correct « avoir beau + infinitive » clause contrasting effort and outcome",
+				"Handles expletive « ne » or standard negation cleanly without distorting meaning",
+				"Presents a nuanced, balanced B2 argument across 4–5 cohesive sentences"
+			],
+			"minChecks": 3
+		},
+		{
+			"type": "speak",
+			"id": "b2-u03-speak1",
+			"cardId": "b2-u03-c7",
+			"hint": "Pronounce « matériel audio » cleanly and link « n'arrivent » without halting.",
+			"coachNote": "Final « -ent » on « arrivent » is silent; end cleanly on the /v/ sound.",
+			"phrase": "Vérifions le matériel audio avant que les intervenants de Bruxelles n'arrivent.",
+			"audioText": "Vérifions le matériel audio avant que les intervenants de Bruxelles n'arrivent."
 		}
 	]
 }

@@ -132,11 +132,11 @@ export function validateGlossScripts(
 		if (!glossHasExpectedScript(lang, text)) {
 			issues.push(`${context}: glosses.${lang} lacks expected script — "${text.slice(0, 40)}"`);
 		}
-		if (lang === 'bn' && DEVANAGARI.test(text)) {
-			issues.push(`${context}: glosses.bn contains Devanagari (expected Bengali)`);
+		if (lang === 'bn' && text.includes('\u09B5')) {
+			issues.push(`${context}: glosses.bn contains invalid U+09B5 (shifted Devanagari व)`);
 		}
-		if ((lang === 'ta' || lang === 'te' || lang === 'kn') && DEVANAGARI.test(text)) {
-			issues.push(`${context}: glosses.${lang} contains Devanagari`);
+		if (lang !== 'hi' && lang !== 'mr' && lang !== 'en' && DEVANAGARI.test(text)) {
+			issues.push(`${context}: glosses.${lang} contains Devanagari codepoint`);
 		}
 	}
 	return issues;

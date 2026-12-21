@@ -6,7 +6,7 @@
 	"objective": "Describe your home, its rooms and furniture. (A2: can describe in simple terms one's living conditions.)",
 	"bridge": {
 		"title": "Bridge from Hindi / English: the little word « y » replaces a place",
-		"body": "Once a place is already known, French swaps it for **y** instead of repeating it: *Tu habites à Delhi ? — Oui, **j'y** habite.* It works like English “there” and Hindi वहाँ — but unlike them, **y comes BEFORE the verb**, not after. Think of it as *«* I-there-live *»* rather than *«* I live there *»*. Same idea as **il y a** (there is), which you already know — the same little **y** hiding inside.",
+		"body": "Once a place is already known, French swaps it for **y** instead of repeating it: *Tu habites à Delhi ? — Oui, **j'y** habite.* It works like English \"there\" and Hindi वहाँ — but unlike them, **y comes BEFORE the verb**, not after. Think of it as *\"I-there-live\"* rather than *\"I live there\"*. Same idea as **il y a** (there is), which you already know — the same little **y** hides inside.",
 		"quiz": {
 			"prompt": "In « Oui, j'y habite », where does « y » sit?",
 			"options": [
@@ -39,22 +39,23 @@
 				"or": "ରୋଷେଇ ଘର",
 				"as": "পাকঘৰ"
 			},
+			"forms": ["cuisine", "cuisines", "une cuisine", "dans la cuisine"],
 			"example": {
-				"french": "La cuisine de notre appartement à Pune est petite.",
-				"englishGloss": "The kitchen of our flat in Pune is small.",
+				"french": "La cuisine de notre appartement à Pune est petite mais claire.",
+				"englishGloss": "The kitchen of our flat in Pune is small but bright.",
 				"glosses": {
-					"hi": "पुणे में हमारे फ्लैट की रसोई छोटी है।",
-					"en": "The kitchen of our flat in Pune is small.",
-					"bn": "রান্নাঘর",
-					"mr": "पुण्यात आमच्या फ्लॅटचे स्वयंपाकघर लहान आहे.",
-					"gu": "પુણેમાં અમારા ફ્લેટનું રસોડું નાનું છે.",
-					"pa": "ਪੁਣੇ ਵਿੱਚ ਸਾਡੇ ਫਲੈਟ ਦੀ ਰਸੋਈ ਛੋਟੀ ਹੈ।",
-					"ta": "புனேவில் எங்கள் பிளாட்டின் சமையலறை சிறியது.",
-					"te": "పూణేలో మా ఫ్లాట్ వంటగది చిన్నది.",
-					"kn": "ಪುಣೆಯಲ್ಲಿ ನಮ್ಮ ಫ್ಲ್ಯಾಟ್‌ನ ಅಡಿಗೆಮನೆ ಚಿಕ್ಕದಾಗಿದೆ.",
-					"ml": "പൂനെയിലെ ഞങ്ങളുടെ ഫ്ലാറ്റിലെ അടുക്കള ചെറുതാണ്.",
-					"or": "ପୁଣେରେ ଆମ ଫ୍ଲାଟର ରୋଷେଇ ଘର ଛୋଟ।",
-					"as": "পুনেত আমাৰ ফ্লেটৰ পাকঘৰটো সৰু।"
+					"hi": "पुणे में हमारे फ्लैट की रसोई छोटी है लेकिन रोशन है।",
+					"en": "The kitchen of our flat in Pune is small but bright.",
+					"bn": "পুনেতে আমাদের ফ্ল্যাটের রান্নাঘর ছোট কিন্তু আলোকিত.",
+					"mr": "पुण्यात आमच्या फ्लॅटचे स्वयंपाकघर लहान पण प्रकाशमान आहे.",
+					"gu": "પુણેમાં અમારા ફ્લેટનું રસોડું નાનું પણ ઉજાસભર્યું છે.",
+					"pa": "ਪੁਣੇ ਵਿੱਚ ਸਾਡੇ ਫਲੈਟ ਦੀ ਰਸੋਈ ਛੋਟੀ ਪਰ ਰੌਸ਼ਨ ਹੈ.",
+					"ta": "புனேவில் எங்கள் குடியிருப்பின் சமையலறை சிறியதாகவும் வெளிச்சமாகவும் உள்ளது.",
+					"te": "పూణేలో మా ఫ్లాట్ వంటగది చిన్నది కానీ వెలుతురుగా ఉంటుంది.",
+					"kn": "ಪುಣೆಯಲ್ಲಿ ನಮ್ಮ ಫ್ಲ್ಯಾಟ್‌ನ ಅಡಿಗೆಮನೆ ಚಿಕ್ಕದಾದರೂ ಬೆಳಕಿನಿಂದ ಕೂಡಿದೆ.",
+					"ml": "പൂനെയിലെ ഞങ്ങളുടെ ഫ്ലാറ്റിലെ അടുക്കള ചെറുതാണെങ്കിലും നല്ല വെളിച്ചമുള്ളതാണ്.",
+					"or": "ପୁଣେରେ ଆମ ଫ୍ଲାଟର ରୋଷେଇ ଘର ଛୋଟ କିନ୍ତୁ ଉଜ୍ଜ୍ୱଳ.",
+					"as": "পুনেত আমাৰ ফ্লেটৰ পাকঘৰটো সৰু কিন্তু পোহৰময়."
 				}
 			},
 			"fauxAmi": false,
@@ -82,22 +83,23 @@
 				"or": "ଶୋଇବା ଘର",
 				"as": "শোৱনী কোঠা"
 			},
+			"forms": ["chambre", "chambres", "une chambre", "dans la chambre"],
 			"example": {
-				"french": "Priya partage sa chambre dans le PG à Delhi.",
-				"englishGloss": "Priya shares her bedroom in the PG in Delhi.",
+				"french": "Diya partage sa chambre en colocation à Delhi.",
+				"englishGloss": "Diya shares her bedroom in a flatshare in Delhi.",
 				"glosses": {
-					"hi": "प्रिया दिल्ली के पीजी में अपना कमरा साझा करती है।",
-					"en": "Priya shares her bedroom in the PG in Delhi.",
-					"bn": "শোবার ঘর",
-					"mr": "प्रिया दिल्लीतील पीजीमध्ये तिची खोली सामायिक करते.",
-					"gu": "પ્રિયા દિલ્હીના પીજીમાં પોતાનો ઓરડો વહેંચે છે.",
-					"pa": "ਪ੍ਰਿਯਾ ਦਿੱਲੀ ਦੇ ਪੀਜੀ ਵਿੱਚ ਆਪਣਾ ਕਮਰਾ ਸਾਂਝਾ ਕਰਦੀ ਹੈ।",
-					"ta": "பிரியா டெல்லியில் பிஜியில் தன் அறையைப் பகிர்ந்துகொள்கிறாள்.",
-					"te": "ప్రియ ఢిల్లీలో పీజీలో తన గదిని పంచుకుంటుంది.",
-					"kn": "ಪ್ರಿಯಾ ದೆಹಲಿಯ ಪಿಜಿಯಲ್ಲಿ ತನ್ನ ಕೋಣೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳುತ್ತಾಳೆ.",
-					"ml": "ഡൽഹിയിലെ പിജിയിൽ പ്രിയ തന്റെ കിടപ്പുമുറി പങ്കിടുന്നു.",
-					"or": "ପ୍ରିୟା ଦିଲ୍ଲୀର ପିଜିରେ ନିଜ ଶୋଇବା ଘର ଆଉ ଜଣଙ୍କ ସହ ବାଣ୍ଟେ।",
-					"as": "দিল্লীৰ পিজিত প্ৰিয়াই নিজৰ শোৱনী কোঠাটো আনৰ সৈতে ভাগ কৰি লয়।"
+					"hi": "दीया दिल्ली में साझा निवास में अपना कमरा बाँटती है।",
+					"en": "Diya shares her bedroom in a flatshare in Delhi.",
+					"bn": "দিয়া দিল্লিতে ভাগাভাগি করা বাসায় তার শোবার ঘর ভাগ করে নেয়.",
+					"mr": "दिया दिल्लीत सामायिक राहत्या घरात तिची खोली शेअर करते.",
+					"gu": "દિયા દિલ્હીમાં સહિયારા મકાનમાં પોતાનો ઓરડો વહેંચે છે.",
+					"pa": "ਦੀਆ ਦਿੱਲੀ ਵਿੱਚ ਸਾਂਝੇ ਘਰ ਵਿੱਚ ਆਪਣਾ ਕਮਰਾ ਸਾਂਝਾ ਕਰਦੀ ਹੈ.",
+					"ta": "தியா டெல்லியில் பகிர்ந்த வீட்டில் தன் படுக்கையறையைப் பகிர்ந்துகொள்கிறாள்.",
+					"te": "దియా ఢిల్లీలోని ఉమ్మడి వసతిలో తన గదిని పంచుకుంటుంది.",
+					"kn": "ದಿಯಾ ದೆಹಲಿಯಲ್ಲಿ ಹಂಚಿಕೊಂಡ ಮನೆಯಲ್ಲಿ ತನ್ನ ಕೋಣೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳುತ್ತಾಳೆ.",
+					"ml": "ദിയ ഡൽഹിയിലെ പങ്കിട്ട താമസസ്ഥലത്ത് തന്റെ കിടപ്പുമുറി പങ്കിടുന്നു.",
+					"or": "ଦିୟା ଦିଲ୍ଲୀର ସହଭାଗୀ ବାସଗୃହରେ ନିଜ ଶୋଇବା ଘର ବାଣ୍ଟେ.",
+					"as": "দিয়াই দিল্লীত ভাগ-বতৰা কৰা ঘৰত নিজৰ শোৱনী কোঠাটো আনৰ সৈতে ভাগ কৰে."
 				}
 			},
 			"fauxAmi": false,
@@ -109,10 +111,10 @@
 			"french": "le salon",
 			"gender": "masculine",
 			"ipa": "lə sa.lɔ̃",
-			"hindiGloss": "बैठक / लिविंग रूम",
+			"hindiGloss": "बैठक",
 			"englishGloss": "the living room",
 			"glosses": {
-				"hi": "बैठक / लिविंग रूम",
+				"hi": "बैठक",
 				"en": "the living room",
 				"bn": "বসার ঘর",
 				"mr": "बैठकीची खोली",
@@ -123,24 +125,25 @@
 				"kn": "ಕೂಡುವ ಕೋಣೆ",
 				"ml": "സ്വീകരണമുറി",
 				"or": "ବୈଠକଖାନା",
-				"as": "বৈঠকখানা / আলহী কোঠা"
+				"as": "বৈঠকখানা"
 			},
+			"forms": ["salon", "salons", "un salon", "au salon"],
 			"example": {
 				"french": "Dans la maison familiale, le salon est très grand.",
 				"englishGloss": "In the joint-family home, the living room is very big.",
 				"glosses": {
 					"hi": "संयुक्त परिवार के घर में बैठक बहुत बड़ी है।",
 					"en": "In the joint-family home, the living room is very big.",
-					"bn": "বসার ঘর",
+					"bn": "যৌথ পরিবারের বাড়িতে বসার ঘরটি খুব বড়.",
 					"mr": "एकत्र कुटुंबाच्या घरात बैठकीची खोली खूप मोठी आहे.",
 					"gu": "સંયુક્ત કુટુંબના ઘરમાં બેઠક ખંડ ખૂબ મોટો છે.",
-					"pa": "ਸਾਂਝੇ ਪਰਿਵਾਰ ਦੇ ਘਰ ਵਿੱਚ ਬੈਠਕ ਬਹੁਤ ਵੱਡੀ ਹੈ।",
+					"pa": "ਸਾਂਝੇ ਪਰਿਵਾਰ ਦੇ ਘਰ ਵਿੱਚ ਬੈਠਕ ਬਹੁਤ ਵੱਡੀ ਹੈ.",
 					"ta": "கூட்டுக் குடும்ப வீட்டில் வரவேற்பறை மிகப் பெரியது.",
 					"te": "ఉమ్మడి కుటుంబ ఇంట్లో హాలు చాలా పెద్దది.",
 					"kn": "ಅವಿಭಕ್ತ ಕುಟುಂಬದ ಮನೆಯಲ್ಲಿ ಕೂಡುವ ಕೋಣೆ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ.",
 					"ml": "കൂട്ടുകുടുംബ വീട്ടിൽ സ്വീകരണമുറി വളരെ വലുതാണ്.",
-					"or": "ଯୌଥ ପରିବାର ଘରେ ବୈଠକଖାନାଟି ବହୁତ ବଡ଼।",
-					"as": "যৌথ পৰিয়ালৰ ঘৰটোত বৈঠকখানাটো অতি ডাঙৰ।"
+					"or": "ଯୌଥ ପରିବାର ଘରେ ବୈଠକଖାନାଟି ବହୁତ ବଡ଼.",
+					"as": "যৌথ পৰিয়ালৰ ঘৰটোত বৈঠকখানাটো অতি ডাঙৰ."
 				}
 			},
 			"fauxAmi": false,
@@ -164,26 +167,27 @@
 				"ta": "படுக்கை",
 				"te": "మంచం",
 				"kn": "ಹಾಸಿಗೆ",
-				"ml": "കട്ടിൽ / കിടക്ക",
+				"ml": "കട്ടിൽ",
 				"or": "ଖଟ",
 				"as": "বিচনা"
 			},
+			"forms": ["lit", "lits", "un lit", "sur le lit"],
 			"example": {
 				"french": "Le lit est à côté de la fenêtre, sous le ventilateur.",
 				"englishGloss": "The bed is next to the window, under the fan.",
 				"glosses": {
 					"hi": "बिस्तर खिड़की के बगल में, पंखे के नीचे है।",
 					"en": "The bed is next to the window, under the fan.",
-					"bn": "বিছানা",
+					"bn": "বিছানাটি জানালার পাশে, পাখার নিচে আছে.",
 					"mr": "पलंग खिडकीच्या शेजारी, पंख्याखाली आहे.",
 					"gu": "પલંગ બારીની બાજુમાં, પંખાની નીચે છે.",
-					"pa": "ਬਿਸਤਰਾ ਖਿੜਕੀ ਦੇ ਕੋਲ, ਪੱਖੇ ਦੇ ਹੇਠਾਂ ਹੈ।",
+					"pa": "ਬਿਸਤਰਾ ਖਿੜਕੀ ਦੇ ਕੋਲ, ਪੱਖੇ ਦੇ ਹੇਠਾਂ ਹੈ.",
 					"ta": "படுக்கை ஜன்னலுக்கு அருகில், விசிறிக்கு கீழே உள்ளது.",
 					"te": "మంచం కిటికీ పక్కన, ఫ్యాన్ కింద ఉంది.",
 					"kn": "ಹಾಸಿಗೆ ಕಿಟಕಿಯ ಪಕ್ಕದಲ್ಲಿ, ಫ್ಯಾನ್ ಕೆಳಗೆ ಇದೆ.",
 					"ml": "കട്ടിൽ ജനലിനരികിൽ, ഫാനിന്റെ താഴെയാണ്.",
-					"or": "ଖଟଟି ଝରକା ପାଖରେ, ପଙ୍ଖା ତଳେ ଅଛି।",
-					"as": "বিচনাখন খিৰিকীৰ কাষত, পাংখাৰ তলত।"
+					"or": "ଖଟଟି ଝରକା ପାଖରେ, ପଙ୍ଖା ତଳେ ଅଛି.",
+					"as": "বিচনাখন খিৰিকীৰ কাষত, পাংখাৰ তলত আছে."
 				}
 			},
 			"fauxAmi": false,
@@ -211,22 +215,23 @@
 				"or": "ସୋଫା",
 				"as": "ছোফা"
 			},
+			"forms": ["canapé", "canapés", "un canapé", "sur le canapé"],
 			"example": {
-				"french": "Rohan dort sur le canapé quand ses cousins arrivent.",
-				"englishGloss": "Rohan sleeps on the sofa when his cousins arrive.",
+				"french": "Kabir dort sur le canapé quand ses cousins arrivent.",
+				"englishGloss": "Kabir sleeps on the sofa when his cousins visit.",
 				"glosses": {
-					"hi": "जब रोहन के चचेरे भाई आते हैं तो वह सोफ़े पर सोता है।",
-					"en": "Rohan sleeps on the sofa when his cousins arrive.",
-					"bn": "সোফা",
-					"mr": "रोहनचे चुलतभाऊ येतात तेव्हा तो सोफ्यावर झोपतो.",
-					"gu": "રોહનના પિતરાઈ ભાઈઓ આવે ત્યારે તે સોફા પર સૂએ છે.",
-					"pa": "ਜਦੋਂ ਰੋਹਨ ਦੇ ਚਚੇਰੇ ਭਰਾ ਆਉਂਦੇ ਹਨ ਤਾਂ ਉਹ ਸੋਫੇ 'ਤੇ ਸੌਂਦਾ ਹੈ।",
-					"ta": "ரோஹனின் உறவினர்கள் வரும்போது அவன் சோஃபாவில் தூங்குகிறான்.",
-					"te": "రోహన్ బంధువులు వచ్చినప్పుడు అతను సోఫాపై నిద్రపోతాడు.",
-					"kn": "ರೋಹನ್‌ನ ಸೋದರಸಂಬಂಧಿಗಳು ಬಂದಾಗ ಅವನು ಸೋಫಾ ಮೇಲೆ ಮಲಗುತ್ತಾನೆ.",
-					"ml": "തന്റെ കസിൻസ് വരുമ്പോൾ രോഹൻ സോഫയിൽ ഉറങ്ങും.",
-					"or": "ରୋହନର ସମ୍ପର୍କୀୟ ଭାଇଭଉଣୀମାନେ ଆସିଲେ ସେ ସୋଫାରେ ଶୁଏ।",
-					"as": "সম্পৰ্কীয় ভাই-ভনীসকল আহিলে ৰোহনে ছোফাত শোৱে।"
+					"hi": "जब कबीर के चचेरे भाई-बहन आते हैं तो वह सोफ़े पर सोता है।",
+					"en": "Kabir sleeps on the sofa when his cousins visit.",
+					"bn": "কবীরের কাজিনরা এলে সে সোফায় ঘুমায়.",
+					"mr": "कबीरचे चुलतभावंडे येतात तेव्हा तो सोफ्यावर झोपतो.",
+					"gu": "કબીરના પિતરાઈ ભાઈ-બહેન આવે ત્યારે તે સોફા પર સૂએ છે.",
+					"pa": "ਜਦੋਂ ਕਬੀਰ ਦੇ ਚਚੇਰੇ ਭੈਣ-ਭਰਾ ਆਉਂਦੇ ਹਨ ਤਾਂ ਉਹ ਸੋਫੇ 'ਤੇ ਸੌਂਦਾ ਹੈ.",
+					"ta": "கபீரின் உறவினர்கள் வரும்போது அவன் சோஃபாவில் தூங்குகிறான்.",
+					"te": "కబీర్ బంధువులు వచ్చినప్పుడు అతను సోఫాపై నిద్రపోతాడు.",
+					"kn": "ಕಬೀರ್‌ನ ಸಂಬಂಧಿಕರು ಬಂದಾಗ ಅವನು ಸೋಫಾ ಮೇಲೆ ಮಲಗುತ್ತಾನೆ.",
+					"ml": "ബന്ധുക്കൾ വരുമ്പോൾ കബീർ സോഫയിലാണ് ഉറങ്ങുന്നത്.",
+					"or": "କବୀରର ସମ୍ପର୍କୀୟ ଭାଇଭଉଣୀମାନେ ଆସିଲେ ସେ ସୋଫାରେ ଶୁଏ.",
+					"as": "সম্পৰ্কীয় ভাই-ভনীসকল আহিলে কবীৰে ছোফাত শোৱে."
 				}
 			},
 			"fauxAmi": false,
@@ -249,27 +254,28 @@
 				"pa": "ਅਲਮਾਰੀ",
 				"ta": "அலமாரி",
 				"te": "బీరువా",
-				"kn": "ಬೀರು / ಅಲಮಾರಿ",
+				"kn": "ಬೀರು",
 				"ml": "അലമാര",
 				"or": "ଆଲମାରି",
 				"as": "আলমাৰি"
 			},
+			"forms": ["armoire", "armoires", "une armoire", "dans l'armoire"],
 			"example": {
-				"french": "Ananya range ses saris dans l'armoire de la chambre.",
-				"englishGloss": "Ananya keeps her saris in the bedroom wardrobe.",
+				"french": "Tara range ses saris dans l'armoire de la chambre.",
+				"englishGloss": "Tara keeps her saris in the bedroom wardrobe.",
 				"glosses": {
-					"hi": "अनन्या अपनी साड़ियाँ कमरे की अलमारी में रखती है।",
-					"en": "Ananya keeps her saris in the bedroom wardrobe.",
-					"bn": "আলমারি",
-					"mr": "अनन्या तिच्या साड्या खोलीतील कपाटात ठेवते.",
-					"gu": "અનન્યા પોતાની સાડીઓ ઓરડાના કબાટમાં રાખે છે.",
-					"pa": "ਅਨਨਿਆ ਆਪਣੀਆਂ ਸਾੜੀਆਂ ਕਮਰੇ ਦੀ ਅਲਮਾਰੀ ਵਿੱਚ ਰੱਖਦੀ ਹੈ।",
-					"ta": "அனன்யா தன் புடவைகளை அறையின் அலமாரியில் வைக்கிறாள்.",
-					"te": "అనన్య తన చీరలను గది బీరువాలో ఉంచుతుంది.",
-					"kn": "ಅನನ್ಯಾ ತನ್ನ ಸೀರೆಗಳನ್ನು ಕೋಣೆಯ ಬೀರುವಿನಲ್ಲಿ ಇಡುತ್ತಾಳೆ.",
-					"ml": "അനന്യ തന്റെ സാരികൾ കിടപ്പുമുറിയിലെ അലമാരയിൽ സൂക്ഷിക്കുന്നു.",
-					"or": "ଅନନ୍ୟା ତା' ଶାଢ଼ୀଗୁଡ଼ିକ ଶୋଇବା ଘରର ଆଲମାରିରେ ରଖେ।",
-					"as": "অনন্যাই শোৱনী কোঠাৰ আলমাৰিত নিজৰ শাৰীবোৰ সজাই থয়।"
+					"hi": "तारा अपनी साड़ियाँ कमरे की अलमारी में रखती है।",
+					"en": "Tara keeps her saris in the bedroom wardrobe.",
+					"bn": "তারা তার শাড়িগুলো শোবার ঘরের আলমারিতে রাখে.",
+					"mr": "तारा तिच्या साड्या खोलीतील कपाटात ठेवते.",
+					"gu": "તારા પોતાની સાડીઓ ઓરડાના કબાટમાં રાખે છે.",
+					"pa": "ਤਾਰਾ ਆਪਣੀਆਂ ਸਾੜੀਆਂ ਕਮਰੇ ਦੀ ਅਲਮਾਰੀ ਵਿੱਚ ਰੱਖਦੀ ਹੈ.",
+					"ta": "தாரா தன் புடவைகளை அறையின் அலமாரியில் வைக்கிறாள்.",
+					"te": "తార తన చీరలను గది బీరువాలో ఉంచుతుంది.",
+					"kn": "ತಾರಾ ತನ್ನ ಸೀರೆಗಳನ್ನು ಕೋಣೆಯ ಬೀರುವಿನಲ್ಲಿ ಇಡುತ್ತಾಳೆ.",
+					"ml": "താര തന്റെ സാരികൾ കിടപ്പുമുറിയിലെ അലമാരയിൽ സൂക്ഷിക്കുന്നു.",
+					"or": "ତାରା ତା' ଶାଢ଼ୀଗୁଡ଼ିକ ଶୋଇବା ଘରର ଆଲମାରିରେ ରଖେ.",
+					"as": "তাৰাই শোৱনী কোঠাৰ আলমাৰিত নিজৰ শাৰীবোৰ থয়."
 				}
 			},
 			"fauxAmi": false,
@@ -290,29 +296,30 @@
 				"mr": "फ्लॅट / सदनिका",
 				"gu": "ફ્લેટ / એપાર્ટમેન્ટ",
 				"pa": "ਫਲੈਟ / ਅਪਾਰਟਮੈਂਟ",
-				"ta": "பிளாட் / குடியிருப்பு",
-				"te": "ఫ్లాట్ / అపార్ట్‌మెంట్",
-				"kn": "ಫ್ಲ್ಯಾಟ್ / ಅಪಾರ್ಟ್‌ಮೆಂಟ್",
-				"ml": "ഫ്ലാറ്റ് / അപ്പാർട്ട്മെന്റ്",
-				"or": "ଫ୍ଲାଟ / ଆପାର୍ଟମେଣ୍ଟ",
-				"as": "ফ্লেট / এপাৰ্টমেণ্ট"
+				"ta": "குடியிருப்பு",
+				"te": "ఫ్లాట్",
+				"kn": "ಫ್ಲ್ಯಾಟ್",
+				"ml": "ഫ്ലാറ്റ്",
+				"or": "ଫ୍ଲାଟ",
+				"as": "ফ্লেট"
 			},
+			"forms": ["appartement", "appartements", "un appartement", "l'appart"],
 			"example": {
-				"french": "Nous louons un appartement 2BHK avec un balcon à Pune.",
-				"englishGloss": "We rent a 2BHK flat with a balcony in Pune.",
+				"french": "Nous louons un appartement de deux chambres avec un balcon à Pune.",
+				"englishGloss": "We rent a two-bedroom flat with a balcony in Pune.",
 				"glosses": {
-					"hi": "हम पुणे में बालकनी वाला एक 2BHK फ्लैट किराए पर लेते हैं।",
-					"en": "We rent a 2BHK flat with a balcony in Pune.",
-					"bn": "ফ্ল্যাট",
-					"mr": "आम्ही पुण्यात बाल्कनी असलेला एक 2BHK फ्लॅट भाड्याने घेतो.",
-					"gu": "અમે પુણેમાં બાલ્કની સાથેનો એક 2BHK ફ્લેટ ભાડે લઈએ છીએ.",
-					"pa": "ਅਸੀਂ ਪੁਣੇ ਵਿੱਚ ਬਾਲਕੋਨੀ ਵਾਲਾ ਇੱਕ 2BHK ਫਲੈਟ ਕਿਰਾਏ 'ਤੇ ਲੈਂਦੇ ਹਾਂ।",
-					"ta": "நாங்கள் புனேவில் பால்கனியுடன் ஒரு 2BHK பிளாட் வாடகைக்கு எடுக்கிறோம்.",
-					"te": "మేము పూణేలో బాల్కనీతో ఒక 2BHK ఫ్లాట్ అద్దెకు తీసుకుంటాము.",
-					"kn": "ನಾವು ಪುಣೆಯಲ್ಲಿ ಬಾಲ್ಕನಿ ಇರುವ ಒಂದು 2BHK ಫ್ಲ್ಯಾಟ್ ಬಾಡಿಗೆಗೆ ಪಡೆಯುತ್ತೇವೆ.",
-					"ml": "ഞങ്ങൾ പൂനെയിൽ ബാൽക്കണിയുള്ള ഒരു 2BHK ഫ്ലാറ്റ് വാടകയ്ക്ക് എടുത്തിട്ടുണ്ട്.",
-					"or": "ଆମେ ପୁଣେରେ ବାଲକୋନି ଥିବା ଗୋଟିଏ 2BHK ଫ୍ଲାଟ ଭଡ଼ାରେ ନେଇଛୁ।",
-					"as": "আমি পুনেত বেলকনী থকা এটা 2BHK ফ্লেট ভাড়াত লৈছোঁ।"
+					"hi": "हम पुणे में बालकनी वाला दो कमरों का फ्लैट किराए पर लेते हैं।",
+					"en": "We rent a two-bedroom flat with a balcony in Pune.",
+					"bn": "আমরা পুনেতে বারান্দাসহ দুই শোবার ঘরের একটি ফ্ল্যাট ভাড়া নিয়েছি.",
+					"mr": "आम्ही पुण्यात बाल्कनी असलेला दोन खोल्यांचा फ्लॅट भाड्याने घेतला आहे.",
+					"gu": "અમે પુણેમાં બાલ્કની સાથેનો બે બેડરૂમનો ફ્લેટ ભાડે લીધો છે.",
+					"pa": "ਅਸੀਂ ਪੁਣੇ ਵਿੱਚ ਬਾਲਕੋਨੀ ਵਾਲਾ ਦੋ ਕਮਰਿਆਂ ਦਾ ਫਲੈਟ ਕਿਰਾਏ 'ਤੇ ਲਿਆ ਹੈ.",
+					"ta": "நாங்கள் புனேவில் பால்கனியுடன் இரண்டு படுக்கையறைகள் கொண்ட குடியிருப்பை வாடகைக்கு எடுத்துள்ளோம்.",
+					"te": "మేము పూణేలో బాల్కనీతో రెండు పడకగదుల ఫ్లాట్ అద్దెకు తీసుకున్నాము.",
+					"kn": "ನಾವು ಪುಣೆಯಲ್ಲಿ ಬಾಲ್ಕನಿ ಇರುವ ಎರಡು ಮಲಗುವ ಕೋಣೆಗಳ ಫ್ಲ್ಯಾಟ್ ಬಾಡಿಗೆಗೆ ಪಡೆದಿದ್ದೇವೆ.",
+					"ml": "ഞങ്ങൾ പൂനെയിൽ ബാൽക്കണിയുള്ള രണ്ട് കിടപ്പുമുറികളുള്ള ഒരു ഫ്ലാറ്റ് വാടകയ്ക്ക് എടുത്തിട്ടുണ്ട്.",
+					"or": "ଆମେ ପୁଣେରେ ବାଲକୋନି ଥିବା ଦୁଇଟି ଶୋଇବା ଘରର ଗୋଟିଏ ଫ୍ଲାଟ ଭଡ଼ାରେ ନେଇଛୁ.",
+					"as": "আমি পুনেত বেলকনী থকা দুটা শোৱনী কোঠাৰ এটা ফ্লেট ভাড়াত লৈছোঁ."
 				}
 			},
 			"fauxAmi": false,
@@ -332,35 +339,300 @@
 				"bn": "সেখানে (স্থানের বদলে)",
 				"mr": "तिथे (ठिकाणाच्या जागी)",
 				"gu": "ત્યાં (સ્થાનની જગ્યાએ)",
-				"pa": "ਓਥੇ (ਥਾਂ ਦੀ ਥਾਂ)",
+				"pa": "ਉੱਥੇ (ਥਾਂ ਦੀ ਥਾਂ)",
 				"ta": "அங்கே (இடத்திற்குப் பதிலாக)",
 				"te": "అక్కడ (స్థలం బదులు)",
 				"kn": "ಅಲ್ಲಿ (ಸ್ಥಳದ ಬದಲಿಗೆ)",
-				"ml": "അവിടെ (ഒരു സ്ഥലത്തിന് പകരം, ക്രിയയ്ക്ക് മുമ്പ്)",
-				"or": "ସେଠାରେ (ସ୍ଥାନର ବଦଳରେ, କ୍ରିୟା ପୂର୍ବରୁ)",
-				"as": "তাত (ঠাইৰ সলনি, ক্ৰিয়াৰ আগত)"
+				"ml": "അവിടെ (സ്ഥലത്തിന് പകരം)",
+				"or": "ସେଠାରେ (ସ୍ଥାନ ବଦଳରେ)",
+				"as": "তাত (ঠাইৰ সলনি)"
 			},
+			"forms": ["j'y", "y aller", "il y a"],
 			"example": {
 				"french": "Tu habites à Delhi ? — Oui, j'y habite depuis deux ans.",
 				"englishGloss": "Do you live in Delhi? — Yes, I've lived there for two years.",
 				"glosses": {
 					"hi": "क्या तुम दिल्ली में रहते हो? — हाँ, मैं दो साल से वहाँ रहता हूँ।",
 					"en": "Do you live in Delhi? — Yes, I've lived there for two years.",
-					"bn": "সেখানে (স্থানের বদলে)",
+					"bn": "তুমি কি দিল্লিতে থাকো? — হ্যাঁ, আমি দু বছর ধরে সেখানে থাকি.",
 					"mr": "तू दिल्लीत राहतोस का? — हो, मी दोन वर्षांपासून तिथे राहतो.",
 					"gu": "શું તું દિલ્હીમાં રહે છે? — હા, હું બે વર્ષથી ત્યાં રહું છું.",
-					"pa": "ਕੀ ਤੂੰ ਦਿੱਲੀ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈਂ? — ਹਾਂ, ਮੈਂ ਦੋ ਸਾਲਾਂ ਤੋਂ ਓਥੇ ਰਹਿੰਦਾ ਹਾਂ।",
+					"pa": "ਕੀ ਤੂੰ ਦਿੱਲੀ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈਂ? — ਹਾਂ, ਮੈਂ ਦੋ ਸਾਲਾਂ ਤੋਂ ਉੱਥੇ ਰਹਿੰਦਾ ਹਾਂ.",
 					"ta": "நீ டெல்லியில் வசிக்கிறாயா? — ஆம், நான் இரண்டு ஆண்டுகளாக அங்கே வசிக்கிறேன்.",
 					"te": "నువ్వు ఢిల్లీలో ఉంటావా? — అవును, నేను రెండేళ్లుగా అక్కడ ఉంటాను.",
 					"kn": "ನೀನು ದೆಹಲಿಯಲ್ಲಿ ವಾಸಿಸುತ್ತೀಯಾ? — ಹೌದು, ನಾನು ಎರಡು ವರ್ಷಗಳಿಂದ ಅಲ್ಲಿ ವಾಸಿಸುತ್ತೇನೆ.",
 					"ml": "നീ ഡൽഹിയിലാണോ താമസിക്കുന്നത്? — അതെ, രണ്ട് വർഷമായി ഞാൻ അവിടെ താമസിക്കുന്നു.",
-					"or": "ତୁମେ ଦିଲ୍ଲୀରେ ରୁହ? — ହଁ, ମୁଁ ସେଠାରେ ଦୁଇ ବର୍ଷ ହେଲା ରହୁଛି।",
-					"as": "তুমি দিল্লীত থাকা নেকি? — হয়, মই দুবছৰৰ পৰা তাত আছোঁ।"
+					"or": "ତୁମେ ଦିଲ୍ଲୀରେ ରୁହ? — ହଁ, ମୁଁ ସେଠାରେ ଦୁଇ ବର୍ଷ ହେଲା ରହୁଛି.",
+					"as": "তুমি দিল্লীত থাকা নেকি? — হয়, মই দুবছৰৰ পৰা তাত আছোঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
 			"skills": ["spokenInteraction", "spokenProduction"]
+		},
+		{
+			"id": "a2-lo-salledebains",
+			"french": "la salle de bains",
+			"gender": "feminine",
+			"ipa": "la sal də bɛ̃",
+			"hindiGloss": "स्नानघर",
+			"englishGloss": "the bathroom",
+			"glosses": {
+				"hi": "स्नानघर",
+				"en": "the bathroom",
+				"bn": "স্নানঘর",
+				"mr": "स्नानगृह",
+				"gu": "સ્નાનઘર",
+				"pa": "ਇਸ਼ਨਾਨਘਰ",
+				"ta": "குளியலறை",
+				"te": "స్నానాల గది",
+				"kn": "ಸ್ನಾನಗೃಹ",
+				"ml": "കുളിമുറി",
+				"or": "ଗାଧୁଆ ଘର",
+				"as": "গা-ধোৱা ঘৰ"
+			},
+			"forms": ["salle de bains", "salle de bain", "une salle de bains"],
+			"example": {
+				"french": "La salle de bains se trouve au bout du couloir.",
+				"englishGloss": "The bathroom is at the end of the corridor.",
+				"glosses": {
+					"hi": "स्नानघर गलियारे के अंत में है।",
+					"en": "The bathroom is at the end of the corridor.",
+					"bn": "স্নানঘরটি বারান্দার একদম শেষে অবস্থিত.",
+					"mr": "स्नानगृह बोळाच्या शेवटी आहे.",
+					"gu": "સ્નાનઘર પરસાળના છેડે છે.",
+					"pa": "ਇਸ਼ਨਾਨਘਰ ਗਲਿਆਰੇ ਦੇ ਅੰਤ ਵਿੱਚ ਹੈ.",
+					"ta": "குளியலறை நடைபாதையின் முடிவில் உள்ளது.",
+					"te": "స్నానాల గది నడవా చివరలో ఉంది.",
+					"kn": "ಸ್ನಾನಗೃಹ ಕಾರಿಡಾರ್ ಕೊನೆಯಲ್ಲಿದೆ.",
+					"ml": "കുളിമുറി ഇടനാഴിയുടെ അറ്റത്താണ്.",
+					"or": "ଗାଧୁଆ ଘରଟି ବାରଣ୍ଡାର ଶେଷରେ ଅଛି.",
+					"as": "গা-ধোৱা ঘৰটো বাৰাণ্ডাৰ শেষত আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a2-lo-balcon",
+			"french": "le balcon",
+			"gender": "masculine",
+			"ipa": "lə bal.kɔ̃",
+			"hindiGloss": "बालकनी / छज्जा",
+			"englishGloss": "the balcony",
+			"glosses": {
+				"hi": "बालकनी / छज्जा",
+				"en": "the balcony",
+				"bn": "বারান্দা",
+				"mr": "गॅलरी / सज्जा",
+				"gu": "બાલ્કની / ઝરૂખો",
+				"pa": "ਬਾਲਕੋਨੀ / ਛੱਜਾ",
+				"ta": "பால்கனி / மாடம்",
+				"te": "బాల్కనీ",
+				"kn": "ಬಾಲ್ಕನಿ",
+				"ml": "ബാൽക്കണി",
+				"or": "ବାଲକୋନି",
+				"as": "বেলকনী / বাৰাণ্ডা"
+			},
+			"forms": ["balcon", "balcons", "un balcon", "sur le balcon"],
+			"example": {
+				"french": "Le matin, Sameer boit son thé sur le balcon.",
+				"englishGloss": "In the morning, Sameer drinks his tea on the balcony.",
+				"glosses": {
+					"hi": "सुबह समीर बालकनी में अपनी चाय पीता है।",
+					"en": "In the morning, Sameer drinks his tea on the balcony.",
+					"bn": "সকালে সমীর বারান্দায় বসে চা খায়.",
+					"mr": "सकाळी समीर गॅलरीत बसून चहा पितो.",
+					"gu": "સવારે સમીર બાલ્કનીમાં પોતાની ચા પીએ છે.",
+					"pa": "ਸਵੇਰੇ ਸਮੀਰ ਬਾਲਕੋਨੀ ਵਿੱਚ ਆਪਣੀ ਚਾਹ ਪੀਂਦਾ ਹੈ.",
+					"ta": "காலையில் சமீர் பால்கனியில் தேநீர் அருந்துகிறான்.",
+					"te": "ఉదయం సమీర్ బాల్కనీలో తన టీ తాగుతాడు.",
+					"kn": "ಬೆಳಿಗ್ಗೆ ಸಮೀರ್ ಬಾಲ್ಕನಿಯಲ್ಲಿ ತನ್ನ ಚಹಾ ಕುಡಿಯುತ್ತಾನೆ.",
+					"ml": "രാവിലെ സമീർ ബാൽക്കണിയിൽ ചായ കുടിക്കുന്നു.",
+					"or": "ସକାଳେ ସମୀର ବାଲକୋନିରେ ଚା ପିଏ.",
+					"as": "ৰাতিপুৱা ছমীৰে বেলকনীত চাহ খায়."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a2-lo-fenetre",
+			"french": "la fenêtre",
+			"gender": "feminine",
+			"ipa": "la fə.nɛtʁ",
+			"hindiGloss": "खिड़की",
+			"englishGloss": "the window",
+			"glosses": {
+				"hi": "खिड़की",
+				"en": "the window",
+				"bn": "জানালা",
+				"mr": "खिडकी",
+				"gu": "બારી",
+				"pa": "ਖਿੜਕੀ",
+				"ta": "ஜன்னல்",
+				"te": "కిటికీ",
+				"kn": "ಕಿಟಕಿ",
+				"ml": "ജനൽ",
+				"or": "ଝରକା",
+				"as": "খিৰিকী"
+			},
+			"forms": ["fenêtre", "fenêtres", "une fenêtre", "par la fenêtre"],
+			"example": {
+				"french": "Ouvre la fenêtre pour faire entrer l'air frais.",
+				"englishGloss": "Open the window to let in the fresh air.",
+				"glosses": {
+					"hi": "ताज़ी हवा अंदर आने के लिए खिड़की खोलो।",
+					"en": "Open the window to let in the fresh air.",
+					"bn": "তাজা বাতাস আসার জন্য জানালাটা খুলে দাও.",
+					"mr": "ताजी हवा आत येण्यासाठी खिडकी उघडा.",
+					"gu": "તાજી હવા અંદર આવે તે માટે બારી ખોલો.",
+					"pa": "ਤਾਜ਼ੀ ਹਵਾ ਅੰਦਰ ਆਉਣ ਲਈ ਖਿੜਕੀ ਖੋਲ੍ਹੋ.",
+					"ta": "புதிய காற்று உள்ளே வர ஜன்னலைத் திறக்கவும்.",
+					"te": "స్వచ్ఛమైన గాలి లోపలికి రావడానికి కిటికీ తెరవండి.",
+					"kn": "ತಾಜಾ ಗಾಳಿ ಒಳಗೆ ಬರಲು ಕಿಟಕಿ ತೆರೆಯಿರಿ.",
+					"ml": "ശുദ്ധവായു ഉള്ളിൽ വരാൻ ജനൽ തുറക്കൂ.",
+					"or": "ତାଜା ପବନ ଭିତରକୁ ଆସିବା ପାଇଁ ଝରକା ଖୋଲ.",
+					"as": "সতেজ বতাহ সোমাবলৈ খিৰিকীখন খোলা."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenInteraction", "writing"]
+		},
+		{
+			"id": "a2-lo-table",
+			"french": "la table",
+			"gender": "feminine",
+			"ipa": "la tabl",
+			"hindiGloss": "मेज़",
+			"englishGloss": "the table",
+			"glosses": {
+				"hi": "मेज़",
+				"en": "the table",
+				"bn": "টেবিল",
+				"mr": "टेबल",
+				"gu": "ટેબલ",
+				"pa": "ਮੇਜ਼",
+				"ta": "மேசை",
+				"te": "బల్ల",
+				"kn": "ಮೇಜು",
+				"ml": "മേശ",
+				"or": "ଟେବୁଲ",
+				"as": "মেজ"
+			},
+			"forms": ["table", "tables", "une table", "sur la table"],
+			"example": {
+				"french": "Nous avons mis une grande table en bois dans la salle à manger.",
+				"englishGloss": "We put a large wooden table in the dining room.",
+				"glosses": {
+					"hi": "हमने भोजन कक्ष में लकड़ी की एक बड़ी मेज़ रखी है।",
+					"en": "We put a large wooden table in the dining room.",
+					"bn": "আমরা খাবার ঘরে কাঠের একটি বড় টেবিল রেখেছি.",
+					"mr": "आम्ही जेवणाच्या खोलीत लाकडाचे एक मोठे टेबल ठेवले आहे.",
+					"gu": "અમે જમવાના ઓરડામાં લાકડાનું એક મોટું ટેબલ મૂક્યું છે.",
+					"pa": "ਅਸੀਂ ਖਾਣੇ ਵਾਲੇ ਕਮਰੇ ਵਿੱਚ ਲੱਕੜ ਦਾ ਇੱਕ ਵੱਡਾ ਮੇਜ਼ ਰੱਖਿਆ ਹੈ.",
+					"ta": "நாங்கள் சாப்பாட்டு அறையில் ஒரு பெரிய மர மேசையை வைத்தோம்.",
+					"te": "మేము భోజనాల గదిలో ఒక పెద్ద చెక్క బల్ల పెట్టాము.",
+					"kn": "ನಾವು ಊಟದ ಕೋಣೆಯಲ್ಲಿ ಒಂದು ದೊಡ್ಡ ಮರದ ಮೇಜು ಇಟ್ಟಿದ್ದೇವೆ.",
+					"ml": "ഞങ്ങൾ ഡൈനിംഗ് മുറിയിൽ വലിയൊരു മരമേശ വെച്ചു.",
+					"or": "ଆମେ ଖାଇବା ଘରେ ଗୋଟିଏ ବଡ଼ କାଠ ଟେବୁଲ ରଖିଛୁ.",
+					"as": "আমি খোৱা কোঠাত এখন ডাঙৰ কাঠৰ মেজ থৈছোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a2-lo-chaise",
+			"french": "la chaise",
+			"gender": "feminine",
+			"ipa": "la ʃɛz",
+			"hindiGloss": "कुर्सी",
+			"englishGloss": "the chair",
+			"glosses": {
+				"hi": "कुर्सी",
+				"en": "the chair",
+				"bn": "চেয়ার",
+				"mr": "खुर्ची",
+				"gu": "ખુરશી",
+				"pa": "ਕੁਰਸੀ",
+				"ta": "நாற்காலி",
+				"te": "కుర్చీ",
+				"kn": "ಕುರ್ಚಿ",
+				"ml": "കസേര",
+				"or": "ଚୌକି",
+				"as": "চকী"
+			},
+			"forms": ["chaise", "chaises", "une chaise", "des chaises"],
+			"example": {
+				"french": "Il y a quatre chaises autour de la table.",
+				"englishGloss": "There are four chairs around the table.",
+				"glosses": {
+					"hi": "मेज़ के चारों ओर चार कुर्सियाँ हैं।",
+					"en": "There are four chairs around the table.",
+					"bn": "টেবিলের চারপাশে চারটি চেয়ার আছে.",
+					"mr": "टेबलाभोवती चार खुर्च्या आहेत.",
+					"gu": "ટેબલની આસપાસ ચાર ખુરશીઓ છે.",
+					"pa": "ਮੇਜ਼ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਚਾਰ ਕੁਰਸੀਆਂ ਹਨ.",
+					"ta": "மேசையைச் சுற்றி நான்கு நாற்காலிகள் உள்ளன.",
+					"te": "బల్ల చుట్టూ నాలుగు కుర్చీలు ఉన్నాయి.",
+					"kn": "ಮೇಜಿನ ಸುತ್ತ ನಾಲ್ಕು ಕುರ್ಚಿಗಳು ಇವೆ.",
+					"ml": "മേശയ്ക്ക് ചുറ്റും നാല് കസേരകളുണ്ട്.",
+					"or": "ଟେବୁଲ ଚାରିପାଖରେ ଚାରୋଟି ଚୌକି ଅଛି.",
+					"as": "মেজখনৰ চাৰিওফালে চাৰিখন চকী আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a2-lo-louer",
+			"french": "louer",
+			"gender": "none",
+			"ipa": "lwe",
+			"hindiGloss": "किराए पर लेना / देना",
+			"englishGloss": "to rent",
+			"glosses": {
+				"hi": "किराए पर लेना / देना",
+				"en": "to rent",
+				"bn": "ভাড়া নেওয়া / দেওয়া",
+				"mr": "भाड्याने घेणे / देणे",
+				"gu": "ભાડે લેવું / આપવું",
+				"pa": "ਕਿਰਾਏ 'ਤੇ ਲੈਣਾ / ਦੇਣਾ",
+				"ta": "வாடகைக்கு எடுத்தல் / கொடுத்தல்",
+				"te": "అద్దెకు తీసుకోవడం / ఇవ్వడం",
+				"kn": "ಬಾಡಿಗೆಗೆ ಪಡೆಯುವುದು / ನೀಡುವುದು",
+				"ml": "വാടകയ്ക്ക് എടുക്കുക / നൽകുക",
+				"or": "ଭଡ଼ାରେ ନେବା / ଦେବା",
+				"as": "ভাড়াত লোৱা / দিয়া"
+			},
+			"forms": ["loue", "loues", "louons", "louez", "louent", "loué"],
+			"example": {
+				"french": "Ritu veut louer un studio calme près du métro.",
+				"englishGloss": "Ritu wants to rent a quiet studio flat near the metro.",
+				"glosses": {
+					"hi": "रितु मेट्रो के पास एक शांत स्टूडियो फ्लैट किराए पर लेना चाहती है।",
+					"en": "Ritu wants to rent a quiet studio flat near the metro.",
+					"bn": "রিতু মেট্রোর কাছে একটি শান্ত স্টুডিও ফ্ল্যাট ভাড়া নিতে চায়.",
+					"mr": "रितूला मेट्रोच्या जवळ एक शांत स्टुडिओ फ्लॅट भाड्याने घ्यायचा आहे.",
+					"gu": "રિતુ મેટ્રો પાસે એક શાંત સ્ટુડિયો ફ્લેટ ભાડે લેવા માંગે છે.",
+					"pa": "ਰਿਤੂ ਮੈਟਰੋ ਦੇ ਨੇੜੇ ਇੱਕ ਸ਼ਾਂਤ ਸਟੂਡੀਓ ਫਲੈਟ ਕਿਰਾਏ 'ਤੇ ਲੈਣਾ ਚਾਹੁੰਦੀ ਹੈ.",
+					"ta": "ரிது மெட்ரோ அருகே ஒரு அமைதியான ஸ்டுடியோ குடியிருப்பை வாடகைக்கு எடுக்க விரும்புகிறாள்.",
+					"te": "రీతు మెట్రో దగ్గర ఒక ప్రశాంతమైన స్టూడియో ఫ్లాట్ అద్దెకు తీసుకోవాలనుకుంటోంది.",
+					"kn": "ರಿತು ಮೆಟ್ರೋ ಬಳಿ ಒಂದು ಶಾಂತ ಸ್ಟುಡಿಯೋ ಫ್ಲ್ಯಾಟ್ ಬಾಡಿಗೆಗೆ ಪಡೆಯಲು ಬಯಸುತ್ತಾಳೆ.",
+					"ml": "റിതു മെട്രോയ്ക്ക് സമീപം ശാന്തമായ ഒരു സ്റ്റുഡിയോ ഫ്ലാറ്റ് വാടകയ്ക്ക് എടുക്കാൻ ആഗ്രഹിക്കുന്നു.",
+					"or": "ରିତୁ ମେଟ୍ରୋ ପାଖରେ ଗୋଟିଏ ଶାନ୍ତ ଷ୍ଟୁଡିଓ ଫ୍ଲାଟ ଭଡ଼ାରେ ନେବାକୁ ଚାହେଁ.",
+					"as": "ৰিতুৱে মেট্ৰ'ৰ ওচৰত এটা শান্ত ষ্টুডিঅ' ফ্লেট ভাড়াত ল'ব বিচাৰে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenProduction", "reading"]
 		}
 	],
 	"exercises": [
@@ -368,8 +640,8 @@
 			"type": "gender",
 			"id": "a2-u11-ex1",
 			"cardId": "a2-lo-cuisine",
-			"hint": "Rooms ending in -e are often feminine.",
-			"coachNote": "Describe your home, its rooms and furniture. (A2: can describe in simple terms one's living conditions.)",
+			"hint": "Rooms ending in -e like « cuisine » and « chambre » are usually feminine.",
+			"coachNote": "Pair « la cuisine » directly with « dans la cuisine » to lock in its feminine gender.",
 			"noun": "cuisine",
 			"answer": "feminine",
 			"articleStyle": "definite"
@@ -378,8 +650,8 @@
 			"type": "gender",
 			"id": "a2-u11-ex2",
 			"cardId": "a2-lo-lit",
-			"hint": "le lit — one syllable, masculine.",
-			"coachNote": "Describe your home, its rooms and furniture. (A2: can describe in simple terms one's living conditions.)",
+			"hint": "Short nouns ending in a silent -t are typically masculine.",
+			"coachNote": "Remember « le lit » — the final -t is silent (/li/).",
 			"noun": "lit",
 			"answer": "masculine",
 			"articleStyle": "definite"
@@ -388,8 +660,8 @@
 			"type": "cloze",
 			"id": "a2-u11-ex3",
 			"cardId": "a2-lo-lit",
-			"hint": "Preposition for being INSIDE a room.",
-			"coachNote": "Describe your home, its rooms and furniture. (A2: can describe in simple terms one's living conditions.)",
+			"hint": "Use the French preposition meaning \"in / inside\".",
+			"coachNote": "« Dans » places furniture inside an enclosed room; « sur » means on top of a surface.",
 			"text": "À Pune, le lit est {{}} la chambre.",
 			"answer": "dans",
 			"accept": ["dans"]
@@ -398,8 +670,8 @@
 			"type": "cloze",
 			"id": "a2-u11-ex4",
 			"cardId": "a2-lo-y",
-			"hint": "The little word that replaces « à Delhi » and comes before the verb.",
-			"coachNote": "Describe your home, its rooms and furniture. (A2: can describe in simple terms one's living conditions.)",
+			"hint": "Use the single-letter pronoun replacing « à Delhi » right before the verb.",
+			"coachNote": "Notice the apostrophe before a vowel: « j'y habite », never « je y habite ».",
 			"text": "Tu habites à Delhi ? — Oui, j'{{}} habite.",
 			"answer": "y",
 			"accept": ["y"]
@@ -407,8 +679,8 @@
 		{
 			"type": "mcq",
 			"id": "a2-u11-ex5",
-			"hint": "Preposition of place from this unit.",
-			"coachNote": "Describe your home, its rooms and furniture. (A2: can describe in simple terms one's living conditions.)",
+			"hint": "Think of two things standing side by side.",
+			"coachNote": "Remember « de » in « à côté de » contracts with « le » to make « à côté du ».",
 			"prompt": "« à côté de » means…",
 			"options": ["next to", "under", "between", "behind"],
 			"answerIndex": 0,
@@ -417,9 +689,9 @@
 		{
 			"type": "mcq",
 			"id": "a2-u11-ex6",
-			"hint": "Which preposition puts something UNDER another thing?",
-			"coachNote": "Describe your home, its rooms and furniture. (A2: can describe in simple terms one's living conditions.)",
-			"prompt": "Le tapis est ___ le lit. (The rug is ___ the bed.) Which fits « under »?",
+			"hint": "Contrast « sur » (on top of) with its opposite (underneath).",
+			"coachNote": "Watch spelling: « sous » (under) ends in -s, while « sur » (on) ends in -r.",
+			"prompt": "Le tapis est ___ le lit. (The rug is ___ the bed.) Which fits \"under\"?",
 			"options": ["sous", "sur", "devant", "entre"],
 			"answerIndex": 0,
 			"explanation": "sous = under; sur = on; devant = in front of; entre = between."
@@ -428,17 +700,17 @@
 			"type": "reorder",
 			"id": "a2-u11-ex7",
 			"cardId": "a2-lo-armoire",
-			"hint": "Furniture + preposition « à côté de » (du = de + le).",
-			"coachNote": "Describe your home, its rooms and furniture. (A2: can describe in simple terms one's living conditions.)",
-			"prompt": "Build: “The wardrobe is next to the bed.”",
+			"hint": "Build: subject « L'armoire » + « est » + « à côté du » + « lit ».",
+			"coachNote": "« de + le » always contracts into « du » before a masculine singular noun like « lit ».",
+			"prompt": "Build: \"The wardrobe is next to the bed.\"",
 			"words": ["L'armoire", "est", "à", "côté", "du", "lit"]
 		},
 		{
 			"type": "matching",
 			"id": "a2-u11-ex8",
-			"hint": "Match each room to its English name.",
-			"coachNote": "Describe your home, its rooms and furniture. (A2: can describe in simple terms one's living conditions.)",
-			"prompt": "Match each French room to English.",
+			"hint": "Match each room phrase with its English room name.",
+			"coachNote": "Keep « salle de bains » grouped together as one feminine compound noun.",
+			"prompt": "Match each French room to its English meaning.",
 			"pairs": [
 				{
 					"left": "la cuisine",
@@ -455,8 +727,101 @@
 				{
 					"left": "la salle de bains",
 					"right": "the bathroom"
+				},
+				{
+					"left": "le balcon",
+					"right": "the balcony"
 				}
 			]
+		},
+		{
+			"type": "conjugation",
+			"id": "a2-u11-ex9",
+			"cardId": "a2-lo-louer",
+			"hint": "Regular -er verb: drop -er and add -ons for « nous ».",
+			"coachNote": "« Louer » follows regular -er endings: je loue, tu loues, il loue, nous louons.",
+			"verb": "louer",
+			"pronoun": "nous",
+			"prompt": "« Nous ___ un appartement près du parc. » (louer)",
+			"answer": "louons",
+			"accept": ["louons"]
+		},
+		{
+			"type": "translation",
+			"id": "a2-u11-ex10",
+			"cardId": "a2-lo-balcon",
+			"hint": "Use « L'appartement a » + masculine article « un » + « balcon ».",
+			"coachNote": "Place the descriptive adjective « ensoleillé » after « balcon » to match masculine singular.",
+			"prompt": "The apartment has a sunny balcony.",
+			"direction": "en-fr",
+			"answer": "L'appartement a un balcon ensoleillé.",
+			"accept": [
+				"L'appartement a un balcon ensoleillé.",
+				"L'appartement a un balcon ensoleillé",
+				"l'appartement a un balcon ensoleille",
+				"l'appartement a un balcon ensoleille.",
+				"lappartement a un balcon ensoleille"
+			]
+		},
+		{
+			"type": "dictation",
+			"id": "a2-u11-ex11",
+			"cardId": "a2-lo-fenetre",
+			"hint": "Watch the grave accent in « près » and the circumflex in « fenêtre ».",
+			"coachNote": "Notice the contraction is skipped in « près de la fenêtre » because « fenêtre » is feminine.",
+			"audioText": "Il y a une grande table près de la fenêtre.",
+			"answer": "Il y a une grande table près de la fenêtre.",
+			"accept": [
+				"Il y a une grande table près de la fenêtre.",
+				"Il y a une grande table près de la fenêtre",
+				"il y a une grande table pres de la fenetre",
+				"il y a une grande table pres de la fenetre."
+			]
+		},
+		{
+			"type": "listening",
+			"id": "a2-u11-ex12",
+			"cardId": "a2-lo-salledebains",
+			"hint": "Listen for the preposition « entre » linking two rooms.",
+			"coachNote": "« Entre » means between and always connects two locations joined with « et ».",
+			"audioText": "La salle de bains est entre la chambre et la cuisine.",
+			"answer": "La salle de bains est entre la chambre et la cuisine",
+			"accept": [
+				"La salle de bains est entre la chambre et la cuisine.",
+				"La salle de bains est entre la chambre et la cuisine",
+				"la salle de bains est entre la chambre et la cuisine",
+				"la salle de bain est entre la chambre et la cuisine",
+				"la salle de bain est entre la chambre et la cuisine."
+			]
+		},
+		{
+			"type": "reading",
+			"id": "a2-u11-ex13",
+			"cardId": "a2-lo-chaise",
+			"hint": "Look for the number of bedrooms, the furniture provided, and the outdoor space.",
+			"coachNote": "Notice how housing ads shorten lists using « avec » and « il y a ».",
+			"passage": "À louer : appartement lumineux à Kochi. Il y a deux chambres, un grand salon avec un canapé, une cuisine équipée et une salle de bains. Dans la cuisine, il y a une table et quatre chaises. L'appartement a aussi un balcon tranquille en face du jardin.",
+			"questions": [
+				{
+					"prompt": "Where are the table and four chairs?",
+					"options": ["In the kitchen", "On the balcony", "In the bedroom", "In the garden"],
+					"answerIndex": 0
+				},
+				{
+					"prompt": "What does the balcony face?",
+					"options": ["The garden", "The main road", "The metro station", "A school"],
+					"answerIndex": 0
+				}
+			]
+		},
+		{
+			"type": "speak",
+			"id": "a2-u11-ex14",
+			"cardId": "a2-lo-y",
+			"hint": "Stress the word « y » lightly as part of « j'y habite » (/ʒi a.bit/).",
+			"coachNote": "Try rising intonation on « Tu habites à Pune ? » and a steady falling tone on the reply.",
+			"phrase": "Tu habites à Pune ? Oui, j'y habite depuis un an.",
+			"audioText": "Tu habites à Pune ? Oui, j'y habite depuis un an."
 		}
 	]
 }

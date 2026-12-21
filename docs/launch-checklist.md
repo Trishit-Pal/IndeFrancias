@@ -4,16 +4,16 @@ Use before promoting a production deploy on Vercel (root directory: `frenchpath/
 
 ## Automated (CI)
 
-Ticked rows here and under Security & privacy were verified on 2026-12-15 for `v1.0.0-beta.2`
-(all automated gates, security headers, 0 duplicate precache warnings, and local/live Lighthouse). Run
-them again if `main` moves before a public announcement.
+Ticked rows here and under Security & privacy were verified on 2026-12-21 for `v1.0.0-beta.3`
+(all automated gates, security headers, 0 duplicate precache warnings, blocking 58-unit proofread,
+and deferred SW precache budget). Run them again if `main` moves before a public announcement.
 
 - [x] `npm run check` — types clean
 - [x] `npm run lint` — formatting + ESLint
 - [x] `npm run test:unit -- --run` — unit tests green (current count: [SPEC §5](./spec/SPEC.md#5-architecture-overview); detail in [testing.md](./testing.md))
-- [x] `npm run content:validate` — all packs valid
-- [x] `npm run content:proofread:launch` — A1/A2 proofread clean ([content-curation.md](./content-curation.md); B1–C1 templates may fail full proofread)
-- [x] `npm run build` — static build succeeds
+- [x] `npm run content:validate` — all 58 packs, 4 mock exams, and 12 placement anchors valid
+- [x] `npm run content:proofread` — all 58 units and 4 DELF/DALF mock exams proofread clean (0 flags, blocking CI; [content-curation.md](./content-curation.md))
+- [x] `npm run vercel-build` — static build + `verify:dist` clean (deferred precache under budget)
 - [x] `npm run test:e2e` — Playwright journeys green (current count: [SPEC §5](./spec/SPEC.md#5-architecture-overview)) (backup round-trip, sync round-trip, progression, checkpoint, speaking/shadowing, CSP on 10 routes)
 
 Key automated regressions (detail in [testing.md](./testing.md)):
@@ -36,7 +36,7 @@ Key automated regressions (detail in [testing.md](./testing.md)):
 - [ ] Hinglish UI smoke test on home + lesson
 - [ ] Native-speaker proofread of the ten drafted interface languages (bn, ta, te, kn, mr, gu, pa, ml, or, as) and of the ml/or/as lesson glosses — labelled "(beta)" until done ([i18n-pending.md](./i18n-pending.md))
 - [ ] Phone font QA for every Indic script, including Malayalam, Odia and Assamese (home, lesson, review, settings)
-- [ ] Follow-up (accepted for launch): load only the learner's interface language instead of all 13 in one messages chunk (see [i18n-pending.md](./i18n-pending.md), "download size")
+- [x] Message splitting active (`outputStructure: 'message-modules'` compiles 671 per-key modules; Home preloads ~127 KiB Brotli / ~146 KiB gzip total JS; see [i18n-pending.md](./i18n-pending.md))
 - [ ] Streak + freeze badges visible on home
 - [ ] Progress page: 7-day XP chart, longest streak, skill bars after a lesson
 - [ ] Beta disclaimer visible on first-run onboarding
@@ -75,7 +75,6 @@ launch to a few testers; the unticked Automated and Manual rows above gate the p
 
 ## Post-launch
 
-- [ ] Community call for native French proof-read (24 A1/A2 units incl. the 6 M2.5 additions —
-      weather, clothes, health, work, housing, travel narration — are AI-drafted pending sign-off)
+- [ ] Community call for native French proof-read (all 58 A1–C1 units and 4 mock exams are curated with 0 automated proofread flags; reviewer packets are exported in `frenchpath/review-packets/` and human sign-off is tracked in `docs/proofread-signoff.json`)
 - [ ] Track feedback without cloud analytics (GitHub issues, manual reports)
 - [ ] See [ml-roadmap.md](./ml-roadmap.md) for V1 ML features

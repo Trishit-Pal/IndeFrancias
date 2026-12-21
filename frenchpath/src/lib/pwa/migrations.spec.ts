@@ -49,3 +49,39 @@ describe('migrateBackup', () => {
 		await expect(migrateBackup({ version: 999 })).rejects.toThrow(/version/i);
 	});
 });
+
+describe('migrateBackup hardening', () => {
+	const stores = {
+		settings: null,
+		progress: [],
+		srsCards: [],
+		reviewLog: [],
+		streak: [],
+		stats: [],
+		skillProfile: []
+	};
+
+	it.each([
+		['null', null],
+		['an array', []],
+		['a number', 7]
+	])('refuses a v2 payload that is %s with a DataFileError', async (_n, payload) => {
+		await expect(
+			migrateBackup({ schemaVersion: 2, exportedAt: 'now', checksum: 'c', payload })
+		).rejects.toMatchObject({ name: 'DataFileError', code: 'backup_invalid' });
+	});
+
+	it('carries only the known stores forward from a v2 payload', async () => {
+		const migrated = (await migrateBackup({
+			schemaVersion: 2,
+			exportedAt: 'now',
+			checksum: 'c',
+			payload: { ...stores, injected: { evil: true }, assessments: [{ not: 'trusted' }] }
+		})) as { payload: Record<string, unknown> };
+		expect(Object.keys(migrated.payload).sort()).toEqual(
+			[...Object.keys(stores), 'assessments'].sort()
+		);
+		expect(migrated.payload.assessments).toEqual([]);
+		expect(migrated.payload.injected).toBeUndefined();
+	});
+});

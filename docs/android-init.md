@@ -53,12 +53,11 @@ plan that extends this file once `android/` exists to generate against.
 Once `cap add android` above has been run (requires Android Studio / the Android SDK):
 
 ```bash
-npx capacitor-assets generate --android --splashBackgroundColor "#E5DACF"
+node scripts/configure-android.mjs
 npx cap sync android
 ```
 
-This writes the icon/splash PNGs from `assets/icon.png` and `assets/splash.png` into
-`android/app/src/main/res/`.
+`scripts/configure-android.mjs` is idempotent: it adds `RECORD_AUDIO` and `MODIFY_AUDIO_SETTINGS` to `AndroidManifest.xml`, injects env-var-driven release signing and `versionName`/`versionCode` from `package.json`, and generates icon/splash PNGs from `assets/icon.png` and `assets/splash.png` with Riviera splash color `#f7f3ec`.
 
 Debug build (unsigned, for local testing):
 

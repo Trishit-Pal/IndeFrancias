@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
@@ -112,5 +113,46 @@ describe('token contrast (WCAG AA)', () => {
 		it(`${theme}: --fp-paper on --fp-saffron-text (current lesson node icon) >= ${AA}`, () => {
 			expect(contrast(t['--fp-paper'], t['--fp-saffron-text'])).toBeGreaterThanOrEqual(AA);
 		});
+		it(`${theme}: --fp-saffron-text on 12% --fp-terracotta tint (lexicon & placement badges) >= ${AA}`, () => {
+			const tint = mix(t['--fp-terracotta'], t['--fp-paper'], 12);
+			expect(contrast(t['--fp-saffron-text'], tint)).toBeGreaterThanOrEqual(AA);
+		});
 	}
+
+	it('maps every custom brand color utility used in src/ inside layout.css @theme inline', () => {
+		const layoutCss = readFileSync(
+			fileURLToPath(new URL('../../routes/layout.css', import.meta.url)),
+			'utf8'
+		);
+		const mappedColors = new Set(
+			[...layoutCss.matchAll(/--color-([a-z0-9-]+):/g)].map((m) => m[1])
+		);
+		const brandUtilityRe =
+			/\b(?:bg|text|border|ring|fill|stroke)-(terracotta|ochre|seine|jaipur|saffron|sage|error)(?:-[a-z0-9-]+)?(?:\/\d+)?\b/g;
+
+		const srcRoot = fileURLToPath(new URL('../..', import.meta.url));
+		const missing: string[] = [];
+
+		function walk(dir: string): void {
+			for (const entry of readdirSync(dir, { withFileTypes: true })) {
+				const full = path.join(dir, entry.name);
+				if (entry.isDirectory()) {
+					walk(full);
+				} else if (entry.name.endsWith('.svelte') || entry.name.endsWith('.ts')) {
+					const text = readFileSync(full, 'utf8');
+					for (const match of text.matchAll(brandUtilityRe)) {
+						const colorName = match[0]
+							.replace(/^(?:bg|text|border|ring|fill|stroke)-/, '')
+							.replace(/\/\d+$/, '');
+						if (!mappedColors.has(colorName)) {
+							missing.push(`${path.relative(srcRoot, full)}: ${match[0]} (--color-${colorName})`);
+						}
+					}
+				}
+			}
+		}
+
+		walk(srcRoot);
+		expect(missing).toEqual([]);
+	});
 });

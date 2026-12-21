@@ -277,6 +277,12 @@ npm run test:unit -- --run src/lib/lesson
 | XP/streak farming | `complete.spec.ts` | replay E2E | `bestCorrect` delta XP |
 | HTTP header regression | `headers.spec.ts` | — | CI parses `vercel.json` / `_headers` |
 | Review log tampering | `reviewLog.spec.ts` | — | Append-only repository surface |
+| Missing HTTP CSP on non-HTML assets, clickjacking | `headers.spec.ts` (per-path, both hosts) | `csp-blob.e2e.ts` | HTTP CSP baseline, `/icon.svg` `default-src 'none'`, `X-Frame-Options: DENY`, `frame-src 'none'`, `form-action 'self'` |
+| Sync envelope header tampering, weak passphrase, KDF DoS | `crypto.spec.ts`, `mergeFile.spec.ts` | `sync.e2e.ts` | v2 envelope binds its header as GCM AAD, exact 16/12-byte salt/IV, `.strict()` schema, 600k–1M iterations, passphrase floor in the domain layer |
+| Prototype pollution, oversized stores or strings in a file | `safeJson.spec.ts`, `backup.spec.ts`, `backupSchema.spec.ts`, `migrations.spec.ts` | `backup.e2e.ts` | `parseUntrustedJson` strips `__proto__`/`constructor`/`prototype`; per-field and per-store ceilings; migration errors become `DataFileError` |
+| Dangerous DOM sinks, `window.opener`, runtime external fetch | `bundleHygiene.spec.ts` | `integrity-and-ux.e2e.ts` | Static scan of `src/` for `innerHTML`, `eval`, `new Function`, un-`rel`'d `_blank`, absolute `fetch()` |
+| Tauri / Capacitor privilege creep | `nativeSandbox.spec.ts` | — | Capability list pinned to `core:default`, no global Tauri, no mixed content, cleartext or foreign navigation |
+| Compromised model download, unpinned CI actions | `modelDownload.spec.ts`, `actionPins.spec.ts` | — | 120 s timeout, https-only final URL, 60 MB stream cap, SHA-256 pin; every `uses:` pinned to a commit SHA |
 
 ---
 
@@ -427,6 +433,33 @@ Authoritative counts live in [SPEC.md §5](./spec/SPEC.md#5-architecture-overvie
 **Added test IDs:** `voyage-city-{level}`, `voyage-city-v-{level}`, `voyage-leg-group`, `voyage-return-active`, `voyage-city-locked-note`, `freeze-info-banner`, `beta-info-trigger`, `beta-info-banner`, `french-accent-bar`, `accent-key`, `accent-shift`, `confidence-skip`, `review-load-retry`, `review-practice-tricky`, `review-practice-banner`, `passport-stamps`, `passport-stamp`, `record-mic-error`
 
 See [Data sovereignty](./data-sovereignty.md) for learner data model.
+
+---
+
+## 11. Security operations
+
+### Local secret scan and dependency intake
+
+```bash
+npm run security:scan   # gitleaks on staged changes; needs the gitleaks binary on PATH
+npm run security:pins   # fails if any workflow action is not pinned to a commit SHA
+```
+
+The weekly `.github/workflows/security-audit.yml` run adds a full-history gitleaks scan, `npm audit`, a RustSec `cargo audit` of the committed `src-tauri/Cargo.lock`, and the action-pin check. It is read-only: it reports in the run summary and never commits.
+
+PRs that touch `package.json` or `Cargo.toml` must tick the five-point dependency-intake list in `.github/PULL_REQUEST_TEMPLATE.md` (exact name, install scripts, maintainer and age, stdlib necessity, committed lockfile).
+
+### Page Integrity and emergency header changes
+
+Vercel Page Integrity (script monitoring on Pro and Enterprise plans) is intentionally **not** enabled. FrenchPath ships no third-party scripts, analytics, tag managers or payment flows, and its CSP is `'self'`-only, so there is nothing for it to watch.
+
+If a browser engine change ever makes a CSP directive misfire in production, change the header without waiting for a full redeploy:
+
+1. Stage the change with `vercel routes` as a `Content-Security-Policy-Report-Only` header first.
+2. Diff the staged version against production, and load `/`, `/review`, `/progress`, `/settings`, `/learn/a1-unit-01` and `/exam/delf-a2` with the console open.
+3. Publish only when there are no violations, then mirror the change into `vercel.json`, `static/_headers`, `svelte.config.js` and `tauri.conf.json` so the next deploy matches.
+
+The HTTP CSP deliberately omits `default-src` and `script-src` on HTML routes. SvelteKit writes a per-page `<meta>` CSP with script hashes, and two policies intersect, so a second `script-src` at the HTTP layer would block hydration.
 
 ---
 

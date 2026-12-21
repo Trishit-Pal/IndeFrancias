@@ -28,10 +28,10 @@
 ## Typography
 
 All fonts are self-hosted via `@fontsource` (zero CDN requests):
-- **Display & French quotes (`--fp-font-display`):** `Newsreader Variable` (`standard` + `standard-italic`, SIL OFL 1.1).
+- **Display & French quotes (`--fp-font-display`):** `Newsreader Variable` (`wght` + `wght-italic`, SIL OFL 1.1).
 - **UI & body (`--fp-font-ui`):** `Plus Jakarta Sans Variable` (`wght`, SIL OFL 1.1), cascading to system `Noto Sans <Script>` per `html[lang]` for all 11 Indic scripts.
-- **Tabular figures & eyebrows (`--fp-font-mono`):** `DM Mono` (`font-variant-numeric: tabular-nums`).
-- **Devanagari glosses (`--fp-font-hindi`):** `Tiro Devanagari Hindi`.
+- **Tabular figures & eyebrows (`--fp-font-mono`):** `DM Mono` (`400` + `500`, `font-variant-numeric: tabular-nums`).
+- **Devanagari glosses (`--fp-font-hindi`):** `Tiro Devanagari Hindi` (`400`).
 
 Indic scripts (`bn`, `ta`, `te`, `kn`, `gu`, `pa`, `ml`, `or`, `as`, `hi`, `mr`) automatically relax body line-height to `1.65`, display line-height to `1.3`, and remove uppercase/tracking on eyebrows and stat labels.
 

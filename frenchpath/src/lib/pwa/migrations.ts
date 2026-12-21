@@ -1,6 +1,7 @@
 // src/lib/pwa/migrations.ts
 // Backup-file format migrations. Each step upgrades one version to the next;
 // migrateBackup runs the chain up to CURRENT_BACKUP_VERSION.
+import { DataFileError } from './dataFileError';
 import { sha256Hex } from './checksum';
 import { CURRENT_BACKUP_VERSION } from './backupSchema';
 
@@ -16,19 +17,36 @@ interface LegacyV1Backup {
 	skillProfile: unknown[];
 }
 
+interface V2Payload {
+	settings: unknown;
+	progress: unknown[];
+	srsCards: unknown[];
+	reviewLog: unknown[];
+	streak: unknown[];
+	stats: unknown[];
+	skillProfile: unknown[];
+}
+
 interface V2Backup {
 	schemaVersion: 2;
 	exportedAt: string;
 	checksum: string;
-	payload: {
-		settings: unknown;
-		progress: unknown[];
-		srsCards: unknown[];
-		reviewLog: unknown[];
-		streak: unknown[];
-		stats: unknown[];
-		skillProfile: unknown[];
-	};
+	payload: V2Payload;
+}
+
+/** The only store keys a v2 payload may carry; anything else is dropped, not carried forward. */
+const V2_STORE_KEYS = [
+	'settings',
+	'progress',
+	'srsCards',
+	'reviewLog',
+	'streak',
+	'stats',
+	'skillProfile'
+] as const;
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 /** Reshapes the flat v1 backup into the v2 { schemaVersion, checksum, payload } wrapper. */
@@ -52,10 +70,16 @@ async function v1ToV2(old: LegacyV1Backup): Promise<V2Backup> {
 
 /** Adds assessments array for learner profile / checkpoint data (v3). */
 async function v2ToV3(old: V2Backup): Promise<unknown> {
-	const payload = {
-		...old.payload,
-		assessments: [] as unknown[]
-	};
+	if (!isPlainObject(old.payload)) {
+		throw new DataFileError('backup_invalid', 'Invalid backup file: payload must be an object.');
+	}
+	// Pick the known stores explicitly instead of spreading whatever the file carried.
+	const source = old.payload as Record<string, unknown>;
+	const payload: Record<string, unknown> = {};
+	for (const key of V2_STORE_KEYS) {
+		if (key in source) payload[key] = source[key];
+	}
+	payload.assessments = [] as unknown[];
 	return {
 		schemaVersion: CURRENT_BACKUP_VERSION,
 		exportedAt: old.exportedAt,

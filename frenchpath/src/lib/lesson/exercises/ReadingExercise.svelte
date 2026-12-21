@@ -4,6 +4,7 @@
 	import type { Lexicon } from '$lib/content/lexicon';
 	import GlossText from '$lib/components/GlossText.svelte';
 	import { shuffledIndices } from '$lib/utils/seededShuffle';
+	import { applyReadingChoice } from './readingChoice';
 
 	let {
 		exercise,
@@ -17,7 +18,16 @@
 		lexicon: Lexicon;
 	} = $props();
 
-	const selected = $derived(response?.type === 'reading' ? response.selectedIndices : []);
+	// Track per-question picks locally so answering question 1 isn't wiped while
+	// `response` remains null until every question in the passage is answered.
+	let draft = $state<{ id: string; indices: number[] }>({ id: '', indices: [] });
+	const selected = $derived(
+		draft.id === exercise.id
+			? draft.indices
+			: response?.type === 'reading'
+				? response.selectedIndices
+				: []
+	);
 
 	// One shuffled display order per question (see McqExercise); every index
 	// used for selection and grading is still the authored index.
@@ -30,16 +40,19 @@
 
 	function choose(qIndex: number, optionIndex: number) {
 		if (submitted) return;
-		const next = [...selected];
-		while (next.length <= qIndex) next.push(-1);
-		next[qIndex] = optionIndex;
-		const complete = exercise.questions.every((_, i) => (next[i] ?? -1) >= 0);
-		response = complete ? { type: 'reading', selectedIndices: next } : null;
+		const { nextSelected, response: nextResponse } = applyReadingChoice(
+			selected,
+			qIndex,
+			optionIndex,
+			exercise.questions.length
+		);
+		draft = { id: exercise.id, indices: nextSelected };
+		response = nextResponse;
 	}
 
 	function optionClass(qIndex: number, optionIndex: number): string {
 		const base =
-			'min-h-11 w-full rounded-xl border px-4 py-3 text-left text-base transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+			'min-h-11 w-full rounded-xl border px-4 py-3 text-left text-base transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--fp-ink)]';
 		const q = exercise.questions[qIndex]!;
 		if (submitted && optionIndex === q.answerIndex) return `${base} option-correct`;
 		if (submitted && selected[qIndex] === optionIndex && optionIndex !== q.answerIndex)
@@ -56,13 +69,14 @@
 	<div class="min-w-0 space-y-4">
 		{#each exercise.questions as q, qi (qi)}
 			<fieldset class="space-y-2" disabled={submitted} data-testid="reading-question">
-				<legend class="mb-2 font-semibold text-foreground">
+				<legend class="mb-2 font-semibold text-balance text-foreground">
 					<GlossText text={q.prompt} {lexicon} frenchOnly={false} />
 				</legend>
 				{#each orders[qi] ?? [] as oi (oi)}
 					<button
 						type="button"
 						class={optionClass(qi, oi)}
+						aria-pressed={selected[qi] === oi}
 						data-testid="reading-option"
 						data-option-index={oi}
 						onclick={() => choose(qi, oi)}

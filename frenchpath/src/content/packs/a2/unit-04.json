@@ -6,13 +6,14 @@
 	"objective": "Describe your daily routine in detail using reflexive verbs (A2: can describe routines and habits).",
 	"bridge": {
 		"title": "Bridge from Hindi / English: the “self” pronoun comes before the verb",
-		"body": "Reflexive verbs carry a pronoun that refers back to the subject: **je me lève** (I get [myself] up), **il se lave** (he washes [himself]). English often hides this (“I get up”), so don’t forget the **me / te / se / nous / vous / se** — and it goes **before** the verb. Think of Hindi’s खुद / अपने को. Order: subject + reflexive pronoun + verb.",
+		"body": "Reflexive verbs carry a pronoun that points back to the subject: **je me lève** (I get [myself] up), **il se lave** (he washes [himself]), **nous nous couchons** (we go to bed). English often hides this pronoun (“I get up”), so keep the pair **me / te / se / nous / vous / se** right **before** the verb. Think of Hindi’s खुद / अपने को. In negative sentences, wrap **ne … pas** around both pronoun and verb: *je ne me lève pas tard*.",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"Les verbes pronominaux — Reflexive verbs\"?",
+			"prompt": "Where do « ne » and « pas » go in a negative reflexive sentence like « I don't get up late »?",
 			"options": [
-				"Focus on: the “self” pronoun comes before the verb",
-				"Ignore grammar gender entirely",
-				"Only practise numbers, never verbs"
+				"Around both the reflexive pronoun and the verb: Je ne me lève pas tard",
+				"Only around the verb, leaving me outside: Je me ne lève pas tard",
+				"Both words sit after the verb: Je me lève ne pas tard",
+				"Drop the reflexive pronoun completely: Je ne lève pas tard"
 			],
 			"answerIndex": 0
 		}
@@ -28,38 +29,39 @@
 			"glosses": {
 				"hi": "उठना",
 				"en": "to get up (je me lève)",
-				"bn": "উঠনা",
-				"mr": "उठना",
-				"gu": "ઉઠના",
-				"pa": "ਉਠਨਾ",
+				"bn": "ঘুম থেকে ওঠা",
+				"mr": "उठणे",
+				"gu": "ઊઠવું",
+				"pa": "ਉੱਠਣਾ",
 				"ta": "எழுந்திருத்தல்",
-				"te": "లేచి నిలబడడం",
+				"te": "లేవడం",
 				"kn": "ಎದ್ದೇಳುವುದು",
-				"ml": "എഴുന്നേൽക്കുക (je me lève)",
-				"or": "ଉଠିବା (je me lève)",
-				"as": "শুই উঠা (je me lève)"
+				"ml": "എഴുന്നേൽക്കുക",
+				"or": "ଉଠିବା",
+				"as": "উঠা / শুই উঠা"
 			},
+			"forms": ["me lève", "te lèves", "se lève", "nous levons", "vous levez", "se lèvent"],
 			"example": {
-				"french": "Je me lève à six heures.",
-				"englishGloss": "I get up at six.",
+				"french": "En semaine, je me lève à six heures et demie.",
+				"englishGloss": "On weekdays, I get up at half past six.",
 				"glosses": {
-					"hi": "उठना",
-					"en": "I get up at six.",
-					"bn": "উঠনা",
-					"mr": "उठना",
-					"gu": "ઉઠના",
-					"pa": "ਉਠਨਾ",
-					"ta": "நான் ஆறு மணிக்கு எழுந்திருக்கிறேன்.",
-					"te": "నేను ఆరు గంటలకు లేచి నిలుస్తాను.",
-					"kn": "ನಾನು ಆರು ಗಂಟೆಗೆ ಎದ್ದೇಳುತ್ತೇನೆ.",
-					"ml": "ഞാൻ ആറ് മണിക്ക് എഴുന്നേൽക്കും.",
-					"or": "ମୁଁ ଛଅଟାରେ ଉଠେ।",
-					"as": "মই ছয় বজাত শুই উঠোঁ।"
+					"hi": "सप्ताह के दिनों में मैं साढ़े छह बजे उठता हूँ।",
+					"en": "On weekdays, I get up at half past six.",
+					"bn": "কাজের দিনগুলোতে আমি সাড়ে ছয়টায় ঘুম থেকে উঠি.",
+					"mr": "आठवड्याच्या दिवशी मी साडेसहा वाजता उठतो।",
+					"gu": "કામના દિવસોમાં હું સાડા છ વાગ્યે ઊઠું છું.",
+					"pa": "ਕੰਮ ਦੇ ਦਿਨਾਂ ਵਿੱਚ ਮੈਂ ਸਾਢੇ ਛੇ ਵਜੇ ਉੱਠਦਾ ਹਾਂ.",
+					"ta": "வார நாட்களில் நான் ஆறரை மணிக்கு எழுந்திருக்கிறேன்.",
+					"te": "వారపు రోజుల్లో నేను ఆరున్నరకు లేస్తాను.",
+					"kn": "ವಾರದ ದಿನಗಳಲ್ಲಿ ನಾನು ಆರೂವರೆಗೆ ಎದ್ದೇಳುತ್ತೇನೆ.",
+					"ml": "പ്രവൃത്തിദിവസങ്ങളിൽ ഞാൻ ആറരയ്ക്ക് എഴുന്നേൽക്കുന്നു.",
+					"or": "କାମଦିନେ ମୁଁ ସାଢ଼େ ଛଅଟାରେ ଉଠେ.",
+					"as": "কামৰ দিনবোৰত মই চাৰে ছয় বজাত শুই উঠোঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["spokenProduction"]
+			"skills": ["spokenProduction", "writing"]
 		},
 		{
 			"id": "a2-ref-selaver",
@@ -71,38 +73,39 @@
 			"glosses": {
 				"hi": "नहाना / खुद को धोना",
 				"en": "to wash (oneself) (je me lave)",
-				"bn": "নহানা / খুদ কো ধোনা",
-				"mr": "नहाना / खुद को धोना",
-				"gu": "નહાના / ખુદ કો ધોના",
-				"pa": "ਨਹਾਨਾ / ਖੁਦ ਕੋ ਧੋਨਾ",
-				"ta": "குளித்தல் / கழுவுதல்",
-				"te": "స్నానం చేయడం / కడగడం",
-				"kn": "ಸ್ನಾನ ಮಾಡುವುದು / ತೊಳೆಯುವುದು",
-				"ml": "കുളിക്കുക / ദേഹം കഴുകുക (je me lave)",
-				"or": "ଗାଧୋଇବା / ନିଜକୁ ଧୋଇବା (je me lave)",
-				"as": "গা ধোৱা (নিজকে) (je me lave)"
+				"bn": "স্নান করা / নিজেকে ধোয়া",
+				"mr": "आंघोळ करणे / स्वतःला धुणे",
+				"gu": "સ્નાન કરવું / પોતાને ધોવું",
+				"pa": "ਨਹਾਉਣਾ / ਆਪਣੇ ਆਪ ਨੂੰ ਧੋਣਾ",
+				"ta": "குளித்தல் / தன்னைக் கழுவுதல்",
+				"te": "స్నానం చేయడం / కడుక్కోవడం",
+				"kn": "ಸ್ನಾನ ಮಾಡುವುದು / ತೊಳೆದುಕೊಳ್ಳುವುದು",
+				"ml": "കുളിക്കുക / ദേഹം കഴുകുക",
+				"or": "ଗାଧୋଇବା / ନିଜକୁ ଧୋଇବା",
+				"as": "গা ধোৱা / নিজকে ধোৱা"
 			},
+			"forms": ["me lave", "te laves", "se lave", "nous lavons", "vous lavez", "se lavent"],
 			"example": {
-				"french": "Elle se lave le matin.",
-				"englishGloss": "She washes in the morning.",
+				"french": "Shruti se lave les mains avant chaque repas.",
+				"englishGloss": "Shruti washes her hands before every meal.",
 				"glosses": {
-					"hi": "नहाना / खुद को धोना",
-					"en": "She washes in the morning.",
-					"bn": "নহানা / খুদ কো ধোনা",
-					"mr": "नहाना / खुद को धोना",
-					"gu": "નહાના / ખુદ કો ધોના",
-					"pa": "ਨਹਾਨਾ / ਖੁਦ ਕੋ ਧੋਨਾ",
-					"ta": "காலையில் அவள் குளிக்கிறாள்.",
-					"te": "ఉదయం ఆమె స్నానం చేస్తుంది.",
-					"kn": "ಬೆಳಗ್ಗೆ ಅವಳು ಸ್ನಾನ ಮಾಡುತ್ತಾಳೆ.",
-					"ml": "അവൾ രാവിലെ കുളിക്കും.",
-					"or": "ସେ ସକାଳେ ଗାଧୋଏ।",
-					"as": "তেওঁ ৰাতিপুৱা গা ধোৱে।"
+					"hi": "श्रुति हर भोजन से पहले अपने हाथ धोती है।",
+					"en": "Shruti washes her hands before every meal.",
+					"bn": "শ্রুতি প্রতিবার খাওয়ার আগে হাত ধোয়.",
+					"mr": "श्रुती प्रत्येक जेवणापूर्वी आपले हात धुते।",
+					"gu": "શ્રુતિ દરેક ભોજન પહેલાં પોતાના હાથ ધુએ છે.",
+					"pa": "ਸ਼ਰੁਤੀ ਹਰ ਭੋਜਨ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੇ ਹੱਥ ਧੋਂਦੀ ਹੈ.",
+					"ta": "சுருதி ஒவ்வொரு உணவிற்கும் முன் தன் கைகளைக் கழுவுகிறாள்.",
+					"te": "శ్రుతి ప్రతి భోజనానికి ముందు తన చేతులు కడుక్కుంటుంది.",
+					"kn": "ಶ್ರುತಿ ಪ್ರತಿ ಊಟಕ್ಕೂ ಮೊದಲು ತನ್ನ ಕೈಗಳನ್ನು ತೊಳೆದುಕೊಳ್ಳುತ್ತಾಳೆ.",
+					"ml": "ശ്രുതി ഓരോ ഭക്ഷണത്തിനും മുമ്പ് കൈകൾ കഴുകുന്നു.",
+					"or": "ଶ୍ରୁତି ପ୍ରତି ଭୋଜନ ପୂର୍ବରୁ ନିଜ ହାତ ଧୁଅନ୍ତି.",
+					"as": "শ্ৰুতিয়ে প্ৰতি সাজ আহাৰৰ আগতে হাত ধোৱে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "listening"]
 		},
 		{
 			"id": "a2-ref-shabiller",
@@ -114,38 +117,46 @@
 			"glosses": {
 				"hi": "कपड़े पहनना",
 				"en": "to get dressed (je m'habille)",
-				"bn": "কপড়ে পহননা",
-				"mr": "कपड़े पहनना",
-				"gu": "કપડ઼ે પહનના",
-				"pa": "ਕਪਡ़ੇ ਪਹਨਨਾ",
-				"ta": "உடை உடுத்துதல்",
+				"bn": "পোশাক পরা",
+				"mr": "कपडे घालणे",
+				"gu": "કપડાં પહેરવાં",
+				"pa": "ਕੱਪੜੇ ਪਾਉਣਾ",
+				"ta": "உடை அணிதல்",
 				"te": "దుస్తులు ధరించడం",
 				"kn": "ಬಟ್ಟೆ ಧರಿಸುವುದು",
-				"ml": "വസ്ത്രം ധരിക്കുക (je m'habille)",
-				"or": "ପୋଷାକ ପିନ୍ଧିବା (je m'habille)",
-				"as": "কাপোৰ পিন্ধা (je m'habille)"
+				"ml": "വസ്ത്രം ധരിക്കുക",
+				"or": "ପୋଷାକ ପିନ୍ଧିବା",
+				"as": "কাপোৰ পিন্ধা"
 			},
+			"forms": [
+				"m'habille",
+				"t'habilles",
+				"s'habille",
+				"nous habillons",
+				"vous habillez",
+				"s'habillent"
+			],
 			"example": {
-				"french": "Arjun s'habille vite.",
-				"englishGloss": "Arjun gets dressed quickly.",
+				"french": "Nikhil s'habille vite pour prendre le bus de huit heures.",
+				"englishGloss": "Nikhil gets dressed quickly to catch the eight o'clock bus.",
 				"glosses": {
-					"hi": "कपड़े पहनना",
-					"en": "Arjun gets dressed quickly.",
-					"bn": "কপড়ে পহননা",
-					"mr": "कपड़े पहनना",
-					"gu": "કપડ઼ે પહનના",
-					"pa": "ਕਪਡ़ੇ ਪਹਨਨਾ",
-					"ta": "அர்ஜுன் விரைவில் உடை உடுத்துகிறான்.",
-					"te": "Arjun వేగంగా దుస్తులు ధరిస్తాడు.",
-					"kn": "Arjun ಬೇಗ ಬಟ್ಟೆ ಧರಿಸುತ್ತಾನೆ.",
-					"ml": "അർജുൻ വേഗത്തിൽ വസ്ത്രം ധരിക്കുന്നു.",
-					"or": "ଅର୍ଜୁନ ଶୀଘ୍ର ପୋଷାକ ପିନ୍ଧେ।",
-					"as": "অৰ্জুনে খৰকৈ কাপোৰ পিন্ধে।"
+					"hi": "निखिल आठ बजे की बस पकड़ने के लिए जल्दी कपड़े पहनता है।",
+					"en": "Nikhil gets dressed quickly to catch the eight o'clock bus.",
+					"bn": "আটটার বাস ধরার জন্য নিখিল তাড়াতাড়ি পোশাক পরে.",
+					"mr": "आठ वाजताची बस पकडण्यासाठी निखिल लवकर कपडे घालतो।",
+					"gu": "આઠ વાગ્યાની બસ પકડવા માટે નિખિલ ઝડપથી કપડાં પહેરે છે.",
+					"pa": "ਅੱਠ ਵਜੇ ਦੀ ਬੱਸ ਫੜਨ ਲਈ ਨਿਖਿਲ ਜਲਦੀ ਕੱਪੜੇ ਪਾਉਂਦਾ ਹੈ.",
+					"ta": "எட்டு மணி பேருந்தைப் பிடிக்க நிகில் விரைவாக உடை அணிகிறான்.",
+					"te": "ఎనిమిది గంటల బస్సు అందుకోవడానికి నిఖిల్ త్వరగా దుస్తులు ధరిస్తాడు.",
+					"kn": "ಎಂಟು ಗಂಟೆಯ ಬಸ್ ಹಿಡಿಯಲು ನಿಖಿಲ್ ಬೇಗ ಬಟ್ಟೆ ಧರಿಸುತ್ತಾನೆ.",
+					"ml": "എട്ട് മണിക്കുള്ള ബസ് പിടിക്കാൻ നിഖിൽ വേഗം വസ്ത്രം ധരിക്കുന്നു.",
+					"or": "ଆଠଟାର ବସ ଧରିବା ପାଇଁ ନିଖିଲ ଶୀଘ୍ର ପୋଷାକ ପିନ୍ଧନ୍ତି.",
+					"as": "আঠ বজাৰ বাছখন ধৰিবলৈ নিখিলে খৰকৈ কাপোৰ পিন্ধে."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenProduction"]
 		},
 		{
 			"id": "a2-ref-sebrosser",
@@ -157,38 +168,46 @@
 			"glosses": {
 				"hi": "दाँत साफ़ करना",
 				"en": "to brush one's teeth (je me brosse les dents)",
-				"bn": "দাঁত সাফ় করনা",
-				"mr": "दाँत साफ़ करना",
-				"gu": "દાઁત સાફ઼ કરના",
-				"pa": "ਦਾँਤ ਸਾਫ़ ਕਰਨਾ",
-				"ta": "பற்கள் துலக்குதல்",
-				"te": "పళ్ళు తోమడం",
+				"bn": "দাঁত মাজা",
+				"mr": "दात घासणे",
+				"gu": "દાંત સાફ કરવા",
+				"pa": "ਦੰਦ ਸਾਫ਼ ਕਰਨਾ",
+				"ta": "பற்களைத் துலக்குதல்",
+				"te": "పళ్ళు తోముకోవడం",
 				"kn": "ಹಲ್ಲುಜ್ಜುವುದು",
-				"ml": "പല്ല് തേക്കുക (je me brosse les dents)",
-				"or": "ଦାନ୍ତ ଘଷିବା (je me brosse les dents)",
-				"as": "দাঁত ঘঁহা (je me brosse les dents)"
+				"ml": "പല്ല് തേക്കുക",
+				"or": "ଦାନ୍ତ ଘଷିବା",
+				"as": "দাঁত ঘঁহা"
 			},
+			"forms": [
+				"me brosse",
+				"te brosses",
+				"se brosse",
+				"nous brossons",
+				"vous brossez",
+				"se brossent"
+			],
 			"example": {
-				"french": "Je me brosse les dents après le petit-déjeuner.",
-				"englishGloss": "I brush my teeth after breakfast.",
+				"french": "Je me brosse les dents après le petit-déjeuner et le soir.",
+				"englishGloss": "I brush my teeth after breakfast and in the evening.",
 				"glosses": {
-					"hi": "दाँत साफ़ करना",
-					"en": "I brush my teeth after breakfast.",
-					"bn": "দাঁত সাফ় করনা",
-					"mr": "दाँत साफ़ करना",
-					"gu": "દાઁત સાફ઼ કરના",
-					"pa": "ਦਾँਤ ਸਾਫ़ ਕਰਨਾ",
-					"ta": "காலை உணவுக்குப் பிறகு நான் பற்கள் துலக்குகிறேன்.",
-					"te": "అల్పాహారం తర్వాత నేను పళ్ళు తోముతాను.",
-					"kn": "ಉಪಹಾರದ ನಂತರ ನಾನು ಹಲ್ಲುಜ್ಜುತ್ತೇನೆ.",
-					"ml": "പ്രഭാതഭക്ഷണത്തിന് ശേഷം ഞാൻ പല്ല് തേക്കുന്നു.",
-					"or": "ମୁଁ ଜଳଖିଆ ପରେ ଦାନ୍ତ ଘଷେ।",
-					"as": "মই ৰাতিপুৱাৰ জলপানৰ পিছত দাঁত ঘঁহোঁ।"
+					"hi": "मैं नाश्ते के बाद और रात को दाँत साफ़ करता हूँ।",
+					"en": "I brush my teeth after breakfast and in the evening.",
+					"bn": "আমি সকালের জলখাবারের পর ও সন্ধ্যায় দাঁত মাজি.",
+					"mr": "मी न्याहारीनंतर आणि रात्री दात घासतो।",
+					"gu": "હું નાસ્તા પછી અને સાંજે દાંત સાફ કરું છું.",
+					"pa": "ਮੈਂ ਨਾਸ਼ਤੇ ਤੋਂ ਬਾਅਦ ਅਤੇ ਸ਼ਾਮ ਨੂੰ ਦੰਦ ਸਾਫ਼ ਕਰਦਾ ਹਾਂ.",
+					"ta": "காலை உணவுக்குப் பிறகும் மாலையிலும் நான் பற்களைத் துலக்குகிறேன்.",
+					"te": "నేను అల్పాహారం తర్వాత మరియు సాయంత్రం పళ్ళు తోముకుంటాను.",
+					"kn": "ನಾನು ಉಪಾಹಾರದ ನಂತರ ಮತ್ತು ಸಂಜೆ ಹಲ್ಲುಜ್ಜುತ್ತೇನೆ.",
+					"ml": "പ്രഭാതഭക്ഷണത്തിന് ശേഷവും വൈകുന്നേരവും ഞാൻ പല്ല് തേക്കുന്നു.",
+					"or": "ମୁଁ ଜଳଖିଆ ପରେ ଓ ସନ୍ଧ୍ୟାରେ ଦାନ୍ତ ଘଷେ.",
+					"as": "মই জলপানৰ পিছত আৰু সন্ধিয়া দাঁত ঘঁহোঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "spokenInteraction"]
 		},
 		{
 			"id": "a2-ref-secoucher",
@@ -200,38 +219,46 @@
 			"glosses": {
 				"hi": "सोने जाना",
 				"en": "to go to bed (je me couche)",
-				"bn": "সোনে জানা",
-				"mr": "सोने जाना",
-				"gu": "સોને જાના",
-				"pa": "ਸੋਨੇ ਜਾਨਾ",
-				"ta": "தூங்கப் போவுதல்",
-				"te": "నిద్రపోవడం",
+				"bn": "ঘুমাতে যাওয়া",
+				"mr": "झोपायला जाणे",
+				"gu": "સૂવા જવું",
+				"pa": "ਸੌਣ ਜਾਣਾ",
+				"ta": "தூங்கச் செல்லுதல்",
+				"te": "పడుకోవడానికి వెళ్ళడం",
 				"kn": "ಮಲಗಲು ಹೋಗುವುದು",
-				"ml": "ഉറങ്ങാൻ കിടക്കുക (je me couche)",
-				"or": "ଶୋଇବାକୁ ଯିବା (je me couche)",
-				"as": "শুবলৈ যোৱা (je me couche)"
+				"ml": "ഉറങ്ങാൻ കിടക്കുക",
+				"or": "ଶୋଇବାକୁ ଯିବା",
+				"as": "শুবলৈ যোৱা"
 			},
+			"forms": [
+				"me couche",
+				"te couches",
+				"se couche",
+				"nous couchons",
+				"vous couchez",
+				"se couchent"
+			],
 			"example": {
-				"french": "Nous nous couchons tard.",
-				"englishGloss": "We go to bed late.",
+				"french": "Pendant les examens, nous nous couchons tard.",
+				"englishGloss": "During exams, we go to bed late.",
 				"glosses": {
-					"hi": "सोने जाना",
-					"en": "We go to bed late.",
-					"bn": "সোনে জানা",
-					"mr": "सोने जाना",
-					"gu": "સોને જાના",
-					"pa": "ਸੋਨੇ ਜਾਨਾ",
-					"ta": "நாங்கள் தாமதமாகத் தூங்கப் போகிறோம்.",
-					"te": "మేము ఆలస్యంగా నిద్రపోతాం.",
-					"kn": "ನಾವು ತಡವಾಗಿ ಮಲಗುತ್ತೇವೆ.",
-					"ml": "ഞങ്ങൾ വൈകിയാണ് ഉറങ്ങാൻ കിടക്കുന്നത്.",
-					"or": "ଆମେ ଡେରିରେ ଶୋଇବାକୁ ଯାଉ।",
-					"as": "আমি পলমকৈ শুবলৈ যাওঁ।"
+					"hi": "परीक्षा के दिनों में हम देर से सोने जाते हैं।",
+					"en": "During exams, we go to bed late.",
+					"bn": "পরীক্ষার সময় আমরা দেরি করে ঘুমাতে যাই.",
+					"mr": "परीक्षेच्या वेळी आम्ही उशिरा झोपायला जातो।",
+					"gu": "પરીક્ષા દરમિયાન અમે મોડા સૂવા જઈએ છીએ.",
+					"pa": "ਪ੍ਰੀਖਿਆਵਾਂ ਦੌਰਾਨ ਅਸੀਂ ਦੇਰ ਨਾਲ ਸੌਣ ਜਾਂਦੇ ਹਾਂ.",
+					"ta": "தேர்வுகளின்போது நாங்கள் தாமதமாகத் தூங்கச் செல்கிறோம்.",
+					"te": "పరీక్షల సమయంలో మేము ఆలస్యంగా పడుకుంటాము.",
+					"kn": "ಪರೀಕ್ಷೆಗಳ ಸಮಯದಲ್ಲಿ ನಾವು ತಡವಾಗಿ ಮಲಗುತ್ತೇವೆ.",
+					"ml": "പരീക്ഷാ സമയത്ത് ഞങ്ങൾ വൈകിയാണ് ഉറങ്ങാൻ കിടക്കുന്നത്.",
+					"or": "ପରୀକ୍ଷା ସମୟରେ ଆମେ ଡେରିରେ ଶୋଇବାକୁ ଯାଉ.",
+					"as": "পৰীক্ষাৰ সময়ত আমি পলমকৈ শুবলৈ যাওঁ."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
-			"skills": ["reading"]
+			"skills": ["reading", "writing"]
 		},
 		{
 			"id": "a2-ref-douche",
@@ -243,58 +270,454 @@
 			"glosses": {
 				"hi": "शॉवर / नहाना",
 				"en": "the shower",
-				"bn": "শ৉঵র / নহানা",
-				"mr": "शॉवर / नहाना",
-				"gu": "શૉવર / નહાના",
-				"pa": "ਸ਼੉ਵਰ / ਨਹਾਨਾ",
-				"ta": "குளியல் / ஷவர்",
-				"te": "స్నానం / షవర్",
-				"kn": "ಸ್ನಾನ / ಶವರ್",
-				"ml": "ഷവർ",
-				"or": "ସାୱାର",
-				"as": "শ্বাৱাৰ"
+				"bn": "শাওয়ার / স্নান",
+				"mr": "शॉवर / आंघोळ",
+				"gu": "ફુવારો / સ્નાન",
+				"pa": "ਸ਼ਾਵਰ / ਇਸ਼ਨਾਨ",
+				"ta": "குளியல்",
+				"te": "స్నానం",
+				"kn": "ಸ್ನಾನ",
+				"ml": "കുളി / ഷവർ",
+				"or": "ସ୍ନାନ / ଝରଣା ଗାଧୁଆ",
+				"as": "গা ধোৱা পানীৰ ধাৰা / স্নান"
 			},
+			"forms": ["une douche", "prendre une douche"],
 			"example": {
-				"french": "Je prends une douche le matin.",
-				"englishGloss": "I take a shower in the morning.",
+				"french": "En été, je prends une douche froide le matin.",
+				"englishGloss": "In summer, I take a cold shower in the morning.",
 				"glosses": {
-					"hi": "शॉवर / नहाना",
-					"en": "I take a shower in the morning.",
-					"bn": "শ৉঵র / নহানা",
-					"mr": "शॉवर / नहाना",
-					"gu": "શૉવર / નહાના",
-					"pa": "ਸ਼੉ਵਰ / ਨਹਾਨਾ",
-					"ta": "காலையில் நான் குளிக்கிறேன்.",
-					"te": "ఉదయం నేను స్నానం చేస్తాను.",
-					"kn": "ಬೆಳಗ್ಗೆ ನಾನು ಸ್ನಾನ ಮಾಡುತ್ತೇನೆ.",
-					"ml": "ഞാൻ രാവിലെ ഷവറിൽ കുളിക്കും.",
-					"or": "ମୁଁ ସକାଳେ ସାୱାରରେ ଗାଧୋଏ।",
-					"as": "মই ৰাতিপুৱা শ্বাৱাৰত গা ধোওঁ।"
+					"hi": "गर्मियों में मैं सुबह ठंडे पानी से नहाता हूँ।",
+					"en": "In summer, I take a cold shower in the morning.",
+					"bn": "গরমকালে আমি সকালে ঠান্ডা জলে স্নান করি.",
+					"mr": "उन्हाळ्यात मी सकाळी थंड पाण्याने आंघोळ करतो।",
+					"gu": "ઉનાળામાં હું સવારે ઠંડા પાણીથી સ્નાન કરું છું.",
+					"pa": "ਗਰਮੀਆਂ ਵਿੱਚ ਮੈਂ ਸਵੇਰੇ ਠੰਢੇ ਪਾਣੀ ਨਾਲ ਨਹਾਉਂਦਾ ਹਾਂ.",
+					"ta": "கோடையில் நான் காலையில் குளிர்ந்த நீரில் குளிக்கிறேன்.",
+					"te": "వేసవిలో నేను ఉదయం చన్నీళ్ళతో స్నానం చేస్తాను.",
+					"kn": "ಬೇಸಿಗೆಯಲ್ಲಿ ನಾನು ಬೆಳಿಗ್ಗೆ ತಣ್ಣೀರಿನಲ್ಲಿ ಸ್ನಾನ ಮಾಡುತ್ತೇನೆ.",
+					"ml": "വേനൽക്കാലത്ത് ഞാൻ രാവിലെ തണുത്ത വെള്ളത്തിൽ കുളിക്കുന്നു.",
+					"or": "ଖରାଦିନେ ମୁଁ ସକାଳେ ଥଣ୍ଡା ପାଣିରେ ଗାଧୋଏ.",
+					"as": "জহকালি মই ৰাতিপুৱা ঠাণ্ডা পানীৰে গা ধোওঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a2-ref-sereveiller",
+			"french": "se réveiller",
+			"gender": "none",
+			"ipa": "sə ʁe.vɛ.je",
+			"hindiGloss": "जागना (नींद खुलना)",
+			"englishGloss": "to wake up (je me réveille)",
+			"glosses": {
+				"hi": "जागना (नींद खुलना)",
+				"en": "to wake up (je me réveille)",
+				"bn": "ঘুম ভাঙা / জেগে ওঠা",
+				"mr": "जागे होणे",
+				"gu": "જાગવું",
+				"pa": "ਜਾਗਣਾ",
+				"ta": "விழித்தெழுதல்",
+				"te": "మేల్కొనడం",
+				"kn": "ಎಚ್ಚರಗೊಳ್ಳುವುದು",
+				"ml": "ഉണരുക",
+				"or": "ନିଦ ଭାଙ୍ଗିବା / ଜାଗିବା",
+				"as": "সাৰ পোৱা / জাগা"
+			},
+			"forms": [
+				"me réveille",
+				"te réveilles",
+				"se réveille",
+				"nous réveillons",
+				"vous réveillez",
+				"se réveillent"
+			],
+			"example": {
+				"french": "Suresh se réveille toujours avant le réveil.",
+				"englishGloss": "Suresh always wakes up before the alarm.",
+				"glosses": {
+					"hi": "सुरेश हमेशा अलार्म बजने से पहले जाग जाता है।",
+					"en": "Suresh always wakes up before the alarm.",
+					"bn": "সুরেশ সবসময় অ্যালার্ম বাজার আগেই জেগে ওঠে.",
+					"mr": "सुरेश नेहमी गजर होण्याआधीच जागा होतो।",
+					"gu": "સુરેશ હંમેશાં એલાર્મ વાગે તે પહેલાં જાગી જાય છે.",
+					"pa": "ਸੁਰੇਸ਼ ਹਮੇਸ਼ਾ ਅਲਾਰਮ ਤੋਂ ਪਹਿਲਾਂ ਜਾਗ ਜਾਂਦਾ ਹੈ.",
+					"ta": "சுரேஷ் எப்போதும் அலாரம் அடிக்கும் முன்பே விழித்துவிடுவான்.",
+					"te": "సురేష్ ఎప్పుడూ అలారం మోగకముందే మేల్కొంటాడు.",
+					"kn": "ಸುರೇಶ್ ಯಾವಾಗಲೂ ಅಲಾರಾಂ ಹೊಡೆಯುವ ಮೊದಲೇ ಎಚ್ಚರಗೊಳ್ಳುತ್ತಾನೆ.",
+					"ml": "സുരേഷ് എപ്പോഴും അലാറം അടിക്കുന്നതിന് മുമ്പ് ഉണരും.",
+					"or": "ସୁରେଶ ସବୁବେଳେ ଆଲାର୍ମ ବାଜିବା ଆଗରୁ ଜାଗିଯାନ୍ତି.",
+					"as": "সুৰেশে সদায় এলাৰ্ম বজাৰ আগতেই সাৰ পায়."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenProduction", "listening"]
+		},
+		{
+			"id": "a2-ref-sepreparer",
+			"french": "se préparer",
+			"gender": "none",
+			"ipa": "sə pʁe.pa.ʁe",
+			"hindiGloss": "तैयार होना",
+			"englishGloss": "to get ready (je me prépare)",
+			"glosses": {
+				"hi": "तैयार होना",
+				"en": "to get ready (je me prépare)",
+				"bn": "তৈরি হওয়া / প্রস্তুত হওয়া",
+				"mr": "तयार होणे",
+				"gu": "તૈયાર થવું",
+				"pa": "ਤਿਆਰ ਹੋਣਾ",
+				"ta": "தயாராதல்",
+				"te": "సిద్ధమవ్వడం",
+				"kn": "ಸಿದ್ಧವಾಗುವುದು",
+				"ml": "തയ്യാറാകുക",
+				"or": "ପ୍ରସ୍ତୁତ ହେବା",
+				"as": "সাজু হোৱা / প্ৰস্তুত হোৱা"
+			},
+			"forms": [
+				"me prépare",
+				"te prépares",
+				"se prépare",
+				"nous préparons",
+				"vous préparez",
+				"se préparent"
+			],
+			"example": {
+				"french": "Nous nous préparons pour partir au bureau.",
+				"englishGloss": "We are getting ready to leave for the office.",
+				"glosses": {
+					"hi": "हम दफ़्तर जाने के लिए तैयार हो रहे हैं।",
+					"en": "We are getting ready to leave for the office.",
+					"bn": "আমরা অফিসে যাওয়ার জন্য তৈরি হচ্ছি.",
+					"mr": "आम्ही कार्यालयात जाण्यासाठी तयार होत आहोत।",
+					"gu": "અમે ઓફિસે જવા માટે તૈયાર થઈ રહ્યા છીએ.",
+					"pa": "ਅਸੀਂ ਦਫ਼ਤਰ ਜਾਣ ਲਈ ਤਿਆਰ ਹੋ ਰਹੇ ਹਾਂ.",
+					"ta": "நாங்கள் அலுவலகத்திற்குப் புறப்படத் தயாராகிறோம்.",
+					"te": "మేము కార్యాలయానికి వెళ్ళడానికి సిద్ధమవుతున్నాము.",
+					"kn": "ನಾವು ಕಚೇರಿಗೆ ಹೊರಡಲು ಸಿದ್ಧರಾಗುತ್ತಿದ್ದೇವೆ.",
+					"ml": "ഞങ്ങൾ ഓഫീസിലേക്ക് പോകാൻ തയ്യാറാകുകയാണ്.",
+					"or": "ଆମେ ଅଫିସ ଯିବା ପାଇଁ ପ୍ରସ୍ତୁତ ହେଉଛୁ.",
+					"as": "আমি কাৰ্যালয়লৈ যাবলৈ সাজু হৈ আছোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenInteraction", "writing"]
+		},
+		{
+			"id": "a2-ref-sepeigner",
+			"french": "se peigner",
+			"gender": "none",
+			"ipa": "sə pɛ.ɲe",
+			"hindiGloss": "कंघी करना",
+			"englishGloss": "to comb one's hair (je me peigne)",
+			"glosses": {
+				"hi": "कंघी करना",
+				"en": "to comb one's hair (je me peigne)",
+				"bn": "চুল আঁচড়ানো",
+				"mr": "केस विंचरणे",
+				"gu": "વાળ ઓળવા",
+				"pa": "ਵਾਲ ਵਾਹੁਣਾ",
+				"ta": "தலை சீவுதல்",
+				"te": "జుట్టు దువ్వుకోవడం",
+				"kn": "ತಲೆ ಬಾಚಿಕೊಳ್ಳುವುದು",
+				"ml": "മുടി ചീകുക",
+				"or": "ଚୁଟି କୁଣ୍ଡାଇବା",
+				"as": "চুলি ফণিওৱা"
+			},
+			"forms": [
+				"me peigne",
+				"te peignes",
+				"se peigne",
+				"nous peignons",
+				"vous peignez",
+				"se peignent"
+			],
+			"example": {
+				"french": "Aisha se peigne devant le miroir de la chambre.",
+				"englishGloss": "Aisha combs her hair in front of the bedroom mirror.",
+				"glosses": {
+					"hi": "आयशा कमरे के आईने के सामने कंघी करती है।",
+					"en": "Aisha combs her hair in front of the bedroom mirror.",
+					"bn": "আয়শা ঘরের আয়নার সামনে চুল আঁচড়ায়.",
+					"mr": "आयशा खोलीतील आरशासमोर केस विंचरते।",
+					"gu": "આયશા ઓરડાના અરીસા સામે વાળ ઓળે છે.",
+					"pa": "ਆਇਸ਼ਾ ਕਮਰੇ ਦੇ ਸ਼ੀਸ਼ੇ ਦੇ ਸਾਹਮਣੇ ਵਾਲ ਵਾਹੁੰਦੀ ਹੈ.",
+					"ta": "ஆயிஷா அறைக் கண்ணாடி முன் தலை சீவுகிறாள்.",
+					"te": "ఆయేషా గది అద్దం ముందు జుట్టు దువ్వుకుంటుంది.",
+					"kn": "ಆಯಿಶಾ ಕೋಣೆಯ ಕನ್ನಡಿಯ ಮುಂದೆ ತಲೆ ಬಾಚಿಕೊಳ್ಳುತ್ತಾಳೆ.",
+					"ml": "ആയിഷ മുറിയിലെ കണ്ണാടിക്ക് മുന്നിൽ മുടി ചീകുന്നു.",
+					"or": "ଆୟେଶା କୋଠରିର ଦର୍ପଣ ଆଗରେ ଚୁଟି କୁଣ୍ଡାନ୍ତି.",
+					"as": "আয়শ্বাই কোঠাৰ আইনাৰ সন্মুখত চুলি ফণিয়ায়."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
 			"skills": ["reading"]
+		},
+		{
+			"id": "a2-ref-sereposer",
+			"french": "se reposer",
+			"gender": "none",
+			"ipa": "sə ʁə.po.ze",
+			"hindiGloss": "आराम करना",
+			"englishGloss": "to rest (je me repose)",
+			"glosses": {
+				"hi": "आराम करना",
+				"en": "to rest (je me repose)",
+				"bn": "বিশ্রাম নেওয়া",
+				"mr": "विश्रांती घेणे",
+				"gu": "આરામ કરવો",
+				"pa": "ਆਰਾਮ ਕਰਨਾ",
+				"ta": "ஓய்வெடுத்தல்",
+				"te": "విశ్రాంతి తీసుకోవడం",
+				"kn": "ವಿಶ್ರಾಂತಿ ಪಡೆಯುವುದು",
+				"ml": "വിശ്രമിക്കുക",
+				"or": "ବିଶ୍ରାମ ନେବା",
+				"as": "জিৰণি লোৱা"
+			},
+			"forms": [
+				"me repose",
+				"te reposes",
+				"se repose",
+				"nous reposons",
+				"vous reposez",
+				"se reposent"
+			],
+			"example": {
+				"french": "Après le déjeuner, mes parents se reposent une heure.",
+				"englishGloss": "After lunch, my parents rest for an hour.",
+				"glosses": {
+					"hi": "दोपहर के भोजन के बाद मेरे माता-पिता एक घंटा आराम करते हैं।",
+					"en": "After lunch, my parents rest for an hour.",
+					"bn": "দুপুরের খাবারের পর আমার বাবা-মা এক ঘণ্টা বিশ্রাম নেন.",
+					"mr": "दुपारच्या जेवणानंतर माझे आई-वडील एक तास विश्रांती घेतात।",
+					"gu": "બપોરના ભોજન પછી મારાં માતા-પિતા એક કલાક આરામ કરે છે.",
+					"pa": "ਦੁਪਹਿਰ ਦੇ ਖਾਣੇ ਤੋਂ ਬਾਅਦ ਮੇਰੇ ਮਾਪੇ ਇੱਕ ਘੰਟਾ ਆਰਾਮ ਕਰਦੇ ਹਨ.",
+					"ta": "மதிய உணவிற்குப் பிறகு என் பெற்றோர் ஒரு மணி நேரம் ஓய்வெடுக்கிறார்கள்.",
+					"te": "మధ్యాహ్న భోజనం తర్వాత మా తల్లిదండ్రులు ఒక గంట విశ్రాంతి తీసుకుంటారు.",
+					"kn": "ಮಧ್ಯಾಹ್ನದ ಊಟದ ನಂತರ ನನ್ನ ಪೋಷಕರು ಒಂದು ಗಂಟೆ ವಿಶ್ರಾಂತಿ ಪಡೆಯುತ್ತಾರೆ.",
+					"ml": "ഉച്ചഭക്ഷണത്തിന് ശേഷം എന്റെ മാതാപിതാക്കൾ ഒരു മണിക്കൂർ വിശ്രമിക്കുന്നു.",
+					"or": "ମଧ୍ୟାହ୍ନ ଭୋଜନ ପରେ ମୋ ବାପା-ମାଆ ଏକ ଘଣ୍ଟା ବିଶ୍ରାମ ନିଅନ୍ତି.",
+					"as": "দুপৰীয়াৰ আহাৰৰ পিছত মোৰ মা-দেউতাই এঘণ্টা জিৰণি লয়."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a2-ref-sedepecher",
+			"french": "se dépêcher",
+			"gender": "none",
+			"ipa": "sə de.pɛ.ʃe",
+			"hindiGloss": "जल्दी करना",
+			"englishGloss": "to hurry (je me dépêche)",
+			"glosses": {
+				"hi": "जल्दी करना",
+				"en": "to hurry (je me dépêche)",
+				"bn": "তাড়াহুড়ো করা",
+				"mr": "घाई करणे",
+				"gu": "ઉતાવળ કરવી",
+				"pa": "ਕਾਹਲੀ ਕਰਨੀ",
+				"ta": "அவசரப்படுதல்",
+				"te": "తొందరపడడం",
+				"kn": "ಅವಸರ ಮಾಡುವುದು",
+				"ml": "വേഗം കൂട്ടുക / തിരക്കുക",
+				"or": "ଶୀଘ୍ର କରିବା / ତରବର ହେବା",
+				"as": "খৰখেদা কৰা"
+			},
+			"forms": [
+				"me dépêche",
+				"te dépêches",
+				"se dépêche",
+				"nous dépêchons",
+				"vous dépêchez",
+				"se dépêchent"
+			],
+			"example": {
+				"french": "Dépêche-toi, ou nous allons rater le train.",
+				"englishGloss": "Hurry up, or we are going to miss the train.",
+				"glosses": {
+					"hi": "जल्दी करो, नहीं तो हमारी ट्रेन छूट जाएगी।",
+					"en": "Hurry up, or we are going to miss the train.",
+					"bn": "তাড়াতাড়ি করো, নইলে আমাদের ট্রেনটা চলে যাবে.",
+					"mr": "घाई कर, नाहीतर आपली रेल्वे चुकेल।",
+					"gu": "ઉતાવળ કર, નહીંતર આપણી ટ્રેન ચૂકી જશે.",
+					"pa": "ਕਾਹਲੀ ਕਰ, ਨਹੀਂ ਤਾਂ ਸਾਡੀ ਗੱਡੀ ਛੁੱਟ ਜਾਵੇਗੀ.",
+					"ta": "சீக்கிரம் வா, இல்லாவிட்டால் ரயிலைத் தவறவிடுவோம்.",
+					"te": "తొందరపడు, లేదంటే మనం రైలు తప్పిపోతాము.",
+					"kn": "ಬೇಗ ಮಾಡು, ಇಲ್ಲದಿದ್ದರೆ ನಾವು ರೈಲನ್ನು ತಪ್ಪಿಸಿಕೊಳ್ಳುತ್ತೇವೆ.",
+					"ml": "വേഗം വരൂ, അല്ലെങ്കിൽ നമുക്ക് ട്രെയിൻ നഷ്ടപ്പെടും.",
+					"or": "ଶୀଘ୍ର କର, ନହେଲେ ଆମ ଟ୍ରେନ ଛାଡ଼ିଯିବ.",
+					"as": "খৰখেদা কৰা, নহ'লে আমাৰ ৰে'লখন এৰি যাব."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenInteraction", "listening"]
+		},
+		{
+			"id": "a2-ref-sepromener",
+			"french": "se promener",
+			"gender": "none",
+			"ipa": "sə pʁɔm.ne",
+			"hindiGloss": "टहलना / सैर करना",
+			"englishGloss": "to go for a walk (je me promène)",
+			"glosses": {
+				"hi": "टहलना / सैर करना",
+				"en": "to go for a walk (je me promène)",
+				"bn": "হাঁটতে যাওয়া / পায়চারি করা",
+				"mr": "फिरायला जाणे",
+				"gu": "ફરવા જવું / લટાર મારવી",
+				"pa": "ਸੈਰ ਕਰਨੀ",
+				"ta": "நடைப்பயிற்சி செய்தல்",
+				"te": "నడవడానికి వెళ్ళడం",
+				"kn": "ವಿಹಾರಕ್ಕೆ ಹೋಗುವುದು",
+				"ml": "നടക്കാൻ പോകുക",
+				"or": "ବୁଲିବାକୁ ଯିବା",
+				"as": "ফুৰিবলৈ যোৱা"
+			},
+			"forms": [
+				"me promène",
+				"te promènes",
+				"se promène",
+				"nous promenons",
+				"vous promenez",
+				"se promènent"
+			],
+			"example": {
+				"french": "Le soir, Lakshmi se promène dans le parc du quartier.",
+				"englishGloss": "In the evening, Lakshmi goes for a walk in the neighbourhood park.",
+				"glosses": {
+					"hi": "शाम को लक्ष्मी मोहल्ले के पार्क में टहलती है।",
+					"en": "In the evening, Lakshmi goes for a walk in the neighbourhood park.",
+					"bn": "সন্ধ্যায় লক্ষ্মী পাড়ার পার্কে হাঁটতে যান.",
+					"mr": "संध्याकाळी लक्ष्मी परिसरातील बागेत फिरायला जाते।",
+					"gu": "સાંજે લક્ષ્મી મહોલ્લાના બગીચામાં ફરવા જાય છે.",
+					"pa": "ਸ਼ਾਮ ਨੂੰ ਲਕਸ਼ਮੀ ਮੁਹੱਲੇ ਦੇ ਪਾਰਕ ਵਿੱਚ ਸੈਰ ਕਰਦੀ ਹੈ.",
+					"ta": "மாலையில் லட்சுமி அருகிலுள்ள பூங்காவில் நடக்கச் செல்கிறாள்.",
+					"te": "సాయంత్రం లక్ష్మి తమ ప్రాంతంలోని పార్కులో నడవడానికి వెళ్తుంది.",
+					"kn": "ಸಂಜೆ ಲಕ್ಷ್ಮಿ ಬಡಾವಣೆಯ ಉದ್ಯಾನವನದಲ್ಲಿ ವಿಹಾರಕ್ಕೆ ಹೋಗುತ್ತಾಳೆ.",
+					"ml": "വൈകുന്നേരം ലക്ഷ്മി അടുത്തുള്ള പാർക്കിൽ നടക്കാൻ പോകുന്നു.",
+					"or": "ସନ୍ଧ୍ୟାରେ ଲକ୍ଷ୍ମୀ ସାହିର ପାର୍କରେ ବୁଲିବାକୁ ଯାଆନ୍ତି.",
+					"as": "সন্ধিয়া লক্ষ্মীয়ে চুবুৰিৰ উদ্যানত ফুৰিবলৈ যায়."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a2-ref-savon",
+			"french": "le savon",
+			"gender": "masculine",
+			"ipa": "lə sa.vɔ̃",
+			"hindiGloss": "साबुन",
+			"englishGloss": "the soap",
+			"glosses": {
+				"hi": "साबुन",
+				"en": "the soap",
+				"bn": "সাবান",
+				"mr": "साबण",
+				"gu": "સાબુ",
+				"pa": "ਸਾਬਣ",
+				"ta": "சோப்பு",
+				"te": "సబ్బు",
+				"kn": "ಸಾಬೂನು",
+				"ml": "സോപ്പ്",
+				"or": "ସାବୁନ",
+				"as": "চাবোন"
+			},
+			"forms": ["les savons", "un savon"],
+			"example": {
+				"french": "Ce savon au santal sent très bon.",
+				"englishGloss": "This sandalwood soap smells very nice.",
+				"glosses": {
+					"hi": "चंदन के इस साबुन की खुशबू बहुत अच्छी है।",
+					"en": "This sandalwood soap smells very nice.",
+					"bn": "এই চন্দন সাবানটির গন্ধ খুব সুন্দর.",
+					"mr": "या चंदनाच्या साबणाचा सुगंध खूप छान आहे।",
+					"gu": "આ ચંદનના સાબુની સુગંધ બહુ સારી છે.",
+					"pa": "ਇਸ ਚੰਦਨ ਦੇ ਸਾਬਣ ਦੀ ਖੁਸ਼ਬੂ ਬਹੁਤ ਵਧੀਆ ਹੈ.",
+					"ta": "இந்த சந்தன சோப்பு மிகவும் நறுமணமாக உள்ளது.",
+					"te": "ఈ గంధం సబ్బు చాలా మంచి సువాసన వస్తోంది.",
+					"kn": "ಈ ಶ್ರೀಗಂಧದ ಸಾಬೂನು ತುಂಬಾ ಒಳ್ಳೆಯ ಸುವಾಸನೆ ಹೊಂದಿದೆ.",
+					"ml": "ഈ ചന്ദന സോപ്പിന് നല്ല മണമുണ്ട്.",
+					"or": "ଏହି ଚନ୍ଦନ ସାବୁନର ବାସ୍ନା ବହୁତ ଭଲ.",
+					"as": "এই চন্দন চাবোনটোৰ গোন্ধ বৰ ভাল."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading"]
+		},
+		{
+			"id": "a2-ref-serviette",
+			"french": "la serviette",
+			"gender": "feminine",
+			"ipa": "la sɛʁ.vjɛt",
+			"hindiGloss": "तौलिया / नैपकिन",
+			"englishGloss": "the towel / napkin",
+			"glosses": {
+				"hi": "तौलिया / नैपकिन",
+				"en": "the towel / napkin",
+				"bn": "তোয়ালে / ন্যাপকিন",
+				"mr": "टॉवेल / नॅपकिन",
+				"gu": "ટુવાલ / રૂમાલ",
+				"pa": "ਤੌਲੀਆ / ਰੁਮਾਲ",
+				"ta": "துண்டு",
+				"te": "తువ్వాలు",
+				"kn": "ಟವೆಲ್ / ವಸ್ತ್ರ",
+				"ml": "തോർത്ത് / ടവൽ",
+				"or": "ତଉଲିଆ / ଗାମୁଛା",
+				"as": "টাৱেল / গামোচা"
+			},
+			"forms": ["les serviettes", "une serviette de bain"],
+			"example": {
+				"french": "Ishaan a posé une serviette propre près du lavabo.",
+				"englishGloss": "Ishaan placed a clean towel next to the sink.",
+				"glosses": {
+					"hi": "ईशान ने वॉशबेसिन के पास एक साफ़ तौलिया रखा।",
+					"en": "Ishaan placed a clean towel next to the sink.",
+					"bn": "ঈশান বেসিনের পাশে একটি পরিষ্কার তোয়ালে রেখেছে.",
+					"mr": "ईशानने बेसिनजवळ एक स्वच्छ टॉवेल ठेवला।",
+					"gu": "ઈશાને વોશબેસિન પાસે એક સ્વચ્છ ટુવાલ મૂક્યો.",
+					"pa": "ਈਸ਼ਾਨ ਨੇ ਵਾਸ਼ਬੇਸਿਨ ਦੇ ਕੋਲ ਇੱਕ ਸਾਫ਼ ਤੌਲੀਆ ਰੱਖਿਆ.",
+					"ta": "இஷான் கைகழுவும் தொட்டி அருகே ஒரு சுத்தமான துண்டை வைத்தான்.",
+					"te": "ఇషాన్ సింక్ పక్కన ఒక శుభ్రమైన తువ్వాలు పెట్టాడు.",
+					"kn": "ಇಶಾನ್ ಸಿಂಕ್ ಪಕ್ಕದಲ್ಲಿ ಒಂದು ಸ್ವಚ್ಛ ಟವೆಲ್ ಇಟ್ಟನು.",
+					"ml": "ഇഷാൻ വാഷ്ബേസിന് അരികിൽ ഒരു വൃത്തിയുള്ള തോർത്ത് വെച്ചു.",
+					"or": "ଇଶାନ ବେସିନ ପାଖରେ ଗୋଟିଏ ସଫା ତଉଲିଆ ରଖିଲେ.",
+					"as": "ঈশানে বেচিনৰ ওচৰত এখন পৰিষ্কাৰ গামোচা থ'লে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "listening"]
 		}
 	],
 	"exercises": [
 		{
 			"type": "conjugation",
 			"id": "a2-u4-ex1",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe your daily routine in detail using reflexive verbs (A2: can describe routines and habits).",
+			"cardId": "a2-ref-selever",
+			"hint": "Remember the pronoun me and the stem change lève for je.",
+			"coachNote": "Se lever adds a grave accent (è) for je, tu, il/elle and ils/elles, while nous/vous keep e.",
 			"verb": "se lever",
 			"pronoun": "je",
 			"prompt": "Reflexive present: Je ___ à six heures. (get up — two words)",
 			"answer": "me lève",
-			"accept": ["me leve"]
+			"accept": ["me leve", "me lève"]
 		},
 		{
 			"type": "cloze",
 			"id": "a2-u4-ex2",
 			"cardId": "a2-ref-sebrosser",
-			"hint": "Reflexive pronoun for il/elle.",
-			"coachNote": "Describe your daily routine in detail using reflexive verbs (A2: can describe routines and habits).",
+			"hint": "Use the third-person reflexive pronoun for il/elle.",
+			"coachNote": "With body parts, French pairs a reflexive pronoun with le/la/les (not son/sa/ses).",
 			"text": "Le matin, il {{}} brosse les dents.",
 			"answer": "se",
 			"accept": ["se"]
@@ -302,16 +725,17 @@
 		{
 			"type": "reorder",
 			"id": "a2-u4-ex3",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe your daily routine in detail using reflexive verbs (A2: can describe routines and habits).",
+			"cardId": "a2-ref-selaver",
+			"hint": "Place me directly between Je and lave.",
+			"coachNote": "Reflexive pronouns always sit directly before the conjugated verb in statements.",
 			"prompt": "Build: “I wash in the morning.”",
 			"words": ["Je", "me", "lave", "le", "matin"]
 		},
 		{
 			"type": "mcq",
 			"id": "a2-u4-ex4",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe your daily routine in detail using reflexive verbs (A2: can describe routines and habits).",
+			"hint": "Match the first-person singular subject « je » with its own pronoun.",
+			"coachNote": "Memorize the six pairs: je me, tu te, il/elle se, nous nous, vous vous, ils/elles se.",
 			"prompt": "Which reflexive pronoun goes with « je »?",
 			"options": ["me", "te", "se", "nous"],
 			"answerIndex": 0,
@@ -321,8 +745,8 @@
 			"type": "translation",
 			"id": "a2-u4-ex5",
 			"cardId": "a2-ref-shabiller",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe your daily routine in detail using reflexive verbs (A2: can describe routines and habits).",
+			"hint": "Because habiller starts with a mute h, me contracts to m'.",
+			"coachNote": "Elision turns me, te, se into m', t', s' before a vowel or mute h.",
 			"prompt": "I get dressed.",
 			"direction": "en-fr",
 			"answer": "Je m'habille",
@@ -332,11 +756,130 @@
 			"type": "gender",
 			"id": "a2-u4-ex6",
 			"cardId": "a2-ref-douche",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Describe your daily routine in detail using reflexive verbs (A2: can describe routines and habits).",
+			"hint": "Think of the phrase « prendre une douche ».",
+			"coachNote": "Douche is feminine: la douche, une douche froide.",
 			"noun": "douche",
 			"answer": "feminine",
 			"articleStyle": "definite"
+		},
+		{
+			"type": "cloze",
+			"id": "a2-u4-ex7",
+			"cardId": "a2-ref-secoucher",
+			"hint": "Wrap ne … pas around both me and couche.",
+			"coachNote": "Keep the negation bracket tightly around the entire pronoun + verb block.",
+			"text": "Negative routine: « Je {{}} couche pas tôt le week-end. » (two words)",
+			"answer": "ne me",
+			"accept": ["ne me"]
+		},
+		{
+			"type": "conjugation",
+			"id": "a2-u4-ex8",
+			"cardId": "a2-ref-sepreparer",
+			"hint": "With nous, write the reflexive pronoun nous plus the conjugated verb.",
+			"coachNote": "Doubling nous (nous nous préparons) feels strange at first, yet both words have separate jobs.",
+			"verb": "se préparer",
+			"pronoun": "nous",
+			"prompt": "Reflexive present: Nous ___ pour le bureau. (two words)",
+			"answer": "nous préparons",
+			"accept": ["nous preparons", "nous préparons"]
+		},
+		{
+			"type": "matching",
+			"id": "a2-u4-ex9",
+			"hint": "Pair each subject pronoun with its matching reflexive pronoun.",
+			"coachNote": "Only nous and vous repeat the subject pronoun; all others change to me, te or se.",
+			"prompt": "Match each subject to its reflexive pronoun.",
+			"pairs": [
+				{ "left": "tu", "right": "te / t'" },
+				{ "left": "nous", "right": "nous" },
+				{ "left": "vous", "right": "vous" },
+				{ "left": "elles", "right": "se / s'" }
+			]
+		},
+		{
+			"type": "mcq",
+			"id": "a2-u4-ex10",
+			"cardId": "a2-ref-sepromener",
+			"hint": "Se promener follows the same è pattern as se lever.",
+			"coachNote": "For il/elle, use se and shift the stem vowel from e to è: elle se promène.",
+			"prompt": "Choose the correct sentence for “Lakshmi goes for a walk in the park.”",
+			"options": [
+				"Lakshmi se promène dans le parc.",
+				"Lakshmi promène dans le parc.",
+				"Lakshmi te promène dans le parc.",
+				"Lakshmi se promener dans le parc."
+			],
+			"answerIndex": 0,
+			"explanation": "Se promener is reflexive and takes the stem-change è for il/elle → se promène."
+		},
+		{
+			"type": "dictation",
+			"id": "a2-u4-ex11",
+			"cardId": "a2-ref-sereveiller",
+			"hint": "Listen for the silent -e at the end of réveille and the /z/ sound in six heures.",
+			"coachNote": "Six heures links smoothly as /si.zœʁ/; keep the acute accent on réveille.",
+			"audioText": "Je me réveille à six heures.",
+			"answer": "Je me réveille à six heures.",
+			"accept": [
+				"Je me réveille à six heures.",
+				"Je me reveille a six heures",
+				"je me reveille a six heures",
+				"je me réveille à six heures"
+			]
+		},
+		{
+			"type": "listening",
+			"id": "a2-u4-ex12",
+			"cardId": "a2-ref-sereposer",
+			"hint": "Notice the verb se reposer (to rest) rather than rester (to stay).",
+			"coachNote": "Contrast se reposer (rest) with rester (stay) from unit 2 whenever you describe a quiet afternoon.",
+			"audioText": "Après le déjeuner, elle se repose une heure.",
+			"answer": "Après le déjeuner, elle se repose une heure.",
+			"accept": [
+				"Après le déjeuner, elle se repose une heure.",
+				"Apres le dejeuner elle se repose une heure",
+				"apres le dejeuner elle se repose une heure",
+				"après le déjeuner elle se repose une heure"
+			]
+		},
+		{
+			"type": "reading",
+			"id": "a2-u4-ex13",
+			"cardId": "a2-ref-serviette",
+			"hint": "Follow each reflexive verb in sequence from morning to night.",
+			"coachNote": "Daily-routine stories rely on time connectors like d'abord, ensuite and puis.",
+			"passage": "Tous les matins, Nikhil se réveille à six heures. D'abord, il se lève et il se brosse les dents. Ensuite, il prend une douche avec un savon au santal et il utilise une serviette propre. Il se peigne vite, puis il s'habille pour l'université. Comme il ne veut pas être en retard, il se dépêche de prendre son petit-déjeuner.",
+			"questions": [
+				{
+					"prompt": "What does Nikhil do right after waking up and getting out of bed?",
+					"options": [
+						"He combs his hair",
+						"He brushes his teeth",
+						"He goes for a walk",
+						"He rests for an hour"
+					],
+					"answerIndex": 1
+				},
+				{
+					"prompt": "Why does Nikhil hurry during breakfast?",
+					"options": [
+						"Because he does not want to be late",
+						"Because the shower is cold",
+						"Because he forgot his towel",
+						"Because the park closes early"
+					],
+					"answerIndex": 0
+				}
+			]
+		},
+		{
+			"type": "speak",
+			"id": "a2-u4-ex14",
+			"cardId": "a2-ref-sedepecher",
+			"hint": "Keep je me smooth and pronounce the circumflex ê in dépêche clearly.",
+			"coachNote": "Linking je me prépare puis je me dépêche mirrors natural spoken rhythm for mornings.",
+			"phrase": "Le matin, je me prépare vite et je me dépêche."
 		}
 	]
 }

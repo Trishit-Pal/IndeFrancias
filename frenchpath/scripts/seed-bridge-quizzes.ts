@@ -5,6 +5,9 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { unitSchema, type Unit } from '../src/lib/content/schema';
+import { assertLegacyOverwriteAllowed } from './lib/legacyScriptGuard';
+
+assertLegacyOverwriteAllowed('scripts/seed-bridge-quizzes.ts');
 
 const PACKS_DIR = resolve('src/content/packs');
 

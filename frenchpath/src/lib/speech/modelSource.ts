@@ -83,3 +83,8 @@ export async function getModelUrl(): Promise<string> {
 	if (!hit) throw new Error('Speaking pack not downloaded yet.');
 	return URL.createObjectURL(await hit.blob());
 }
+
+/** Frees a URL from getModelUrl once the model has loaded; a no-op for plain same-origin paths. */
+export function releaseModelUrl(url: string): void {
+	if (url.startsWith('blob:')) URL.revokeObjectURL(url);
+}

@@ -357,3 +357,84 @@ describe('backupSchema', () => {
 		).toBe(false);
 	});
 });
+
+describe('backupSchema ceilings', () => {
+	const settings = {
+		uiLanguage: 'en',
+		targetRetention: 0.9,
+		dailyGoalXp: 50,
+		ttsVoice: null,
+		audioSpeed: 1,
+		theme: 'system',
+		reduceMotion: false,
+		persistGranted: false,
+		onboarded: true
+	};
+	const accepts = (p: object) => backupPayloadSchema.safeParse({ ...emptyPayload, ...p }).success;
+	const row = (n: number) => Array.from({ length: n }, (_, i) => i);
+
+	it('bounds ttsVoice at 256 characters', () => {
+		expect(accepts({ settings: { ...settings, ttsVoice: 'v'.repeat(256) } })).toBe(true);
+		expect(accepts({ settings: { ...settings, ttsVoice: 'v'.repeat(257) } })).toBe(false);
+	});
+
+	it('bounds date text fields at 64 characters', () => {
+		expect(accepts({ settings: { ...settings, targetExamDate: 'd'.repeat(65) } })).toBe(false);
+		expect(accepts({ settings: { ...settings, lastExportAt: 'd'.repeat(65) } })).toBe(false);
+	});
+
+	it('bounds celebratedMilestones at 50 and confidenceSnapshots at 100', () => {
+		expect(accepts({ settings: { ...settings, celebratedMilestones: row(50) } })).toBe(true);
+		expect(accepts({ settings: { ...settings, celebratedMilestones: row(51) } })).toBe(false);
+		const snaps = (n: number) =>
+			row(n).map((index) => ({ unitId: 'u', index, choice: 'ok' as const }));
+		expect(accepts({ settings: { ...settings, confidenceSnapshots: snaps(100) } })).toBe(true);
+		expect(accepts({ settings: { ...settings, confidenceSnapshots: snaps(101) } })).toBe(false);
+	});
+
+	it('bounds identifier strings at 128 characters', () => {
+		const progress = (lessonId: string) => [
+			{
+				lessonId,
+				status: 'available',
+				score: 0,
+				attempts: 0,
+				lastVisited: 0,
+				cefrLevel: 'A1'
+			}
+		];
+		expect(accepts({ progress: progress('l'.repeat(128)) })).toBe(true);
+		expect(accepts({ progress: progress('l'.repeat(129)) })).toBe(false);
+		const assessment = (assessmentId: string, refId: string) => [
+			{ assessmentId, kind: 'delf_mock', refId, score: 1, xpAwarded: 0, completedAt: 1 }
+		];
+		expect(accepts({ assessments: assessment('a'.repeat(129), 'r') })).toBe(false);
+		expect(accepts({ assessments: assessment('a', 'r'.repeat(129)) })).toBe(false);
+	});
+
+	it('bounds per-store row counts', () => {
+		const skills = (n: number) =>
+			row(n).map(() => ({ skill: 'reading', estimatedLevel: 'A1', updatedAt: 1 }));
+		const skillIssues = backupPayloadSchema.safeParse({
+			...emptyPayload,
+			skillProfile: skills(11)
+		});
+		expect(skillIssues.error?.issues.some((i) => i.code === 'too_big')).toBe(true);
+
+		const reviews = (n: number) =>
+			row(n).map((i) => ({
+				cardId: 'c',
+				ts: i,
+				grade: 3,
+				state: 2,
+				stability: 1,
+				difficulty: 5,
+				elapsedDays: 0,
+				scheduledDays: 0
+			}));
+		expect(accepts({ reviewLog: reviews(1000) })).toBe(true);
+		const tooMany = backupPayloadSchema.safeParse({ ...emptyPayload, reviewLog: reviews(500_001) });
+		expect(tooMany.success).toBe(false);
+		expect(tooMany.error?.issues.some((i) => i.code === 'too_big')).toBe(true);
+	});
+});

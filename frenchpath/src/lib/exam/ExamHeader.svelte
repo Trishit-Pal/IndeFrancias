@@ -20,13 +20,15 @@
 
 <header class="fp-exam-header mt-3" class:fp-exam-header--sticky={activeSection}>
 	<div class="min-w-0 flex-1">
-		<p class="fp-exam-eyebrow">{eyebrow}</p>
-		<h1 class="fp-exam-title">{examName} {examLevel} — Épreuve blanche</h1>
+		<p class="fp-exam-eyebrow" lang="fr">{eyebrow}</p>
+		<h1 class="fp-exam-title text-balance">
+			<span translate="no">{examName} {examLevel}</span> — <span lang="fr">Épreuve blanche</span>
+		</h1>
 	</div>
 	{#if activeSection}
 		<ExamTimer {totalSeconds} {onExpire} />
 	{:else}
-		<div class="fp-exam-badge">
+		<div class="fp-exam-badge" translate="no">
 			<span>{examLevel}</span>
 			<small>CEFR</small>
 		</div>

@@ -1,6 +1,6 @@
 import * as m from '$lib/paraglide/messages';
 import { FutureDatedSyncError } from '../sync/mergeFile';
-import { WrongPassphraseError } from '../sync/crypto';
+import { MIN_SYNC_PASSPHRASE_LENGTH, WrongPassphraseError } from '../sync/crypto';
 import { DataFileError, type DataFileErrorCode } from './dataFileError';
 
 const MESSAGES: Record<DataFileErrorCode, (p: DataFileError['params']) => string> = {
@@ -17,7 +17,9 @@ const MESSAGES: Record<DataFileErrorCode, (p: DataFileError['params']) => string
 	sync_not_json: () => m.data_error_sync_not_json(),
 	sync_import_busy: () => m.data_error_sync_import_busy(),
 	sync_merge_failed: () => m.data_error_sync_merge_failed(),
-	sync_not_a_sync_file: () => m.data_error_sync_not_a_sync_file()
+	sync_not_a_sync_file: () => m.data_error_sync_not_a_sync_file(),
+	// The settings hint already says "at least N characters" in every language.
+	sync_passphrase_too_short: () => m.sync_passphrase_hint({ min: MIN_SYNC_PASSPHRASE_LENGTH })
 };
 
 /** The learner-facing sentence for a refused backup or sync file, in the current language. */

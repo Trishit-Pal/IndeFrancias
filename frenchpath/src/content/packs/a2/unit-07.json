@@ -6,15 +6,16 @@
 	"objective": "Talk about future plans and intentions (A2: can describe plans, hopes and intentions).",
 	"bridge": {
 		"title": "Bridge from Hindi / English: « going to » vs « will »",
-		"body": "Two futures: **futur proche** = aller + infinitive (a near, planned “going to”): *Je vais étudier.* And **futur simple** = one word for “will”, formed from the infinitive + **-ai, -as, -a, -ons, -ez, -ont**: *J'étudierai.* Hindi marks the future with verb endings (पढ़ूँगा), so the futur simple’s single-word form will feel natural.",
+		"body": "French uses two main futures. **Futur proche** (**aller** + infinitive) expresses a near, concrete plan (\"going to\"): *Je vais étudier.* **Futur simple** expresses a broader prediction or promise (\"will\"), built from the infinitive + **-ai, -as, -a, -ons, -ez, -ont**: *J'étudierai.* Hindi marks the future directly on the verb stem (मैं पढ़ूँगा), so the single-word futur simple works much the same way. Watch irregular stems such as **faire -> fer-** and **aller -> ir-**.",
 		"quiz": {
-			"prompt": "What is the main bridge idea for \"Les projets — Plans & the future\"?",
+			"prompt": "Which sentence uses the futur simple (\"will\") rather than the futur proche (\"going to\")?",
 			"options": [
-				"Focus on: « going to » vs « will »",
-				"Ignore grammar gender entirely",
-				"Only practise numbers, never verbs"
+				"Ce soir, je vais étudier avec Meera.",
+				"Demain matin, nous allons partir tôt.",
+				"Tu vas prendre le train à midi.",
+				"L'année prochaine, j'étudierai à Paris."
 			],
-			"answerIndex": 0
+			"answerIndex": 3
 		}
 	},
 	"cards": [
@@ -28,10 +29,10 @@
 			"glosses": {
 				"hi": "भविष्य",
 				"en": "the future",
-				"bn": "ভ঵িষ্য",
+				"bn": "ভবিষ্যৎ",
 				"mr": "भविष्य",
 				"gu": "ભવિષ્ય",
-				"pa": "ਭਵਿ਷੍ਯ",
+				"pa": "ਭਵਿੱਖ",
 				"ta": "எதிர்காலம்",
 				"te": "భవిష్యత్తు",
 				"kn": "ಭವಿಷ್ಯ",
@@ -39,22 +40,23 @@
 				"or": "ଭବିଷ୍ୟତ",
 				"as": "ভৱিষ্যৎ"
 			},
+			"forms": ["avenir"],
 			"example": {
 				"french": "À l'avenir, je veux travailler en France.",
 				"englishGloss": "In the future, I want to work in France.",
 				"glosses": {
-					"hi": "भविष्य",
+					"hi": "भविष्य में मैं फ़्रांस में काम करना चाहता हूँ।",
 					"en": "In the future, I want to work in France.",
-					"bn": "ভ঵িষ্য",
-					"mr": "भविष्य",
-					"gu": "ભવિષ્ય",
-					"pa": "ਭਵਿ਷੍ਯ",
-					"ta": "எதிர்காலத்தில், நான் France-இல் வேலை செய்ய விரும்புகிறேன்.",
-					"te": "భవిష్యత్తులో, నేను France-లో పని చేయాలనుకుంటున్నాను.",
-					"kn": "ಭವಿಷ್ಯದಲ್ಲಿ, ನಾನು France-ನಲ್ಲಿ ಕೆಲಸ ಮಾಡಲು ಬಯಸುತ್ತೇನೆ.",
+					"bn": "ভবিষ্যতে আমি ফ্রান্সে কাজ করতে চাই.",
+					"mr": "भविष्यात मला फ्रान्समध्ये काम करायचे आहे.",
+					"gu": "ભવિષ્યમાં હું ફ્રાંસમાં કામ કરવા માંગું છું.",
+					"pa": "ਭਵਿੱਖ ਵਿੱਚ ਮੈਂ ਫ਼ਰਾਂਸ ਵਿੱਚ ਕੰਮ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹਾਂ.",
+					"ta": "எதிர்காலத்தில் நான் பிரான்ஸில் வேலை செய்ய விரும்புகிறேன்.",
+					"te": "భవిష్యత్తులో నేను ఫ్రాన్స్‌లో పని చేయాలనుకుంటున్నాను.",
+					"kn": "ಭವಿಷ್ಯದಲ್ಲಿ ನಾನು ಫ್ರಾನ್ಸ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡಲು ಬಯಸುತ್ತೇನೆ.",
 					"ml": "ഭാവിയിൽ എനിക്ക് ഫ്രാൻസിൽ ജോലി ചെയ്യണം.",
-					"or": "ଭବିଷ୍ୟତରେ ମୁଁ ଫ୍ରାନ୍ସରେ କାମ କରିବାକୁ ଚାହେଁ।",
-					"as": "ভৱিষ্যতে মই ফ্ৰান্সত কাম কৰিব বিচাৰোঁ।"
+					"or": "ଭବିଷ୍ୟତରେ ମୁଁ ଫ୍ରାନ୍ସରେ କାମ କରିବାକୁ ଚାହେଁ.",
+					"as": "ভৱিষ্যতে মই ফ্ৰান্সত কাম কৰিব বিচাৰোঁ."
 				}
 			},
 			"fauxAmi": false,
@@ -66,38 +68,39 @@
 			"french": "le projet",
 			"gender": "masculine",
 			"ipa": "lə pʁɔ.ʒɛ",
-			"hindiGloss": "योजना / प्रोजेक्ट",
+			"hindiGloss": "योजना / परियोजना",
 			"englishGloss": "the plan / project",
 			"glosses": {
-				"hi": "योजना / प्रोजेक्ट",
+				"hi": "योजना / परियोजना",
 				"en": "the plan / project",
-				"bn": "যোজনা / প্রোজেক্ট",
-				"mr": "योजना / प्रोजेक्ट",
+				"bn": "পরিকল্পনা / প্রকল্প",
+				"mr": "योजना / प्रकल्प",
 				"gu": "યોજના / પ્રોજેક્ટ",
-				"pa": "ਯੋਜਨਾ / ਪ੍ਰੋਜੇਕ੍ਟ",
-				"ta": "திட்டம் / ப்ராஜெக்ட்",
-				"te": "ప్లాన్ / ప్రాజెక్ట్",
-				"kn": "ಯೋಜನೆ / ಪ್ರಾಜೆಕ್ಟ್",
-				"ml": "പദ്ധതി / പ്രോജക്റ്റ്",
+				"pa": "ਯੋਜਨਾ / ਪ੍ਰੋਜੈਕਟ",
+				"ta": "திட்டம்",
+				"te": "ప్రణాళిక / ప్రాజెక్ట్",
+				"kn": "ಯೋಜನೆ",
+				"ml": "പദ്ധതി",
 				"or": "ଯୋଜନା / ପ୍ରକଳ୍ପ",
 				"as": "পৰিকল্পনা / প্ৰকল্প"
 			},
+			"forms": ["projet", "projets"],
 			"example": {
 				"french": "Mon projet est d'étudier à l'étranger.",
 				"englishGloss": "My plan is to study abroad.",
 				"glosses": {
-					"hi": "योजना / प्रोजेक्ट",
+					"hi": "मेरी योजना विदेश में पढ़ाई करने की है।",
 					"en": "My plan is to study abroad.",
-					"bn": "যোজনা / প্রোজেক্ট",
-					"mr": "योजना / प्रोजेक्ट",
-					"gu": "યોજના / પ્રોજેક્ટ",
-					"pa": "ਯੋਜਨਾ / ਪ੍ਰੋਜੇਕ੍ਟ",
-					"ta": "என் திட்டம் வெளிநாட்டில் படிப்பது.",
-					"te": "నా ప్లాన్ విదేశాల్లో చదువుకోవడం.",
-					"kn": "ನನ್ನ ಯೋಜನೆ ವಿದೇಶದಲ್ಲಿ ಓದುವುದು.",
+					"bn": "আমার পরিকল্পনা হলো বিদেশে পড়াশোনা করা.",
+					"mr": "परदेशात शिक्षण घेणे ही माझी योजना आहे.",
+					"gu": "મારી યોજના વિદેશમાં અભ્યાસ કરવાની છે.",
+					"pa": "ਮੇਰੀ ਯੋਜਨਾ ਵਿਦੇਸ਼ ਵਿੱਚ ਪੜ੍ਹਾਈ ਕਰਨ ਦੀ ਹੈ.",
+					"ta": "வெளிநாட்டில் படிப்பதே என் திட்டம்.",
+					"te": "విదేశాల్లో చదువుకోవడమే నా ప్రణాళిక.",
+					"kn": "ವಿದೇಶದಲ್ಲಿ ಓದುವುದೇ ನನ್ನ ಯೋಜನೆ.",
 					"ml": "വിദേശത്ത് പഠിക്കുക എന്നതാണ് എന്റെ പദ്ധതി.",
-					"or": "ମୋ ଯୋଜନା ହେଉଛି ବିଦେଶରେ ପଢ଼ିବା।",
-					"as": "মোৰ পৰিকল্পনা হৈছে বিদেশত পঢ়া।"
+					"or": "ବିଦେଶରେ ପଢ଼ିବା ମୋର ଯୋଜନା.",
+					"as": "বিদেশত পঢ়াটোৱেই মোৰ পৰিকল্পনা."
 				}
 			},
 			"fauxAmi": false,
@@ -110,37 +113,38 @@
 			"gender": "none",
 			"ipa": "e.ty.dje",
 			"hindiGloss": "पढ़ाई करना",
-			"englishGloss": "to study (futur: j'étudierai)",
+			"englishGloss": "to study",
 			"glosses": {
 				"hi": "पढ़ाई करना",
-				"en": "to study (futur: j'étudierai)",
-				"bn": "পঢ়াঈ করনা",
-				"mr": "पढ़ाई करना",
-				"gu": "પઢ઼ાઈ કરના",
-				"pa": "ਪਢ़ਾਈ ਕਰਨਾ",
+				"en": "to study",
+				"bn": "পড়াশোনা করা",
+				"mr": "अभ्यास करणे",
+				"gu": "અભ્યાસ કરવો",
+				"pa": "ਪੜ੍ਹਾਈ ਕਰਨੀ",
 				"ta": "படித்தல்",
 				"te": "చదువుకోవడం",
-				"kn": "ಓದುವುದು",
-				"ml": "പഠിക്കുക (futur: j'étudierai)",
-				"or": "ପଢ଼ିବା (ଭବିଷ୍ୟତ: j'étudierai)",
-				"as": "পঢ়া (ভৱিষ্যৎ: j'étudierai)"
+				"kn": "ಅಧ್ಯಯನ ಮಾಡುವುದು",
+				"ml": "പഠിക്കുക",
+				"or": "ପଢ଼ିବା",
+				"as": "পঢ়া"
 			},
+			"forms": ["étudierai", "étudieras", "étudiera", "étudierons", "étudierez", "étudieront"],
 			"example": {
 				"french": "L'année prochaine, j'étudierai à Paris.",
 				"englishGloss": "Next year, I will study in Paris.",
 				"glosses": {
-					"hi": "पढ़ाई करना",
+					"hi": "अगले साल मैं पेरिस में पढ़ाई करूँगा।",
 					"en": "Next year, I will study in Paris.",
-					"bn": "পঢ়াঈ করনা",
-					"mr": "पढ़ाई करना",
-					"gu": "પઢ઼ાઈ કરના",
-					"pa": "ਪਢ़ਾਈ ਕਰਨਾ",
-					"ta": "அடுத்த ஆண்டு, நான் Paris-இல் படிப்பேன்.",
-					"te": "మరుసంవత్సరం, నేను Paris-లో చదువుతాను.",
-					"kn": "ಮುಂದಿನ ವರ್ಷ, ನಾನು Paris-ನಲ್ಲಿ ಓದುತ್ತೇನೆ.",
+					"bn": "আগামী বছর আমি প্যারিসে পড়াশোনা করব.",
+					"mr": "पुढच्या वर्षी मी पॅरिसमध्ये अभ्यास करेन.",
+					"gu": "આવતા વર્ષે હું પેરિસમાં અભ્યાસ કરીશ.",
+					"pa": "ਅਗਲੇ ਸਾਲ ਮੈਂ ਪੈਰਿਸ ਵਿੱਚ ਪੜ੍ਹਾਈ ਕਰਾਂਗਾ.",
+					"ta": "அடுத்த ஆண்டு நான் பாரிஸில் படிப்பேன்.",
+					"te": "వచ్చే ఏడాది నేను పారిస్‌లో చదువుతాను.",
+					"kn": "ಮುಂದಿನ ವರ್ಷ ನಾನು ಪ್ಯಾರಿಸ್‌ನಲ್ಲಿ ಓದುತ್ತೇನೆ.",
 					"ml": "അടുത്ത വർഷം ഞാൻ പാരീസിൽ പഠിക്കും.",
-					"or": "ଆସନ୍ତା ବର୍ଷ ମୁଁ ପ୍ୟାରିସରେ ପଢ଼ିବି।",
-					"as": "অহা বছৰ মই পেৰিছত পঢ়িম।"
+					"or": "ଆସନ୍ତା ବର୍ଷ ମୁଁ ପ୍ୟାରିସରେ ପଢ଼ିବି.",
+					"as": "অহা বছৰ মই পেৰিছত পঢ়িম."
 				}
 			},
 			"fauxAmi": false,
@@ -152,38 +156,46 @@
 			"french": "économiser",
 			"gender": "none",
 			"ipa": "e.kɔ.nɔ.mi.ze",
-			"hindiGloss": "बचत करना / पैसे बचाना",
-			"englishGloss": "to save (money) (futur: j'économiserai)",
+			"hindiGloss": "बचत करना",
+			"englishGloss": "to save (money)",
 			"glosses": {
-				"hi": "बचत करना / पैसे बचाना",
-				"en": "to save (money) (futur: j'économiserai)",
-				"bn": "বচত করনা / পৈসে বচানা",
-				"mr": "बचत करना / पैसे बचाना",
-				"gu": "બચત કરના / પૈસે બચાના",
-				"pa": "ਬਚਤ ਕਰਨਾ / ਪੈਸੇ ਬਚਾਨਾ",
-				"ta": "பணம் சேமித்தல்",
-				"te": "డబ్బు సేవ్ చేయడం",
-				"kn": "ಹಣ ಉಳಿಸುವುದು",
-				"ml": "(പണം) മിച്ചം വെക്കുക (futur: j'économiserai)",
-				"or": "ସଞ୍ଚୟ କରିବା (ଟଙ୍କା) (ଭବିଷ୍ୟତ: j'économiserai)",
-				"as": "সঞ্চয় কৰা (টকা) (ভৱিষ্যৎ: j'économiserai)"
+				"hi": "बचत करना",
+				"en": "to save (money)",
+				"bn": "সঞ্চয় করা",
+				"mr": "बचत करणे",
+				"gu": "બચત કરવી",
+				"pa": "ਬੱਚਤ ਕਰਨੀ",
+				"ta": "சேமித்தல்",
+				"te": "పొదుపు చేయడం",
+				"kn": "ಉಳಿತಾಯ ಮಾಡುವುದು",
+				"ml": "മിച്ചം വെക്കുക",
+				"or": "ସଞ୍ଚୟ କରିବା",
+				"as": "সঞ্চয় কৰা"
 			},
+			"forms": [
+				"économiserai",
+				"économiseras",
+				"économisera",
+				"économiserons",
+				"économiserez",
+				"économiseront"
+			],
 			"example": {
-				"french": "Je vais économiser pour le voyage.",
-				"englishGloss": "I'm going to save for the trip.",
+				"french": "Je vais économiser pour ce grand voyage.",
+				"englishGloss": "I am going to save up for this big trip.",
 				"glosses": {
-					"hi": "बचत करना / पैसे बचाना",
-					"en": "I'm going to save for the trip.",
-					"bn": "বচত করনা / পৈসে বচানা",
-					"mr": "बचत करना / पैसे बचाना",
-					"gu": "બચત કરના / પૈસે બચાના",
-					"pa": "ਬਚਤ ਕਰਨਾ / ਪੈਸੇ ਬਚਾਨਾ",
-					"ta": "பயணத்திற்காக பணம் சேமிக்கப் போகிறேன்.",
-					"te": "ప్రయాణం కోసం డబ్బు సేవ్ చేస్తాను.",
-					"kn": "ಪ್ರಯಾಣಕ್ಕೆ ಹಣ ಉಳಿಸುತ್ತೇನೆ.",
-					"ml": "യാത്രയ്ക്കായി ഞാൻ പണം മിച്ചം വെക്കാൻ പോകുകയാണ്.",
-					"or": "ମୁଁ ଯାତ୍ରା ପାଇଁ ସଞ୍ଚୟ କରିବି।",
-					"as": "মই যাত্ৰাটোৰ বাবে সঞ্চয় কৰিম।"
+					"hi": "मैं इस बड़ी यात्रा के लिए पैसे बचाने वाला हूँ।",
+					"en": "I am going to save up for this big trip.",
+					"bn": "আমি এই বড় ভ্রমণের জন্য টাকা জমাব.",
+					"mr": "मी या मोठ्या प्रवासासाठी पैसे वाचवणार आहे.",
+					"gu": "હું આ મોટી મુસાફરી માટે પૈસા બચાવવાનો છું.",
+					"pa": "ਮੈਂ ਇਸ ਵੱਡੀ ਯਾਤਰਾ ਲਈ ਪੈਸੇ ਬਚਾਉਣ ਵਾਲਾ ਹਾਂ.",
+					"ta": "இந்தப் பெரிய பயணத்திற்காக நான் பணம் சேமிக்கப் போகிறேன்.",
+					"te": "ఈ పెద్ద ప్రయాణం కోసం నేను డబ్బు పొదుపు చేయబోతున్నాను.",
+					"kn": "ಈ ದೊಡ್ಡ ಪ್ರಯಾಣಕ್ಕಾಗಿ ನಾನು ಹಣ ಉಳಿಸಲು ಹೋಗುತ್ತಿದ್ದೇನೆ.",
+					"ml": "ഈ വലിയ യാത്രയ്ക്കായി ഞാൻ പണം മിച്ചം വെക്കാൻ പോകുകയാണ്.",
+					"or": "ଏହି ବଡ଼ ଯାତ୍ରା ପାଇଁ ମୁଁ ଟଙ୍କା ସଞ୍ଚୟ କରିବାକୁ ଯାଉଛି.",
+					"as": "এই ডাঙৰ যাত্ৰাটোৰ বাবে মই টকা সাঁচিবলৈ গৈ আছোঁ."
 				}
 			},
 			"fauxAmi": false,
@@ -195,38 +207,39 @@
 			"french": "l'étranger",
 			"gender": "masculine",
 			"ipa": "le.tʁɑ̃.ʒe",
-			"hindiGloss": "विदेश",
-			"englishGloss": "abroad (à l'étranger) / a foreigner",
+			"hindiGloss": "विदेश / विदेशी",
+			"englishGloss": "abroad / a foreigner",
 			"glosses": {
-				"hi": "विदेश",
-				"en": "abroad (à l'étranger) / a foreigner",
-				"bn": "঵িদেশ",
-				"mr": "विदेश",
-				"gu": "વિદેશ",
-				"pa": "ਵਿਦੇਸ਼",
-				"ta": "வெளிநாடு (à l'étranger) / வெளிநாட்டினர்",
-				"te": "విదేశం (à l'étranger) / విదేశీయుడు",
-				"kn": "ವಿದೇಶ (à l'étranger) / ವಿದೇಶೀಯ",
-				"ml": "വിദേശം (à l'étranger) / ഒരു വിദേശി",
-				"or": "ବିଦେଶ (à l'étranger = ବିଦେଶରେ) / ଜଣେ ବିଦେଶୀ",
-				"as": "বিদেশ (à l'étranger) / এজন বিদেশী"
+				"hi": "विदेश / विदेशी",
+				"en": "abroad / a foreigner",
+				"bn": "বিদেশ / বিদেশি",
+				"mr": "परदेश / परदेशी व्यक्ती",
+				"gu": "વિદેશ / વિદેશી",
+				"pa": "ਵਿਦੇਸ਼ / ਵਿਦੇਸ਼ੀ",
+				"ta": "வெளிநாடு / வெளிநாட்டினர்",
+				"te": "విదేశం / విదేశీయుడు",
+				"kn": "ವಿದೇಶ / ವಿದೇಶೀಯ",
+				"ml": "വിദേശം / വിദേശി",
+				"or": "ବିଦେଶ / ବିଦେଶୀ",
+				"as": "বিদেশ / বিদেশী"
 			},
+			"forms": ["étranger", "étrangère", "étrangers"],
 			"example": {
 				"french": "Beaucoup d'étudiants indiens partent à l'étranger.",
 				"englishGloss": "Many Indian students go abroad.",
 				"glosses": {
-					"hi": "विदेश",
+					"hi": "बहुत से भारतीय छात्र विदेश जाते हैं।",
 					"en": "Many Indian students go abroad.",
-					"bn": "঵িদেশ",
-					"mr": "विदेश",
-					"gu": "વિદેશ",
-					"pa": "ਵਿਦੇਸ਼",
+					"bn": "অনেক ভারতীয় শিক্ষার্থী বিদেশে যান.",
+					"mr": "अनेक भारतीय विद्यार्थी परदेशात जातात.",
+					"gu": "ઘણા ભારતીય વિદ્યાર્થીઓ વિદેશ જાય છે.",
+					"pa": "ਬਹੁਤ ਸਾਰੇ ਭਾਰਤੀ ਵਿਦਿਆਰਥੀ ਵਿਦੇਸ਼ ਜਾਂਦੇ ਹਨ.",
 					"ta": "பல இந்திய மாணவர்கள் வெளிநாடு செல்கிறார்கள்.",
-					"te": "చాలా భారతీయ విద్యార్థులు విదేశాలకు వెళ్తారు.",
+					"te": "చాలా మంది భారతీయ విద్యార్థులు విదేశాలకు వెళ్తారు.",
 					"kn": "ಬಹಳಷ್ಟು ಭಾರತೀಯ ವಿದ್ಯಾರ್ಥಿಗಳು ವಿದೇಶಕ್ಕೆ ಹೋಗುತ್ತಾರೆ.",
 					"ml": "ധാരാളം ഇന്ത്യൻ വിദ്യാർത്ഥികൾ വിദേശത്തേക്ക് പോകുന്നു.",
-					"or": "ଅନେକ ଭାରତୀୟ ଛାତ୍ରଛାତ୍ରୀ ବିଦେଶ ଯାଆନ୍ତି।",
-					"as": "বহুতো ভাৰতীয় ছাত্ৰ-ছাত্ৰী বিদেশলৈ যায়।"
+					"or": "ଅନେକ ଭାରତୀୟ ଛାତ୍ରଛାତ୍ରୀ ବିଦେଶ ଯାଆନ୍ତି.",
+					"as": "বহুতো ভাৰতীয় ছাত্ৰ-ছাত্ৰী বিদেশলৈ যায়."
 				}
 			},
 			"fauxAmi": false,
@@ -243,57 +256,412 @@
 			"glosses": {
 				"hi": "अगले साल",
 				"en": "next year",
-				"bn": "অগলে সাল",
-				"mr": "अगले साल",
-				"gu": "અગલે સાલ",
+				"bn": "আগামী বছর",
+				"mr": "पुढच्या वर्षी",
+				"gu": "આવતા વર્ષે",
 				"pa": "ਅਗਲੇ ਸਾਲ",
 				"ta": "அடுத்த ஆண்டு",
-				"te": "మరుసంవత్సరం",
+				"te": "వచ్చే ఏడాది",
 				"kn": "ಮುಂದಿನ ವರ್ಷ",
 				"ml": "അടുത്ത വർഷം",
 				"or": "ଆସନ୍ତା ବର୍ଷ",
 				"as": "অহা বছৰ"
 			},
+			"forms": ["année prochaine"],
 			"example": {
-				"french": "L'année prochaine, je vais voyager.",
-				"englishGloss": "Next year, I'm going to travel.",
+				"french": "L'année prochaine, nous allons découvrir la Bretagne.",
+				"englishGloss": "Next year, we are going to explore Brittany.",
 				"glosses": {
-					"hi": "अगले साल",
-					"en": "Next year, I'm going to travel.",
-					"bn": "অগলে সাল",
-					"mr": "अगले साल",
-					"gu": "અગલે સાલ",
-					"pa": "ਅਗਲੇ ਸਾਲ",
-					"ta": "அடுத்த ஆண்டு, நான் பயணம் செய்யப் போகிறேன்.",
-					"te": "మరుసంవత్సరం, నేను ప్రయాణం చేస్తాను.",
-					"kn": "ಮುಂದಿನ ವರ್ಷ, ನಾನು ಪ್ರಯಾಣ ಮಾಡುತ್ತೇನೆ.",
-					"ml": "അടുത്ത വർഷം ഞാൻ യാത്ര ചെയ്യാൻ പോകുകയാണ്.",
-					"or": "ଆସନ୍ତା ବର୍ଷ ମୁଁ ଯାତ୍ରା କରିବି।",
-					"as": "অহা বছৰ মই ভ্ৰমণ কৰিম।"
+					"hi": "अगले साल हम ब्रिटनी घूमने जाने वाले हैं।",
+					"en": "Next year, we are going to explore Brittany.",
+					"bn": "আগামী বছর আমরা ব্রিটানি ঘুরে দেখতে যাচ্ছি.",
+					"mr": "पुढच्या वर्षी आम्ही ब्रिटनी फिरणार आहोत.",
+					"gu": "આવતા વર્ષે અમે બ્રિટની ફરવા જવાના છીએ.",
+					"pa": "ਅਗਲੇ ਸਾਲ ਅਸੀਂ ਬ੍ਰਿਟਨੀ ਘੁੰਮਣ ਜਾਣ ਵਾਲੇ ਹਾਂ.",
+					"ta": "அடுத்த ஆண்டு நாங்கள் பிரிட்டானியைச் சுற்றிப் பார்க்கப் போகிறோம்.",
+					"te": "వచ్చే ఏడాది మేము బ్రిటనీని చూడటానికి వెళ్తున్నాము.",
+					"kn": "ಮುಂದಿನ ವರ್ಷ ನಾವು ಬ್ರಿಟಾನಿಯನ್ನು ಸುತ್ತಾಡಲು ಹೋಗುತ್ತಿದ್ದೇವೆ.",
+					"ml": "അടുത്ത വർഷം ഞങ്ങൾ ബ്രിട്ടനി കാണാൻ പോകുകയാണ്.",
+					"or": "ଆସନ୍ତା ବର୍ଷ ଆମେ ବ୍ରିଟାନି ବୁଲିବାକୁ ଯାଉଛୁ.",
+					"as": "অহা বছৰ আমি ব্ৰিটানি ফুৰিবলৈ যাম."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
 			"skills": ["reading"]
+		},
+		{
+			"id": "a2-fut-demain-adv",
+			"french": "demain",
+			"gender": "none",
+			"ipa": "də.mɛ̃",
+			"hindiGloss": "कल (आने वाला)",
+			"englishGloss": "tomorrow",
+			"glosses": {
+				"hi": "कल (आने वाला)",
+				"en": "tomorrow",
+				"bn": "আগামীকাল",
+				"mr": "उद्या",
+				"gu": "આવતીકાલે",
+				"pa": "ਭਲਕੇ",
+				"ta": "நாளை",
+				"te": "రేపు",
+				"kn": "ನಾಳೆ",
+				"ml": "നാളെ",
+				"or": "ଆସନ୍ତାକାଲି",
+				"as": "কাইলৈ"
+			},
+			"forms": ["demain"],
+			"example": {
+				"french": "Demain, je vais visiter le musée d'art.",
+				"englishGloss": "Tomorrow, I am going to visit the art museum.",
+				"glosses": {
+					"hi": "कल मैं कला संग्रहालय देखने जाऊँगा।",
+					"en": "Tomorrow, I am going to visit the art museum.",
+					"bn": "আগামীকাল আমি শিল্প জাদুঘর দেখতে যাব.",
+					"mr": "उद्या मी कला संग्रहालयाला भेट देणार आहे.",
+					"gu": "આવતીકાલે હું કલા સંગ્રહાલયની મુલાકાત લેવાનો છું.",
+					"pa": "ਭਲਕੇ ਮੈਂ ਕਲਾ ਅਜਾਇਬ ਘਰ ਵੇਖਣ ਜਾਵਾਂਗਾ.",
+					"ta": "நாளை நான் கலை அருங்காட்சியகத்தைப் பார்க்கப் போகிறேன்.",
+					"te": "రేపు నేను కళా మ్యూజియంను సందర్శించబోతున్నాను.",
+					"kn": "ನಾಳೆ ನಾನು ಕಲಾ ವಸ್ತುಸಂಗ್ರಹಾಲಯಕ್ಕೆ ಭೇಟಿ ನೀಡಲಿದ್ದೇನೆ.",
+					"ml": "നാളെ ഞാൻ കലാമ്യൂസിയം സന്ദർശിക്കാൻ പോകുകയാണ്.",
+					"or": "ଆସନ୍ତାକାଲି ମୁଁ କଳା ସଂଗ୍ରହାଳୟ ବୁଲିବାକୁ ଯିବି.",
+					"as": "কাইলৈ মই কলা সংগ্ৰহালয় চাবলৈ যাম."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenInteraction"]
+		},
+		{
+			"id": "a2-fut-bientot",
+			"french": "bientôt",
+			"gender": "none",
+			"ipa": "bjɛ̃.to",
+			"hindiGloss": "जल्द ही",
+			"englishGloss": "soon",
+			"glosses": {
+				"hi": "जल्द ही",
+				"en": "soon",
+				"bn": "শীঘ্রই",
+				"mr": "लवकरच",
+				"gu": "ટૂંક સમયમાં",
+				"pa": "ਛੇਤੀ ਹੀ",
+				"ta": "விரைவில்",
+				"te": "త్వరలో",
+				"kn": "ಶೀಘ್ರದಲ್ಲೇ",
+				"ml": "ഉടൻ തന്നെ",
+				"or": "ଶୀଘ୍ର",
+				"as": "শীঘ্ৰেই"
+			},
+			"forms": ["bientôt"],
+			"example": {
+				"french": "Bientôt, elle ouvrira sa propre librairie.",
+				"englishGloss": "Soon, she will open her own bookshop.",
+				"glosses": {
+					"hi": "जल्द ही वह अपनी खुद की किताबों की दुकान खोलेगी।",
+					"en": "Soon, she will open her own bookshop.",
+					"bn": "শীঘ্রই তিনি নিজের বইয়ের দোকান খুলবেন.",
+					"mr": "लवकरच ती स्वतःचे पुस्तकांचे दुकान उघडेल.",
+					"gu": "ટૂંક સમયમાં તે પોતાની પુસ્તકોની દુકાન ખોલશે.",
+					"pa": "ਛੇਤੀ ਹੀ ਉਹ ਆਪਣੀ ਕਿਤਾਬਾਂ ਦੀ ਦੁਕਾਨ ਖੋਲ੍ਹੇਗੀ.",
+					"ta": "விரைவில் அவள் தனது சொந்தப் புத்தகக் கடையைத் திறப்பாள்.",
+					"te": "త్వరలో ఆమె తన సొంత పుస్తకాల దుకాణాన్ని తెరుస్తుంది.",
+					"kn": "ಶೀಘ್ರದಲ್ಲೇ ಅವಳು ತನ್ನದೇ ಆದ ಪುಸ್ತಕದ ಅಂಗಡಿಯನ್ನು ತೆರೆಯಲಿದ್ದಾಳೆ.",
+					"ml": "ഉടൻ തന്നെ അവൾ സ്വന്തമായി ഒരു പുസ്തകശാല തുറക്കും.",
+					"or": "ଶୀଘ୍ର ସେ ନିଜର ବହି ଦୋକାନ ଖୋଲିବେ.",
+					"as": "শীঘ্ৰেই তেওঁ নিজৰ কিতাপৰ দোকান খুলিব."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading"]
+		},
+		{
+			"id": "a2-fut-esperer",
+			"french": "espérer",
+			"gender": "none",
+			"ipa": "ɛs.pe.ʁe",
+			"hindiGloss": "उम्मीद करना",
+			"englishGloss": "to hope",
+			"glosses": {
+				"hi": "उम्मीद करना",
+				"en": "to hope",
+				"bn": "আশা করা",
+				"mr": "आशा करणे",
+				"gu": "આશા રાખવી",
+				"pa": "ਉਮੀਦ ਕਰਨੀ",
+				"ta": "நம்புதல் / எதிர்பார்த்தல்",
+				"te": "ఆశించడం",
+				"kn": "ಆಶಿಸುವುದು",
+				"ml": "പ്രതീക്ഷിക്കുക",
+				"or": "ଆଶା କରିବା",
+				"as": "আশা কৰা"
+			},
+			"forms": ["espère", "espères", "espérons", "espérez", "espèrent", "espérerai"],
+			"example": {
+				"french": "J'espère apprendre à cuisiner des crêpes.",
+				"englishGloss": "I hope to learn how to cook crepes.",
+				"glosses": {
+					"hi": "मुझे उम्मीद है कि मैं क्रेप बनाना सीख जाऊँगा।",
+					"en": "I hope to learn how to cook crepes.",
+					"bn": "আমি আশা করি ক্রেপ বানাতে শিখতে পারব.",
+					"mr": "मला क्रेप बनवायला शिकायची आशा आहे.",
+					"gu": "મને આશા છે કે હું ક્રેપ બનાવતા શીખી જઈશ.",
+					"pa": "ਮੈਨੂੰ ਉਮੀਦ ਹੈ ਕਿ ਮੈਂ ਕ੍ਰੇਪ ਬਣਾਉਣਾ ਸਿੱਖ ਲਵਾਂਗਾ.",
+					"ta": "கிரேப் செய்யக் கற்றுக்கொள்வேன் என்று நம்புகிறேன்.",
+					"te": "క్రేప్స్ చేయడం నేర్చుకుంటానని ఆశిస్తున్నాను.",
+					"kn": "ಕ್ರೇಪ್ ತಯಾರಿಸಲು ಕಲಿಯುತ್ತೇನೆ ಎಂದು ನಾನು ಆಶಿಸುತ್ತೇನೆ.",
+					"ml": "ക്രെപ്പ് ഉണ്ടാക്കാൻ പഠിക്കുമെന്ന് ഞാൻ പ്രതീക്ഷിക്കുന്നു.",
+					"or": "ମୁଁ କ୍ରେପ୍ ତିଆରି ଶିଖିବି ବୋଲି ଆଶା କରୁଛି.",
+					"as": "মই ক্ৰেপ বনাবলৈ শিকিম বুলি আশা কৰিছোঁ."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenProduction"]
+		},
+		{
+			"id": "a2-fut-voyager",
+			"french": "voyager",
+			"gender": "none",
+			"ipa": "vwa.ja.ʒe",
+			"hindiGloss": "यात्रा करना",
+			"englishGloss": "to travel",
+			"glosses": {
+				"hi": "यात्रा करना",
+				"en": "to travel",
+				"bn": "ভ্রমণ করা",
+				"mr": "प्रवास करणे",
+				"gu": "મુસાફરી કરવી",
+				"pa": "ਯਾਤਰਾ ਕਰਨੀ",
+				"ta": "பயணம் செய்தல்",
+				"te": "ప్రయాణం చేయడం",
+				"kn": "ಪ್ರಯಾಣಿಸುವುದು",
+				"ml": "യാത്ര ചെയ്യുക",
+				"or": "ଯାତ୍ରା କରିବା",
+				"as": "ভ্ৰমণ কৰা"
+			},
+			"forms": ["voyagerai", "voyageras", "voyagera", "voyagerons", "voyagerez", "voyageront"],
+			"example": {
+				"french": "Cet été, nous voyagerons en train jusqu'à Kochi.",
+				"englishGloss": "This summer, we will travel by train to Kochi.",
+				"glosses": {
+					"hi": "इस गर्मी में हम ट्रेन से कोच्चि तक यात्रा करेंगे।",
+					"en": "This summer, we will travel by train to Kochi.",
+					"bn": "এই গ্রীষ্মে আমরা ট্রেনে কোচি পর্যন্ত ভ্রমণ করব.",
+					"mr": "या उन्हाळ्यात आम्ही रेल्वेने कोचीपर्यंत प्रवास करू.",
+					"gu": "આ ઉનાળામાં અમે ટ્રેન દ્વારા કોચી સુધી મુસાફરી કરીશું.",
+					"pa": "ਇਸ ਗਰਮੀ ਵਿੱਚ ਅਸੀਂ ਰੇਲਗੱਡੀ ਰਾਹੀਂ ਕੋਚੀ ਤੱਕ ਯਾਤਰਾ ਕਰਾਂਗੇ.",
+					"ta": "இந்தக் கோடையில் நாங்கள் ரயிலில் கொச்சிக்குப் பயணம் செய்வோம்.",
+					"te": "ఈ వేసవిలో మేము రైలులో కొచ్చికి ప్రయాణిస్తాము.",
+					"kn": "ಈ ಬೇಸಿಗೆಯಲ್ಲಿ ನಾವು ರೈಲಿನಲ್ಲಿ ಕೊಚ್ಚಿಗೆ ಪ್ರಯಾಣಿಸುತ್ತೇವೆ.",
+					"ml": "ഈ വേനൽക്കാലത്ത് ഞങ്ങൾ ട്രെയിനിൽ കൊച്ചിയിലേക്ക് യാത്ര ചെയ്യും.",
+					"or": "ଏହି ଖରାଦିନେ ଆମେ ଟ୍ରେନରେ କୋଚି ପର୍ଯ୍ୟନ୍ତ ଯାତ୍ରା କରିବୁ.",
+					"as": "এই গ্ৰীষ্মত আমি ৰে'লেৰে কোচিলৈ ভ্ৰমণ কৰিম."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenProduction"]
+		},
+		{
+			"id": "a2-fut-reussir",
+			"french": "réussir",
+			"gender": "none",
+			"ipa": "ʁe.y.siʁ",
+			"hindiGloss": "सफल होना / उत्तीर्ण होना",
+			"englishGloss": "to succeed / pass (an exam)",
+			"glosses": {
+				"hi": "सफल होना / उत्तीर्ण होना",
+				"en": "to succeed / pass (an exam)",
+				"bn": "সফল হওয়া / উত্তীর্ণ হওয়া",
+				"mr": "यशस्वी होणे / उत्तीर्ण होणे",
+				"gu": "સફળ થવું / પાસ થવું",
+				"pa": "ਸਫ਼ਲ ਹੋਣਾ / ਪਾਸ ਹੋਣਾ",
+				"ta": "வெற்றி பெறுதல் / தேர்ச்சி பெறுதல்",
+				"te": "విజయం సాధించడం / ఉత్తీర్ణులు కావడం",
+				"kn": "ಯಶಸ್ವಿಯಾಗುವುದು / ಉತ್ತೀರ್ಣರಾಗುವುದು",
+				"ml": "വിജയിക്കുക",
+				"or": "ସଫଳ ହେବା / ଉତ୍ତୀର୍ଣ୍ଣ ହେବା",
+				"as": "সফল হোৱা / উত্তীৰ্ণ হোৱা"
+			},
+			"forms": ["réussirai", "réussiras", "réussira", "réussirons", "réussirez", "réussiront"],
+			"example": {
+				"french": "Avec de la pratique, tu réussiras cet examen.",
+				"englishGloss": "With practice, you will pass this exam.",
+				"glosses": {
+					"hi": "अभ्यास से तुम यह परीक्षा पास कर लोगे।",
+					"en": "With practice, you will pass this exam.",
+					"bn": "অনুশীলনের মাধ্যমে তুমি এই পরীক্ষায় উত্তীর্ণ হবে.",
+					"mr": "सरावाने तू ही परीक्षा उत्तीर्ण होशील.",
+					"gu": "મહાવરાથી તું આ પરીક્ષા પાસ કરી લઈશ.",
+					"pa": "ਅਭਿਆਸ ਨਾਲ ਤੂੰ ਇਹ ਪ੍ਰੀਖਿਆ ਪਾਸ ਕਰ ਲਵੇਂਗਾ.",
+					"ta": "பயிற்சியின் மூலம் நீ இந்தத் தேர்வில் தேர்ச்சி பெறுவாய்.",
+					"te": "సాధనతో నీవు ఈ పరీక్షలో ఉత్తీర్ణుడవుతావు.",
+					"kn": "ಅಭ್ಯಾಸದಿಂದ ನೀನು ಈ ಪರೀಕ್ಷೆಯಲ್ಲಿ ಉತ್ತೀರ್ಣನಾಗುತ್ತೀಯ.",
+					"ml": "പരിശീലനത്തിലൂടെ നീ ഈ പരീക്ഷയിൽ വിജയിക്കും.",
+					"or": "ଅଭ୍ୟାସ ଦ୍ୱାରା ତୁମେ ଏହି ପରୀକ୍ଷାରେ ଉତ୍ତୀର୍ଣ୍ଣ ହେବ.",
+					"as": "অভ্যাসৰ জৰিয়তে তুমি এই পৰীক্ষাত উত্তীৰ্ণ হ'বা."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "spokenInteraction"]
+		},
+		{
+			"id": "a2-fut-bourse",
+			"french": "la bourse",
+			"gender": "feminine",
+			"ipa": "la buʁs",
+			"hindiGloss": "छात्रवृत्ति",
+			"englishGloss": "the scholarship / grant",
+			"glosses": {
+				"hi": "छात्रवृत्ति",
+				"en": "the scholarship / grant",
+				"bn": "বৃত্তি",
+				"mr": "शिष्यवृत्ती",
+				"gu": "શિષ્યવૃત્તિ",
+				"pa": "ਵਜ਼ੀਫ਼ਾ",
+				"ta": "கல்வி உதவித்தொகை",
+				"te": "ఉపకార వేతనం",
+				"kn": "ವಿದ್ಯಾರ್ಥಿವೇತನ",
+				"ml": "സ്കോളർഷിപ്പ്",
+				"or": "ବୃତ୍ତି",
+				"as": "বৃত্তি"
+			},
+			"forms": ["bourse", "bourses"],
+			"example": {
+				"french": "Elle a obtenu une bourse pour étudier le design.",
+				"englishGloss": "She received a scholarship to study design.",
+				"glosses": {
+					"hi": "उसे डिज़ाइन पढ़ने के लिए छात्रवृत्ति मिली है।",
+					"en": "She received a scholarship to study design.",
+					"bn": "তিনি ডিজাইন পড়ার জন্য একটি বৃত্তি পেয়েছেন.",
+					"mr": "तिला डिझाइनचा अभ्यास करण्यासाठी शिष्यवृत्ती मिळाली आहे.",
+					"gu": "તેને ડિઝાઈનનો અભ્યાસ કરવા માટે શિષ્યવૃત્તિ મળી છે.",
+					"pa": "ਉਸ ਨੂੰ ਡਿਜ਼ਾਈਨ ਪੜ੍ਹਨ ਲਈ ਵਜ਼ੀਫ਼ਾ ਮਿਲਿਆ ਹੈ.",
+					"ta": "வடிவமைப்பு படிக்க அவளுக்குக் கல்வி உதவித்தொகை கிடைத்துள்ளது.",
+					"te": "డిజైన్ చదవడానికి ఆమెకు ఉపకార వేతనం లభించింది.",
+					"kn": "ವಿನ್ಯಾಸ ಅಧ್ಯಯನ ಮಾಡಲು ಅವಳಿಗೆ ವಿದ್ಯಾರ್ಥಿವೇತನ ಸಿಕ್ಕಿದೆ.",
+					"ml": "ഡിസൈൻ പഠിക്കാൻ അവൾക്ക് സ്കോളർഷിപ്പ് ലഭിച്ചു.",
+					"or": "ଡିଜାଇନ ପଢ଼ିବା ପାଇଁ ତାଙ୍କୁ ବୃତ୍ତି ମିଳିଛି.",
+					"as": "ডিজাইন পঢ়িবলৈ তেওঁ এটা বৃত্তি পাইছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading"]
+		},
+		{
+			"id": "a2-fut-stage",
+			"french": "le stage",
+			"gender": "masculine",
+			"ipa": "lə staʒ",
+			"hindiGloss": "इंटर्नशिप / प्रशिक्षण",
+			"englishGloss": "the internship / training course",
+			"glosses": {
+				"hi": "इंटर्नशिप / प्रशिक्षण",
+				"en": "the internship / training course",
+				"bn": "ইন্টার্নশিপ / প্রশিক্ষণ",
+				"mr": "इंटर्नशिप / प्रशिक्षण",
+				"gu": "ઇન્ટર્નશિપ / તાલીમ",
+				"pa": "ਇੰਟਰਨਸ਼ਿਪ / ਸਿਖਲਾਈ",
+				"ta": "பயிற்சிப் பணி",
+				"te": "ఇంటర్న్‌షిప్ / శిక్షణ",
+				"kn": "ಇಂಟರ್ನ್‌ಶಿಪ್ / ತರಬೇತಿ",
+				"ml": "ഇന്റേൺഷിപ്പ് / പരിശീലനം",
+				"or": "ତାଲିମ / ଶିକ୍ଷାନବିସି",
+				"as": "প্ৰশিক্ষণ"
+			},
+			"forms": ["stage", "stages"],
+			"example": {
+				"french": "Dev fera un stage de trois mois à Toulouse.",
+				"englishGloss": "Dev will do a three-month internship in Toulouse.",
+				"glosses": {
+					"hi": "देव टूलूज़ में तीन महीने की इंटर्नशिप करेगा।",
+					"en": "Dev will do a three-month internship in Toulouse.",
+					"bn": "দেব তুলুজে তিন মাসের ইন্টার্নশিপ করবে.",
+					"mr": "देव तुलुझमध्ये तीन महिन्यांची इंटर्नशिप करेल.",
+					"gu": "દેવ તુલુઝમાં ત્રણ મહિનાની ઇન્ટર્નશિપ કરશે.",
+					"pa": "ਦੇਵ ਤੁਲੂਜ਼ ਵਿੱਚ ਤਿੰਨ ਮਹੀਨਿਆਂ ਦੀ ਇੰਟਰਨਸ਼ਿਪ ਕਰੇਗਾ.",
+					"ta": "தேவ் துலூஸில் மூன்று மாதப் பயிற்சிப் பணி செய்வார்.",
+					"te": "దేవ్ తులూజ్‌లో మూడు నెలల ఇంటర్న్‌షిప్ చేస్తాడు.",
+					"kn": "ದೇವ್ ತುಲೂಜ್‌ನಲ್ಲಿ ಮೂರು ತಿಂಗಳ ತರಬೇತಿ ಪಡೆಯುತ್ತಾನೆ.",
+					"ml": "ദേവ് തുലൂസിൽ മൂന്ന് മാസത്തെ ഇന്റേൺഷിപ്പ് ചെയ്യും.",
+					"or": "ଦେବ ତୁଲୁଜରେ ତିନି ମାସର ତାଲିମ ନେବେ.",
+					"as": "দেৱে তুলুজত তিনিমহীয়া প্ৰশিক্ষণ ল'ব."
+				}
+			},
+			"fauxAmi": true,
+			"cefrLevel": "A2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a2-fut-metier",
+			"french": "le métier",
+			"gender": "masculine",
+			"ipa": "lə me.tje",
+			"hindiGloss": "पेशा / व्यवसाय",
+			"englishGloss": "the profession / job",
+			"glosses": {
+				"hi": "पेशा / व्यवसाय",
+				"en": "the profession / job",
+				"bn": "পেশা",
+				"mr": "व्यवसाय",
+				"gu": "વ્યવસાય",
+				"pa": "ਪੇਸ਼ਾ",
+				"ta": "தொழில்",
+				"te": "వృత్తి",
+				"kn": "ವೃತ್ತಿ",
+				"ml": "തൊഴിൽ",
+				"or": "ବୃତ୍ତି",
+				"as": "পেছা"
+			},
+			"forms": ["métier", "métiers"],
+			"example": {
+				"french": "Quel métier voudrais-tu exercer plus tard ?",
+				"englishGloss": "What profession would you like to practise later?",
+				"glosses": {
+					"hi": "आगे चलकर तुम कौन-सा पेशा अपनाना चाहोगे?",
+					"en": "What profession would you like to practise later?",
+					"bn": "ভবিষ্যতে তুমি কোন পেশা বেছে নিতে চাও?",
+					"mr": "पुढे जाऊन तुला कोणता व्यवसाय करायला आवडेल?",
+					"gu": "આગળ જતાં તને કયો વ્યવસાય કરવો ગમશે?",
+					"pa": "ਅੱਗੇ ਜਾ ਕੇ ਤੂੰ ਕਿਹੜਾ ਪੇਸ਼ਾ ਕਰਨਾ ਚਾਹੇਂਗਾ?",
+					"ta": "பின்னர் நீ எந்தத் தொழிலைச் செய்ய விரும்புகிறாய்?",
+					"te": "తరువాత నీవు ఏ వృత్తిని ఎంచుకోవాలనుకుంటున్నావు?",
+					"kn": "ಮುಂದೆ ನೀನು ಯಾವ ವೃತ್ತಿಯನ್ನು ಮಾಡಲು ಬಯಸುತ್ತೀಯ?",
+					"ml": "പിന്നീട് നിനക്ക് ഏത് തൊഴിലാണ് ചെയ്യാൻ ആഗ്രഹം?",
+					"or": "ପରେ ତୁମେ କେଉଁ ବୃତ୍ତି କରିବାକୁ ଚାହିଁବ?",
+					"as": "পিছলৈ তুমি কি পেছা ল'বলৈ বিচাৰা?"
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenInteraction"]
 		}
 	],
 	"exercises": [
 		{
 			"type": "conjugation",
 			"id": "a2-u7-ex1",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Talk about future plans and intentions (A2: can describe plans, hopes and intentions).",
+			"cardId": "a2-fut-etudier",
+			"hint": "Keep the full infinitive étudier and add the je future ending -ai.",
+			"coachNote": "In the futur simple, -er verbs attach -ai, -as, -a, -ons, -ez, -ont directly to the infinitive.",
 			"verb": "étudier",
 			"pronoun": "je",
-			"prompt": "Futur simple: L'année prochaine, j'___ à Paris. (I will study)",
+			"prompt": "Futur simple: L'année prochaine, j'___ à Paris.",
 			"answer": "étudierai",
-			"accept": ["etudierai"]
+			"accept": ["étudierai", "etudierai"]
 		},
 		{
 			"type": "cloze",
 			"id": "a2-u7-ex2",
-			"hint": "aller (present, je) + infinitive.",
-			"coachNote": "Talk about future plans and intentions (A2: can describe plans, hopes and intentions).",
+			"cardId": "a2-fut-demain-adv",
+			"hint": "Conjugate aller for je to build the futur proche.",
+			"coachNote": "Futur proche pairs present-tense aller (je vais) with an infinitive for near plans.",
 			"text": "Futur proche: « Demain, je {{}} voyager à Goa. » (aller)",
 			"answer": "vais",
 			"accept": ["vais"]
@@ -301,41 +669,173 @@
 		{
 			"type": "mcq",
 			"id": "a2-u7-ex3",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Talk about future plans and intentions (A2: can describe plans, hopes and intentions).",
+			"cardId": "a2-fut-etudier",
+			"hint": "Look at the verb structure: aller + infinitive.",
+			"coachNote": "Je vais + infinitive always refers to a near-future intention, not a past action.",
 			"prompt": "« Je vais étudier ce soir » expresses…",
-			"options": ["a near-future plan", "a past habit", "a finished action", "a description"],
-			"answerIndex": 0,
-			"explanation": "futur proche (aller + infinitive) = a near-future plan."
+			"options": [
+				"a past habit",
+				"a finished action",
+				"a near-future plan",
+				"a permanent description"
+			],
+			"answerIndex": 2,
+			"explanation": "aller + infinitive forms the futur proche for concrete near-future plans."
 		},
 		{
 			"type": "translation",
 			"id": "a2-u7-ex4",
-			"cardId": "a2-fut-etudier",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Talk about future plans and intentions (A2: can describe plans, hopes and intentions).",
+			"cardId": "a2-fut-voyager",
+			"hint": "Add -ai to the infinitive voyager for \"I will travel\".",
+			"coachNote": "Keep the -e- in voyagerai silent in rapid speech; it preserves the soft /ʒ/ sound.",
 			"prompt": "I will travel.",
 			"direction": "en-fr",
 			"answer": "Je voyagerai",
-			"accept": ["je voyagerai"]
+			"accept": ["Je voyagerai", "je voyagerai", "Je voyagerai."]
 		},
 		{
 			"type": "reorder",
 			"id": "a2-u7-ex5",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Talk about future plans and intentions (A2: can describe plans, hopes and intentions).",
-			"prompt": "Build: “Next year, I will work in Mumbai.”",
+			"cardId": "a2-fut-demain",
+			"hint": "Start with the time marker « L'année prochaine » before the subject.",
+			"coachNote": "Setting time expressions first (demain, bientôt, l'année prochaine) frames the future clearly.",
+			"prompt": "Build: \"Next year, I will work in Mumbai.\"",
 			"words": ["L'année", "prochaine", "je", "travaillerai", "à", "Mumbai"]
 		},
 		{
 			"type": "gender",
 			"id": "a2-u7-ex6",
 			"cardId": "a2-fut-projet",
-			"hint": "Use vocabulary from this unit and the bridge note.",
-			"coachNote": "Talk about future plans and intentions (A2: can describe plans, hopes and intentions).",
+			"hint": "Nouns ending in -et are generally masculine.",
+			"coachNote": "Notice the silent final -t in le projet; the plural is les projets.",
 			"noun": "projet",
 			"answer": "masculine",
 			"articleStyle": "definite"
+		},
+		{
+			"type": "conjugation",
+			"id": "a2-u7-ex7",
+			"cardId": "a2-fut-reussir",
+			"hint": "Attach the nous future ending -ons directly to the infinitive réussir.",
+			"coachNote": "Regular -ir verbs also use the full infinitive as the futur simple stem (réussirons).",
+			"verb": "réussir",
+			"pronoun": "nous",
+			"prompt": "Futur simple: nous ___ cet examen ensemble.",
+			"answer": "réussirons",
+			"accept": ["réussirons", "reussirons", "nous réussirons"]
+		},
+		{
+			"type": "matching",
+			"id": "a2-u7-ex8",
+			"cardId": "a2-fut-bientot",
+			"hint": "Order them mentally from tomorrow to the long-term future.",
+			"coachNote": "These four markers immediately signal that the listener should expect futur proche or futur simple.",
+			"prompt": "Match each future time expression to English.",
+			"pairs": [
+				{
+					"left": "demain",
+					"right": "tomorrow"
+				},
+				{
+					"left": "bientôt",
+					"right": "soon"
+				},
+				{
+					"left": "l'année prochaine",
+					"right": "next year"
+				},
+				{
+					"left": "à l'avenir",
+					"right": "in the future"
+				}
+			]
+		},
+		{
+			"type": "gender",
+			"id": "a2-u7-ex9",
+			"cardId": "a2-fut-bourse",
+			"hint": "Many nouns ending in -se are feminine.",
+			"coachNote": "Une bourse means a scholarship (or a purse), and in finance La Bourse means the stock exchange.",
+			"noun": "bourse",
+			"answer": "feminine",
+			"articleStyle": "indefinite"
+		},
+		{
+			"type": "dictation",
+			"id": "a2-u7-ex10",
+			"cardId": "a2-fut-stage",
+			"hint": "Listen for the irregular futur simple stem of faire: ferai.",
+			"coachNote": "Remember le stage is a false friend: it means an internship or training course, not a theatre stage (la scène).",
+			"audioText": "Bientôt, je ferai un stage à Toulouse.",
+			"answer": "Bientôt, je ferai un stage à Toulouse.",
+			"accept": [
+				"Bientôt, je ferai un stage à Toulouse.",
+				"Bientot, je ferai un stage a Toulouse.",
+				"bientot je ferai un stage a toulouse"
+			]
+		},
+		{
+			"type": "listening",
+			"id": "a2-u7-ex11",
+			"cardId": "a2-fut-economiser",
+			"hint": "Catch the futur proche « allons économiser » and the destination phrase.",
+			"coachNote": "Listen for the mandatory liaison between allons and économiser (/a.lɔ̃.z‿e.kɔ.nɔ.mi.ze/).",
+			"audioText": "Nous allons économiser pour partir à l'étranger.",
+			"answer": "Nous allons économiser pour partir à l'étranger.",
+			"accept": [
+				"Nous allons économiser pour partir à l'étranger.",
+				"Nous allons economiser pour partir a l'etranger.",
+				"nous allons economiser pour partir a l'etranger"
+			]
+		},
+		{
+			"type": "reading",
+			"id": "a2-u7-ex12",
+			"cardId": "a2-fut-bourse",
+			"hint": "Note the difference between Dev's plans for summer and next year.",
+			"coachNote": "Combining futur proche for immediate steps and futur simple for longer-term plans sounds natural in interviews.",
+			"passage": "Dev écrit à sa cousine Nisha : « Salut Nisha ! Demain, je vais envoyer mon dossier pour une bourse d'études. L'année prochaine, j'étudierai l'architecture à Marseille. Avant de partir, je vais économiser un peu d'argent pendant l'été. Si j'obtiens la bourse, je ferai aussi un stage dans un atelier près du port. J'espère vraiment réussir ce projet ! »",
+			"questions": [
+				{
+					"prompt": "What is Dev going to do tomorrow?",
+					"options": [
+						"Take the train to Marseille",
+						"Send his application for a study scholarship",
+						"Start working at a studio near the port",
+						"Visit Nisha for the summer"
+					],
+					"answerIndex": 1
+				},
+				{
+					"prompt": "What will Dev do if he wins the scholarship?",
+					"options": [
+						"Open his own bookshop in Toulouse",
+						"Travel to Kochi by train",
+						"Stop saving money immediately",
+						"Do an internship in a studio near the port"
+					],
+					"answerIndex": 3
+				}
+			]
+		},
+		{
+			"type": "cloze",
+			"id": "a2-u7-ex13",
+			"cardId": "a2-fut-reussir",
+			"hint": "Use the third-person singular futur simple of réussir.",
+			"coachNote": "Attach -a to the infinitive réussir for il/elle/Meera in the future tense.",
+			"text": "Avec cette bourse, Meera {{}} son master à Lyon. (réussir, futur simple)",
+			"answer": "réussira",
+			"accept": ["réussira", "reussira"]
+		},
+		{
+			"type": "speak",
+			"id": "a2-u7-ex14",
+			"cardId": "a2-fut-metier",
+			"hint": "Link « un bon métier » smoothly and keep the circumflex vowel in bientôt short and closed.",
+			"coachNote": "Espérer is followed directly by an infinitive without any preposition: j'espère trouver.",
+			"phrase": "J'espère trouver un bon métier bientôt.",
+			"audioText": "J'espère trouver un bon métier bientôt."
 		}
 	]
 }

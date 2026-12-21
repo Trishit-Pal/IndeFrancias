@@ -14,11 +14,14 @@ export interface UpdateInfo {
 	downloadUrl: string;
 }
 
+const SEMVER_RE =
+	/^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z.-]+)?$/;
+
 // downloadUrl is intentionally NOT part of this schema — even if a
 // compromised/MITM'd version.json injects one, it's stripped by zod's
 // default unknown-key behavior and never reaches UpdateInfo.
 const updateInfoSchema = z.object({
-	version: z.string()
+	version: z.string().trim().regex(SEMVER_RE)
 });
 
 export class UpdateCheckError extends Error {
@@ -28,17 +31,55 @@ export class UpdateCheckError extends Error {
 	}
 }
 
-/** Numeric dotted-version compare; tolerates an optional leading `v`. */
-export function compareVersions(a: string, b: string): -1 | 0 | 1 {
-	const partsA = a.replace(/^v/, '').split('.').map(Number);
-	const partsB = b.replace(/^v/, '').split('.').map(Number);
-	const len = Math.max(partsA.length, partsB.length);
+interface ParsedVersion {
+	core: number[];
+	prerelease: string[];
+}
+
+const NUMERIC_ID = /^\d+$/;
+
+function parseVersion(raw: string): ParsedVersion {
+	const withoutMeta = raw.trim().replace(/^v/, '').split('+')[0] ?? '';
+	const dashIdx = withoutMeta.indexOf('-');
+	const corePart = dashIdx === -1 ? withoutMeta : withoutMeta.slice(0, dashIdx);
+	const prePart = dashIdx === -1 ? '' : withoutMeta.slice(dashIdx + 1);
+	return {
+		core: corePart.split('.').map(Number),
+		prerelease: prePart ? prePart.split('.') : []
+	};
+}
+
+function comparePrerelease(a: string[], b: string[]): -1 | 0 | 1 {
+	if (a.length === 0 && b.length === 0) return 0;
+	if (a.length === 0) return 1;
+	if (b.length === 0) return -1;
+	const len = Math.max(a.length, b.length);
 	for (let i = 0; i < len; i++) {
-		const na = partsA[i] ?? 0;
-		const nb = partsB[i] ?? 0;
-		if (na !== nb) return na > nb ? 1 : -1;
+		const idA = a[i];
+		const idB = b[i];
+		if (idA === undefined) return -1;
+		if (idB === undefined) return 1;
+		if (idA === idB) continue;
+		const numA = NUMERIC_ID.test(idA);
+		const numB = NUMERIC_ID.test(idB);
+		if (numA && numB) return Number(idA) > Number(idB) ? 1 : -1;
+		if (numA !== numB) return numA ? -1 : 1;
+		return idA > idB ? 1 : -1;
 	}
 	return 0;
+}
+
+/** SemVer 2.0.0 compare; tolerates an optional leading `v` and ignores `+build` metadata. */
+export function compareVersions(a: string, b: string): -1 | 0 | 1 {
+	const va = parseVersion(a);
+	const vb = parseVersion(b);
+	const len = Math.max(va.core.length, vb.core.length);
+	for (let i = 0; i < len; i++) {
+		const na = va.core[i] ?? 0;
+		const nb = vb.core[i] ?? 0;
+		if (na !== nb) return na > nb ? 1 : -1;
+	}
+	return comparePrerelease(va.prerelease, vb.prerelease);
 }
 
 /**

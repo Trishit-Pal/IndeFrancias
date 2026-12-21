@@ -9,6 +9,9 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { DERIVED_GLOSS_LANGS } from './lib/regionalGloss';
 import { unitSchema, type Unit, type Card } from '../src/lib/content/schema';
+import { assertLegacyOverwriteAllowed } from './lib/legacyScriptGuard';
+
+assertLegacyOverwriteAllowed('scripts/translate-glosses.ts');
 
 const PACKS_DIR = resolve('src/content/packs');
 const dryRun = process.argv.includes('--dry-run');

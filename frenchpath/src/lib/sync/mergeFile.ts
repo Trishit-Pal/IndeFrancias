@@ -15,7 +15,9 @@ import {
 import { type BackupPayload } from '../pwa/backupSchema';
 import { mergePayloads, type MergeSummary } from '../pwa/merge';
 import { todayKey } from '../utils/date';
-import { encryptPayload, decryptPayload, type EncryptedEnvelope } from './crypto';
+import { parseUntrustedJson } from '../pwa/safeJson';
+import { syncSettingsMirrors } from '../pwa/settingsMirrors';
+import { assertPassphraseStrength, encryptPayload, decryptPayload } from './crypto';
 
 /** Envelope carries the backup as base64 ciphertext (~4/3 of plaintext) plus
  *  header fields, so a legitimate max-size backup exceeds MAX_BACKUP_BYTES. */
@@ -71,6 +73,7 @@ let importInFlight = false;
 
 /** Encrypts the whole DB (via the existing backup exporter) into a sync file. */
 export async function exportSyncFile(passphrase: string): Promise<string> {
+	assertPassphraseStrength(passphrase); // refuse before reading the whole database
 	const plaintext = await exportBackup();
 	const envelope = await encryptPayload(plaintext, passphrase);
 	return JSON.stringify(envelope);
@@ -79,9 +82,9 @@ export async function exportSyncFile(passphrase: string): Promise<string> {
 /** Decrypts a sync file and runs it through the same pipeline as backup import. */
 async function decryptAndValidate(fileJson: string, passphrase: string): Promise<BackupPayload> {
 	assertSyncFileSize(fileJson); // outer envelope guard — before any parse
-	let envelope: EncryptedEnvelope;
+	let envelope: unknown;
 	try {
-		envelope = JSON.parse(fileJson) as EncryptedEnvelope;
+		envelope = parseUntrustedJson(fileJson);
 	} catch {
 		throw new DataFileError('sync_not_json', 'Sync file is not valid JSON.');
 	}
@@ -122,10 +125,12 @@ async function importSyncMergeInner(fileJson: string, passphrase: string): Promi
 	// queued until after it (and is kept), never wiped by the clear. A failure anywhere rolls
 	// back the clears too, so existing data survives.
 	try {
-		return await mergeAllDataAtomically((local) => {
+		const { summary, mergedSettings } = await mergeAllDataAtomically((local) => {
 			const { merged, summary } = mergePayloads(local, remote);
-			return { merged, result: summary };
+			return { merged, result: { summary, mergedSettings: merged.settings } };
 		});
+		syncSettingsMirrors(mergedSettings);
+		return summary;
 	} catch (err) {
 		throw new DataFileError(
 			'sync_merge_failed',

@@ -4,8 +4,65 @@ import { defineConfig } from 'vitest/config';
 import { withPwa } from '@vite-pwa/sveltekit';
 import svelteConfig from './svelte.config.js';
 import { visualizer } from 'rollup-plugin-visualizer';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import path from 'node:path';
 import type { Plugin } from 'vite';
+import { deferredLessonPathsFromManifest } from './scripts/lib/deferredLessons.mjs';
+
+const CLIENT_MANIFEST_PATH = path.resolve('.svelte-kit/output/client/.vite/manifest.json');
+const CLIENT_OUT_DIR = path.resolve('.svelte-kit/output/client');
+
+function readDeferredLessonPaths(): string[] {
+	if (!existsSync(CLIENT_MANIFEST_PATH)) return [];
+	const manifest = JSON.parse(readFileSync(CLIENT_MANIFEST_PATH, 'utf8')) as Record<
+		string,
+		{ file?: string }
+	>;
+	return deferredLessonPathsFromManifest(manifest);
+}
+
+function writeDeferredLessonFiles(paths: string[]): void {
+	const json = JSON.stringify(paths) + '\n';
+	mkdirSync(CLIENT_OUT_DIR, { recursive: true });
+	writeFileSync(path.join(CLIENT_OUT_DIR, 'deferred-lessons.json'), json);
+	const buildDir = path.resolve('build');
+	if (existsSync(buildDir)) {
+		writeFileSync(path.join(buildDir, 'deferred-lessons.json'), json);
+	}
+}
+
+const DEFERRED_SW_PREFIX = 'self.__FP_DEFERRED_LESSONS__=';
+
+function stripDeferredFromPrecache(swSource: string, deferredSet: Set<string>): string {
+	// Workbox emits precache entries as `{url:"...",revision:...}` (backticks/single/double quotes).
+	return swSource
+		.replace(
+			/\{url:[`"']([^`"']+)[`"'],revision:(?:null|[`"'][^`"']*[`"'])\},?/g,
+			(match, rawUrl: string) => {
+				const normalized = rawUrl.startsWith('/') ? rawUrl : `/${rawUrl}`;
+				return deferredSet.has(normalized) ? '' : match;
+			}
+		)
+		.replace(/,\s*\]/g, ']');
+}
+
+function injectDeferredLessonsIntoSw(): void {
+	const deferred = readDeferredLessonPaths();
+	const deferredSet = new Set(deferred);
+	writeDeferredLessonFiles(deferred);
+	for (const swPath of [
+		path.resolve('.svelte-kit/output/client/sw.js'),
+		path.resolve('build/sw.js')
+	]) {
+		if (!existsSync(swPath)) continue;
+		const current = readFileSync(swPath, 'utf8');
+		const stripped = current.startsWith(DEFERRED_SW_PREFIX)
+			? current.slice(current.indexOf('\n') + 1)
+			: current;
+		const filtered = stripDeferredFromPrecache(stripped, deferredSet);
+		writeFileSync(swPath, `${DEFERRED_SW_PREFIX}${JSON.stringify(deferred)};\n${filtered}`);
+	}
+}
 
 // SvelteKit's plugin takes `kit` options flattened next to the Svelte ones (compilerOptions, …).
 const { kit: kitOptions, ...svelteOptions } = svelteConfig;
@@ -110,6 +167,7 @@ export default defineConfig(({ mode }) => ({
 					globIgnores: [
 						'**/models/**',
 						'**/version.json',
+						'**/deferred-lessons.*',
 						'**/*-vietnamese-*',
 						'**/*-cyrillic-*',
 						'**/og-card.png',
@@ -134,11 +192,24 @@ export default defineConfig(({ mode }) => ({
 							}
 						},
 						{
+							urlPattern: ({ url }) => {
+								const list = (globalThis as { __FP_DEFERRED_LESSONS__?: string[] })
+									.__FP_DEFERRED_LESSONS__;
+								return Array.isArray(list) && list.includes(url.pathname);
+							},
+							handler: 'CacheFirst',
+							options: {
+								cacheName: 'frenchpath-lessons',
+								expiration: { maxEntries: 64, maxAgeSeconds: 60 * 60 * 24 * 180 },
+								cacheableResponse: { statuses: [0, 200] }
+							}
+						},
+						{
 							urlPattern: ({ url }) => url.pathname.includes('/_app/immutable/chunks/'),
 							handler: 'CacheFirst',
 							options: {
 								cacheName: 'frenchpath-chunks',
-								expiration: { maxEntries: 100, maxAgeSeconds: 60 * 60 * 24 * 365 },
+								expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 30 },
 								cacheableResponse: { statuses: [0, 200] }
 							}
 						}
@@ -147,6 +218,15 @@ export default defineConfig(({ mode }) => ({
 				devOptions: { enabled: false }
 			}
 		),
+		{
+			name: 'inject-deferred-lessons-sw',
+			apply: 'build',
+			closeBundle() {
+				if (existsSync(path.resolve('build/sw.js')) && existsSync(CLIENT_MANIFEST_PATH)) {
+					injectDeferredLessonsIntoSw();
+				}
+			}
+		} satisfies Plugin,
 		{
 			// ponytail: `vite preview` serves .svelte-kit/output, but adapter-static writes 200.html
 			// only into build/, so preview 404s the shell the SW precaches. Serve it the way real

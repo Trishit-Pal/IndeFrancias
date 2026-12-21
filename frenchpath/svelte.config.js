@@ -38,6 +38,9 @@ const config = {
 				'object-src': ['none'],
 				'base-uri': ['self'],
 				'frame-ancestors': ['none'],
+				// The app embeds nothing and posts no forms; neither directive falls back to default-src.
+				'frame-src': ['none'],
+				'form-action': ['self'],
 				'manifest-src': ['self'],
 				// blob: needed for vosk-browser, which bundles and spawns its worker
 				// from a blob: URL rather than a same-origin module URL.

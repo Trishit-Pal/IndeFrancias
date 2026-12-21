@@ -4,6 +4,9 @@
  */
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { assertLegacyOverwriteAllowed } from './lib/legacyScriptGuard';
+
+assertLegacyOverwriteAllowed('scripts/seed-hints-a1-a2.ts');
 
 const PACKS = join(import.meta.dirname, '../src/content/packs');
 

@@ -13,6 +13,21 @@ describe('compareVersions', () => {
 	it('returns 1 when the first version is newer', () => {
 		expect(compareVersions('0.0.2', '0.0.1')).toBe(1);
 	});
+
+	it('compares SemVer 2.0.0 prerelease, rc, GA, and patch versions accurately', () => {
+		expect(compareVersions('1.0.0-beta.2', '1.0.0-beta.2')).toBe(0);
+		expect(compareVersions('1.0.0-beta.3', '1.0.0-beta.2')).toBe(1);
+		expect(compareVersions('1.0.0-beta.2', '1.0.0-beta.3')).toBe(-1);
+		expect(compareVersions('1.0.0-beta.10', '1.0.0-beta.2')).toBe(1);
+		expect(compareVersions('1.0.0-rc.1', '1.0.0-beta.2')).toBe(1);
+		expect(compareVersions('1.0.0-alpha.1', '1.0.0-alpha')).toBe(1);
+		expect(compareVersions('1.0.0-1', '1.0.0-alpha')).toBe(-1);
+		expect(compareVersions('1.0.0', '1.0.0-beta.2')).toBe(1);
+		expect(compareVersions('1.0.0-beta.2', '1.0.0')).toBe(-1);
+		expect(compareVersions('1.0.1', '1.0.0-beta.2')).toBe(1);
+		expect(compareVersions('1.0.0+build.1', '1.0.0+build.2')).toBe(0);
+		expect(compareVersions('v1.0.0-rc.1', '1.0.0-beta.9')).toBe(1);
+	});
 });
 
 describe('checkForUpdate', () => {
@@ -83,6 +98,34 @@ describe('checkForUpdate', () => {
 		expect(result).toBeNull();
 	});
 
+	it('detects beta -> next beta and beta -> GA updates from 1.0.0-beta.2', async () => {
+		vi.stubGlobal(
+			'fetch',
+			vi.fn().mockResolvedValue({
+				ok: true,
+				status: 200,
+				json: async () => ({ version: '1.0.0-beta.3' })
+			})
+		);
+		expect(await checkForUpdate('1.0.0-beta.2', 'https://example.com')).toEqual({
+			version: '1.0.0-beta.3',
+			downloadUrl: RELEASES_URL
+		});
+
+		vi.stubGlobal(
+			'fetch',
+			vi.fn().mockResolvedValue({
+				ok: true,
+				status: 200,
+				json: async () => ({ version: '1.0.0' })
+			})
+		);
+		expect(await checkForUpdate('1.0.0-beta.2', 'https://example.com')).toEqual({
+			version: '1.0.0',
+			downloadUrl: RELEASES_URL
+		});
+	});
+
 	it('ignores a malicious downloadUrl injected into the payload — link always points at the hardcoded RELEASES_URL', async () => {
 		vi.stubGlobal(
 			'fetch',
@@ -109,6 +152,23 @@ describe('checkForUpdate', () => {
 		await expect(checkForUpdate('1.0.0', 'https://example.com')).rejects.toBeInstanceOf(
 			UpdateCheckError
 		);
+	});
+
+	it('throws UpdateCheckError when version.json carries a non-SemVer version string instead of silently reporting up-to-date', async () => {
+		for (const badVersion of ['', 'not-a-semver', '1.0']) {
+			vi.stubGlobal(
+				'fetch',
+				vi.fn().mockResolvedValue({
+					ok: true,
+					status: 200,
+					json: async () => ({ version: badVersion })
+				})
+			);
+			await expect(
+				checkForUpdate('1.0.0-beta.3', 'https://example.com'),
+				`expected "${badVersion}" to reject`
+			).rejects.toBeInstanceOf(UpdateCheckError);
+		}
 	});
 
 	it('throws UpdateCheckError on HTTP failure', async () => {

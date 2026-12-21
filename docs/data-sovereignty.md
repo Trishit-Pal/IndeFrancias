@@ -26,13 +26,19 @@ FrenchPath is an **offline-first, account-free** French learning PWA. Learner da
 
 Imported JSON is **untrusted input**. The import pipeline:
 
-1. Size limit (5 MB)
-2. JSON parse
+1. Size limit (50 MB)
+2. JSON parse that drops `__proto__`, `constructor` and `prototype` keys (`parseUntrustedJson`)
 3. Schema version + checksum (v3)
-4. Zod strict validation (`backupSchema.ts`)
+4. Migration (errors surface as `DataFileError`), then Zod validation with per-field and per-store ceilings (`backupSchema.ts`)
 5. Single transaction: clear all stores → write validated payload
 
 A failed import **never** clears existing data.
+
+Encrypted sync files (`.fpsync`) are AES-256-GCM envelopes. Version 2 authenticates its own header (version, KDF parameters, salt, IV, timestamp) as additional data, requires a passphrase of at least 8 characters at the domain layer, and bounds PBKDF2 at 600,000 to 1,000,000 iterations. Version 1 files remain readable.
+
+## Client-side security posture
+
+The app sends no data anywhere and loads no third-party script. The Content Security Policy is delivered twice: as a per-page `<meta>` tag from SvelteKit (script hashes) and as an HTTP header from Vercel or Netlify (everything except `script-src`). Vercel Page Integrity is therefore not needed; see [testing.md](./testing.md#11-security-operations) for the reasoning and the emergency header procedure.
 
 ## Learner controls
 

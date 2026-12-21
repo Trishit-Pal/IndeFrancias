@@ -141,10 +141,16 @@ test('mock DELF A2 runs through all sections and shows a scored result', async (
 		const text = page.getByTestId('text-answer');
 		const mcq = page.getByTestId('mcq-option');
 		const cloze = page.getByTestId('cloze-input');
-		await expect(text.or(mcq).or(cloze).first()).toBeVisible();
+		const readingQ = page.getByTestId('reading-question');
+		await expect(text.or(mcq).or(cloze).or(readingQ).first()).toBeVisible();
 		if (await text.count()) await text.first().fill('test');
 		else if (await cloze.count()) await cloze.fill('test');
-		else await mcq.first().click();
+		else if (await readingQ.count()) {
+			const total = await readingQ.count();
+			for (let q = 0; q < total; q++) {
+				await readingQ.nth(q).getByTestId('reading-option').first().click();
+			}
+		} else await mcq.first().click();
 
 		await examCheck.click();
 		await page.getByTestId('exam-continue').click();

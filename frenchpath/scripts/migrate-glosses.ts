@@ -5,6 +5,9 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { DERIVED_GLOSS_LANGS } from './lib/regionalGloss';
+import { assertLegacyOverwriteAllowed } from './lib/legacyScriptGuard';
+
+assertLegacyOverwriteAllowed('scripts/migrate-glosses.ts');
 
 const PACKS_DIR = join(import.meta.dirname, '../src/content/packs');
 

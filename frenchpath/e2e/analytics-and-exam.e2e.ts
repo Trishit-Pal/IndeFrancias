@@ -75,10 +75,16 @@ test('DELF mock exam persists 4-épreuve skillScores and displays breakdown on /
 		const text = page.getByTestId('text-answer');
 		const cloze = page.getByTestId('cloze-input');
 		const mcq = page.getByTestId('mcq-option');
-		await expect(text.or(cloze).or(mcq).first()).toBeVisible();
+		const readingQ = page.getByTestId('reading-question');
+		await expect(text.or(cloze).or(mcq).or(readingQ).first()).toBeVisible();
 		if (await text.count()) await text.first().fill('x');
 		else if (await cloze.count()) await cloze.fill('x');
-		else await mcq.first().click();
+		else if (await readingQ.count()) {
+			const total = await readingQ.count();
+			for (let q = 0; q < total; q++) {
+				await readingQ.nth(q).getByTestId('reading-option').first().click();
+			}
+		} else await mcq.first().click();
 
 		await examCheck.click();
 		await page.getByTestId('exam-continue').click();

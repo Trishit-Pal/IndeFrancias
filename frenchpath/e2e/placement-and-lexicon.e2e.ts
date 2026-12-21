@@ -132,9 +132,16 @@ test('offline lexicon searches diacritic-insensitively across all syllabus and s
 	await expect(page).toHaveURL(/\/lexicon$/);
 	await expect(page.getByTestId('lexicon-empty-learned')).toBeVisible();
 
+	// Verify >=44px touch targets on lexicon tabs and CEFR filter pills (SPEC invariant 6).
+	for (const testId of ['lexicon-tab-learned', 'lexicon-tab-all', 'lexicon-filter-b1']) {
+		const box = await page.getByTestId(testId).boundingBox();
+		expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+	}
+
 	// Switch to All syllabus and search "enchante" -> matches "enchanté" diacritic-insensitively.
 	await page.getByTestId('lexicon-browse-all-cta').click();
 	await expect(page.getByTestId('lexicon-list')).toBeVisible();
+	await expect(page.getByTestId('lexicon-gender').first()).toContainText(/masculine|feminine/i);
 	await page.getByTestId('lexicon-search').fill('enchante');
 	await expect(page.getByTestId('lexicon-entry').first()).toBeVisible();
 	await expect(page.getByTestId('lexicon-list')).toContainText(/enchanté/i);
@@ -225,11 +232,34 @@ test('release metadata, OG/Twitter tags, sitemap.xml, og-card.png, and version.j
 }) => {
 	await gotoHome(page);
 	const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
+	const ogUrl = await page.locator('meta[property="og:url"]').getAttribute('content');
 	const twitterCard = await page.locator('meta[name="twitter:card"]').getAttribute('content');
 	const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
 	expect(ogImage).toBe('https://frenchpath.vercel.app/og-card.png');
+	expect(ogUrl).toBe('https://frenchpath.vercel.app/');
 	expect(twitterCard).toBe('summary_large_image');
 	expect(canonical).toBe('https://frenchpath.vercel.app/');
+
+	// Prerendered /privacy and SPA-fallback /lexicon must emit their own route canonical and og:url.
+	await page.goto('/privacy');
+	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+		'href',
+		'https://frenchpath.vercel.app/privacy'
+	);
+	await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+		'content',
+		'https://frenchpath.vercel.app/privacy'
+	);
+
+	await page.goto('/lexicon');
+	await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+		'href',
+		'https://frenchpath.vercel.app/lexicon'
+	);
+	await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+		'content',
+		'https://frenchpath.vercel.app/lexicon'
+	);
 
 	const sitemap = await request.get('/sitemap.xml');
 	expect(sitemap.status()).toBe(200);

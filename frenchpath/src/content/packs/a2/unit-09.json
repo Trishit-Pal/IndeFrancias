@@ -6,13 +6,13 @@
 	"objective": "Describe symptoms, name body parts and give simple advice. (A2: can describe symptoms and follow or give simple health advice.)",
 	"bridge": {
 		"title": "Bridge from Hindi / English: French HAS a pain — « avoir mal à »",
-		"body": "To say a body part hurts, French uses **avoir** (to have) + **mal à** (pain to): *J'ai mal à la tête* literally = “I have pain to the head”, not *ma tête fait mal*. English says “my head **hurts**” and Hindi सिर दर्द हो रहा है — same idea, different structure. The little word after **mal** changes with gender/number: **à la** tête, **au** dos, **aux** dents. Give advice with **devoir** + infinitive (*tu dois te reposer*) or the imperative (**buvez**, **reposez-vous**, **prenez**). Analogy, not rule: French owns its pain.",
+		"body": "To say a body part hurts, French uses **avoir** (to have) + **mal à** (pain to): *J'ai mal à la tête* literally = \"I have pain to the head\", not *ma tête fait mal*. English says \"my head **hurts**\" and Hindi सिर में दर्द हो रहा है — same idea, different structure. The little word after **mal** changes with gender and number: **à la** tête, **au** dos, **aux** dents. Give advice with **devoir** + infinitive (*tu dois te reposer*) or the imperative (**buvez**, **reposez-vous**, **prenez**). Analogy, not rule: French owns its pain.",
 		"quiz": {
-			"prompt": "How does French say “my head hurts”?",
+			"prompt": "How does French say \"my head hurts\"?",
 			"options": [
-				"J'ai mal à la tête (I have pain to the head)",
-				"Ma tête est mal",
-				"Je suis mal à la tête"
+				"J'ai mal à la tête (literally: I have pain to the head)",
+				"Ma tête est mal (treating « mal » as an adjective after être)",
+				"Je suis mal à la tête (using « être » instead of « avoir »)"
 			],
 			"answerIndex": 0
 		}
@@ -39,22 +39,23 @@
 				"or": "ମୁଣ୍ଡ",
 				"as": "মূৰ"
 			},
+			"forms": ["tête", "têtes", "une tête", "à la tête"],
 			"example": {
-				"french": "Priya a mal à la tête à cause de la pluie de mousson.",
-				"englishGloss": "Priya has a headache because of the monsoon rain.",
+				"french": "Meera a mal à la tête à cause de la pluie de mousson.",
+				"englishGloss": "Meera has a headache because of the monsoon rain.",
 				"glosses": {
-					"hi": "प्रिया को मानसून की बारिश के कारण सिर में दर्द है।",
-					"en": "Priya has a headache because of the monsoon rain.",
-					"bn": "মাথা",
-					"mr": "पावसाळ्याच्या पावसामुळे प्रियाला डोकेदुखी आहे.",
-					"gu": "ચોમાસાના વરસાદને કારણે પ્રિયાને માથું દુખે છે.",
-					"pa": "ਮੌਨਸੂਨ ਦੀ ਬਾਰਿਸ਼ ਕਾਰਨ ਪ੍ਰਿਯਾ ਦੇ ਸਿਰ ਵਿੱਚ ਦਰਦ ਹੈ।",
-					"ta": "பருவமழையின் காரணமாக பிரியாவுக்குத் தலைவலி.",
-					"te": "వర్షాకాల వర్షం వల్ల ప్రియకు తలనొప్పి.",
-					"kn": "ಮಾನ್ಸೂನ್ ಮಳೆಯಿಂದ ಪ್ರಿಯಾಗೆ ತಲೆನೋವು.",
-					"ml": "മൺസൂൺ മഴ കാരണം പ്രിയയ്ക്ക് തലവേദനയുണ്ട്.",
-					"or": "ମୌସୁମୀ ବର୍ଷା ଯୋଗୁଁ ପ୍ରିୟାର ମୁଣ୍ଡ ବିନ୍ଧୁଛି।",
-					"as": "বাৰিষাৰ বৰষুণৰ বাবে প্ৰিয়াৰ মূৰ বিষাইছে।"
+					"hi": "मानसून की बारिश के कारण मीरा के सिर में दर्द है।",
+					"en": "Meera has a headache because of the monsoon rain.",
+					"bn": "বর্ষার বৃষ্টির কারণে মীরার মাথা ব্যথা করছে.",
+					"mr": "पावसाळ्याच्या पावसामुळे मीराला डोकेदुखी झाली आहे.",
+					"gu": "ચોમાસાના વરસાદને કારણે મીરાને માથું દુખે છે.",
+					"pa": "ਮਾਨਸੂਨ ਦੀ ਬਾਰਿਸ਼ ਕਾਰਨ ਮੀਰਾ ਦੇ ਸਿਰ ਵਿੱਚ ਦਰਦ ਹੈ.",
+					"ta": "பருவமழையின் காரணமாக மீராவுக்குத் தலைவலி ஏற்பட்டுள்ளது.",
+					"te": "వర్షాకాల వర్షం వల్ల మీరాకు తలనొప్పి వచ్చింది.",
+					"kn": "ಮಾನ್ಸೂನ್ ಮಳೆಯಿಂದ ಮೀರಾಗೆ ತಲೆನೋವು ಬಂದಿದೆ.",
+					"ml": "മൺസൂൺ മഴ കാരണം മീരയ്ക്ക് തലവേദനയുണ്ട്.",
+					"or": "ମୌସୁମୀ ବର୍ଷା ଯୋଗୁଁ ମୀରାର ମୁଣ୍ଡ ବିନ୍ଧୁଛି.",
+					"as": "বাৰিষাৰ বৰষুণৰ বাবে মীৰাৰ মূৰ বিষাইছে."
 				}
 			},
 			"fauxAmi": false,
@@ -78,26 +79,27 @@
 				"ta": "முதுகு",
 				"te": "వీపు",
 				"kn": "ಬೆನ್ನು",
-				"ml": "മുതുക് / പുറം",
+				"ml": "മുതുക്",
 				"or": "ପିଠି",
 				"as": "পিঠি"
 			},
+			"forms": ["dos", "un dos", "au dos"],
 			"example": {
-				"french": "Après le long voyage en train, Arjun a mal au dos.",
-				"englishGloss": "After the long train journey, Arjun has a backache.",
+				"french": "Après le long voyage en train, Dev a mal au dos.",
+				"englishGloss": "After the long train journey, Dev has a backache.",
 				"glosses": {
-					"hi": "लंबी ट्रेन यात्रा के बाद अर्जुन की पीठ में दर्द है।",
-					"en": "After the long train journey, Arjun has a backache.",
-					"bn": "পিঠ",
-					"mr": "लांब रेल्वे प्रवासानंतर अर्जुनला पाठदुखी आहे.",
-					"gu": "લાંબી ટ્રેન મુસાફરી પછી અર્જુનને પીઠમાં દુખાવો છે.",
-					"pa": "ਲੰਬੀ ਟ੍ਰੇਨ ਯਾਤਰਾ ਤੋਂ ਬਾਅਦ ਅਰਜੁਨ ਦੀ ਪਿੱਠ ਵਿੱਚ ਦਰਦ ਹੈ।",
-					"ta": "நீண்ட ரயில் பயணத்திற்குப் பிறகு அர்ஜுனுக்கு முதுகுவலி.",
-					"te": "సుదీర్ఘ రైలు ప్రయాణం తర్వాత అర్జున్‌కు వీపు నొప్పి.",
-					"kn": "ದೀರ್ಘ ರೈಲು ಪ್ರಯಾಣದ ನಂತರ ಅರ್ಜುನ್‌ಗೆ ಬೆನ್ನುನೋವು.",
-					"ml": "നീണ്ട ട്രെയിൻ യാത്രയ്ക്ക് ശേഷം അർജുന് നടുവേദനയുണ്ട്.",
-					"or": "ଲମ୍ବା ଟ୍ରେନ ଯାତ୍ରା ପରେ ଅର୍ଜୁନର ପିଠି ବିନ୍ଧୁଛି।",
-					"as": "ৰেলৰ দীঘলীয়া যাত্ৰাৰ পিছত অৰ্জুনৰ পিঠি বিষাইছে।"
+					"hi": "लंबी ट्रेन यात्रा के बाद देव की पीठ में दर्द है।",
+					"en": "After the long train journey, Dev has a backache.",
+					"bn": "দীর্ঘ ট্রেন যাত্রার পর দেবের পিঠে ব্যথা করছে.",
+					"mr": "लांब रेल्वे प्रवासानंतर देवला पाठदुखी आहे.",
+					"gu": "લાંબી ટ્રેન મુસાફરી પછી દેવને પીઠમાં દુખાવો છે.",
+					"pa": "ਲੰਬੀ ਰੇਲ ਯਾਤਰਾ ਤੋਂ ਬਾਅਦ ਦੇਵ ਦੀ ਪਿੱਠ ਵਿੱਚ ਦਰਦ ਹੈ.",
+					"ta": "நீண்ட ரயில் பயணத்திற்குப் பிறகு தேவுக்கு முதுகுவலி உள்ளது.",
+					"te": "సుదీర్ఘ రైలు ప్రయాణం తర్వాత దేవ్‌కు వీపు నొప్పి ఉంది.",
+					"kn": "ದೀರ್ಘ ರೈಲು ಪ್ರಯಾಣದ ನಂತರ ದೇವ್‌ಗೆ ಬೆನ್ನುನೋವು ಇದೆ.",
+					"ml": "നീണ്ട ട്രെയിൻ യാത്രയ്ക്ക് ശേഷം ദേവിന് നടുവേദനയുണ്ട്.",
+					"or": "ଲମ୍ବା ଟ୍ରେନ ଯାତ୍ରା ପରେ ଦେବର ପିଠି ବିନ୍ଧୁଛି.",
+					"as": "দীঘল ৰেল যাত্ৰাৰ পিছত দেৱৰ পিঠি বিষাইছে."
 				}
 			},
 			"fauxAmi": false,
@@ -125,22 +127,23 @@
 				"or": "ଗଳା",
 				"as": "ডিঙি / কণ্ঠ"
 			},
+			"forms": ["gorge", "à la gorge"],
 			"example": {
 				"french": "J'ai mal à la gorge, alors je bois du haldi doodh chaud.",
 				"englishGloss": "I have a sore throat, so I drink warm turmeric milk (haldi doodh).",
 				"glosses": {
 					"hi": "मेरे गले में दर्द है, इसलिए मैं गरम हल्दी दूध पीता हूँ।",
 					"en": "I have a sore throat, so I drink warm turmeric milk (haldi doodh).",
-					"bn": "গলা",
-					"mr": "माझा घसा दुखतो, म्हणून मी गरम हळदीचे दूध पितो.",
+					"bn": "আমার গলায় ব্যথা, তাই আমি গরম হলুদ দুধ খাচ্ছি.",
+					"mr": "माझा घसा दुखतो आहे, म्हणून मी गरम हळदीचे दूध पितो.",
 					"gu": "મારું ગળું દુખે છે, તેથી હું ગરમ હળદરવાળું દૂધ પીઉં છું.",
-					"pa": "ਮੇਰੇ ਗਲੇ ਵਿੱਚ ਦਰਦ ਹੈ, ਇਸ ਲਈ ਮੈਂ ਗਰਮ ਹਲਦੀ ਵਾਲਾ ਦੁੱਧ ਪੀਂਦਾ ਹਾਂ।",
+					"pa": "ਮੇਰੇ ਗਲੇ ਵਿੱਚ ਦਰਦ ਹੈ, ਇਸ ਲਈ ਮੈਂ ਗਰਮ ਹਲਦੀ ਵਾਲਾ ਦੁੱਧ ਪੀਂਦਾ ਹਾਂ.",
 					"ta": "எனக்குத் தொண்டை வலிக்கிறது, அதனால் நான் சூடான மஞ்சள் பால் குடிக்கிறேன்.",
-					"te": "నాకు గొంతు నొప్పి, అందుకే నేను వేడి పసుపు పాలు తాగుతాను.",
-					"kn": "ನನಗೆ ಗಂಟಲು ನೋವು, ಆದ್ದರಿಂದ ನಾನು ಬಿಸಿ ಅರಿಶಿನ ಹಾಲು ಕುಡಿಯುತ್ತೇನೆ.",
-					"ml": "എനിക്ക് തൊണ്ടവേദനയുണ്ട്, അതുകൊണ്ട് ഞാൻ ചൂടുള്ള മഞ്ഞൾപ്പാൽ (ഹൽദി ദൂധ്) കുടിക്കുന്നു.",
-					"or": "ମୋ ଗଳା ବିନ୍ଧୁଛି, ତେଣୁ ମୁଁ ଗରମ ହଳଦୀ କ୍ଷୀର (ହଲଦି ଦୁଧ) ପିଏ।",
-					"as": "মোৰ ডিঙি বিষাইছে, সেয়েহে মই গৰম হালধি-গাখীৰ খাওঁ।"
+					"te": "నాకు గొంతు నొప్పిగా ఉంది, అందుకే వేడి పసుపు పాలు తాగుతున్నాను.",
+					"kn": "ನನಗೆ ಗಂಟಲು ನೋವಿದೆ, ಆದ್ದರಿಂದ ಬಿಸಿ ಅರಿಶಿನ ಹಾಲು ಕುಡಿಯುತ್ತೇನೆ.",
+					"ml": "എനിക്ക് തൊണ്ടവേദനയുണ്ട്, അതുകൊണ്ട് ഞാൻ ചൂടുള്ള മഞ്ഞൾപ്പാൽ കുടിക്കുന്നു.",
+					"or": "ମୋ ଗଳା ବିନ୍ଧୁଛି, ତେଣୁ ମୁଁ ଗରମ ହଳଦୀ କ୍ଷୀର ପିଉଛି.",
+					"as": "মোৰ ডিঙি বিষাইছে, সেয়েহে মই গৰম হালধি-গাখীৰ খাওঁ."
 				}
 			},
 			"fauxAmi": false,
@@ -168,22 +171,23 @@
 				"or": "ଦାନ୍ତ",
 				"as": "দাঁত"
 			},
+			"forms": ["une dent", "la dent", "dent", "dents", "aux dents"],
 			"example": {
 				"french": "Ananya a mal aux dents et va chez le dentiste.",
 				"englishGloss": "Ananya has a toothache and goes to the dentist.",
 				"glosses": {
 					"hi": "अनन्या के दाँत में दर्द है और वह दंत चिकित्सक के पास जाती है।",
 					"en": "Ananya has a toothache and goes to the dentist.",
-					"bn": "দাঁত",
+					"bn": "অনন্যার দাঁতে ব্যথা হচ্ছে এবং সে দাঁতের ডাক্তারের কাছে যাচ্ছে.",
 					"mr": "अनन्याला दातदुखी आहे आणि ती दंतवैद्याकडे जाते.",
 					"gu": "અનન્યાને દાંતમાં દુખાવો છે અને તે દંત ચિકિત્સક પાસે જાય છે.",
-					"pa": "ਅਨਨਿਆ ਦੇ ਦੰਦ ਵਿੱਚ ਦਰਦ ਹੈ ਅਤੇ ਉਹ ਦੰਦਾਂ ਦੇ ਡਾਕਟਰ ਕੋਲ ਜਾਂਦੀ ਹੈ।",
-					"ta": "அனன்யாவுக்குப் பல்வலி, அவள் பல் மருத்துவரிடம் செல்கிறாள்.",
-					"te": "అనన్యకు దంతనొప్పి, ఆమె దంతవైద్యుని వద్దకు వెళుతుంది.",
-					"kn": "ಅನನ್ಯಾಗೆ ಹಲ್ಲುನೋವು, ಅವಳು ದಂತವೈದ್ಯರ ಬಳಿ ಹೋಗುತ್ತಾಳೆ.",
+					"pa": "ਅਨਨਿਆ ਦੇ ਦੰਦ ਵਿੱਚ ਦਰਦ ਹੈ ਅਤੇ ਉਹ ਦੰਦਾਂ ਦੇ ਡਾਕਟਰ ਕੋਲ ਜਾਂਦੀ ਹੈ.",
+					"ta": "அனன்யாவுக்குப் பல்வலி, அதனால் அவள் பல் மருத்துவரிடம் செல்கிறாள்.",
+					"te": "అనన్యకు దంతనొప్పి ఉంది, ఆమె దంతవైద్యుని వద్దకు వెళుతోంది.",
+					"kn": "ಅನನ್ಯಾಗೆ ಹಲ್ಲುನೋವು ಇದೆ, ಅವಳು ದಂತವೈದ್ಯರ ಬಳಿ ಹೋಗುತ್ತಾಳೆ.",
 					"ml": "അനന്യയ്ക്ക് പല്ലുവേദനയുണ്ട്, അവൾ ദന്തഡോക്ടറുടെ അടുത്തേക്ക് പോകുന്നു.",
-					"or": "ଅନନ୍ୟାର ଦାନ୍ତ ବିନ୍ଧୁଛି ଏବଂ ସେ ଦନ୍ତ ଡାକ୍ତରଙ୍କ ପାଖକୁ ଯାଏ।",
-					"as": "অনন্যাৰ দাঁত বিষাইছে আৰু তেওঁ দন্ত চিকিৎসকৰ ওচৰলৈ যায়।"
+					"or": "ଅନନ୍ୟାର ଦାନ୍ତ ବିନ୍ଧୁଛି ଏବଂ ସେ ଦନ୍ତ ଡାକ୍ତରଙ୍କ ପାଖକୁ ଯାଏ.",
+					"as": "অনন্যাৰ দাঁত বিষাইছে আৰু তাই দন্ত চিকিৎসকৰ ওচৰলৈ গৈছে."
 				}
 			},
 			"fauxAmi": false,
@@ -195,38 +199,49 @@
 			"french": "avoir mal à",
 			"gender": "none",
 			"ipa": "a.vwaʁ mal a",
-			"hindiGloss": "दर्द होना (… में)",
+			"hindiGloss": "दर्द होना",
 			"englishGloss": "to have pain in (… hurts)",
 			"glosses": {
-				"hi": "दर्द होना (… में)",
+				"hi": "दर्द होना",
 				"en": "to have pain in (… hurts)",
-				"bn": "ব্যথা হওয়া (… তে)",
-				"mr": "दुखणे (… मध्ये)",
-				"gu": "દુખાવો થવો (… માં)",
-				"pa": "ਦਰਦ ਹੋਣਾ (… ਵਿੱਚ)",
-				"ta": "வலி இருத்தல் (… இல்)",
-				"te": "నొప్పి ఉండటం (… లో)",
-				"kn": "ನೋವು ಇರುವುದು (… ನಲ್ಲಿ)",
-				"ml": "വേദനയുണ്ടാകുക (… വേദനിക്കുന്നു)",
-				"or": "(କୌଣସି ଅଙ୍ଗରେ) ଯନ୍ତ୍ରଣା ହେବା (… ବିନ୍ଧୁଛି)",
-				"as": "বিষ থকা (… বিষাইছে)"
+				"bn": "ব্যথা হওয়া",
+				"mr": "दुखणे",
+				"gu": "દુખાવો થવો",
+				"pa": "ਦਰਦ ਹੋਣਾ",
+				"ta": "வலி ஏற்படுதல்",
+				"te": "నొప్పి ఉండటం",
+				"kn": "ನೋವು ಇರುವುದು",
+				"ml": "വേദനയുണ്ടാകുക",
+				"or": "ଯନ୍ତ୍ରଣା ହେବା",
+				"as": "বিষ হোৱা"
 			},
+			"forms": [
+				"ai mal à",
+				"as mal à",
+				"a mal à",
+				"avons mal à",
+				"avez mal à",
+				"ont mal à",
+				"mal au",
+				"mal à la",
+				"mal aux"
+			],
 			"example": {
 				"french": "Où as-tu mal ? J'ai mal au ventre depuis ce matin.",
 				"englishGloss": "Where does it hurt? I have had a stomachache since this morning.",
 				"glosses": {
-					"hi": "कहाँ दर्द है? आज सुबह से मेरे पेट में दर्द है।",
+					"hi": "तुम्हें कहाँ दर्द है? आज सुबह से मेरे पेट में दर्द है।",
 					"en": "Where does it hurt? I have had a stomachache since this morning.",
-					"bn": "ব্যথা হওয়া (… তে)",
-					"mr": "कुठे दुखतंय? आज सकाळपासून माझं पोट दुखतंय.",
-					"gu": "ક્યાં દુખે છે? આજે સવારથી મારું પેટ દુખે છે.",
-					"pa": "ਕਿੱਥੇ ਦਰਦ ਹੈ? ਅੱਜ ਸਵੇਰ ਤੋਂ ਮੇਰੇ ਪੇਟ ਵਿੱਚ ਦਰਦ ਹੈ।",
-					"ta": "எங்கே வலிக்கிறது? இன்று காலையிலிருந்து எனக்கு வயிற்று வலி.",
-					"te": "ఎక్కడ నొప్పి? ఈ ఉదయం నుండి నాకు కడుపు నొప్పి.",
-					"kn": "ಎಲ್ಲಿ ನೋವು? ಇಂದು ಬೆಳಿಗ್ಗೆಯಿಂದ ನನಗೆ ಹೊಟ್ಟೆ ನೋವು.",
+					"bn": "তোমার কোথায় ব্যথা হচ্ছে? আজ সকাল থেকে আমার পেটে ব্যথা.",
+					"mr": "तुला कुठे दुखते आहे? आज सकाळपासून माझे पोट दुखते आहे.",
+					"gu": "તને ક્યાં દુખે છે? આજે સવારથી મારું પેટ દુખે છે.",
+					"pa": "ਤੈਨੂੰ ਕਿੱਥੇ ਦਰਦ ਹੈ? ਅੱਜ ਸਵੇਰ ਤੋਂ ਮੇਰੇ ਪੇਟ ਵਿੱਚ ਦਰਦ ਹੈ.",
+					"ta": "உனக்கு எங்கே வலிக்கிறது? இன்று காலையிலிருந்து எனக்கு வயிற்று வலி.",
+					"te": "నీకు ఎక్కడ నొప్పిగా ఉంది? ఈ ఉదయం నుండి నాకు కడుపు నొప్పి.",
+					"kn": "ನಿನಗೆ ಎಲ್ಲಿ ನೋವಾಗುತ್ತಿದೆ? ಇಂದು ಬೆಳಿಗ್ಗೆಯಿಂದ ನನಗೆ ಹೊಟ್ಟೆ ನೋವು.",
 					"ml": "നിനക്ക് എവിടെയാണ് വേദന? ഇന്ന് രാവിലെ മുതൽ എനിക്ക് വയറുവേദനയുണ്ട്.",
-					"or": "ତୁମର କେଉଁଠି ବିନ୍ଧୁଛି? ଆଜି ସକାଳୁ ମୋ ପେଟ ବିନ୍ଧୁଛି।",
-					"as": "তোমাৰ ক'ত বিষাইছে? আজি ৰাতিপুৱাৰ পৰা মোৰ পেট বিষাইছে।"
+					"or": "ତୁମର କେଉଁଠି ବିନ୍ଧୁଛି? ଆଜି ସକାଳୁ ମୋ ପେଟ ବିନ୍ଧୁଛି.",
+					"as": "তোমাৰ ক'ত বিষাইছে? আজি ৰাতিপুৱাৰ পৰা মোৰ পেট বিষাইছে."
 				}
 			},
 			"fauxAmi": false,
@@ -238,13 +253,13 @@
 			"french": "le médecin",
 			"gender": "masculine",
 			"ipa": "lə med.sɛ̃",
-			"hindiGloss": "डॉक्टर",
+			"hindiGloss": "डॉक्टर / चिकित्सक",
 			"englishGloss": "the doctor",
 			"glosses": {
-				"hi": "डॉक्टर",
+				"hi": "डॉक्टर / चिकित्सक",
 				"en": "the doctor",
-				"bn": "ডাক্তার",
-				"mr": "डॉक्टर",
+				"bn": "ডাক্তার / চিকিৎসক",
+				"mr": "डॉक्टर / वैद्य",
 				"gu": "ડૉક્ટર",
 				"pa": "ਡਾਕਟਰ",
 				"ta": "மருத்துவர்",
@@ -254,22 +269,23 @@
 				"or": "ଡାକ୍ତର",
 				"as": "চিকিৎসক / ডাক্তৰ"
 			},
+			"forms": ["médecin", "médecins", "un médecin", "chez le médecin"],
 			"example": {
-				"french": "Le médecin dit : reposez-vous et buvez du haldi doodh.",
-				"englishGloss": "The doctor says: rest and drink turmeric milk.",
+				"french": "Le médecin conseille de se reposer et de boire une tisane chaude.",
+				"englishGloss": "The doctor advises resting and drinking a warm herbal tea.",
 				"glosses": {
-					"hi": "डॉक्टर कहते हैं: आराम करो और हल्दी दूध पियो।",
-					"en": "The doctor says: rest and drink turmeric milk.",
-					"bn": "ডাক্তার",
-					"mr": "डॉक्टर म्हणतात: विश्रांती घ्या आणि हळदीचे दूध प्या.",
-					"gu": "ડૉક્ટર કહે છે: આરામ કરો અને હળદરવાળું દૂધ પીઓ.",
-					"pa": "ਡਾਕਟਰ ਕਹਿੰਦੇ ਹਨ: ਆਰਾਮ ਕਰੋ ਅਤੇ ਹਲਦੀ ਵਾਲਾ ਦੁੱਧ ਪੀਓ।",
-					"ta": "மருத்துவர் கூறுகிறார்: ஓய்வெடுங்கள், மஞ்சள் பால் குடியுங்கள்.",
-					"te": "వైద్యుడు చెబుతాడు: విశ్రాంతి తీసుకోండి, పసుపు పాలు తాగండి.",
-					"kn": "ವೈದ್ಯರು ಹೇಳುತ್ತಾರೆ: ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ ಮತ್ತು ಅರಿಶಿನ ಹಾಲು ಕುಡಿಯಿರಿ.",
-					"ml": "ഡോക്ടർ പറയുന്നു: വിശ്രമിക്കൂ, മഞ്ഞൾപ്പാൽ കുടിക്കൂ.",
-					"or": "ଡାକ୍ତର କହନ୍ତି: ବିଶ୍ରାମ ନିଅନ୍ତୁ ଏବଂ ହଳଦୀ କ୍ଷୀର ପିଅନ୍ତୁ।",
-					"as": "চিকিৎসকে কয়: জিৰণি লওক আৰু হালধি-গাখীৰ খাওক।"
+					"hi": "डॉक्टर आराम करने और गरम हर्बल चाय पीने की सलाह देते हैं।",
+					"en": "The doctor advises resting and drinking a warm herbal tea.",
+					"bn": "ডাক্তার বিশ্রাম নিতে এবং গরম ভেষজ চা পান করার পরামর্শ দেন.",
+					"mr": "डॉक्टर विश्रांती घेण्याचा आणि गरम हर्बल चहा पिण्याचा सल्ला देतात.",
+					"gu": "ડૉક્ટર આરામ કરવાની અને ગરમ હર્બલ ચા પીવાની સલાહ આપે છે.",
+					"pa": "ਡਾਕਟਰ ਆਰਾਮ ਕਰਨ ਅਤੇ ਗਰਮ ਹਰਬਲ ਚਾਹ ਪੀਣ ਦੀ ਸਲਾਹ ਦਿੰਦੇ ਹਨ.",
+					"ta": "மருத்துவர் ஓய்வெடுக்கவும் சூடான மூலிகை தேநீர் குடிக்கவும் அறிவுறுத்துகிறார்.",
+					"te": "వైద్యుడు విశ్రాంతి తీసుకుని వేడి మూలికా టీ తాగమని సలహా ఇస్తారు.",
+					"kn": "ವೈದ್ಯರು ವಿಶ್ರಾಂತಿ ಪಡೆಯಲು ಮತ್ತು ಬಿಸಿ ಗಿಡಮೂಲಿಕೆ ಚಹಾ ಕುಡಿಯಲು ಸಲಹೆ ನೀಡುತ್ತಾರೆ.",
+					"ml": "ഡോക്ടർ വിശ്രമിക്കാനും ചൂടുള്ള ഔഷധച്ചായ കുടിക്കാനും നിർദ്ദേശിക്കുന്നു.",
+					"or": "ଡାକ୍ତର ବିଶ୍ରାମ ନେବାକୁ ଓ ଗରମ ହର୍ବାଲ ଚା ପିଇବାକୁ ପରାମର୍ଶ ଦିଅନ୍ତି.",
+					"as": "চিকিৎসকে জিৰণি ল'বলৈ আৰু গৰম বনৌষধি চাহ খাবলৈ পৰামৰ্শ দিয়ে."
 				}
 			},
 			"fauxAmi": false,
@@ -288,31 +304,32 @@
 				"en": "the pharmacy / chemist",
 				"bn": "ওষুধের দোকান",
 				"mr": "औषधालय",
-				"gu": "ફાર્મસી / દવાની દુકાન",
-				"pa": "ਫਾਰਮੇਸੀ / ਦਵਾਈ ਦੀ ਦੁਕਾਨ",
+				"gu": "દવાની દુકાન",
+				"pa": "ਦਵਾਈ ਦੀ ਦੁਕਾਨ",
 				"ta": "மருந்தகம்",
 				"te": "ఔషధ దుకాణం",
 				"kn": "ಔಷಧ ಅಂಗಡಿ",
-				"ml": "ഫാർമസി / മരുന്നുകട",
-				"or": "ଔଷଧ ଦୋକାନ / ଫାର୍ମାସି",
-				"as": "ঔষধৰ দোকান / ফাৰ্মেচী"
+				"ml": "മരുന്നുകട",
+				"or": "ଔଷଧ ଦୋକାନ",
+				"as": "ঔষধৰ দোকান"
 			},
+			"forms": ["pharmacie", "pharmacies", "une pharmacie", "à la pharmacie"],
 			"example": {
-				"french": "À la pharmacie de Mumbai, Priya achète un médicament contre la toux.",
-				"englishGloss": "At the pharmacy in Mumbai, Priya buys a medicine for the cough.",
+				"french": "À la pharmacie de Mumbai, Nisha achète un sirop contre la toux.",
+				"englishGloss": "At the pharmacy in Mumbai, Nisha buys cough syrup.",
 				"glosses": {
-					"hi": "मुंबई की फार्मेसी में प्रिया खांसी की दवा खरीदती है।",
-					"en": "At the pharmacy in Mumbai, Priya buys a medicine for the cough.",
-					"bn": "ওষুধের দোকান",
-					"mr": "मुंबईच्या औषधालयात प्रिया खोकल्याचे औषध विकत घेते.",
-					"gu": "મુંબઈની ફાર્મસીમાં પ્રિયા ઉધરસની દવા ખરીદે છે.",
-					"pa": "ਮੁੰਬਈ ਦੀ ਫਾਰਮੇਸੀ ਵਿੱਚ ਪ੍ਰਿਯਾ ਖਾਂਸੀ ਦੀ ਦਵਾਈ ਖਰੀਦਦੀ ਹੈ।",
-					"ta": "மும்பையின் மருந்தகத்தில் பிரியா இருமலுக்கான மருந்து வாங்குகிறாள்.",
-					"te": "ముంబైలోని ఔషధ దుకాణంలో ప్రియ దగ్గు మందు కొంటుంది.",
-					"kn": "ಮುಂಬೈನ ಔಷಧ ಅಂಗಡಿಯಲ್ಲಿ ಪ್ರಿಯಾ ಕೆಮ್ಮಿನ ಔಷಧ ಖರೀದಿಸುತ್ತಾಳೆ.",
-					"ml": "മുംബൈയിലെ ഫാർമസിയിൽ നിന്ന് പ്രിയ ചുമയ്ക്കുള്ള ഒരു മരുന്ന് വാങ്ങുന്നു.",
-					"or": "ମୁମ୍ବାଇର ଔଷଧ ଦୋକାନରେ ପ୍ରିୟା କାଶ ପାଇଁ ଗୋଟିଏ ଔଷଧ କିଣେ।",
-					"as": "মুম্বাইৰ ঔষধৰ দোকানত প্ৰিয়াই কাহৰ বাবে এবিধ ঔষধ কিনে।"
+					"hi": "मुंबई की फार्मेसी में निशा खांसी का सिरप खरीदती है।",
+					"en": "At the pharmacy in Mumbai, Nisha buys cough syrup.",
+					"bn": "মুম্বাইয়ের ওষুধের দোকানে নিশা কাশির সিরাপ কিনছে.",
+					"mr": "मुंबईतील औषधालयात निशा खोकल्याचे सिरप विकत घेते.",
+					"gu": "મુંબઈની દવાની દુકાને નિશા ઉધરસની દવા ખરીદે છે.",
+					"pa": "ਮੁੰਬਈ ਦੀ ਦਵਾਈ ਦੀ ਦੁਕਾਨ ਤੋਂ ਨਿਸ਼ਾ ਖਾਂਸੀ ਦਾ ਸਿਰਪ ਖਰੀਦਦੀ ਹੈ.",
+					"ta": "மும்பை மருந்தகத்தில் நிஷா இருமல் மருந்து வாங்குகிறாள்.",
+					"te": "ముంబైలోని ఔషధ దుకాణంలో నిషా దగ్గు సిరప్ కొంటుంది.",
+					"kn": "ಮುಂಬೈನ ಔಷಧ ಅಂಗಡಿಯಲ್ಲಿ ನಿಶಾ ಕೆಮ್ಮಿನ ಸಿರಪ್ ಖರೀದಿಸುತ್ತಾಳೆ.",
+					"ml": "മുംബൈയിലെ മരുന്നുകടയിൽ നിന്ന് നിഷ ചുമയ്ക്കുള്ള സിറപ്പ് വാങ്ങുന്നു.",
+					"or": "ମୁମ୍ବାଇର ଔଷଧ ଦୋକାନରେ ନିଶା କାଶ ସିରପ କିଣୁଛି.",
+					"as": "মুম্বাইৰ ঔষধৰ দোকানত নিশাই কাহৰ চিৰাপ কিনিছে."
 				}
 			},
 			"fauxAmi": false,
@@ -324,43 +341,308 @@
 			"french": "devoir",
 			"gender": "none",
 			"ipa": "də.vwaʁ",
-			"hindiGloss": "…ना चाहिए / ज़रूरी होना",
-			"englishGloss": "must / to have to (devoir + infinitive)",
+			"hindiGloss": "करना चाहिए / ज़रूरी होना",
+			"englishGloss": "must / to have to",
 			"glosses": {
-				"hi": "…ना चाहिए / ज़रूरी होना",
-				"en": "must / to have to (devoir + infinitive)",
+				"hi": "करना चाहिए / ज़रूरी होना",
+				"en": "must / to have to",
 				"bn": "উচিত / করতে হবে",
 				"mr": "पाहिजे / करावे लागणे",
 				"gu": "જોઈએ / કરવું પડે",
 				"pa": "ਚਾਹੀਦਾ ਹੈ / ਕਰਨਾ ਪੈਣਾ",
-				"ta": "வேண்டும் (செய்ய வேண்டும்)",
+				"ta": "செய்ய வேண்டும்",
 				"te": "చేయాలి / తప్పనిసరి",
 				"kn": "ಮಾಡಬೇಕು / ಅಗತ್ಯ",
-				"ml": "വേണം / ചെയ്യേണ്ടിവരിക (devoir + ക്രിയാരൂപം)",
-				"or": "କରିବାକୁ ପଡ଼ିବା / ବାଧ୍ୟ ହେବା (devoir + ଅସମାପିକା କ୍ରିୟା)",
-				"as": "লাগিব / বাধ্য হোৱা (devoir + ক্ৰিয়াৰ মূল ৰূপ)"
+				"ml": "വേണം / ചെയ്യേണ്ടിവരിക",
+				"or": "କରିବାକୁ ପଡ଼ିବା / ଉଚିତ",
+				"as": "কৰিব লগা হোৱা / উচিত"
 			},
+			"forms": ["dois", "doit", "devons", "devez", "doivent", "dû", "devais", "devrait"],
 			"example": {
 				"french": "Tu as de la fièvre ; tu dois boire beaucoup d'eau.",
 				"englishGloss": "You have a fever; you must drink a lot of water.",
 				"glosses": {
 					"hi": "तुम्हें बुखार है; तुम्हें बहुत पानी पीना चाहिए।",
 					"en": "You have a fever; you must drink a lot of water.",
-					"bn": "উচিত / করতে হবে",
-					"mr": "तुला ताप आहे; तू खूप पाणी प्यायला हवं.",
+					"bn": "তোমার জ্বর হয়েছে; তোমাকে প্রচুর জল পান করতে হবে.",
+					"mr": "तुला ताप आहे; तू खूप पाणी प्यायला हवे.",
 					"gu": "તને તાવ છે; તારે ઘણું પાણી પીવું જોઈએ.",
-					"pa": "ਤੈਨੂੰ ਬੁਖ਼ਾਰ ਹੈ; ਤੈਨੂੰ ਬਹੁਤ ਪਾਣੀ ਪੀਣਾ ਚਾਹੀਦਾ ਹੈ।",
-					"ta": "உனக்குக் காய்ச்சல்; நீ நிறைய தண்ணீர் குடிக்க வேண்டும்.",
+					"pa": "ਤੈਨੂੰ ਬੁਖ਼ਾਰ ਹੈ; ਤੈਨੂੰ ਬਹੁਤ ਪਾਣੀ ਪੀਣਾ ਚਾਹੀਦਾ ਹੈ.",
+					"ta": "உனக்குக் காய்ச்சல் உள்ளது; நீ நிறைய தண்ணீர் குடிக்க வேண்டும்.",
 					"te": "నీకు జ్వరం ఉంది; నువ్వు చాలా నీరు తాగాలి.",
 					"kn": "ನಿನಗೆ ಜ್ವರವಿದೆ; ನೀನು ಸಾಕಷ್ಟು ನೀರು ಕುಡಿಯಬೇಕು.",
 					"ml": "നിനക്ക് പനിയുണ്ട്; നീ ധാരാളം വെള്ളം കുടിക്കണം.",
-					"or": "ତୁମର ଜ୍ୱର ହୋଇଛି; ତୁମକୁ ବହୁତ ପାଣି ପିଇବାକୁ ପଡ଼ିବ।",
-					"as": "তোমাৰ জ্বৰ হৈছে; তুমি বহুত পানী খাব লাগিব।"
+					"or": "ତୁମର ଜ୍ୱର ହୋଇଛି; ତୁମକୁ ବହୁତ ପାଣି ପିଇବାକୁ ପଡ଼ିବ.",
+					"as": "তোমাৰ জ্বৰ হৈছে; তুমি বহুত পানী খাব লাগিব."
 				}
 			},
 			"fauxAmi": false,
 			"cefrLevel": "A2",
 			"skills": ["writing", "spokenProduction"]
+		},
+		{
+			"id": "a2-he-ventre",
+			"french": "le ventre",
+			"gender": "masculine",
+			"ipa": "lə vɑ̃tʁ",
+			"hindiGloss": "पेट",
+			"englishGloss": "the stomach / belly",
+			"glosses": {
+				"hi": "पेट",
+				"en": "the stomach / belly",
+				"bn": "পেট",
+				"mr": "पोट",
+				"gu": "પેટ",
+				"pa": "ਪੇਟ",
+				"ta": "வயிறு",
+				"te": "కడుపు",
+				"kn": "ಹೊಟ್ಟೆ",
+				"ml": "വയറ്",
+				"or": "ପେଟ",
+				"as": "পেট"
+			},
+			"forms": ["ventre", "un ventre", "au ventre"],
+			"example": {
+				"french": "Karthik a mal au ventre après un repas trop épicé.",
+				"englishGloss": "Karthik has a stomachache after an overly spicy meal.",
+				"glosses": {
+					"hi": "बहुत मसालेदार खाना खाने के बाद कार्तिक के पेट में दर्द है।",
+					"en": "Karthik has a stomachache after an overly spicy meal.",
+					"bn": "অতিরিক্ত মশলাদার খাবার খাওয়ার পর কার্তিকের পেটে ব্যথা করছে.",
+					"mr": "अति तिखट जेवणानंतर कार्तिकचे पोट दुखते आहे.",
+					"gu": "વધારે મસાલેદાર ભોજન પછી કાર્તિકને પેટમાં દુખાવો છે.",
+					"pa": "ਬਹੁਤ ਮਸਾਲੇਦਾਰ ਖਾਣਾ ਖਾਣ ਤੋਂ ਬਾਅਦ ਕਾਰਤਿਕ ਦੇ ਪੇਟ ਵਿੱਚ ਦਰਦ ਹੈ.",
+					"ta": "அதிக காரமான உணவுக்குப் பிறகு கார்த்திக்குக்கு வயிற்றுவலி.",
+					"te": "ఎక్కువ మసాలా భోజనం తర్వాత కార్తీక్‌కు కడుపు నొప్పి.",
+					"kn": "ಅತಿ ಖಾರದ ಊಟದ ನಂತರ ಕಾರ್ತಿಕ್‌ಗೆ ಹೊಟ್ಟೆ ನೋವು ಬಂದಿದೆ.",
+					"ml": "അമിതമായി എരിവുള്ള ഭക്ഷണം കഴിച്ചതിന് ശേഷം കാർത്തിക്കിന് വയറുവേദനയുണ്ട്.",
+					"or": "ଅଧିକ ମସଲାଯୁକ୍ତ ଖାଦ୍ୟ ଖାଇବା ପରେ କାର୍ତ୍ତିକର ପେଟ ବିନ୍ଧୁଛି.",
+					"as": "বেছি মচলাযুক্ত খাদ্য খোৱাৰ পিছত কাৰ্তিকৰ পেট বিষাইছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "spokenInteraction"]
+		},
+		{
+			"id": "a2-he-fievre",
+			"french": "la fièvre",
+			"gender": "feminine",
+			"ipa": "la fjɛvʁ",
+			"hindiGloss": "बुख़ार",
+			"englishGloss": "the fever",
+			"glosses": {
+				"hi": "बुख़ार",
+				"en": "the fever",
+				"bn": "জ্বর",
+				"mr": "ताप",
+				"gu": "તાવ",
+				"pa": "ਬੁਖ਼ਾਰ",
+				"ta": "காய்ச்சல்",
+				"te": "జ్వరం",
+				"kn": "ಜ್ವರ",
+				"ml": "പനി",
+				"or": "ଜ୍ୱର",
+				"as": "জ্বৰ"
+			},
+			"forms": ["fièvre", "une fièvre", "de la fièvre"],
+			"example": {
+				"french": "Kavya a de la fièvre et reste à la maison aujourd'hui.",
+				"englishGloss": "Kavya has a fever and is staying at home today.",
+				"glosses": {
+					"hi": "काव्या को बुखार है और वह आज घर पर ही रुक रही है।",
+					"en": "Kavya has a fever and is staying at home today.",
+					"bn": "কাব্যার জ্বর হয়েছে এবং সে আজ বাড়িতেই থাকছে.",
+					"mr": "काव्याला ताप आहे आणि ती आज घरीच थांबली आहे.",
+					"gu": "કાવ્યાને તાવ છે અને તે આજે ઘરે જ રોકાઈ છે.",
+					"pa": "ਕਾਵਿਆ ਨੂੰ ਬੁਖ਼ਾਰ ਹੈ ਅਤੇ ਉਹ ਅੱਜ ਘਰ ਹੀ ਰਹਿ ਰਹੀ ਹੈ.",
+					"ta": "காவ்யாவுக்குக் காய்ச்சல், அதனால் இன்று வீட்டிலேயே இருக்கிறாள்.",
+					"te": "కావ్యకు జ్వరం ఉంది, అందుకే ఈరోజు ఇంట్లోనే ఉంది.",
+					"kn": "ಕಾವ್ಯಾಗೆ ಜ್ವರವಿದೆ, ಅವಳು ಇಂದು ಮನೆಯಲ್ಲೇ ಇದ್ದಾಳೆ.",
+					"ml": "കാവ്യയ്ക്ക് പനിയാണ്, അതിനാൽ ഇന്ന് വീട്ടിൽ തന്നെ കഴിയുന്നു.",
+					"or": "କାବ୍ୟାର ଜ୍ୱର ହୋଇଛି ଓ ସେ ଆଜି ଘରେ ଅଛି.",
+					"as": "কাব্যাৰ জ্বৰ হৈছে আৰু তাই আজি ঘৰতে আছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "spokenProduction"]
+		},
+		{
+			"id": "a2-he-rhume",
+			"french": "un rhume",
+			"gender": "masculine",
+			"ipa": "ɛ̃ ʁym",
+			"hindiGloss": "ज़ुकाम / सर्दी",
+			"englishGloss": "a cold",
+			"glosses": {
+				"hi": "ज़ुकाम / सर्दी",
+				"en": "a cold",
+				"bn": "সর্দি",
+				"mr": "सर्दी",
+				"gu": "શરદી",
+				"pa": "ਜ਼ੁਕਾਮ",
+				"ta": "சளி",
+				"te": "జలుబు",
+				"kn": "ಶೀತ",
+				"ml": "ജലദോഷം",
+				"or": "ଥଣ୍ଡା / ସର୍ଦ୍ଦି",
+				"as": "চৰ্দি"
+			},
+			"forms": ["rhume", "le rhume", "rhumes", "enrhumé"],
+			"example": {
+				"french": "Siddharth a attrapé un rhume à cause du temps froid.",
+				"englishGloss": "Siddharth caught a cold because of the cold weather.",
+				"glosses": {
+					"hi": "ठंडे मौसम की वजह से सिद्धार्थ को जुकाम हो गया।",
+					"en": "Siddharth caught a cold because of the cold weather.",
+					"bn": "ঠান্ডা আবহাওয়ার কারণে সিদ্ধার্থের সর্দি লেগেছে.",
+					"mr": "थंड हवामानामुळे सिद्धार्थला सर्दी झाली आहे.",
+					"gu": "ઠંડા હવામાનને કારણે સિદ્ધાર્થને શરદી થઈ છે.",
+					"pa": "ਠੰਡੇ ਮੌਸਮ ਕਰਕੇ ਸਿਧਾਰਥ ਨੂੰ ਜ਼ੁਕਾਮ ਹੋ ਗਿਆ ਹੈ.",
+					"ta": "குளிரான வானிலை காரணமாக சித்தார்த்துக்குச் சளி பிடித்துள்ளது.",
+					"te": "చల్లని వాతావరణం వల్ల సిద్ధార్థ్‌కు జలుబు చేసింది.",
+					"kn": "ತಂಪಾದ ಹವಾಮಾನದಿಂದ ಸಿದ್ಧಾರ್ಥ್‌ಗೆ ಶೀತವಾಗಿದೆ.",
+					"ml": "തണുത്ത കാലാവസ്ഥ കാരണം സിദ്ധാർത്ഥിന് ജലദോഷം പിടിച്ചു.",
+					"or": "ଥଣ୍ଡା ପାଗ ଯୋଗୁଁ ସିଦ୍ଧାର୍ଥଙ୍କୁ ସର୍ଦ୍ଦି ହୋଇଛି.",
+					"as": "ঠাণ্ডা বতৰৰ বাবে সিদ্ধাৰ্থৰ চৰ্দি লাগিছে."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["listening", "spokenProduction"]
+		},
+		{
+			"id": "a2-he-toux",
+			"french": "la toux",
+			"gender": "feminine",
+			"ipa": "la tu",
+			"hindiGloss": "खाँसी",
+			"englishGloss": "the cough",
+			"glosses": {
+				"hi": "खाँसी",
+				"en": "the cough",
+				"bn": "কাশি",
+				"mr": "खोकला",
+				"gu": "ઉધરસ",
+				"pa": "ਖੰਘ",
+				"ta": "இருமல்",
+				"te": "దగ్గు",
+				"kn": "ಕೆಮ್ಮು",
+				"ml": "ചുമ",
+				"or": "କାଶ",
+				"as": "কাহ"
+			},
+			"forms": ["toux", "une toux", "tousser", "je tousse"],
+			"example": {
+				"french": "Ce sirop calme bien la toux sèche pendant la nuit.",
+				"englishGloss": "This syrup soothes a dry cough well during the night.",
+				"glosses": {
+					"hi": "यह सिरप रात में सूखी खाँसी को अच्छी तरह शांत करता है।",
+					"en": "This syrup soothes a dry cough well during the night.",
+					"bn": "এই সিরাপটি রাতে শুকনো কাশি ভালোভাবে কমায়.",
+					"mr": "हे सिरप रात्रीच्या वेळी कोरडा खोकला चांगला कमी करते.",
+					"gu": "આ સિરપ રાત્રે સૂકી ઉધરસને સારી રીતે શાંત કરે છે.",
+					"pa": "ਇਹ ਸਿਰਪ ਰਾਤ ਨੂੰ ਸੁੱਕੀ ਖੰਘ ਨੂੰ ਚੰਗੀ ਤਰ੍ਹਾਂ ਘੱਟ ਕਰਦਾ ਹੈ.",
+					"ta": "இந்த மருந்து இரவில் வறட்டு இருமலை நன்றாகக் குறைக்கிறது.",
+					"te": "ఈ సిరప్ రాత్రిపూట పొడి దగ్గును బాగా తగ్గిస్తుంది.",
+					"kn": "ಈ ಸಿರಪ್ ರಾತ್ರಿಯಲ್ಲಿ ಒಣ ಕೆಮ್ಮನ್ನು ಚೆನ್ನಾಗಿ ಕಡಿಮೆ ಮಾಡುತ್ತದೆ.",
+					"ml": "ഈ സിറപ്പ് രാത്രിയിൽ വരണ്ട ചുമ നന്നായി ശമിപ്പിക്കുന്നു.",
+					"or": "ଏହି ସିରପ ରାତିରେ ଶୁଖିଲା କାଶକୁ ଭଲ ଭାବେ କମାଏ.",
+					"as": "এই চিৰাপে ৰাতি শুকান কাহ ভালদৰে কমায়."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "listening"]
+		},
+		{
+			"id": "a2-he-medicament",
+			"french": "le médicament",
+			"gender": "masculine",
+			"ipa": "lə me.di.ka.mɑ̃",
+			"hindiGloss": "दवा / औषधि",
+			"englishGloss": "the medicine / medication",
+			"glosses": {
+				"hi": "दवा / औषधि",
+				"en": "the medicine / medication",
+				"bn": "ওষুধ",
+				"mr": "औषध",
+				"gu": "દવા",
+				"pa": "ਦਵਾਈ",
+				"ta": "மருந்து",
+				"te": "మందు",
+				"kn": "ಔಷಧಿ",
+				"ml": "മരുന്ന്",
+				"or": "ଔଷଧ",
+				"as": "ঔষধ"
+			},
+			"forms": ["médicament", "médicaments", "un médicament", "des médicaments"],
+			"example": {
+				"french": "Prenez ce médicament après le dîner pendant trois jours.",
+				"englishGloss": "Take this medicine after dinner for three days.",
+				"glosses": {
+					"hi": "तीन दिन तक रात के खाने के बाद यह दवा लें।",
+					"en": "Take this medicine after dinner for three days.",
+					"bn": "তিন দিন রাতের খাবারের পর এই ওষুধটি খান.",
+					"mr": "तीन दिवस रात्रीच्या जेवणानंतर हे औषध घ्या.",
+					"gu": "ત્રણ દિવસ સુધી રાતના ભોજન પછી આ દવા લો.",
+					"pa": "ਤਿੰਨ ਦਿਨ ਰਾਤ ਦੇ ਖਾਣੇ ਤੋਂ ਬਾਅਦ ਇਹ ਦਵਾਈ ਲਓ.",
+					"ta": "மூன்று நாட்களுக்கு இரவு உணவுக்குப் பிறகு இந்த மருந்தைச் சாப்பிடுங்கள்.",
+					"te": "మూడు రోజుల పాటు రాత్రి భోజనం తర్వాత ఈ మందు తీసుకోండి.",
+					"kn": "ಮೂರು ದಿನಗಳ ಕಾಲ ರಾತ್ರಿ ಊಟದ ನಂತರ ಈ ಔಷಧಿಯನ್ನು ತೆಗೆದುಕೊಳ್ಳಿ.",
+					"ml": "മൂന്ന് ദിവസം രാത്രി ഭക്ഷണത്തിന് ശേഷം ഈ മരുന്ന് കഴിക്കൂ.",
+					"or": "ତିନି ଦିନ ରାତି ଖାଇବା ପରେ ଏହି ଔଷଧ ଖାଆନ୍ତୁ.",
+					"as": "তিনিদিন ৰাতিৰ আহাৰৰ পিছত এই ঔষধটো খাব."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["reading", "writing"]
+		},
+		{
+			"id": "a2-he-reposer",
+			"french": "se reposer",
+			"gender": "none",
+			"ipa": "sə ʁə.po.ze",
+			"hindiGloss": "आराम करना",
+			"englishGloss": "to rest",
+			"glosses": {
+				"hi": "आराम करना",
+				"en": "to rest",
+				"bn": "বিশ্রাম নেওয়া",
+				"mr": "विश्रांती घेणे",
+				"gu": "આરામ કરવો",
+				"pa": "ਆਰਾਮ ਕਰਨਾ",
+				"ta": "ஓய்வெடுத்தல்",
+				"te": "విశ్రాంతి తీసుకోవడం",
+				"kn": "ವಿಶ್ರಾಂತಿ ಪಡೆಯುವುದು",
+				"ml": "വിശ്രമിക്കുക",
+				"or": "ବିଶ୍ରାମ ନେବା",
+				"as": "জিৰণি লোৱা"
+			},
+			"forms": ["me repose", "te reposes", "se repose", "nous reposons", "reposez-vous", "reposé"],
+			"example": {
+				"french": "Il faut se reposer au calme quand on est fatigué.",
+				"englishGloss": "You need to rest quietly when you are tired.",
+				"glosses": {
+					"hi": "जब आप थके हों तो शांति से आराम करना चाहिए।",
+					"en": "You need to rest quietly when you are tired.",
+					"bn": "ক্লান্ত থাকলে শান্ত হয়ে বিশ্রাম নেওয়া উচিত.",
+					"mr": "थकवा आल्यावर शांतपणे विश्रांती घ्यावी.",
+					"gu": "થાક લાગ્યો હોય ત્યારે શાંતિથી આરામ કરવો જોઈએ.",
+					"pa": "ਥੱਕੇ ਹੋਣ ਵੇਲੇ ਸ਼ਾਂਤੀ ਨਾਲ ਆਰਾਮ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ.",
+					"ta": "சோர்வாக இருக்கும்போது அமைதியாக ஓய்வெடுக்க வேண்டும்.",
+					"te": "అలసిపోయినప్పుడు ప్రశాంతంగా విశ్రాంతి తీసుకోవాలి.",
+					"kn": "ದಣಿದಾಗ ಶಾಂತವಾಗಿ ವಿಶ್ರಾಂತಿ ಪಡೆಯಬೇಕು.",
+					"ml": "ക്ഷീണമുണ്ടാകുമ്പോൾ ശാന്തമായി വിശ്രമിക്കണം.",
+					"or": "କ୍ଲାନ୍ତ ଲାଗିଲେ ଶାନ୍ତ ଭାବେ ବିଶ୍ରାମ ନେବା ଉଚିତ.",
+					"as": "ভাগৰ লাগিলে শান্তিৰে জিৰণি লোৱা উচিত."
+				}
+			},
+			"fauxAmi": false,
+			"cefrLevel": "A2",
+			"skills": ["spokenProduction", "listening"]
 		}
 	],
 	"exercises": [
@@ -368,19 +650,19 @@
 			"type": "cloze",
 			"id": "a2-u9-ex1",
 			"cardId": "a2-he-tete",
-			"hint": "tête is feminine → à + la.",
-			"coachNote": "Describe symptoms, name body parts and give simple advice. (A2: can describe symptoms and follow or give simple health advice.)",
-			"text": "Priya a mal {{}} tête à cause de la mousson.",
+			"hint": "tête is feminine singular, so à + la stays two words.",
+			"coachNote": "Notice how « avoir mal à » keeps « à la » before feminine singular nouns like « tête » and « gorge ».",
+			"text": "Meera a mal {{}} tête à cause de la mousson.",
 			"answer": "à la",
-			"accept": ["a la"]
+			"accept": ["à la", "a la"]
 		},
 		{
 			"type": "mcq",
 			"id": "a2-u9-ex2",
 			"cardId": "a2-he-mal",
-			"hint": "French HAS the pain: avoir + mal à.",
-			"coachNote": "Describe symptoms, name body parts and give simple advice. (A2: can describe symptoms and follow or give simple health advice.)",
-			"prompt": "How do you say “my head hurts” in French?",
+			"hint": "French uses « avoir » (to have) for pain, never « être ».",
+			"coachNote": "Avoid translating \"my head hurts\" word for word; French anchors the pain to the person with « j'ai mal à ».",
+			"prompt": "How do you say \"my head hurts\" in French?",
 			"options": [
 				"J'ai mal à la tête",
 				"Ma tête est mal",
@@ -388,14 +670,14 @@
 				"J'ai la tête mal"
 			],
 			"answerIndex": 0,
-			"explanation": "French uses avoir mal à: J'ai mal à la tête = literally “I have pain to the head”."
+			"explanation": "French uses avoir mal à: J'ai mal à la tête literally means \"I have pain to the head\"."
 		},
 		{
 			"type": "conjugation",
 			"id": "a2-u9-ex3",
 			"cardId": "a2-he-devoir",
-			"hint": "devoir, tu form (advice).",
-			"coachNote": "Describe symptoms, name body parts and give simple advice. (A2: can describe symptoms and follow or give simple health advice.)",
+			"hint": "Present tense of « devoir » with « tu » ends in -s.",
+			"coachNote": "« Devoir » is irregular: je dois, tu dois, il/elle doit, nous devons, vous devez, ils/elles doivent.",
 			"verb": "devoir",
 			"pronoun": "tu",
 			"prompt": "Advice: « Tu ___ te reposer aujourd'hui. » (devoir)",
@@ -406,19 +688,19 @@
 			"type": "translation",
 			"id": "a2-u9-ex4",
 			"cardId": "a2-he-dos",
-			"hint": "dos is masculine → à + le = au.",
-			"coachNote": "Describe symptoms, name body parts and give simple advice. (A2: can describe symptoms and follow or give simple health advice.)",
+			"hint": "dos is masculine, so à + le contracts to « au ».",
+			"coachNote": "Remember the contraction à + le -> au; never write « à le dos » in French.",
 			"prompt": "I have a backache.",
 			"direction": "en-fr",
 			"answer": "J'ai mal au dos",
-			"accept": ["j'ai mal au dos", "jai mal au dos"]
+			"accept": ["j'ai mal au dos", "jai mal au dos", "j'ai mal au dos.", "jai mal au dos."]
 		},
 		{
 			"type": "matching",
 			"id": "a2-u9-ex5",
-			"hint": "Match each body part to English.",
-			"coachNote": "Describe symptoms, name body parts and give simple advice. (A2: can describe symptoms and follow or give simple health advice.)",
-			"prompt": "Match each body part to its English meaning.",
+			"hint": "Pay attention to the article (le, la, les) with each body part.",
+			"coachNote": "Learning each noun with its article helps you pick « au », « à la », or « aux » automatically later.",
+			"prompt": "Match each French health word to its English meaning.",
 			"pairs": [
 				{
 					"left": "la tête",
@@ -435,6 +717,14 @@
 				{
 					"left": "les dents",
 					"right": "the teeth"
+				},
+				{
+					"left": "le ventre",
+					"right": "the stomach"
+				},
+				{
+					"left": "la fièvre",
+					"right": "the fever"
 				}
 			]
 		},
@@ -442,9 +732,9 @@
 			"type": "cloze",
 			"id": "a2-u9-ex6",
 			"cardId": "a2-he-dos",
-			"hint": "à + le dos → contracts to one word.",
-			"coachNote": "Describe symptoms, name body parts and give simple advice. (A2: can describe symptoms and follow or give simple health advice.)",
-			"text": "Arjun a mal {{}} dos après le long voyage en train.",
+			"hint": "Combine à + le before the masculine noun « dos ».",
+			"coachNote": "Check gender before filling the blank: « dos » and « ventre » are masculine, so both take « au ».",
+			"text": "Dev a mal {{}} dos après le long voyage en train.",
 			"answer": "au",
 			"accept": ["au"]
 		},
@@ -452,9 +742,9 @@
 			"type": "mcq",
 			"id": "a2-u9-ex7",
 			"cardId": "a2-he-medecin",
-			"hint": "Advice in the imperative: buvez, reposez-vous, prenez.",
-			"coachNote": "Describe symptoms, name body parts and give simple advice. (A2: can describe symptoms and follow or give simple health advice.)",
-			"prompt": "The doctor advises « drink turmeric milk ». Which is the correct imperative?",
+			"hint": "A direct polite command drops the subject pronoun « vous ».",
+			"coachNote": "The polite imperative of « boire » is « buvez » — keep it crisp with no « vous » in front.",
+			"prompt": "The doctor advises \"drink turmeric milk\". Which is the correct imperative?",
 			"options": [
 				"Buvez du haldi doodh",
 				"Vous buvez du haldi doodh ?",
@@ -462,22 +752,110 @@
 				"Je bois du haldi doodh"
 			],
 			"answerIndex": 0,
-			"explanation": "Advice uses the imperative: buvez (drink), reposez-vous (rest), prenez (take) — no subject pronoun."
+			"explanation": "Advice in the polite imperative drops the subject pronoun: buvez (drink), reposez-vous (rest), prenez (take)."
 		},
 		{
 			"type": "translation",
 			"id": "a2-u9-ex8",
 			"cardId": "a2-he-pharmacie",
-			"hint": "devoir + infinitive; pharmacie is feminine (à la).",
-			"coachNote": "Describe symptoms, name body parts and give simple advice. (A2: can describe symptoms and follow or give simple health advice.)",
+			"hint": "« dois » expresses obligation and « pharmacie » means chemist or pharmacy.",
+			"coachNote": "After « devoir », keep the second verb in the infinitive (« aller »).",
 			"prompt": "Tu dois aller à la pharmacie.",
 			"direction": "fr-en",
 			"answer": "You must go to the pharmacy.",
 			"accept": [
 				"you must go to the pharmacy",
+				"you must go to the pharmacy.",
 				"you have to go to the pharmacy",
-				"you must go to the chemist"
+				"you have to go to the pharmacy.",
+				"you must go to the chemist",
+				"you have to go to the chemist"
 			]
+		},
+		{
+			"type": "gender",
+			"id": "a2-u9-ex9",
+			"cardId": "a2-he-fievre",
+			"hint": "Think of the phrase « avoir de la fièvre ».",
+			"coachNote": "The partitive « de la » before « fièvre » signals that the noun is feminine singular.",
+			"noun": "fièvre",
+			"answer": "feminine",
+			"articleStyle": "indefinite"
+		},
+		{
+			"type": "reorder",
+			"id": "a2-u9-ex10",
+			"cardId": "a2-he-medicament",
+			"hint": "Start with the subject + modal verb « dois » + infinitive « prendre ».",
+			"coachNote": "Time expressions like « matin et soir » fit naturally at the end of a French advice sentence.",
+			"prompt": "Build: \"You must take this medicine morning and evening.\"",
+			"words": ["Tu", "dois", "prendre", "ce", "médicament", "matin", "et", "soir"]
+		},
+		{
+			"type": "dictation",
+			"id": "a2-u9-ex11",
+			"cardId": "a2-he-rhume",
+			"hint": "Watch the silent h in « rhume » and « hier », plus the grave accent in « fièvre ».",
+			"coachNote": "Both « rhume » and « hier » begin with a silent letter or aspirated feel in writing; link « de la » smoothly before « fièvre ».",
+			"audioText": "J'ai un rhume et de la fièvre depuis hier.",
+			"answer": "J'ai un rhume et de la fièvre depuis hier.",
+			"accept": [
+				"J'ai un rhume et de la fièvre depuis hier.",
+				"J'ai un rhume et de la fièvre depuis hier",
+				"j'ai un rhume et de la fievre depuis hier",
+				"j'ai un rhume et de la fievre depuis hier.",
+				"jai un rhume et de la fievre depuis hier"
+			]
+		},
+		{
+			"type": "listening",
+			"id": "a2-u9-ex12",
+			"cardId": "a2-he-toux",
+			"hint": "Listen for the verb « tousse » (I cough) and the sore body part after « mal à la ».",
+			"coachNote": "Notice the vowel contrast between « tousse » (/tus/) and « beaucoup » (/bo.ku/), both carrying a pure /u/ sound.",
+			"audioText": "Bonjour docteur, je tousse beaucoup et j'ai mal à la gorge.",
+			"answer": "Bonjour docteur, je tousse beaucoup et j'ai mal à la gorge",
+			"accept": [
+				"Bonjour docteur, je tousse beaucoup et j'ai mal à la gorge.",
+				"Bonjour docteur, je tousse beaucoup et j'ai mal à la gorge",
+				"bonjour docteur je tousse beaucoup et j'ai mal a la gorge",
+				"bonjour docteur je tousse beaucoup et j'ai mal a la gorge.",
+				"bonjour docteur, je tousse beaucoup et jai mal a la gorge"
+			]
+		},
+		{
+			"type": "reading",
+			"id": "a2-u9-ex13",
+			"cardId": "a2-he-reposer",
+			"hint": "Scan the doctor's reply for the symptoms mentioned and the instruction about rest.",
+			"coachNote": "Read the whole short dialogue once for the problem, then locate exact phrases for each question.",
+			"passage": "— Bonjour docteur, j'ai mal au ventre depuis hier soir et je suis très fatigué.\n— Avez-vous de la fièvre ?\n— Non, pas de fièvre, mais j'ai un peu mal à la tête.\n— D'accord. Prenez ce médicament deux fois par jour après le repas, buvez beaucoup d'eau et reposez-vous pendant deux jours.",
+			"questions": [
+				{
+					"prompt": "Which symptom does the patient NOT have?",
+					"options": ["A fever", "A stomachache", "Fatigue", "A slight headache"],
+					"answerIndex": 0
+				},
+				{
+					"prompt": "When should the patient take the medicine?",
+					"options": [
+						"Twice a day after eating",
+						"Once every morning before breakfast",
+						"Three times a day before sleeping",
+						"Only when the fever rises"
+					],
+					"answerIndex": 0
+				}
+			]
+		},
+		{
+			"type": "speak",
+			"id": "a2-u9-ex14",
+			"cardId": "a2-he-ventre",
+			"hint": "Pronounce « ventre » with a nasal vowel (/vɑ̃tʁ/) and keep the final -e of « fièvre » soft.",
+			"coachNote": "Practise chaining « j'ai mal au ventre » cleanly without pausing between « mal » and « au ».",
+			"phrase": "Excusez-moi, j'ai mal au ventre et de la fièvre.",
+			"audioText": "Excusez-moi, j'ai mal au ventre et de la fièvre."
 		}
 	]
 }

@@ -15,6 +15,7 @@
 		importSyncMerge,
 		MAX_SYNC_BYTES
 	} from '$lib/sync/mergeFile';
+	import { MIN_SYNC_PASSPHRASE_LENGTH } from '$lib/sync/crypto';
 	import { dataFileMessage } from '$lib/pwa/dataFileMessage';
 	import type { MergeSummary } from '$lib/pwa/merge';
 	import { ensurePersistence } from '$lib/pwa/persist';
@@ -26,7 +27,6 @@
 	import * as m from '$lib/paraglide/messages';
 
 	const REVOKE_URL_DELAY_MS = 10_000;
-	const MIN_SYNC_PASSPHRASE_LENGTH = 8;
 
 	let {
 		settings,
@@ -306,9 +306,11 @@
 		<div class="mt-1 flex items-center gap-2">
 			<input
 				id="sync-passphrase"
+				name="sync-passphrase"
 				type={showPassphrase ? 'text' : 'password'}
 				autocomplete="off"
 				spellcheck={false}
+				aria-describedby="sync-passphrase-hint"
 				class="field-input min-w-0 flex-1"
 				bind:value={syncPassphrase}
 				data-testid="sync-passphrase"
@@ -324,7 +326,7 @@
 				<Icon name={showPassphrase ? 'eye-off' : 'eye'} size={18} />
 			</button>
 		</div>
-		<p class="mt-1 text-xs text-muted">
+		<p id="sync-passphrase-hint" class="mt-1 text-xs text-muted">
 			{m.sync_passphrase_hint({ min: MIN_SYNC_PASSPHRASE_LENGTH })}
 		</p>
 
@@ -400,6 +402,7 @@
 				class="btn-primary text-sm"
 				onclick={() => confirmImport()}
 				disabled={importing}
+				aria-busy={importing}
 				data-testid="import-confirm"
 			>
 				{importing
@@ -473,6 +476,7 @@
 				class="btn-primary text-sm"
 				onclick={() => confirmSyncImport()}
 				disabled={syncImporting}
+				aria-busy={syncImporting}
 				data-testid="sync-confirm"
 			>
 				{syncImporting

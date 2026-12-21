@@ -23,7 +23,11 @@ vi.mock('../pwa/merge', async (importOriginal) => {
 });
 import * as progressRepo from '../db/repositories/progress';
 import * as reviewLogRepo from '../db/repositories/reviewLog';
+import * as settingsRepo from '../db/repositories/settings';
 import { exportBackup } from '../pwa/backup';
+import { ONBOARDED_HINT_KEY } from '../pwa/settingsMirrors';
+import { THEME_STORAGE_KEY } from '../theme/apply';
+import { localStorageKey as PARAGLIDE_LOCALE_KEY } from '../paraglide/runtime';
 import { encryptPayload, WrongPassphraseError } from './crypto';
 import * as srsRepo from '../db/repositories/srs';
 import { todayKey } from '../utils/date';
@@ -586,5 +590,31 @@ describe('sync file with future dates', () => {
 
 		expect(await localPayload()).toEqual(before);
 		expect(await srsRepo.getCard('far')).toBeUndefined();
+	});
+});
+
+describe('sync merge localStorage mirrors', () => {
+	it('syncs mirrors when a fresh device adopts remote settings via merge', async () => {
+		const data = new Map<string, string>([
+			[THEME_STORAGE_KEY, 'light'],
+			[PARAGLIDE_LOCALE_KEY, 'en']
+		]);
+		vi.stubGlobal('localStorage', {
+			getItem: vi.fn((k: string) => data.get(k) ?? null),
+			setItem: vi.fn((k: string, v: string) => data.set(k, v)),
+			removeItem: vi.fn((k: string) => data.delete(k))
+		});
+		try {
+			await settingsRepo.saveSettings({ theme: 'dark', onboarded: true, uiLanguage: 'hi' });
+			const remoteFile = await exportSyncFile(PASSPHRASE);
+			await resetDatabase();
+
+			await importSyncMerge(remoteFile, PASSPHRASE);
+			expect(data.get(THEME_STORAGE_KEY)).toBe('dark');
+			expect(data.get(ONBOARDED_HINT_KEY)).toBe('1');
+			expect(data.get(PARAGLIDE_LOCALE_KEY)).toBe('hi');
+		} finally {
+			vi.unstubAllGlobals();
+		}
 	});
 });

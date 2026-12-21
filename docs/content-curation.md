@@ -7,11 +7,10 @@ curating B1–C1 template packs after launch.
 
 | Tier | Units | Proofread gate | Ship status |
 |------|-------|----------------|-------------|
-| A1 + A2 | 18 | **Must pass** `content:proofread:launch` | Launch-ready |
-| B1 + B2 + C1 | 34 | Not required for merge | **Beta template** — structurally valid, pedagogically generic |
+| A1 + A2 | 24 | **Must pass** `content:proofread:launch` | Open beta (native proofread pending) |
+| B1 + B2 + C1 | 34 | Target `0` flags in `content:proofread` | Open beta (native proofread pending) |
 
-All **52** units must pass `content:validate` (zod schema + manifest). Only A1/A2 must pass
-automated French QA at launch.
+All **58** units and **4** DELF/DALF mock exams must pass `content:validate` (zod schema, structural invariants, placement anchors, and manifest).
 
 ## Commands
 
@@ -62,8 +61,7 @@ Repeat until `content:proofread` passes on all 58 units.
 
 ## In-app policy
 
-- **Onboarding disclaimer only** — `onb_beta` in [`OnboardingWizard.svelte`](../frenchpath/src/lib/components/OnboardingWizard.svelte) states AI-authored content and ongoing proof-read.
-- **No path-band Beta chips** — B1–C1 bands use the same path UI as A1/A2; learners discover beta quality through the onboarding note and content depth, not extra chrome.
+- **Onboarding disclaimer + per-level beta badge** — `onb_beta` in [`OnboardingWizard.svelte`](../frenchpath/src/lib/components/OnboardingWizard.svelte) states AI-authored content and ongoing proofread, and `BETA_LEVELS` in `schema.ts` surfaces the Beta pill on every level until human native-speaker sign-off is recorded in [`docs/proofread-signoff.json`](./proofread-signoff.json).
 
 ## Related docs
 

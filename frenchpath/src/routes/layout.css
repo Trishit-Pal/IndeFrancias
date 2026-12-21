@@ -27,9 +27,11 @@
 	--color-jaipur: var(--fp-jaipur);
 	--color-jaipur-light: var(--fp-jaipur-light);
 	--color-saffron: var(--fp-saffron);
+	--color-terracotta: var(--fp-terracotta);
 	--color-seine: var(--fp-seine);
 	--color-sage: var(--fp-sage);
 	--color-saffron-text: var(--fp-saffron-text);
+	--color-terracotta-text: var(--fp-saffron-text);
 	--color-sage-text: var(--fp-sage-text);
 	--color-error: var(--fp-error);
 }
@@ -104,7 +106,7 @@ html:not(.reduce-motion) .fp-progress-fill {
 }
 
 html:not(.reduce-motion) .fp-confetti-lite {
-	animation: fp-pulse 600ms var(--fp-ease-spring) 2;
+	animation: fp-pulse 600ms var(--fp-ease-out) 2;
 }
 
 html:not(.reduce-motion) .fp-slide-in {

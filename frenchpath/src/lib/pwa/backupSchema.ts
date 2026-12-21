@@ -16,6 +16,24 @@ const dailyGoalPreset = z.enum(['casual', 'regular', 'intense']);
 const celebrationLevel = z.enum(['full', 'minimal']);
 const difficultyTier = z.enum(['easy', 'regular', 'hard']);
 
+// Ceilings are far above any real device's data but finite, so a crafted file cannot
+// exhaust memory or storage inside the size cap. Raise them in code review, not silently.
+const MAX_ID_LENGTH = 128;
+const MAX_VOICE_LENGTH = 256;
+const MAX_DATE_TEXT_LENGTH = 64;
+const MAX_ROWS = {
+	skillProfile: 10, // 5 CEFR skills
+	progress: 500, // 58 units today
+	assessments: 500,
+	srsCards: 20_000,
+	stats: 20_000, // ~54 years of daily rows
+	reviewLog: 500_000,
+	celebratedMilestones: 50,
+	confidenceSnapshots: 100
+} as const;
+
+const id = () => z.string().min(1).max(MAX_ID_LENGTH);
+
 const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_EPOCH_MS = 8_640_000_000_000_000;
 
@@ -44,7 +62,7 @@ export const settingsSchema = z.object({
 	uiLanguage: z.enum(UI_LANGUAGES).catch('en'),
 	targetRetention: z.number().min(0.7).max(0.99),
 	dailyGoalXp: z.number().finite().min(0),
-	ttsVoice: z.string().nullable(),
+	ttsVoice: z.string().max(MAX_VOICE_LENGTH).nullable(),
 	audioSpeed: z.number().finite().min(0.5).max(2.5),
 	theme: z.enum(['light', 'dark', 'system']),
 	reduceMotion: z.boolean(),
@@ -52,33 +70,37 @@ export const settingsSchema = z.object({
 	onboarded: z.boolean(),
 	nativeLanguage: nativeLanguage.optional().catch(undefined),
 	learningGoal: learningGoal.optional(),
-	targetExamDate: z.string().nullable().optional(),
+	targetExamDate: z.string().max(MAX_DATE_TEXT_LENGTH).nullable().optional(),
 	dailyGoalPreset: dailyGoalPreset.optional(),
 	showFrenchTips: z.boolean().optional(),
 	celebrationLevel: celebrationLevel.optional(),
 	syncEnabled: z.boolean().optional(),
 	revisionNotifications: z.boolean().optional(),
 	difficultyTier: difficultyTier.optional(),
-	celebratedMilestones: z.array(z.number().int().min(0)).optional(),
+	celebratedMilestones: z
+		.array(z.number().int().min(0))
+		.max(MAX_ROWS.celebratedMilestones)
+		.optional(),
 	confidenceSnapshots: z
 		.array(
 			z.object({
-				unitId: z.string().min(1),
+				unitId: id(),
 				index: z.number().int().min(0),
 				choice: z.enum(['low', 'ok', 'high'])
 			})
 		)
+		.max(MAX_ROWS.confidenceSnapshots)
 		.optional(),
 	fsrsWeights: z.array(z.number().finite()).length(FSRS_WEIGHT_COUNT).nullable().optional(),
 	fsrsOptimizedAt: epochMsSchema.nullable().optional(),
 	fsrsOptimizedReviewCount: z.number().int().min(0).optional(),
 	updateCheckEnabled: z.boolean().optional(),
-	lastExportAt: z.string().nullable().optional(),
+	lastExportAt: z.string().max(MAX_DATE_TEXT_LENGTH).nullable().optional(),
 	placedLevel: cefr.optional()
 });
 
 export const progressSchema = z.object({
-	lessonId: z.string().min(1),
+	lessonId: id(),
 	status: z.enum(['locked', 'available', 'completed']),
 	score: z.number().finite().min(0).max(100),
 	attempts: z.number().int().min(0),
@@ -89,8 +111,8 @@ export const progressSchema = z.object({
 
 export const srsCardSchema = z
 	.object({
-		cardId: z.string().min(1),
-		contentId: z.string().min(1),
+		cardId: id(),
+		contentId: id(),
 		cefrLevel: cefr,
 		skill,
 		due: z.iso.datetime(),
@@ -115,7 +137,7 @@ export const reviewLogSchema = z.object({
 	// Stored autoIncrement id is stripped on restore so IndexedDB assigns fresh keys;
 	// keep z.number() (not .int()) so crafted 2^53+ ids remain restorable via reassignment.
 	id: z.number().optional(),
-	cardId: z.string().min(1),
+	cardId: id(),
 	ts: epochMsSchema,
 	grade: z.number().int().min(1).max(4),
 	state: z.number().int().min(0).max(3),
@@ -157,9 +179,9 @@ const examSkillScoresSchema = z.object({
 });
 
 export const assessmentSchema = z.object({
-	assessmentId: z.string().min(1),
+	assessmentId: id(),
 	kind: z.enum(['unit_checkpoint', 'cefr_milestone', 'delf_mock']),
-	refId: z.string().min(1),
+	refId: id(),
 	score: z.number().finite().min(0).max(100),
 	xpAwarded: z.number().finite().min(0),
 	completedAt: epochMsSchema,
@@ -172,20 +194,25 @@ export const backupPayloadSchema = z.object({
 	settings: settingsSchema.nullable(),
 	progress: z
 		.array(progressSchema)
+		.max(MAX_ROWS.progress)
 		.refine((rows) => uniqueBy(rows, (r) => r.lessonId), 'Duplicate lessonId in progress'),
 	srsCards: z
 		.array(srsCardSchema)
+		.max(MAX_ROWS.srsCards)
 		.refine((rows) => uniqueBy(rows, (r) => r.cardId), 'Duplicate cardId in srsCards'),
-	reviewLog: z.array(reviewLogSchema),
+	reviewLog: z.array(reviewLogSchema).max(MAX_ROWS.reviewLog),
 	streak: z.array(streakSchema).max(1),
 	stats: z
 		.array(statsSchema)
+		.max(MAX_ROWS.stats)
 		.refine((rows) => uniqueBy(rows, (r) => r.date), 'Duplicate date in stats'),
 	skillProfile: z
 		.array(skillProfileSchema)
+		.max(MAX_ROWS.skillProfile)
 		.refine((rows) => uniqueBy(rows, (r) => r.skill), 'Duplicate skill in skillProfile'),
 	assessments: z
 		.array(assessmentSchema)
+		.max(MAX_ROWS.assessments)
 		.refine(
 			(rows) => uniqueBy(rows, (r) => r.assessmentId),
 			'Duplicate assessmentId in assessments'
