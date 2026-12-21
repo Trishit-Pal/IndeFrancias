@@ -154,6 +154,23 @@ describe('checkForUpdate', () => {
 		);
 	});
 
+	it('throws UpdateCheckError when version.json carries a non-SemVer version string instead of silently reporting up-to-date', async () => {
+		for (const badVersion of ['', 'not-a-semver', '1.0']) {
+			vi.stubGlobal(
+				'fetch',
+				vi.fn().mockResolvedValue({
+					ok: true,
+					status: 200,
+					json: async () => ({ version: badVersion })
+				})
+			);
+			await expect(
+				checkForUpdate('1.0.0-beta.3', 'https://example.com'),
+				`expected "${badVersion}" to reject`
+			).rejects.toBeInstanceOf(UpdateCheckError);
+		}
+	});
+
 	it('throws UpdateCheckError on HTTP failure', async () => {
 		vi.stubGlobal(
 			'fetch',

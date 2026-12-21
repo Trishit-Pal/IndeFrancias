@@ -174,7 +174,16 @@ describe('sync crypto', () => {
 		it('rejects an unbounded iteration count instead of hanging', () =>
 			refused((e) => ({ ...e, kdf: { ...e.kdf, iterations: 2_000_000_001 } })));
 
-		it('rejects an unknown format version', () => refused((e) => ({ ...e, formatVersion: 3 })));
+		it('rejects an invalid lower format version as not a sync file', () =>
+			refused((e) => ({ ...e, formatVersion: 0 })));
+
+		it('flags a newer format version (v3+) as backup_version_unsupported rather than not a sync file', async () => {
+			const env = await encryptPayload('secret', PASSPHRASE);
+			await expect(decryptPayload({ ...env, formatVersion: 3 }, PASSPHRASE)).rejects.toMatchObject({
+				name: 'DataFileError',
+				code: 'backup_version_unsupported'
+			});
+		});
 
 		it('rejects a non-object', async () => {
 			await expectNotASyncFile(decryptPayload(null, PASSPHRASE));

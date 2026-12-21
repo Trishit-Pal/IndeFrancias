@@ -101,10 +101,8 @@ jobs:
       - name: Install cargo-audit (pinned)
         run: cargo install cargo-audit --version "${CARGO_AUDIT_VERSION}" --locked
 
-      # Cargo.lock is not committed for the desktop shell, so resolve one from Cargo.toml.
-      # That audits what a fresh build would pull in; commit a lockfile to audit exactly what ships.
-      - name: Resolve dependencies when there is no lockfile
-        run: test -f Cargo.lock || cargo generate-lockfile
+      - name: Verify committed Cargo.lock exists
+        run: test -f Cargo.lock
 
       - name: Audit crates against the RustSec advisory database
         run: |

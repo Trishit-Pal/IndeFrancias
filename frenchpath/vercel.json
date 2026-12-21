@@ -3,7 +3,12 @@
 	"buildCommand": "npm run vercel-build",
 	"outputDirectory": "build",
 	"cleanUrls": true,
-	"rewrites": [{ "source": "/((?!_app/|audio/|models/).*)", "destination": "/200" }],
+	"rewrites": [
+		{
+			"source": "/((?!_app/|audio/|models/|workbox-|sw\\.js$|version\\.json$|deferred-lessons\\.json$|manifest\\.webmanifest$).*)",
+			"destination": "/200"
+		}
+	],
 	"headers": [
 		{
 			"source": "/(.*)",

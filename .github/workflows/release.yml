@@ -86,6 +86,13 @@ jobs:
           node scripts/configure-android.mjs
           npx cap sync android
 
+      - name: Ensure Android SDK Platform 36 and build-tools
+        run: |
+          set -euo pipefail
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
+
       - name: Build APK (signed when keystore secret is present)
         env:
           FRENCHPATH_KEYSTORE_B64: ${{ secrets.FRENCHPATH_KEYSTORE_B64 }}
@@ -138,4 +145,8 @@ jobs:
           if [[ "$TAG" == *-* ]]; then
             PRERELEASE="--prerelease"
           fi
-          gh release create "$TAG" --generate-notes $PRERELEASE ./*
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" --clobber ./*
+          else
+            gh release create "$TAG" --generate-notes $PRERELEASE ./*
+          fi

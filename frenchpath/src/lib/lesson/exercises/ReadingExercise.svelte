@@ -4,6 +4,7 @@
 	import type { Lexicon } from '$lib/content/lexicon';
 	import GlossText from '$lib/components/GlossText.svelte';
 	import { shuffledIndices } from '$lib/utils/seededShuffle';
+	import { applyReadingChoice } from './readingChoice';
 
 	let {
 		exercise,
@@ -39,12 +40,14 @@
 
 	function choose(qIndex: number, optionIndex: number) {
 		if (submitted) return;
-		const next = [...selected];
-		while (next.length <= qIndex) next.push(-1);
-		next[qIndex] = optionIndex;
-		draft = { id: exercise.id, indices: next };
-		const complete = exercise.questions.every((_, i) => (next[i] ?? -1) >= 0);
-		response = complete ? { type: 'reading', selectedIndices: next } : null;
+		const { nextSelected, response: nextResponse } = applyReadingChoice(
+			selected,
+			qIndex,
+			optionIndex,
+			exercise.questions.length
+		);
+		draft = { id: exercise.id, indices: nextSelected };
+		response = nextResponse;
 	}
 
 	function optionClass(qIndex: number, optionIndex: number): string {

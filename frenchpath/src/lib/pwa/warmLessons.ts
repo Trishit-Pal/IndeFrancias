@@ -9,6 +9,7 @@ interface ConnectionInfo {
 function shouldWarm(): boolean {
 	if (typeof navigator === 'undefined' || typeof caches === 'undefined') return false;
 	if (navigator.onLine === false) return false;
+	if (!navigator.serviceWorker?.controller) return false;
 	const conn = (navigator as Navigator & { connection?: ConnectionInfo }).connection;
 	return !conn?.saveData;
 }
@@ -16,6 +17,12 @@ function shouldWarm(): boolean {
 export async function warmDeferredLessons(): Promise<void> {
 	if (!shouldWarm()) return;
 	try {
+		const reg = await navigator.serviceWorker.ready;
+		// Never warm while an update is installing or parked behind UpdateToast:
+		// fetching a newer deployment's chunk list under the old active SW would
+		// miss self.__FP_DEFERRED_LESSONS__ and spill into frenchpath-chunks.
+		if (!navigator.serviceWorker.controller || reg.installing || reg.waiting) return;
+
 		const res = await fetch('/deferred-lessons.json', { cache: 'no-cache' });
 		if (!res.ok) return;
 		const urls = (await res.json()) as unknown;

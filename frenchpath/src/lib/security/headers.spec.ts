@@ -203,6 +203,11 @@ describe('security headers', () => {
 		expect(matches('/_app/immutable/chunks/x.js')).toBe(false);
 		expect(matches('/audio/x.mp3')).toBe(false);
 		expect(matches('/models/x.zip')).toBe(false);
+		expect(matches('/workbox-8ff3b771.js')).toBe(false);
+		expect(matches('/sw.js')).toBe(false);
+		expect(matches('/version.json')).toBe(false);
+		expect(matches('/deferred-lessons.json')).toBe(false);
+		expect(matches('/manifest.webmanifest')).toBe(false);
 	});
 
 	// The CSP is authored in two independent places — the web shell

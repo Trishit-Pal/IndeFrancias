@@ -14,11 +14,14 @@ export interface UpdateInfo {
 	downloadUrl: string;
 }
 
+const SEMVER_RE =
+	/^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z.-]+)?$/;
+
 // downloadUrl is intentionally NOT part of this schema — even if a
 // compromised/MITM'd version.json injects one, it's stripped by zod's
 // default unknown-key behavior and never reaches UpdateInfo.
 const updateInfoSchema = z.object({
-	version: z.string()
+	version: z.string().trim().regex(SEMVER_RE)
 });
 
 export class UpdateCheckError extends Error {

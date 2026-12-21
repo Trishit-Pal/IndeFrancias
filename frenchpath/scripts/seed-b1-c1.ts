@@ -5,6 +5,9 @@
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { SYLLABUS_B1_C1 } from './syllabus-b1-c1.js';
+import { assertLegacyOverwriteAllowed } from './lib/legacyScriptGuard';
+
+assertLegacyOverwriteAllowed('scripts/seed-b1-c1.ts');
 
 const ROOT = join(import.meta.dirname, '../src/content/packs');
 

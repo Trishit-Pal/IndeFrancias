@@ -158,8 +158,22 @@ export async function encryptPayload(
 	return { ...header, ciphertext: toB64(ciphertext) };
 }
 
+const MAX_SUPPORTED_ENVELOPE_VERSION = 2;
+
+function isNewerEnvelopeVersion(env: unknown): boolean {
+	if (typeof env !== 'object' || env === null || Array.isArray(env)) return false;
+	const v = (env as { formatVersion?: unknown }).formatVersion;
+	return typeof v === 'number' && Number.isInteger(v) && v > MAX_SUPPORTED_ENVELOPE_VERSION;
+}
+
 /** Decrypts any readable envelope. Deliberately accepts any passphrase length so v1 files stay openable. */
 export async function decryptPayload(env: unknown, passphrase: string): Promise<string> {
+	if (isNewerEnvelopeVersion(env)) {
+		throw new DataFileError(
+			'backup_version_unsupported',
+			'This sync file was created by a newer version of FrenchPath.'
+		);
+	}
 	// Shape, exact salt/iv lengths and iteration bounds are all checked here, before any KDF work.
 	const parsed = encryptedEnvelopeSchema.safeParse(env);
 	if (!parsed.success)

@@ -8,6 +8,9 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { unitSchema, type Unit, type Card } from '../src/lib/content/schema';
 import { buildRegionalGlosses, type DravidianOverrides } from './lib/regionalGloss';
+import { assertLegacyOverwriteAllowed } from './lib/legacyScriptGuard';
+
+assertLegacyOverwriteAllowed('scripts/seed-regional-glosses.ts');
 
 const PACKS_DIR = resolve('src/content/packs');
 const OVERRIDES_PATH = resolve('scripts/data/dravido-gloss-overrides.json');

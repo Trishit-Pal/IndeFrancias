@@ -445,7 +445,7 @@ npm run security:scan   # gitleaks on staged changes; needs the gitleaks binary 
 npm run security:pins   # fails if any workflow action is not pinned to a commit SHA
 ```
 
-The weekly `.github/workflows/security-audit.yml` run adds a full-history gitleaks scan, `npm audit`, a RustSec `cargo audit` of `src-tauri`, and the action-pin check. It is read-only: it reports in the run summary and never commits. The Tauri shell does not commit a `Cargo.lock`, so the job resolves one from `Cargo.toml` first; commit a lockfile to audit exactly what ships.
+The weekly `.github/workflows/security-audit.yml` run adds a full-history gitleaks scan, `npm audit`, a RustSec `cargo audit` of the committed `src-tauri/Cargo.lock`, and the action-pin check. It is read-only: it reports in the run summary and never commits.
 
 PRs that touch `package.json` or `Cargo.toml` must tick the five-point dependency-intake list in `.github/PULL_REQUEST_TEMPLATE.md` (exact name, install scripts, maintainer and age, stdlib necessity, committed lockfile).
 

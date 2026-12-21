@@ -54,12 +54,19 @@ if (!existsSync(signoffPath)) {
 			string,
 			{ status: string; reviewer: string | null; signedAt: string | null }
 		>;
+		mockExams?: Record<
+			string,
+			{ status: string; reviewer: string | null; signedAt: string | null }
+		>;
 		uiLocales: Record<string, { status: string; reviewer: string | null; signedAt: string | null }>;
 	};
+	const VALID_STATUSES = new Set(['pending', 'signed_off']);
+	const NON_BETA_BASELINE_LOCALES = new Set(['en', 'hi', 'hinglish']);
 	for (const level of ['A1', 'A2', 'B1', 'B2', 'C1'] as const) {
-		const rec = signoff.cefrLevels[level];
-		if (!rec) errors.push(`proofread-signoff.json missing cefrLevels.${level}`);
-		else if (
+		const rec = signoff.cefrLevels?.[level];
+		if (!rec || !VALID_STATUSES.has(rec.status)) {
+			errors.push(`proofread-signoff.json missing or invalid cefrLevels.${level}`);
+		} else if (
 			!BETA_LEVELS.has(level) &&
 			(rec.status !== 'signed_off' || !rec.reviewer || !rec.signedAt)
 		) {
@@ -68,9 +75,20 @@ if (!existsSync(signoffPath)) {
 			);
 		}
 	}
-	for (const [code, rec] of Object.entries(signoff.uiLocales)) {
-		const info = LANGUAGES[code as keyof typeof LANGUAGES];
-		if (info && !info.beta && (rec.status !== 'signed_off' || !rec.reviewer || !rec.signedAt)) {
+	for (const examId of ['delf-a2', 'delf-b1', 'delf-b2', 'dalf-c1'] as const) {
+		const rec = signoff.mockExams?.[examId];
+		if (!rec || !VALID_STATUSES.has(rec.status)) {
+			errors.push(`proofread-signoff.json missing or invalid mockExams.${examId}`);
+		} else if (rec.status === 'signed_off' && (!rec.reviewer || !rec.signedAt)) {
+			errors.push(`proofread-signoff.json mockExams.${examId} signed_off without reviewer/date`);
+		}
+	}
+	for (const [code, info] of Object.entries(LANGUAGES)) {
+		if (NON_BETA_BASELINE_LOCALES.has(code)) continue;
+		const rec = signoff.uiLocales?.[code];
+		if (!rec || !VALID_STATUSES.has(rec.status)) {
+			errors.push(`proofread-signoff.json missing or invalid uiLocales.${code}`);
+		} else if (!info.beta && (rec.status !== 'signed_off' || !rec.reviewer || !rec.signedAt)) {
 			errors.push(
 				`Invariant 5 violation: UI locale ${code} graduated from beta without signed_off record`
 			);

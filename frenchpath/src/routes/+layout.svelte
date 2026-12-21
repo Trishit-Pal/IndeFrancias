@@ -185,8 +185,12 @@
 						if (updateRequested) location.reload();
 					}
 				});
+				if (usedIdleCallback) {
+					window.requestIdleCallback(() => void warmDeferredLessons(), { timeout: 4000 });
+				} else {
+					setTimeout(() => void warmDeferredLessons(), 1500);
+				}
 			});
-			void warmDeferredLessons();
 		};
 
 		void (async () => {

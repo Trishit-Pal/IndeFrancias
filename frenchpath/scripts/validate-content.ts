@@ -7,7 +7,13 @@
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { unitSchema, unitSummarySchema, type Manifest, type Unit } from '../src/lib/content/schema';
+import {
+	exerciseSchema,
+	unitSchema,
+	unitSummarySchema,
+	type Manifest,
+	type Unit
+} from '../src/lib/content/schema';
 import { DELF_A2 } from '../src/content/exams/delf-a2';
 import { DELF_B1 } from '../src/content/exams/delf-b1';
 import { DELF_B2 } from '../src/content/exams/delf-b2';
@@ -73,6 +79,13 @@ function validateExam(exam: MockExam): string[] {
 				errs.push(`exam ${exam.id} (${section.skill}): has no items`);
 			}
 			for (const item of section.items) {
+				const parsedItem = exerciseSchema.safeParse(item);
+				if (!parsedItem.success) {
+					errs.push(
+						`exam ${exam.id} ${item.id}: invalid exercise schema (${parsedItem.error.issues.map((i) => i.message).join('; ')})`
+					);
+					continue;
+				}
 				if (seenIds.has(item.id)) errs.push(`exam ${exam.id}: duplicate item id "${item.id}"`);
 				seenIds.add(item.id);
 				if (item.type === 'mcq') {
@@ -89,8 +102,20 @@ function validateExam(exam: MockExam): string[] {
 							)
 						);
 					}
-				} else if (item.type === 'cloze' && !item.text.includes('{{}}')) {
-					errs.push(`exam ${exam.id} ${item.id}: cloze text missing {{}}`);
+				} else if (item.type === 'cloze') {
+					if (!item.text.includes('{{}}')) {
+						errs.push(`exam ${exam.id} ${item.id}: cloze text missing {{}}`);
+					}
+					if (item.accept.length > 0 && !item.accept.some((a) => norm(a) === norm(item.answer))) {
+						errs.push(
+							`exam ${exam.id} ${item.id}: cloze accept[] does not cover answer "${item.answer}"`
+						);
+					}
+				} else if (
+					item.type === 'reorder' &&
+					(item.words.length < 2 || item.words.some((w) => !w.trim()))
+				) {
+					errs.push(`exam ${exam.id} ${item.id}: reorder words must contain >=2 non-blank tiles`);
 				}
 			}
 		} else if (
