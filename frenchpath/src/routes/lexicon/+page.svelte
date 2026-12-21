@@ -125,7 +125,7 @@
 					type="button"
 					role="tab"
 					aria-selected={scope === 'learned'}
-					class="min-h-10 rounded-[9px] px-3.5 text-sm font-semibold transition {scope === 'learned'
+					class="min-h-11 rounded-[9px] px-3.5 text-sm font-semibold transition {scope === 'learned'
 						? 'bg-card text-foreground shadow-xs'
 						: 'text-muted hover:text-foreground'}"
 					onclick={() => void selectScope('learned')}
@@ -137,7 +137,7 @@
 					type="button"
 					role="tab"
 					aria-selected={scope === 'all'}
-					class="min-h-10 rounded-[9px] px-3.5 text-sm font-semibold transition {scope === 'all'
+					class="min-h-11 rounded-[9px] px-3.5 text-sm font-semibold transition {scope === 'all'
 						? 'bg-card text-foreground shadow-xs'
 						: 'text-muted hover:text-foreground'}"
 					onclick={() => void selectScope('all')}
@@ -165,7 +165,7 @@
 				{#each CEFR_FILTERS as lvl (lvl)}
 					<button
 						type="button"
-						class="min-h-9 rounded-full border px-3 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {cefrLevel ===
+						class="min-h-11 rounded-full border px-3.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {cefrLevel ===
 						lvl
 							? 'border-primary bg-primary text-[var(--fp-on-primary)]'
 							: 'border-border bg-card text-muted hover:text-foreground'}"

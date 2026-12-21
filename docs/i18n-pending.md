@@ -7,18 +7,18 @@
 | English    | `en`       | complete                | complete              |
 | Hindi      | `hi`       | complete                | complete              |
 | Hinglish   | `hinglish` | complete                | Hindi (shared)        |
-| Bengali    | `bn`       | draft, not proofread    | needs work (Stage 3)  |
-| Tamil      | `ta`       | draft, not proofread    | needs work (Stage 3)  |
-| Telugu     | `te`       | draft, not proofread    | needs work (Stage 3)  |
-| Kannada    | `kn`       | draft, not proofread    | needs work (Stage 3)  |
-| Marathi    | `mr`       | draft, not proofread    | needs work (Stage 3)  |
-| Gujarati   | `gu`       | draft, not proofread    | needs work (Stage 3)  |
-| Punjabi    | `pa`       | draft, not proofread    | needs work (Stage 3)  |
-| Malayalam  | `ml`       | draft, not proofread    | draft                 |
-| Odia       | `or`       | draft, not proofread    | draft                 |
-| Assamese   | `as`       | draft, not proofread    | draft                 |
+| Bengali    | `bn`       | draft, not proofread    | authentic native script (pending proofread) |
+| Tamil      | `ta`       | draft, not proofread    | authentic native script (pending proofread) |
+| Telugu     | `te`       | draft, not proofread    | authentic native script (pending proofread) |
+| Kannada    | `kn`       | draft, not proofread    | authentic native script (pending proofread) |
+| Marathi    | `mr`       | draft, not proofread    | authentic native script (pending proofread) |
+| Gujarati   | `gu`       | draft, not proofread    | authentic native script (pending proofread) |
+| Punjabi    | `pa`       | draft, not proofread    | authentic native script (pending proofread) |
+| Malayalam  | `ml`       | draft, not proofread    | authentic native script (pending proofread) |
+| Odia       | `or`       | draft, not proofread    | authentic native script (pending proofread) |
+| Assamese   | `as`       | draft, not proofread    | authentic native script (pending proofread) |
 
-Glosses: the existing bn/gu/pa/mr/ta/te/kn glosses are Hindi transliterated, Hindi, or partly English. The ml/or/as drafts live in `frenchpath/scripts/gloss-drafts/` and fall back to English. For B1/B2/C1 (beta template packs) they translate template text and must be redone after content curation.
+Glosses: all 58 A1–C1 units (748 cards) now ship with authentic native-script glosses across all 12 native languages (passing blocking `npm run content:proofread` with 0 flags). Human native-speaker sign-off is tracked per CEFR level, mock exam, and UI locale in `docs/proofread-signoff.json` (`SPEC.md` §3 Invariant 5).
 
 ## Adding a key
 
@@ -32,6 +32,6 @@ One entry in `src/lib/i18n/languages.ts`, the locale in `project.inlang/settings
 
 "Beta" means a draft translation not yet proofread by a native speaker. The per-locale review notes are kept for Stage 3.
 
-## Known follow-up — download size
+## Bundle size notes
 
-Owner decision 2026-11-12: all 13 locales compile into one messages chunk that every route preloads and the service worker precaches. With real text it grew from 56 KB to 176 KB gzip (300 KB to 652 KB raw). The home route's preloaded JS went from about 155 KB to about 275 KB gzip, and the precache grew by about 527 KB raw (including about 175 KB of ml/or/as glosses). Accepted for launch. Follow-up: load only the learner's interface language (per-locale message splitting).
+Paraglide 3 (`outputStructure: 'message-modules'` in `frenchpath/vite.config.ts`) splits compiled messages into per-key modules so each route only loads the message keys it imports (`~127 KiB` Brotli / `~146 KiB` gzip total preloaded JS on Home). Per-locale runtime loading remains a post-beta optimization if total UI strings grow substantially.

@@ -1,6 +1,6 @@
 <!-- JourneySky.svelte — calm sunlit Mediterranean linen wash backdrop. -->
 <!-- Purely decorative: a warm terracotta-apricot glow fading into pure  -->
-<!-- linen canvas and soft coastal mist, with a hairline meridian grid.  -->
+<!-- linen canvas and soft coastal mist.                                 -->
 <div class="fp-sky" aria-hidden="true"></div>
 
 <style>
@@ -22,25 +22,5 @@
 				transparent 70%
 			),
 			var(--fp-canvas);
-	}
-	/* Whisper-quiet architectural meridian lines (no animation, zero clutter). */
-	.fp-sky::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background-image:
-			linear-gradient(
-				to right,
-				color-mix(in srgb, var(--fp-ink) 3.5%, transparent) 1px,
-				transparent 1px
-			),
-			linear-gradient(
-				to bottom,
-				color-mix(in srgb, var(--fp-ink) 3.5%, transparent) 1px,
-				transparent 1px
-			);
-		background-size: 96px 96px;
-		mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 55%);
-		-webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 55%);
 	}
 </style>

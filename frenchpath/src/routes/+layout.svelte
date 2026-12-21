@@ -37,6 +37,7 @@
 	import { applyTheme, isDarkTheme, THEME_STORAGE_KEY, watchSystemTheme } from '$lib/theme/apply';
 	import { ONBOARDED_HINT_KEY } from '$lib/pwa/settingsMirrors';
 	import { warmDeferredLessons } from '$lib/pwa/warmLessons';
+	import { canonicalUrl } from '$lib/pwa/canonicalUrl';
 	import { localStorageKey as PARAGLIDE_LOCALE_KEY } from '$lib/paraglide/runtime';
 	import { configureTts } from '$lib/audio/tts';
 	import { isNativePlatform, isDesktopPlatform } from '$lib/platform';
@@ -51,7 +52,6 @@
 	import '@fontsource/dm-mono/400.css';
 	import '@fontsource/dm-mono/500.css';
 	import '@fontsource/tiro-devanagari-hindi/400.css';
-	import '@fontsource/tiro-devanagari-hindi/400-italic.css';
 	import './layout.css';
 	import favicon from '$lib/assets/favicon.svg';
 
@@ -68,6 +68,7 @@
 		{ href: '/settings', label: m.nav_settings, icon: 'settings' as IconName }
 	] as const;
 	const path = $derived(page.url.pathname);
+	const currentCanonical = $derived(canonicalUrl(path));
 	// Lesson and review keep an in-screen Home control. Checkpoint and exam keep the tabs.
 	// Onboarding sets shellChrome.hideNav from the home page.
 	const hideNav = $derived(
@@ -288,14 +289,14 @@
 		name="description"
 		content="Offline-first French learning for Indian learners (A1–C1) with spaced repetition. No account needed."
 	/>
-	<link rel="canonical" href="https://frenchpath.vercel.app/" />
+	<link rel="canonical" href={currentCanonical} />
 	<meta property="og:title" content="FrenchPath — Learn French" />
 	<meta
 		property="og:description"
 		content="Offline-first French PWA with Hindi/English bridges. Your progress stays on your device."
 	/>
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content="https://frenchpath.vercel.app/" />
+	<meta property="og:url" content={currentCanonical} />
 	<meta property="og:image" content="https://frenchpath.vercel.app/og-card.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />

@@ -40,11 +40,14 @@
 				</span>
 				{#if entry.gender !== 'none'}
 					<span
-						class="rounded px-1.5 py-0.5 text-[11px] font-semibold {entry.gender === 'masculine'
+						class="rounded-full px-2 py-0.5 text-xs font-semibold {entry.gender === 'masculine'
 							? 'bg-primary/10 text-primary'
 							: 'bg-terracotta/12 text-terracotta-text'}"
+						data-testid="lexicon-gender"
 					>
-						{entry.gender === 'masculine' ? 'm' : 'f'}
+						{entry.gender === 'masculine'
+							? m.review_gender_masculine()
+							: m.review_gender_feminine()}
 					</span>
 				{/if}
 				{#if entry.ipa}
@@ -81,13 +84,11 @@
 	{/if}
 
 	<div class="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2">
-		<span class="fp-figure text-[11px] font-semibold text-muted">
+		<span class="fp-figure text-xs font-semibold text-muted">
 			{entry.cefrLevel} · {entry.unitTitle}
 		</span>
 		{#if entry.stage}
-			<span
-				class="rounded-full border px-2 py-0.5 text-[11px] font-semibold {stageClass(entry.stage)}"
-			>
+			<span class="rounded-full border px-2 py-0.5 text-xs font-semibold {stageClass(entry.stage)}">
 				{stageLabel(entry.stage)}
 			</span>
 		{/if}
