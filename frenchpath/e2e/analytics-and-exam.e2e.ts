@@ -91,6 +91,7 @@ test('DELF mock exam persists 4-épreuve skillScores and displays breakdown on /
 	}
 
 	await expect(examResult).toBeVisible();
+	await expect(examResult).toHaveAttribute('data-saved', 'true');
 	await page.goto('/progress');
 	await expect(page.getByTestId('assessment-history')).toBeVisible();
 	await expect(page.getByTestId('exam-skill-breakdown').first()).toBeVisible();

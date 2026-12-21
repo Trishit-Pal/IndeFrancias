@@ -6,8 +6,17 @@ updates:
       interval: weekly
     open-pull-requests-limit: 5
     groups:
+      sveltejs:
+        patterns:
+          - '@sveltejs/*'
       minor-and-patch:
         update-types: [minor, patch]
+    # Defer SvelteKit 3 + adapter-static 4 to a dedicated migration PR.
+    ignore:
+      - dependency-name: '@sveltejs/kit'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@sveltejs/adapter-static'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: cargo
     directory: /frenchpath/src-tauri
     schedule:
@@ -20,3 +29,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    groups:
+      actions:
+        patterns:
+          - '*'

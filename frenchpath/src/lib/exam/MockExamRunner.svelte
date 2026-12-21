@@ -63,6 +63,8 @@
 	let celebrationLevel = $state<'full' | 'minimal'>('full');
 	let xpAwarded = $state(0);
 	let saveError = $state(false);
+	let saving = $state(false);
+	let saved = $state(false);
 	let examStartedAt = 0;
 
 	let itemIndex = $state(0);
@@ -148,7 +150,9 @@
 	// completeMockExam runs in one atomic transaction and never awards the same exam twice.
 	async function saveResult() {
 		const scored = result;
-		if (!scored) return;
+		if (!scored || saving) return;
+		saving = true;
+		saved = false;
 		saveError = false;
 		try {
 			const durationMs = examStartedAt > 0 ? Date.now() - examStartedAt : 0;
@@ -158,6 +162,7 @@
 				result: scored,
 				durationMs
 			});
+			saved = true;
 			xpAwarded = outcome.xp;
 			if (outcome.awarded) {
 				celebration = {
@@ -168,6 +173,8 @@
 			}
 		} catch {
 			saveError = true;
+		} finally {
+			saving = false;
 		}
 	}
 
@@ -365,7 +372,12 @@
 					</button>
 				</InfoBanner>
 			{/if}
-			<div class="surface-card mt-4 p-6" data-testid="exam-result">
+			<div
+				class="surface-card mt-4 p-6"
+				data-testid="exam-result"
+				data-saved={saved ? 'true' : undefined}
+				aria-busy={saving}
+			>
 				<p class="text-center">
 					<span
 						class="fp-medallion {result.passed ? '' : 'fp-medallion--quiet'}"
