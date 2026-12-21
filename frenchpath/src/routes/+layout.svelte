@@ -375,7 +375,12 @@
 						</div>
 					{:else if dbNotice === 'quota'}
 						<div class="mt-3 flex flex-wrap gap-2">
-							<button type="button" class="btn-secondary text-sm" onclick={() => (dbNotice = null)}>
+							<button
+								type="button"
+								class="btn-secondary text-sm"
+								data-testid="db-quota-dismiss"
+								onclick={() => (dbNotice = null)}
+							>
 								{m.save_failed_dismiss()}
 							</button>
 						</div>
@@ -385,7 +390,10 @@
 		{/if}
 
 		{#if unexpectedError}
-			<div class="fp-system-banner mx-auto w-full max-w-xl pt-3">
+			<div
+				class="fp-system-banner mx-auto w-full max-w-xl pt-3"
+				data-testid="unexpected-error-banner"
+			>
 				<InfoBanner variant="error" role="alert">
 					<p>{m.unexpected_error_banner()}</p>
 					<div class="mt-3 flex flex-wrap gap-2">
@@ -395,6 +403,7 @@
 						<button
 							type="button"
 							class="btn-secondary text-sm"
+							data-testid="unexpected-error-dismiss"
 							onclick={() => (unexpectedError = false)}
 						>
 							{m.save_failed_dismiss()}

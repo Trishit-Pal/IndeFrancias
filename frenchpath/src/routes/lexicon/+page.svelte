@@ -167,7 +167,7 @@
 						type="button"
 						class="min-h-11 rounded-full border px-3.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {cefrLevel ===
 						lvl
-							? 'border-primary bg-primary text-[var(--fp-on-primary)]'
+							? 'border-primary bg-primary text-primary-foreground'
 							: 'border-border bg-card text-muted hover:text-foreground'}"
 						aria-pressed={cefrLevel === lvl}
 						onclick={() => (cefrLevel = lvl)}

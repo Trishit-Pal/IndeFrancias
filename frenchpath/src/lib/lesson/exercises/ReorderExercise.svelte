@@ -68,6 +68,7 @@
 				animate:flip
 				type="button"
 				class="min-h-11 rounded-lg bg-jaipur-light px-3 py-1 text-foreground"
+				data-testid="reorder-placed"
 				onclick={() => removeAt(pos)}
 			>
 				{exercise.words[id]}

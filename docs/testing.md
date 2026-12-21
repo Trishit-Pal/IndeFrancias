@@ -9,7 +9,9 @@ when adding features, reviewing PRs, or preparing a release.
 ```bash
 npm run check && npm run lint
 npm run test:unit -- --run    # see docs/spec/SPEC.md §5 for authoritative count
-npm run test:e2e              # desktop + mobile Playwright projects (build + preview first); set PORT=4174 if 4173 is taken
+npm run test:e2e              # Tier-1 fast PR gate (desktop + mobile); set PORT=4174 if 4173 is taken
+npm run test:e2e:matrix       # Tier-2 exhaustive boundary & fault matrix (5 domain suites, 35 runs)
+npm run test:e2e:full         # Full Tier-1 + Tier-2 run (224 runs)
 npm run content:proofread:launch  # A1/A2 launch gate only
 ```
 
@@ -431,6 +433,20 @@ Authoritative counts live in [SPEC.md §5](./spec/SPEC.md#5-architecture-overvie
 | Responsive & Orientation Matrix | `src/lib/platform/viewportGeometry.spec.ts`, `e2e/responsive-orientation.e2e.ts` (8 device viewports `320×568` → `2560×1440`, live portrait↔landscape rotation for nav/SVG/`GlossPopover`, `667×375` landscape modal reachability, onboarding narrow/landscape check, PWA manifest `orientation` check) |
 
 **Added test IDs:** `voyage-city-{level}`, `voyage-city-v-{level}`, `voyage-leg-group`, `voyage-return-active`, `voyage-city-locked-note`, `freeze-info-banner`, `beta-info-trigger`, `beta-info-banner`, `french-accent-bar`, `accent-key`, `accent-shift`, `confidence-skip`, `review-load-retry`, `review-practice-tricky`, `review-practice-banner`, `passport-stamps`, `passport-stamp`, `record-mic-error`
+
+### 10.1 Two-tier Playwright matrix (`e2e/matrix/`)
+
+Tier-1 (`npm run test:e2e`, `ci.yml`) runs the 39 fast regression specs (`189` runs) and ignores `**/matrix/**` unless `E2E_FULL=1`. Tier-2 (`npm run test:e2e:matrix`, `scripts/run-e2e.mjs`, `.github/workflows/e2e-full.yml`) adds 5 exhaustive boundary/fault-injection specs (`35` runs: `30` desktop + `5` Pixel 7 mobile) wrapped by the auto-attached `strictGuard` fixture (`e2e/matrix/fixtures.ts`), which fails on any uncaught `pageerror`, unexpected `console.error`, DOM `securitypolicyviolation`, console secret/stack leak, or non-localhost network request.
+
+| Suite | Tests | Coverage |
+|---|---|---|
+| `db-lifecycle-and-concurrency.matrix.e2e.ts` | `DB-1`–`DB-6` | Live Chromium IDB `v1 -> v2` migration + 5 secondary indexes; `QuotaExceededError`/`SecurityError`/generic `unhandledrejection` banners; two-tab `blocked -> ready` handshake; cross-tab `storage` theme sync; two-tab concurrent lesson commit serialization; orphaned `srsCards` tolerance |
+| `network-and-sw-faults.matrix.e2e.ts` | `NET-1`–`NET-6` | Deferred B2 chunk failure + `lesson-load-retry`; `/deferred-lessons.json` HTTP 500 silence + SW offline serving of warmed B2 chunk; `SpeakExercise` HTTP 500 & `> 60 MB` stream-cap fallback; `/version.json` non-SemVer/prerelease/pinned-URL matrix; missing `/workbox-*` & chunk 404 zero cache poisoning; mid-lesson offline drop & reconnect |
+| `exercises-and-scoring.matrix.e2e.ts` | `EX-1`–`EX-7` | `ReorderExercise` partial gate/undo/canonical reveal; `MatchingExercise` partial gate, `GenderExercise` `1`/`2` keys, `ProductiveExercise` `minChecks` + model reveal; `ReadingExercise` multi-question draft revision + typographic folding (`’`, accents, whitespace); `< 60%` vs `100%` `skillProfile` & delta-XP boundary; Checkpoint Easy vs Hard hints; DELF A2 `< 5/25` eliminatory failure -> passing retake -> `100/100` zero duplicate XP; 2-day freeze vs 3-day break + real 500-review FSRS WASM Worker tuning & reset |
+| `security-and-import-fuzz.matrix.e2e.ts` | `SEC-1`–`SEC-6` | Synthetic `51 MiB` `.json` & `76 MiB` `.fpsync` pre-parse size caps; prototype-key stripping + checksum-valid hostile JSON fuzzing (`.strict()`, duplicate PK, `9e15` epoch, `schemaVersion: 99`); `.fpsync` passphrase floor, console secret hygiene, and v2 AAD/iterations/downgrade/v99 tamper rejection; pre-reload `localStorage` boot-mirror realignment on dark-Hindi restore; active XSS probes; CSP verification across all 10 route families + `/200.html` + live inline-script block |
+| `navigation-and-mobile-ux.matrix.e2e.ts` | `NAV-1`–`NAV-5` (desktop + mobile) | `/learn` redirect + unknown checkpoint/exam handling; Back/Forward history sync; `ExitGuard` Escape/Stay/Leave + `body.fp-exam-mode` cleanup; light + dark WCAG 2.1 A/AA axe scans on `/placement`, `/lexicon`, `/checkpoint/g1`, `/exam/delf-a2`, `/privacy`; zero horizontal overflow + `>= 44px` interactive touch targets |
+
+**Matrix test IDs:** `db-quota-dismiss`, `unexpected-error-banner`, `unexpected-error-dismiss`, `checkpoint-hint`, `checkpoint-load-retry`, `reorder-placed`, `productive-rubric-check`, `productive-model-details`
 
 See [Data sovereignty](./data-sovereignty.md) for learner data model.
 

@@ -59,6 +59,7 @@
 					<input
 						type="checkbox"
 						class="mt-1 h-5 w-5 accent-primary"
+						data-testid="productive-rubric-check"
 						checked={checked[i]}
 						disabled={submitted}
 						onchange={() => toggle(i)}
@@ -69,7 +70,7 @@
 		{/each}
 	</ul>
 	{#if submitted}
-		<details class="text-sm">
+		<details class="text-sm" data-testid="productive-model-details">
 			<summary class="flex min-h-11 cursor-pointer items-center font-medium text-primary">
 				{m.productive_model_answer()}
 			</summary>
