@@ -111,6 +111,12 @@ Files to touch: `docs/spec/SPEC.md`, `docs/superpowers/plans/2026-12-29-net2-ubu
 ## Progress
 | Phase | Status |
 | --- | --- |
-| Phase 1: Worktree Bootstrap & Ubuntu CI Diagnostic Probe | Pending |
-| Phase 2: Root-Cause Fix & Probe Cleanup | Pending |
-| Phase 3: Consecutive Ubuntu CI Proof, Spec Sync & PR Handoff | Pending |
+| Phase 1: Worktree Bootstrap & Ubuntu CI Diagnostic Probe | Done |
+| Phase 2: Root-Cause Fix & Probe Cleanup | Done |
+| Phase 3: Consecutive Ubuntu CI Proof, Spec Sync & PR Handoff | Done |
+
+## Execution Record
+- **Proven root cause (Outcome C — test synchronization bug):** Zero-overhead Ubuntu CI probe run `52479981080` captured `frenchpath-lessons: 0` (`28/28` missing) and `TypeError: Failed to fetch dynamically imported module: http://localhost:4173/_app/immutable/chunks/BCzGjLWn.js`. In Playwright, `swPage.waitForFunction(async () => ...)` evaluates an `async` predicate synchronously to a truthy `Promise` and resolves at `0ms`, allowing `context.setOffline(true)` to execute before `requestIdleCallback(() => warmDeferredLessons())` fired. No runtime defect was found in `warmLessons.ts`, `vite.config.ts`, or `learn/[unitId]/+page.svelte`.
+- **Fix shipped (`d2f7c28`):** Dropped temporary probe commit `81a542b` cleanly and updated `NET-2` (`frenchpath/e2e/matrix/network-and-sw-faults.matrix.e2e.ts`) to use `expect.poll` verifying `cache.match(url)?.ok === true` for every URL in `/deferred-lessons.json` inside a `try/finally` block.
+- **Verification:** Local `check`, `lint`, `spec:validate`, `test:unit` (`92` files / `933` tests), `vercel-build` (`verify:dist` OK), and `network-and-sw-faults.matrix.e2e.ts` (`6/6`) passed; 2 consecutive Ubuntu CI `e2e-full` `workflow_dispatch` runs (`52484307886` and `52485703143`) passed (`208` passed, `16` skipped, `0` failed across `224` tests).
+- **Follow-up FYI:** `frenchpath/e2e/helpers.ts:103` (`skipOnboardingViaIdb`) also contains an `async` predicate inside `page.waitForFunction` (benign today because the preceding IDB transaction already awaits `tx.oncomplete`); left untouched here to keep this fix laser-scoped and conflict-free with PR #62.
