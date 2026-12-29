@@ -5,6 +5,8 @@ import * as progressRepo from '../db/repositories/progress';
 import * as settingsRepo from '../db/repositories/settings';
 import * as assessmentsRepo from '../db/repositories/assessments';
 import * as reviewLogRepo from '../db/repositories/reviewLog';
+import * as mistakesRepo from '../db/repositories/mistakes';
+import * as practiceProgressRepo from '../db/repositories/practiceProgress';
 import { createSrsCard } from '../srs/fsrs';
 import {
 	exportBackup,
@@ -251,6 +253,69 @@ describe('backup export/import', () => {
 		const preview = await previewBackup(json);
 		expect(preview.lessonCount).toBe(1);
 		expect(preview.exportedAt).toBeTruthy();
+	});
+
+	it('hasDataToLose is true when only practiceProgress or mistakes exist', async () => {
+		await practiceProgressRepo.putPracticeProgress({
+			id: 'verb:etre:present',
+			kind: 'verb_tense',
+			refId: 'etre:present',
+			cefrLevel: 'A1',
+			bestScore: 80,
+			attempts: 1,
+			correctStreak: 1,
+			updatedAt: 100
+		});
+		expect(await hasDataToLose()).toBe(true);
+		await resetDatabase();
+		await mistakesRepo.putMistake({
+			id: 'a1-unit-01::ex-1',
+			source: 'lesson',
+			unitId: 'a1-unit-01',
+			exerciseId: 'ex-1',
+			exerciseType: 'cloze',
+			cefrLevel: 'A1',
+			lastWrongAnswer: 'suis',
+			rubricRuleIds: [],
+			missCount: 1,
+			lastMissedAt: 100,
+			resolvedAt: null
+		});
+		expect(await hasDataToLose()).toBe(true);
+	});
+
+	it('round-trips mistakes and practiceProgress stores in v4 backups', async () => {
+		await mistakesRepo.putMistake({
+			id: 'a1-unit-01::ex-1',
+			source: 'lesson',
+			unitId: 'a1-unit-01',
+			exerciseId: 'ex-1',
+			exerciseType: 'cloze',
+			cefrLevel: 'A1',
+			lastWrongAnswer: 'suis',
+			rubricRuleIds: ['avoir-age'],
+			missCount: 2,
+			lastMissedAt: 1000,
+			resolvedAt: null
+		});
+		await practiceProgressRepo.putPracticeProgress({
+			id: 'verb:etre:present',
+			kind: 'verb_tense',
+			refId: 'etre:present',
+			cefrLevel: 'A1',
+			bestScore: 95,
+			attempts: 3,
+			correctStreak: 2,
+			updatedAt: 2000,
+			lastXpDate: '2026-12-21'
+		});
+		const json = await exportBackup();
+		await resetDatabase();
+		await importBackup(json);
+		expect((await mistakesRepo.getMistake('a1-unit-01::ex-1'))?.missCount).toBe(2);
+		expect((await practiceProgressRepo.getPracticeProgress('verb:etre:present'))?.bestScore).toBe(
+			95
+		);
 	});
 
 	it('round-trips assessments store', async () => {

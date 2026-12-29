@@ -434,6 +434,34 @@ function pastPayload(): BackupPayload {
 				completedAt: PAST,
 				lastFailedAt: PAST
 			}
+		],
+		mistakes: [
+			{
+				id: 'a1-unit-01::ex-1',
+				source: 'lesson',
+				unitId: 'a1-unit-01',
+				exerciseId: 'ex-1',
+				exerciseType: 'cloze',
+				cefrLevel: 'A1',
+				lastWrongAnswer: 'suis',
+				rubricRuleIds: [],
+				missCount: 1,
+				lastMissedAt: PAST,
+				resolvedAt: PAST
+			}
+		],
+		practiceProgress: [
+			{
+				id: 'verb:etre:present',
+				kind: 'verb_tense',
+				refId: 'etre:present',
+				cefrLevel: 'A1',
+				bestScore: 80,
+				attempts: 1,
+				correctStreak: 1,
+				updatedAt: PAST,
+				lastXpDate: PAST_KEY
+			}
 		]
 	};
 }
@@ -470,7 +498,29 @@ describe('assertNoFutureDates', () => {
 			'streak.lastActiveDate',
 			(p) => ({ ...p, streak: [{ ...p.streak[0], lastActiveDate: futureKey }] })
 		],
-		['stats.date', (p) => ({ ...p, stats: [{ ...p.stats[0], date: futureKey }] })]
+		['stats.date', (p) => ({ ...p, stats: [{ ...p.stats[0], date: futureKey }] })],
+		[
+			'mistakes.lastMissedAt',
+			(p) => ({ ...p, mistakes: [{ ...p.mistakes[0], lastMissedAt: future }] })
+		],
+		[
+			'mistakes.resolvedAt',
+			(p) => ({ ...p, mistakes: [{ ...p.mistakes[0], resolvedAt: future }] })
+		],
+		[
+			'practiceProgress.updatedAt',
+			(p) => ({
+				...p,
+				practiceProgress: [{ ...p.practiceProgress[0], updatedAt: future }]
+			})
+		],
+		[
+			'practiceProgress.lastXpDate',
+			(p) => ({
+				...p,
+				practiceProgress: [{ ...p.practiceProgress[0], lastXpDate: futureKey }]
+			})
+		]
 	];
 
 	it('accepts a payload whose dates are all in the past', () => {

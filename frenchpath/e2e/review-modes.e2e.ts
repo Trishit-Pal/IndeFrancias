@@ -72,7 +72,7 @@ test('mature cards use typed recall even in read mode', async ({ page }) => {
 	await learnOneUnit(page);
 	await page.evaluate(async () => {
 		const db = await new Promise<IDBDatabase>((res, rej) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath');
 			req.onerror = () => rej(req.error);
 			req.onsuccess = () => res(req.result);
 		});
@@ -186,7 +186,7 @@ test('speak mode requests the mic only on the Say it tap, not on mount', async (
 async function seedCards(page: Page, patch: { lapses: number }) {
 	await page.evaluate(async (lapses) => {
 		const db = await new Promise<IDBDatabase>((res, rej) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath');
 			req.onerror = () => rej(req.error);
 			req.onsuccess = () => res(req.result);
 		});

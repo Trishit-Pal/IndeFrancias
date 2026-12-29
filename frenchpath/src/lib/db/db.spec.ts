@@ -97,10 +97,10 @@ describe('srs `due` index', () => {
 });
 
 describe('schema migration', () => {
-	it('preserves v1 data across the v2 upgrade', async () => {
+	it('preserves v1 data across the v3 upgrade', async () => {
 		// resetDatabase() already ran in beforeEach. Open the historical v1
 		// database directly with its schema pinned literally — reusing the shared
-		// upgrade callback from db.ts would also run the <2 step and defeat the test.
+		// upgrade callback from db.ts would also run the <2/<3 steps and defeat the test.
 		const v1 = await openDB<FrenchPathDB>(DB_NAME, 1, {
 			upgrade(db) {
 				db.createObjectStore('settings');
@@ -129,15 +129,60 @@ describe('schema migration', () => {
 		await v1.put('srsCards', makeCard('c1', new Date('2026-01-01T00:00:00Z')));
 		expect(v1.version).toBe(1);
 		expect([...v1.objectStoreNames]).not.toContain('assessments');
+		expect([...v1.objectStoreNames]).not.toContain('mistakes');
+		expect([...v1.objectStoreNames]).not.toContain('practiceProgress');
 		v1.close();
 
-		// The production open path upgrades 1 → 2 (adds the assessments store only).
+		// The production open path upgrades 1 → 3 (adds assessments, mistakes, and practiceProgress).
 		const db = await getDB();
-		expect(db.version).toBe(2);
-		expect([...db.objectStoreNames]).toContain('assessments');
+		expect(db.version).toBe(3);
+		expect([...db.objectStoreNames]).toEqual(
+			expect.arrayContaining(['assessments', 'mistakes', 'practiceProgress'])
+		);
 		expect((await db.get('progress', 'a1-u1'))?.score).toBe(88);
 		expect((await db.get('srsCards', 'c1'))?.cefrLevel).toBe('A1');
 		expect((await db.get('settings', SETTINGS_KEY))?.dailyGoalXp).toBe(99);
+	});
+
+	it('preserves v2 data including assessments across the v3 upgrade', async () => {
+		const v2 = await openDB<FrenchPathDB>(DB_NAME, 2, {
+			upgrade(db) {
+				db.createObjectStore('settings');
+				db.createObjectStore('progress', { keyPath: 'lessonId' });
+				const srs = db.createObjectStore('srsCards', { keyPath: 'cardId' });
+				srs.createIndex('due', 'due');
+				srs.createIndex('cefrLevel', 'cefrLevel');
+				srs.createIndex('skill', 'skill');
+				const log = db.createObjectStore('reviewLog', { keyPath: 'id', autoIncrement: true });
+				log.createIndex('cardId', 'cardId');
+				log.createIndex('ts', 'ts');
+				db.createObjectStore('streak', { keyPath: 'id' });
+				db.createObjectStore('stats', { keyPath: 'date' });
+				db.createObjectStore('skillProfile', { keyPath: 'skill' });
+				db.createObjectStore('assessments', { keyPath: 'assessmentId' });
+			}
+		});
+		await v2.put('settings', { dailyGoalXp: 75 } as unknown as Settings, SETTINGS_KEY);
+		await v2.put('assessments', {
+			assessmentId: 'checkpoint:g1',
+			kind: 'unit_checkpoint',
+			refId: 'g1',
+			score: 92,
+			xpAwarded: 60,
+			completedAt: 1700000000000
+		});
+		expect(v2.version).toBe(2);
+		expect([...v2.objectStoreNames]).not.toContain('mistakes');
+		expect([...v2.objectStoreNames]).not.toContain('practiceProgress');
+		v2.close();
+
+		const db = await getDB();
+		expect(db.version).toBe(3);
+		expect([...db.objectStoreNames]).toEqual(
+			expect.arrayContaining(['mistakes', 'practiceProgress'])
+		);
+		expect((await db.get('settings', SETTINGS_KEY))?.dailyGoalXp).toBe(75);
+		expect((await db.get('assessments', 'checkpoint:g1'))?.score).toBe(92);
 	});
 });
 

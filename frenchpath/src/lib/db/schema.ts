@@ -3,7 +3,7 @@
 import type { DBSchema } from 'idb';
 
 export const DB_NAME = 'frenchpath';
-export const DB_VERSION = 2;
+export const DB_VERSION = 3;
 
 export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1';
 
@@ -212,6 +212,45 @@ export interface AssessmentRecord {
 	skillScores?: ExamSkillScores;
 }
 
+/** Source surface that recorded a learner mistake. */
+export type MistakeSource = 'lesson' | 'checkpoint';
+
+/** Persisted exercise mistake for targeted retry-to-clear practice. */
+export interface MistakeRecord {
+	/** Deterministic key: `${unitId}::${exerciseId}`. */
+	id: string;
+	source: MistakeSource;
+	unitId: string;
+	exerciseId: string;
+	exerciseType: string;
+	cefrLevel: CefrLevel;
+	lastWrongAnswer: string;
+	rubricRuleIds: string[];
+	missCount: number;
+	lastMissedAt: number;
+	/** Null while active; epoch ms once cleared via clean retry. */
+	resolvedAt: number | null;
+}
+
+/** Practice studio progression domain. */
+export type PracticeKind = 'verb_tense' | 'dialogue';
+
+/** Persisted verb-tense mastery or dialogue completion record. */
+export interface PracticeProgressRecord {
+	/** Deterministic key: `verb:${verbId}:${tense}` or `dialogue:${slug}`. */
+	id: string;
+	kind: PracticeKind;
+	refId: string;
+	cefrLevel: CefrLevel;
+	/** Best score achieved (0–100); monotonic max on cross-device merge. */
+	bestScore: number;
+	attempts: number;
+	correctStreak: number;
+	updatedAt: number;
+	/** Local calendar day YYYY-MM-DD when daily-capped Practice XP was last awarded. */
+	lastXpDate?: string;
+}
+
 export interface FrenchPathDB extends DBSchema {
 	settings: { key: string; value: Settings };
 	progress: { key: string; value: ProgressRecord };
@@ -229,4 +268,14 @@ export interface FrenchPathDB extends DBSchema {
 	stats: { key: string; value: DailyStats };
 	skillProfile: { key: string; value: SkillProfileRecord };
 	assessments: { key: string; value: AssessmentRecord };
+	mistakes: {
+		key: string;
+		value: MistakeRecord;
+		indexes: { cefrLevel: string; lastMissedAt: number };
+	};
+	practiceProgress: {
+		key: string;
+		value: PracticeProgressRecord;
+		indexes: { kind: string; cefrLevel: string; updatedAt: number };
+	};
 }

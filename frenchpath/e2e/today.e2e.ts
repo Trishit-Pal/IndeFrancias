@@ -21,7 +21,7 @@ test('Today card shows rest copy when nothing is due and the goal is met', async
 		const pad = (n: number) => String(n).padStart(2, '0');
 		const date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath');
 			req.onerror = () => reject(req.error);
 			req.onsuccess = () => resolve(req.result);
 		});

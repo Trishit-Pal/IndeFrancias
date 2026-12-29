@@ -182,6 +182,10 @@ for (const scene of SCENES) {
 			).toBeVisible({ timeout: 15_000 });
 			await expectNoBlockingA11yViolations(page, `${scene.label} /review`);
 
+			await page.goto('/practice');
+			await expect(page.getByTestId('practice-open-lexicon')).toBeVisible({ timeout: 15_000 });
+			await expectNoBlockingA11yViolations(page, `${scene.label} /practice`);
+
 			await page.goto('/progress');
 			await expect(page.locator('main').first()).toBeVisible({ timeout: 15_000 });
 			await expectNoBlockingA11yViolations(page, `${scene.label} /progress`);

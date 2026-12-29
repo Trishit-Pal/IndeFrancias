@@ -13,6 +13,8 @@ const payload = (over: Partial<BackupPayload> = {}): BackupPayload => ({
 	stats: [],
 	skillProfile: [],
 	assessments: [],
+	mistakes: [],
+	practiceProgress: [],
 	...over
 });
 
@@ -687,6 +689,8 @@ describe('mergePayloads', () => {
 			newProgress: 0,
 			newCards: 0,
 			newAssessments: 0,
+			newMistakes: 0,
+			newPractice: 0,
 			replaced: 0
 		});
 	});
@@ -751,5 +755,211 @@ describe('mergePayloads', () => {
 		const none = payload({ settings: settings() });
 		expect(mergePayloads(none, a).merged.settings?.placedLevel).toBe('A2');
 		expect(mergePayloads(a, none).merged.settings?.placedLevel).toBe('A2');
+	});
+
+	it('merges mistakes commutatively: resolve beats older miss, newer miss reopens older resolve', () => {
+		const missedEarly = {
+			id: 'a1-unit-01::ex-1',
+			source: 'lesson' as const,
+			unitId: 'a1-unit-01',
+			exerciseId: 'ex-1',
+			exerciseType: 'cloze',
+			cefrLevel: 'A1' as const,
+			lastWrongAnswer: 'suis',
+			rubricRuleIds: ['r1'],
+			missCount: 1,
+			lastMissedAt: 100,
+			resolvedAt: null
+		};
+		const resolvedLater = {
+			...missedEarly,
+			rubricRuleIds: ['r2'],
+			missCount: 2,
+			resolvedAt: 200
+		};
+		const reopened = {
+			...missedEarly,
+			lastWrongAnswer: 'es',
+			missCount: 3,
+			lastMissedAt: 300,
+			resolvedAt: null
+		};
+
+		const ab = mergePayloads(
+			payload({ mistakes: [missedEarly] }),
+			payload({ mistakes: [resolvedLater] })
+		).merged.mistakes[0];
+		const ba = mergePayloads(
+			payload({ mistakes: [resolvedLater] }),
+			payload({ mistakes: [missedEarly] })
+		).merged.mistakes[0];
+		expect(ab.resolvedAt).toBe(200);
+		expect(ab.missCount).toBe(2);
+		expect(ab.rubricRuleIds.sort()).toEqual(['r1', 'r2']);
+		expect(ba.resolvedAt).toBe(200);
+
+		const re = mergePayloads(
+			payload({ mistakes: [resolvedLater] }),
+			payload({ mistakes: [reopened] })
+		).merged.mistakes[0];
+		expect(re.resolvedAt).toBeNull();
+		expect(re.lastMissedAt).toBe(300);
+		expect(re.missCount).toBe(3);
+	});
+
+	it('merges practiceProgress monotonically (ADR-9: keeps max bestScore, attempts, and latest lastXpDate)', () => {
+		const a = {
+			id: 'verb:etre:present',
+			kind: 'verb_tense' as const,
+			refId: 'etre:present',
+			cefrLevel: 'A1' as const,
+			bestScore: 95,
+			attempts: 2,
+			correctStreak: 3,
+			updatedAt: 100,
+			lastXpDate: '2026-12-20'
+		};
+		const b = {
+			...a,
+			bestScore: 70,
+			attempts: 4,
+			correctStreak: 1,
+			updatedAt: 200,
+			lastXpDate: '2026-12-21'
+		};
+		const { merged, summary } = mergePayloads(
+			payload({ practiceProgress: [a] }),
+			payload({ practiceProgress: [b] })
+		);
+		expect(merged.practiceProgress[0]).toEqual({
+			...b,
+			bestScore: 95,
+			attempts: 4,
+			correctStreak: 1,
+			updatedAt: 200,
+			lastXpDate: '2026-12-21'
+		});
+		expect(summary.replaced).toBe(1);
+	});
+
+	it('breaks equal-timestamp ties commutatively for mistakes and practiceProgress', () => {
+		const mA = {
+			id: 'a1-unit-01::ex-tie',
+			source: 'lesson' as const,
+			unitId: 'a1-unit-01',
+			exerciseId: 'ex-tie',
+			exerciseType: 'cloze',
+			cefrLevel: 'A1' as const,
+			lastWrongAnswer: 'Device-A-Wrong',
+			rubricRuleIds: ['rule-z'],
+			missCount: 1,
+			lastMissedAt: 500,
+			resolvedAt: null
+		};
+		const mB = {
+			...mA,
+			lastWrongAnswer: 'Device-B-Wrong',
+			rubricRuleIds: ['rule-a'],
+			lastMissedAt: 400,
+			resolvedAt: 500
+		};
+		const mab = mergePayloads(payload({ mistakes: [mA] }), payload({ mistakes: [mB] })).merged
+			.mistakes[0];
+		const mba = mergePayloads(payload({ mistakes: [mB] }), payload({ mistakes: [mA] })).merged
+			.mistakes[0];
+		expect(mab).toEqual(mba);
+		expect(mab?.rubricRuleIds).toEqual(['rule-a', 'rule-z']);
+
+		const pA = {
+			id: 'verb:etre:present',
+			kind: 'verb_tense' as const,
+			refId: 'etre:present',
+			cefrLevel: 'A1' as const,
+			bestScore: 80,
+			attempts: 2,
+			correctStreak: 3,
+			updatedAt: 900
+		};
+		const pB = {
+			...pA,
+			cefrLevel: 'A2' as const,
+			bestScore: 90,
+			attempts: 4,
+			correctStreak: 5,
+			updatedAt: 900
+		};
+		const pab = mergePayloads(
+			payload({ practiceProgress: [pA] }),
+			payload({ practiceProgress: [pB] })
+		).merged.practiceProgress[0];
+		const pba = mergePayloads(
+			payload({ practiceProgress: [pB] }),
+			payload({ practiceProgress: [pA] })
+		).merged.practiceProgress[0];
+		expect(pab).toEqual(pba);
+	});
+
+	it('merges mistake rubricRuleIds associatively across 3 devices even past the 20-rule cap', () => {
+		const base = {
+			id: 'b1-unit-01::ex-write',
+			source: 'lesson' as const,
+			unitId: 'b1-unit-01',
+			exerciseId: 'ex-write',
+			exerciseType: 'writing',
+			cefrLevel: 'B1' as const,
+			lastWrongAnswer: 'err',
+			missCount: 1,
+			resolvedAt: null
+		};
+		const makeRules = (prefix: string, count: number) =>
+			Array.from({ length: count }, (_, i) => `${prefix}-${String(i).padStart(2, '0')}`);
+
+		const m1 = { ...base, lastMissedAt: 2000, rubricRuleIds: makeRules('d1', 12) };
+		const m2 = { ...base, lastMissedAt: 3000, rubricRuleIds: makeRules('d2', 12) };
+		const m3 = { ...base, lastMissedAt: 1000, rubricRuleIds: makeRules('d3', 12) };
+
+		const m12 = mergePayloads(payload({ mistakes: [m1] }), payload({ mistakes: [m2] })).merged;
+		const left = mergePayloads(m12, payload({ mistakes: [m3] })).merged.mistakes[0];
+
+		const m23 = mergePayloads(payload({ mistakes: [m2] }), payload({ mistakes: [m3] })).merged;
+		const right = mergePayloads(payload({ mistakes: [m1] }), m23).merged.mistakes[0];
+
+		expect(left).toEqual(right);
+		expect(left?.rubricRuleIds).toHaveLength(20);
+	});
+
+	it('counts newly added mistakes and practiceProgress in MergeSummary for sync preview', () => {
+		const remote = payload({
+			mistakes: [
+				{
+					id: 'a1-unit-01::ex-new',
+					source: 'lesson',
+					unitId: 'a1-unit-01',
+					exerciseId: 'ex-new',
+					exerciseType: 'cloze',
+					cefrLevel: 'A1',
+					lastWrongAnswer: 'x',
+					rubricRuleIds: [],
+					missCount: 1,
+					lastMissedAt: 100,
+					resolvedAt: null
+				}
+			],
+			practiceProgress: [
+				{
+					id: 'verb:avoir:present',
+					kind: 'verb_tense',
+					refId: 'avoir:present',
+					cefrLevel: 'A1',
+					bestScore: 90,
+					attempts: 1,
+					correctStreak: 2,
+					updatedAt: 100
+				}
+			]
+		});
+		const { summary } = mergePayloads(payload(), remote);
+		expect(summary.newMistakes).toBe(1);
+		expect(summary.newPractice).toBe(1);
 	});
 });

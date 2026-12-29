@@ -118,6 +118,16 @@ export function getDB(): Promise<IDBPDatabase<FrenchPathDB>> {
 				if (oldVersion < 2) {
 					db.createObjectStore('assessments', { keyPath: 'assessmentId' });
 				}
+				if (oldVersion < 3) {
+					const mistakes = db.createObjectStore('mistakes', { keyPath: 'id' });
+					mistakes.createIndex('cefrLevel', 'cefrLevel');
+					mistakes.createIndex('lastMissedAt', 'lastMissedAt');
+
+					const practice = db.createObjectStore('practiceProgress', { keyPath: 'id' });
+					practice.createIndex('kind', 'kind');
+					practice.createIndex('cefrLevel', 'cefrLevel');
+					practice.createIndex('updatedAt', 'updatedAt');
+				}
 			}
 		})
 			.then((db) => {

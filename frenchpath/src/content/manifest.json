@@ -4,405 +4,463 @@
 		"cefrLevel": "A1",
 		"order": 1,
 		"title": "Bonjour ! — Greetings & introducing yourself",
-		"objective": "Greet people, say your name, and use basic courtesy words (A1: can use familiar everyday expressions and introduce oneself)."
+		"objective": "Greet people, say your name, and use basic courtesy words (A1: can use familiar everyday expressions and introduce oneself).",
+		"cardCount": 15
 	},
 	{
 		"id": "a1-unit-02",
 		"cefrLevel": "A1",
 		"order": 2,
 		"title": "Ma famille — Family & possessives",
-		"objective": "Name family members and say what belongs to you using possessives (A1: can describe family and immediate surroundings)."
+		"objective": "Name family members and say what belongs to you using possessives (A1: can describe family and immediate surroundings).",
+		"cardCount": 14
 	},
 	{
 		"id": "a1-unit-03",
 		"cefrLevel": "A1",
 		"order": 3,
 		"title": "Les nombres et l'heure — Numbers, days & time",
-		"objective": "Count, ask and tell the time, and name the days of the week (A1: can handle numbers, quantities and time)."
+		"objective": "Count, ask and tell the time, and name the days of the week (A1: can handle numbers, quantities and time).",
+		"cardCount": 15
 	},
 	{
 		"id": "a1-unit-04",
 		"cefrLevel": "A1",
 		"order": 4,
 		"title": "Au restaurant — Food & drink",
-		"objective": "Order food and drink and say what you like (A1: can order a meal and express simple preferences)."
+		"objective": "Order food and drink and say what you like (A1: can order a meal and express simple preferences).",
+		"cardCount": 15
 	},
 	{
 		"id": "a1-unit-05",
 		"cefrLevel": "A1",
 		"order": 5,
 		"title": "Les verbes en -er — Regular present tense",
-		"objective": "Describe everyday actions using regular -er verbs (A1: can describe habits and routines in simple terms)."
+		"objective": "Describe everyday actions using regular -er verbs (A1: can describe habits and routines in simple terms).",
+		"cardCount": 15
 	},
 	{
 		"id": "a1-unit-06",
 		"cefrLevel": "A1",
 		"order": 6,
 		"title": "Être, avoir, aller, faire — Key irregular verbs",
-		"objective": "Use the four essential irregular verbs in the present (A1: can use high-frequency verbs to handle basic needs)."
+		"objective": "Use the four essential irregular verbs in the present (A1: can use high-frequency verbs to handle basic needs).",
+		"cardCount": 14
 	},
 	{
 		"id": "a1-unit-07",
 		"cefrLevel": "A1",
 		"order": 7,
 		"title": "Questions et négation — Asking & saying no",
-		"objective": "Ask simple questions and make negative statements (A1: can ask and answer simple questions on familiar topics)."
+		"objective": "Ask simple questions and make negative statements (A1: can ask and answer simple questions on familiar topics).",
+		"cardCount": 14
 	},
 	{
 		"id": "a1-unit-08",
 		"cefrLevel": "A1",
 		"order": 8,
 		"title": "En ville — Places & directions",
-		"objective": "Locate places and give simple directions (A1: can ask for and give directions using a map or in the street)."
+		"objective": "Locate places and give simple directions (A1: can ask for and give directions using a map or in the street).",
+		"cardCount": 14
 	},
 	{
 		"id": "a1-unit-09",
 		"cefrLevel": "A1",
 		"order": 9,
 		"title": "Le futur proche — Near future & plans",
-		"objective": "Say what you are going to do in the near future (A1: can make and describe simple plans)."
+		"objective": "Say what you are going to do in the near future (A1: can make and describe simple plans).",
+		"cardCount": 14
 	},
 	{
 		"id": "a1-unit-10",
 		"cefrLevel": "A1",
 		"order": 10,
 		"title": "Ma journée — Daily routine",
-		"objective": "Describe a typical day and how often you do things (A1: can describe daily routines and habits simply)."
+		"objective": "Describe a typical day and how often you do things (A1: can describe daily routines and habits simply).",
+		"cardCount": 14
 	},
 	{
 		"id": "a1-unit-11",
 		"cefrLevel": "A1",
 		"order": 11,
 		"title": "Quel temps fait-il ? — Weather & small talk",
-		"objective": "Talk about the weather and seasons and make simple small talk (A1: can describe today's weather and the seasons in short, simple phrases)."
+		"objective": "Talk about the weather and seasons and make simple small talk (A1: can describe today's weather and the seasons in short, simple phrases).",
+		"cardCount": 14
 	},
 	{
 		"id": "a1-unit-12",
 		"cefrLevel": "A1",
 		"order": 12,
 		"title": "Les vêtements et les couleurs — Clothes & colours",
-		"objective": "Describe clothes and colours with correct adjective agreement (A1: can describe everyday objects and clothing with simple adjectives)."
+		"objective": "Describe clothes and colours with correct adjective agreement (A1: can describe everyday objects and clothing with simple adjectives).",
+		"cardCount": 14
 	},
 	{
 		"id": "a2-unit-01",
 		"cefrLevel": "A2",
 		"order": 1,
 		"title": "Le passé composé (avoir) — Talking about the past",
-		"objective": "Recount recent past events using the passé composé with avoir (A2: can describe past activities and personal experiences)."
+		"objective": "Recount recent past events using the passé composé with avoir (A2: can describe past activities and personal experiences).",
+		"cardCount": 14
 	},
 	{
 		"id": "a2-unit-02",
 		"cefrLevel": "A2",
 		"order": 2,
 		"title": "Le passé composé (être) — Movement verbs",
-		"objective": "Narrate past events involving movement, with correct agreement (A2: can recount a journey or trip)."
+		"objective": "Narrate past events involving movement, with correct agreement (A2: can recount a journey or trip).",
+		"cardCount": 14
 	},
 	{
 		"id": "a2-unit-03",
 		"cefrLevel": "A2",
 		"order": 3,
 		"title": "L'imparfait — Describing the past",
-		"objective": "Describe past situations, habits and how things used to be (A2: can describe past routines and backgrounds)."
+		"objective": "Describe past situations, habits and how things used to be (A2: can describe past routines and backgrounds).",
+		"cardCount": 14
 	},
 	{
 		"id": "a2-unit-04",
 		"cefrLevel": "A2",
 		"order": 4,
 		"title": "Les verbes pronominaux — Reflexive verbs",
-		"objective": "Describe your daily routine in detail using reflexive verbs (A2: can describe routines and habits)."
+		"objective": "Describe your daily routine in detail using reflexive verbs (A2: can describe routines and habits).",
+		"cardCount": 14
 	},
 	{
 		"id": "a2-unit-05",
 		"cefrLevel": "A2",
 		"order": 5,
 		"title": "Faire les courses — Shopping & comparatives",
-		"objective": "Shop, ask quantities, and compare items (A2: can handle shopping and make simple comparisons)."
+		"objective": "Shop, ask quantities, and compare items (A2: can handle shopping and make simple comparisons).",
+		"cardCount": 14
 	},
 	{
 		"id": "a2-unit-06",
 		"cefrLevel": "A2",
 		"order": 6,
 		"title": "Les pronoms COD/COI — Object pronouns",
-		"objective": "Replace nouns with object pronouns to avoid repetition (A2: can use pronouns in connected speech)."
+		"objective": "Replace nouns with object pronouns to avoid repetition (A2: can use pronouns in connected speech).",
+		"cardCount": 14
 	},
 	{
 		"id": "a2-unit-07",
 		"cefrLevel": "A2",
 		"order": 7,
 		"title": "Les projets — Plans & the future",
-		"objective": "Talk about future plans and intentions (A2: can describe plans, hopes and intentions)."
+		"objective": "Talk about future plans and intentions (A2: can describe plans, hopes and intentions).",
+		"cardCount": 14
 	},
 	{
 		"id": "a2-unit-08",
 		"cefrLevel": "A2",
 		"order": 8,
 		"title": "Donner son opinion — Giving opinions",
-		"objective": "Express and justify simple opinions (A2: can give and explain opinions on familiar topics)."
+		"objective": "Express and justify simple opinions (A2: can give and explain opinions on familiar topics).",
+		"cardCount": 14
 	},
 	{
 		"id": "a2-unit-09",
 		"cefrLevel": "A2",
 		"order": 9,
 		"title": "Chez le médecin — Health & the body",
-		"objective": "Describe symptoms, name body parts and give simple advice. (A2: can describe symptoms and follow or give simple health advice.)"
+		"objective": "Describe symptoms, name body parts and give simple advice. (A2: can describe symptoms and follow or give simple health advice.)",
+		"cardCount": 14
 	},
 	{
 		"id": "a2-unit-10",
 		"cefrLevel": "A2",
 		"order": 10,
 		"title": "Au travail — Jobs & the workplace",
-		"objective": "Talk about jobs, workplaces and obligations. (A2: can describe one's job and workplace and express simple obligations and wishes.)"
+		"objective": "Talk about jobs, workplaces and obligations. (A2: can describe one's job and workplace and express simple obligations and wishes.)",
+		"cardCount": 14
 	},
 	{
 		"id": "a2-unit-11",
 		"cefrLevel": "A2",
 		"order": 11,
 		"title": "Se loger — Housing & furniture",
-		"objective": "Describe your home, its rooms and furniture. (A2: can describe in simple terms one's living conditions.)"
+		"objective": "Describe your home, its rooms and furniture. (A2: can describe in simple terms one's living conditions.)",
+		"cardCount": 14
 	},
 	{
 		"id": "a2-unit-12",
 		"cefrLevel": "A2",
 		"order": 12,
 		"title": "Raconter un voyage — Telling a travel story",
-		"objective": "Narrate a past trip, combining events with descriptions (A2: can tell a simple connected story about a past experience)."
+		"objective": "Narrate a past trip, combining events with descriptions (A2: can tell a simple connected story about a past experience).",
+		"cardCount": 14
 	},
 	{
 		"id": "b1-unit-01",
 		"cefrLevel": "B1",
 		"order": 1,
 		"title": "Passé composé vs imparfait",
-		"objective": "Narrating past events"
+		"objective": "Narrating past events",
+		"cardCount": 12
 	},
 	{
 		"id": "b1-unit-02",
 		"cefrLevel": "B1",
 		"order": 2,
 		"title": "Object pronouns",
-		"objective": "Using le, la, les, lui, leur"
+		"objective": "Using le, la, les, lui, leur",
+		"cardCount": 12
 	},
 	{
 		"id": "b1-unit-03",
 		"cefrLevel": "B1",
 		"order": 3,
 		"title": "Subjunctive introduction",
-		"objective": "Expressing doubt and desire"
+		"objective": "Expressing doubt and desire",
+		"cardCount": 12
 	},
 	{
 		"id": "b1-unit-04",
 		"cefrLevel": "B1",
 		"order": 4,
 		"title": "Opinions & debates",
-		"objective": "Agreeing and disagreeing"
+		"objective": "Agreeing and disagreeing",
+		"cardCount": 12
 	},
 	{
 		"id": "b1-unit-05",
 		"cefrLevel": "B1",
 		"order": 5,
 		"title": "Travel & transport",
-		"objective": "Book tickets, navigate connections, and handle travel changes in French using futur proche and travel vocabulary."
+		"objective": "Book tickets, navigate connections, and handle travel changes in French using futur proche and travel vocabulary.",
+		"cardCount": 12
 	},
 	{
 		"id": "b1-unit-06",
 		"cefrLevel": "B1",
 		"order": 6,
 		"title": "Work & studies",
-		"objective": "Describe jobs, degrees, and career goals in a clear professional register using depuis, pour, and present-tense structures."
+		"objective": "Describe jobs, degrees, and career goals in a clear professional register using depuis, pour, and present-tense structures.",
+		"cardCount": 12
 	},
 	{
 		"id": "b1-unit-07",
 		"cefrLevel": "B1",
 		"order": 7,
 		"title": "Health & wellbeing",
-		"objective": "Explain symptoms at a doctor's visit or pharmacy and give health advice using the imperative and expressions with avoir mal."
+		"objective": "Explain symptoms at a doctor's visit or pharmacy and give health advice using the imperative and expressions with avoir mal.",
+		"cardCount": 12
 	},
 	{
 		"id": "b1-unit-08",
 		"cefrLevel": "B1",
 		"order": 8,
 		"title": "Environment",
-		"objective": "Compare cities, climate patterns, and sustainable habits using comparatives, superlatives, and environmental vocabulary."
+		"objective": "Compare cities, climate patterns, and sustainable habits using comparatives, superlatives, and environmental vocabulary.",
+		"cardCount": 12
 	},
 	{
 		"id": "b1-unit-09",
 		"cefrLevel": "B1",
 		"order": 9,
 		"title": "Media & news",
-		"objective": "Understanding headlines"
+		"objective": "Understanding headlines",
+		"cardCount": 12
 	},
 	{
 		"id": "b1-unit-10",
 		"cefrLevel": "B1",
 		"order": 10,
 		"title": "Conditional present",
-		"objective": "Hypothetical situations"
+		"objective": "Hypothetical situations",
+		"cardCount": 12
 	},
 	{
 		"id": "b1-unit-11",
 		"cefrLevel": "B1",
 		"order": 11,
 		"title": "Relative pronouns",
-		"objective": "Qui, que, dont, où"
+		"objective": "Qui, que, dont, où",
+		"cardCount": 12
 	},
 	{
 		"id": "b1-unit-12",
 		"cefrLevel": "B1",
 		"order": 12,
 		"title": "B1 synthesis",
-		"objective": "Mixed B1 review"
+		"objective": "Mixed B1 review",
+		"cardCount": 12
 	},
 	{
 		"id": "b2-unit-01",
 		"cefrLevel": "B2",
 		"order": 1,
 		"title": "Plus-que-parfait",
-		"objective": "Earlier past events"
+		"objective": "Earlier past events",
+		"cardCount": 12
 	},
 	{
 		"id": "b2-unit-02",
 		"cefrLevel": "B2",
 		"order": 2,
 		"title": "Passive voice",
-		"objective": "Formal descriptions"
+		"objective": "Formal descriptions",
+		"cardCount": 12
 	},
 	{
 		"id": "b2-unit-03",
 		"cefrLevel": "B2",
 		"order": 3,
 		"title": "Subjunctive nuances",
-		"objective": "Emotion, doubt, concession"
+		"objective": "Emotion, doubt, concession",
+		"cardCount": 12
 	},
 	{
 		"id": "b2-unit-04",
 		"cefrLevel": "B2",
 		"order": 4,
 		"title": "Register & formality",
-		"objective": "Tu vs vous in context"
+		"objective": "Tu vs vous in context",
+		"cardCount": 12
 	},
 	{
 		"id": "b2-unit-05",
 		"cefrLevel": "B2",
 		"order": 5,
 		"title": "Argumentation",
-		"objective": "Building a line of reasoning"
+		"objective": "Building a line of reasoning",
+		"cardCount": 12
 	},
 	{
 		"id": "b2-unit-06",
 		"cefrLevel": "B2",
 		"order": 6,
 		"title": "Professional French",
-		"objective": "Emails and meetings"
+		"objective": "Emails and meetings",
+		"cardCount": 12
 	},
 	{
 		"id": "b2-unit-07",
 		"cefrLevel": "B2",
 		"order": 7,
 		"title": "Culture & society",
-		"objective": "Indian diaspora in France"
+		"objective": "Indian diaspora in France",
+		"cardCount": 12
 	},
 	{
 		"id": "b2-unit-08",
 		"cefrLevel": "B2",
 		"order": 8,
 		"title": "Literary tenses",
-		"objective": "Passé simple recognition"
+		"objective": "Passé simple recognition",
+		"cardCount": 12
 	},
 	{
 		"id": "b2-unit-09",
 		"cefrLevel": "B2",
 		"order": 9,
 		"title": "Conditionnel passé",
-		"objective": "Regrets and hypotheses"
+		"objective": "Regrets and hypotheses",
+		"cardCount": 12
 	},
 	{
 		"id": "b2-unit-10",
 		"cefrLevel": "B2",
 		"order": 10,
 		"title": "Discourse markers",
-		"objective": "Cependant, en revanche"
+		"objective": "Cependant, en revanche",
+		"cardCount": 12
 	},
 	{
 		"id": "b2-unit-11",
 		"cefrLevel": "B2",
 		"order": 11,
 		"title": "Media analysis",
-		"objective": "Critique and summary"
+		"objective": "Critique and summary",
+		"cardCount": 12
 	},
 	{
 		"id": "b2-unit-12",
 		"cefrLevel": "B2",
 		"order": 12,
 		"title": "B2 synthesis",
-		"objective": "Mixed B2 review"
+		"objective": "Mixed B2 review",
+		"cardCount": 12
 	},
 	{
 		"id": "c1-unit-01",
 		"cefrLevel": "C1",
 		"order": 1,
 		"title": "Nominalisation",
-		"objective": "Transform verbs and adjectives into precise abstract nouns to condense academic, journalistic, and policy prose (C1: can structure dense, cohesive formal texts)."
+		"objective": "Transform verbs and adjectives into precise abstract nouns to condense academic, journalistic, and policy prose (C1: can structure dense, cohesive formal texts).",
+		"cardCount": 12
 	},
 	{
 		"id": "c1-unit-02",
 		"cefrLevel": "C1",
 		"order": 2,
 		"title": "Implicit meaning",
-		"objective": "Infer unspoken stance, irony, litotes, and presuppositions across editorials, speeches, and nuanced exchanges (C1: can recognise implicit meaning in demanding texts)."
+		"objective": "Infer unspoken stance, irony, litotes, and presuppositions across editorials, speeches, and nuanced exchanges (C1: can recognise implicit meaning in demanding texts).",
+		"cardCount": 12
 	},
 	{
 		"id": "c1-unit-03",
 		"cefrLevel": "C1",
 		"order": 3,
 		"title": "Stylistic variation",
-		"objective": "Shift fluidly between familiar, standard, and elevated registers to match audience, intent, and rhetorical tone (C1: can express ideas flexibly for social, academic, and professional purposes)."
+		"objective": "Shift fluidly between familiar, standard, and elevated registers to match audience, intent, and rhetorical tone (C1: can express ideas flexibly for social, academic, and professional purposes).",
+		"cardCount": 12
 	},
 	{
 		"id": "c1-unit-04",
 		"cefrLevel": "C1",
 		"order": 4,
 		"title": "Academic French",
-		"objective": "Structure rigorous academic essays and seminar arguments using precise concession, addition, and framing markers (C1: can present complex topics clearly and logically)."
+		"objective": "Structure rigorous academic essays and seminar arguments using precise concession, addition, and framing markers (C1: can present complex topics clearly and logically).",
+		"cardCount": 12
 	},
 	{
 		"id": "c1-unit-05",
 		"cefrLevel": "C1",
 		"order": 5,
 		"title": "Professional negotiation",
-		"objective": "Express diplomatic disagreement, propose trade-offs, and frame conditions precisely in high-stakes meetings and contract negotiations (C1: can negotiate tactfully across registers)."
+		"objective": "Express diplomatic disagreement, propose trade-offs, and frame conditions precisely in high-stakes meetings and contract negotiations (C1: can negotiate tactfully across registers).",
+		"cardCount": 12
 	},
 	{
 		"id": "c1-unit-06",
 		"cefrLevel": "C1",
 		"order": 6,
 		"title": "Literary analysis",
-		"objective": "Analyse literary tone, imagery, narrative voice, and stylistic devices in Francophone and translated Indian prose and poetry (C1: can appreciate subtle shifts of register and implicit meaning)."
+		"objective": "Analyse literary tone, imagery, narrative voice, and stylistic devices in Francophone and translated Indian prose and poetry (C1: can appreciate subtle shifts of register and implicit meaning).",
+		"cardCount": 12
 	},
 	{
 		"id": "c1-unit-07",
 		"cefrLevel": "C1",
 		"order": 7,
 		"title": "Synthesis skills",
-		"objective": "Synthesise multiple journalistic, policy, and research sources objectively without copying phrases or taking a personal stance (C1: can write a balanced DALF-style synthèse de documents)."
+		"objective": "Synthesise multiple journalistic, policy, and research sources objectively without copying phrases or taking a personal stance (C1: can write a balanced DALF-style synthèse de documents).",
+		"cardCount": 12
 	},
 	{
 		"id": "c1-unit-08",
 		"cefrLevel": "C1",
 		"order": 8,
 		"title": "Argumentative essay",
-		"objective": "Write a nuanced, dialectical argumentative essay (essai argumenté) that weighs competing perspectives, refutes counter-arguments, and sustains formal cohesion (C1: DALF Production écrite)."
+		"objective": "Write a nuanced, dialectical argumentative essay (essai argumenté) that weighs competing perspectives, refutes counter-arguments, and sustains formal cohesion (C1: DALF Production écrite).",
+		"cardCount": 12
 	},
 	{
 		"id": "c1-unit-09",
 		"cefrLevel": "C1",
 		"order": 9,
 		"title": "Oral exposé",
-		"objective": "Deliver a structured, analytical oral presentation (exposé) from multiple viewpoints, signposting transitions clearly and handling critical follow-up questions (C1: DALF Production orale)."
+		"objective": "Deliver a structured, analytical oral presentation (exposé) from multiple viewpoints, signposting transitions clearly and handling critical follow-up questions (C1: DALF Production orale).",
+		"cardCount": 12
 	},
 	{
 		"id": "c1-unit-10",
 		"cefrLevel": "C1",
 		"order": 10,
 		"title": "C1 capstone",
-		"objective": "Integrate synthesis, critical argumentation, register control, and intercultural nuance across reading, listening, speaking, and writing tasks in DALF C1 format (C1 capstone)."
+		"objective": "Integrate synthesis, critical argumentation, register control, and intercultural nuance across reading, listening, speaking, and writing tasks in DALF C1 format (C1 capstone).",
+		"cardCount": 12
 	}
 ]

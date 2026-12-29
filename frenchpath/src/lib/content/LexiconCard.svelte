@@ -66,7 +66,7 @@
 				class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-subtle text-foreground transition hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {speaking
 					? 'fp-tts-pulse'
 					: ''}"
-				aria-label={m.audio_play()}
+				aria-label={m.audio_listen_to({ text: entry.french })}
 				onclick={() => onPlay(entry)}
 			>
 				<Icon name="speaker" size={16} />
@@ -75,12 +75,12 @@
 	</div>
 
 	{#if entry.exampleFrench}
-		<p class="rounded-lg bg-subtle px-3 py-2 text-xs text-muted">
-			<span class="font-medium text-foreground" lang="fr">{entry.exampleFrench}</span>
+		<div class="fp-hairline pt-2.5 text-sm">
+			<p class="fp-quote-fr text-foreground" lang="fr">{entry.exampleFrench}</p>
 			{#if entry.exampleGloss}
-				<span class="mt-0.5 block">{entry.exampleGloss}</span>
+				<p class="mt-0.5 text-xs text-muted">{entry.exampleGloss}</p>
 			{/if}
-		</p>
+		</div>
 	{/if}
 
 	<div class="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2">

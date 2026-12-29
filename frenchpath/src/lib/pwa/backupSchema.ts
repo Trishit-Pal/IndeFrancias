@@ -21,10 +21,14 @@ const difficultyTier = z.enum(['easy', 'regular', 'hard']);
 const MAX_ID_LENGTH = 128;
 const MAX_VOICE_LENGTH = 256;
 const MAX_DATE_TEXT_LENGTH = 64;
+const MAX_ANSWER_LENGTH = 512;
+const MAX_RUBRIC_RULES = 20;
 const MAX_ROWS = {
 	skillProfile: 10, // 5 CEFR skills
 	progress: 500, // 58 units today
 	assessments: 500,
+	mistakes: 2_000,
+	practiceProgress: 5_000,
 	srsCards: 20_000,
 	stats: 20_000, // ~54 years of daily rows
 	reviewLog: 500_000,
@@ -189,6 +193,32 @@ export const assessmentSchema = z.object({
 	skillScores: examSkillScoresSchema.optional()
 });
 
+export const mistakeSchema = z.object({
+	id: id(),
+	source: z.enum(['lesson', 'checkpoint']),
+	unitId: id(),
+	exerciseId: id(),
+	exerciseType: id(),
+	cefrLevel: cefr,
+	lastWrongAnswer: z.string().max(MAX_ANSWER_LENGTH),
+	rubricRuleIds: z.array(id()).max(MAX_RUBRIC_RULES),
+	missCount: z.number().int().min(1),
+	lastMissedAt: epochMsSchema,
+	resolvedAt: epochMsSchema.nullable()
+});
+
+export const practiceProgressSchema = z.object({
+	id: id(),
+	kind: z.enum(['verb_tense', 'dialogue']),
+	refId: id(),
+	cefrLevel: cefr,
+	bestScore: z.number().finite().min(0).max(100),
+	attempts: z.number().int().min(0),
+	correctStreak: z.number().int().min(0),
+	updatedAt: epochMsSchema,
+	lastXpDate: dateKeySchema.optional()
+});
+
 // Key order here is the canonical order used to compute the checksum.
 export const backupPayloadSchema = z.object({
 	settings: settingsSchema.nullable(),
@@ -217,11 +247,21 @@ export const backupPayloadSchema = z.object({
 			(rows) => uniqueBy(rows, (r) => r.assessmentId),
 			'Duplicate assessmentId in assessments'
 		)
+		.default([]),
+	mistakes: z
+		.array(mistakeSchema)
+		.max(MAX_ROWS.mistakes)
+		.refine((rows) => uniqueBy(rows, (r) => r.id), 'Duplicate id in mistakes')
+		.default([]),
+	practiceProgress: z
+		.array(practiceProgressSchema)
+		.max(MAX_ROWS.practiceProgress)
+		.refine((rows) => uniqueBy(rows, (r) => r.id), 'Duplicate id in practiceProgress')
 		.default([])
 });
 export type BackupPayload = z.infer<typeof backupPayloadSchema>;
 
-export const CURRENT_BACKUP_VERSION = 3;
+export const CURRENT_BACKUP_VERSION = 4;
 
 export const backupFileSchema = z
 	.object({

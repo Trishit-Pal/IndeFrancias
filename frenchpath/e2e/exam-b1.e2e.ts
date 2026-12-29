@@ -12,7 +12,7 @@ test('DELF B1 mock exam loads intro without CSP errors', async ({ page }) => {
 	await gotoHome(page);
 	await page.evaluate(async () => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath');
 			req.onerror = () => reject(req.error);
 			req.onsuccess = () => resolve(req.result);
 		});

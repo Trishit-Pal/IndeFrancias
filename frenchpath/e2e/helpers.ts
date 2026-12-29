@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { buildCheckpointPool, gateById } from '../src/lib/assessment/checkpoint.js';
 import { assessmentIdForGate, CHECKPOINT_GATES } from '../src/lib/lesson/gates.js';
 import { unitSchema, type Unit } from '../src/lib/content/schema.js';
-import type { DifficultyTier } from '../src/lib/db/schema.js';
+import { DB_VERSION, type DifficultyTier } from '../src/lib/db/schema.js';
 import type { Exercise } from '../src/lib/content/schema.js';
 
 const repoRoot = path.join(fileURLToPath(import.meta.url), '..', '..');
@@ -50,59 +50,75 @@ export async function gotoHome(page: Page, overrides: Record<string, unknown> = 
 
 /** Seed onboarded settings for stable E2E (UI wizard tested separately). */
 export async function skipOnboardingViaIdb(page: Page, overrides: Record<string, unknown> = {}) {
-	await page.evaluate(async (overrides) => {
-		const settings = {
-			uiLanguage: 'en',
-			targetRetention: 0.9,
-			dailyGoalXp: 50,
-			ttsVoice: null,
-			audioSpeed: 1,
-			theme: 'system',
-			reduceMotion: true,
-			persistGranted: false,
-			onboarded: true,
-			nativeLanguage: 'hi',
-			learningGoal: 'general',
-			targetExamDate: null,
-			dailyGoalPreset: 'regular',
-			showFrenchTips: true,
-			celebrationLevel: 'minimal',
-			syncEnabled: false,
-			revisionNotifications: false,
-			difficultyTier: 'easy',
-			...overrides
-		};
-
-		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath', 2);
-			req.onerror = () => reject(req.error);
-			req.onupgradeneeded = () => {
-				const database = req.result;
-				if (!database.objectStoreNames.contains('settings')) database.createObjectStore('settings');
-				if (!database.objectStoreNames.contains('progress')) {
-					database.createObjectStore('progress', { keyPath: 'lessonId' });
-				}
-				if (!database.objectStoreNames.contains('assessments')) {
-					database.createObjectStore('assessments', { keyPath: 'assessmentId' });
-				}
+	await page.evaluate(
+		async ({ overrides, dbVersion }) => {
+			const settings = {
+				uiLanguage: 'en',
+				targetRetention: 0.9,
+				dailyGoalXp: 50,
+				ttsVoice: null,
+				audioSpeed: 1,
+				theme: 'system',
+				reduceMotion: true,
+				persistGranted: false,
+				onboarded: true,
+				nativeLanguage: 'hi',
+				learningGoal: 'general',
+				targetExamDate: null,
+				dailyGoalPreset: 'regular',
+				showFrenchTips: true,
+				celebrationLevel: 'minimal',
+				syncEnabled: false,
+				revisionNotifications: false,
+				difficultyTier: 'easy',
+				...overrides
 			};
-			req.onsuccess = () => resolve(req.result);
-		});
 
-		await new Promise<void>((resolve, reject) => {
-			const tx = db.transaction('settings', 'readwrite');
-			tx.objectStore('settings').put(settings, 'app');
-			tx.oncomplete = () => {
-				db.close();
-				resolve();
-			};
-			tx.onerror = () => reject(tx.error);
-		});
-	}, overrides);
+			const db = await new Promise<IDBDatabase>((resolve, reject) => {
+				const req = indexedDB.open('frenchpath', dbVersion);
+				req.onerror = () => reject(req.error);
+				req.onupgradeneeded = () => {
+					const database = req.result;
+					if (!database.objectStoreNames.contains('settings')) {
+						database.createObjectStore('settings');
+					}
+					if (!database.objectStoreNames.contains('progress')) {
+						database.createObjectStore('progress', { keyPath: 'lessonId' });
+					}
+					if (!database.objectStoreNames.contains('assessments')) {
+						database.createObjectStore('assessments', { keyPath: 'assessmentId' });
+					}
+					if (!database.objectStoreNames.contains('mistakes')) {
+						const mistakes = database.createObjectStore('mistakes', { keyPath: 'id' });
+						mistakes.createIndex('cefrLevel', 'cefrLevel');
+						mistakes.createIndex('lastMissedAt', 'lastMissedAt');
+					}
+					if (!database.objectStoreNames.contains('practiceProgress')) {
+						const practice = database.createObjectStore('practiceProgress', { keyPath: 'id' });
+						practice.createIndex('kind', 'kind');
+						practice.createIndex('cefrLevel', 'cefrLevel');
+						practice.createIndex('updatedAt', 'updatedAt');
+					}
+				};
+				req.onsuccess = () => resolve(req.result);
+			});
+
+			await new Promise<void>((resolve, reject) => {
+				const tx = db.transaction('settings', 'readwrite');
+				tx.objectStore('settings').put(settings, 'app');
+				tx.oncomplete = () => {
+					db.close();
+					resolve();
+				};
+				tx.onerror = () => reject(tx.error);
+			});
+		},
+		{ overrides, dbVersion: DB_VERSION }
+	);
 
 	await page.waitForFunction(async () => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath');
 			req.onerror = () => reject(req.error);
 			req.onsuccess = () => resolve(req.result);
 		});
@@ -126,7 +142,7 @@ export async function seedUnlockedExam(page: Page, level: 'A2' | 'B1' | 'B2' | '
 	}
 	await page.evaluate(async (lvl) => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath');
 			req.onerror = () => reject(req.error);
 			req.onsuccess = () => resolve(req.result);
 		});
@@ -165,7 +181,7 @@ export async function seedUnlockedCheckpoint(page: Page, gateId = 'g1') {
 	await page.evaluate(
 		async ({ unitIds, prior }) => {
 			const db = await new Promise<IDBDatabase>((resolve, reject) => {
-				const req = indexedDB.open('frenchpath', 2);
+				const req = indexedDB.open('frenchpath');
 				req.onerror = () => reject(req.error);
 				req.onsuccess = () => resolve(req.result);
 			});

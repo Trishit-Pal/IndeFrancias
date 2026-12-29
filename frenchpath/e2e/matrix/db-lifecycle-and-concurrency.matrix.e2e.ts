@@ -9,7 +9,7 @@ import {
 
 test.skip(({ isMobile }) => isMobile, 'DB lifecycle and multi-tab concurrency run once on desktop');
 
-test('DB-1: live Chromium IndexedDB v1 -> v2 upgrade preserves all 7 legacy stores and creates assessments', async ({
+test('DB-1: live Chromium IndexedDB v1 -> v3 upgrade preserves all 7 legacy stores and creates assessments, mistakes, and practiceProgress', async ({
 	page
 }) => {
 	const today = localDayKey(0);
@@ -17,15 +17,17 @@ test('DB-1: live Chromium IndexedDB v1 -> v2 upgrade preserves all 7 legacy stor
 	await page.goto('/privacy');
 	await seedV1LegacyDatabase(page, today);
 
-	// Boot the app — getDB() triggers real Chromium onupgradeneeded (oldVersion=1 -> 2).
+	// Boot the app — getDB() triggers real Chromium onupgradeneeded (oldVersion=1 -> 3).
 	await page.goto('/');
 	await expect(page.getByTestId('unit-card').first()).toBeVisible({ timeout: 15_000 });
 	await expect(page.getByTestId('onboarding-wizard')).toHaveCount(0);
 
 	const snap = await readFullIdbState(page);
-	expect(snap.version).toBe(2);
+	expect(snap.version).toBe(3);
 	expect(snap.storeNames).toEqual([
 		'assessments',
+		'mistakes',
+		'practiceProgress',
 		'progress',
 		'reviewLog',
 		'settings',
@@ -43,11 +45,13 @@ test('DB-1: live Chromium IndexedDB v1 -> v2 upgrade preserves all 7 legacy stor
 	expect(snap.stats[0]?.xp).toBe(50);
 	expect(snap.skillProfile[0]?.skill).toBe('reading');
 	expect(snap.assessments).toEqual([]);
+	expect(snap.mistakes).toEqual([]);
+	expect(snap.practiceProgress).toEqual([]);
 
-	// Verify all 5 secondary indexes still query cleanly after upgrade.
+	// Verify all secondary indexes (legacy + v3) query cleanly after upgrade.
 	const indexChecks = await page.evaluate(async () => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath', 3);
 			req.onerror = () => reject(req.error);
 			req.onsuccess = () => resolve(req.result);
 		});
@@ -62,7 +66,12 @@ test('DB-1: live Chromium IndexedDB v1 -> v2 upgrade preserves all 7 legacy stor
 			srsCefr: await countIdx('srsCards', 'cefrLevel'),
 			srsSkill: await countIdx('srsCards', 'skill'),
 			logCard: await countIdx('reviewLog', 'cardId'),
-			logTs: await countIdx('reviewLog', 'ts')
+			logTs: await countIdx('reviewLog', 'ts'),
+			mistakesCefr: await countIdx('mistakes', 'cefrLevel'),
+			mistakesRecent: await countIdx('mistakes', 'lastMissedAt'),
+			practiceKind: await countIdx('practiceProgress', 'kind'),
+			practiceCefr: await countIdx('practiceProgress', 'cefrLevel'),
+			practiceUpdated: await countIdx('practiceProgress', 'updatedAt')
 		};
 		db.close();
 		return res;
@@ -72,7 +81,12 @@ test('DB-1: live Chromium IndexedDB v1 -> v2 upgrade preserves all 7 legacy stor
 		srsCefr: 1,
 		srsSkill: 1,
 		logCard: 1,
-		logTs: 1
+		logTs: 1,
+		mistakesCefr: 0,
+		mistakesRecent: 0,
+		practiceKind: 0,
+		practiceCefr: 0,
+		practiceUpdated: 0
 	});
 });
 
@@ -304,7 +318,7 @@ test('DB-6: orphaned srsCards referencing unknown units/cards are tolerated clea
 	// Inject an orphaned due card referencing a deleted/nonexistent cardId into real IDB.
 	await page.evaluate(async () => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath');
 			req.onerror = () => reject(req.error);
 			req.onsuccess = () => resolve(req.result);
 		});

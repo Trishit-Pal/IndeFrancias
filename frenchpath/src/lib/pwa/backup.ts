@@ -15,7 +15,9 @@ import {
 	type StreakRecord,
 	type DailyStats,
 	type SkillProfileRecord,
-	type AssessmentRecord
+	type AssessmentRecord,
+	type MistakeRecord,
+	type PracticeProgressRecord
 } from '../db/schema';
 import { backupFileSchema, CURRENT_BACKUP_VERSION, type BackupPayload } from './backupSchema';
 import { sha256Hex } from './checksum';
@@ -38,7 +40,9 @@ export const STORES = [
 	'streak',
 	'stats',
 	'skillProfile',
-	'assessments'
+	'assessments',
+	'mistakes',
+	'practiceProgress'
 ] as const;
 
 let importInFlight = false;
@@ -159,7 +163,9 @@ export async function hasDataToLose(): Promise<boolean> {
 	const counts = await Promise.all([
 		db.count('progress'),
 		db.count('srsCards'),
-		db.count('reviewLog')
+		db.count('reviewLog'),
+		db.count('mistakes'),
+		db.count('practiceProgress')
 	]);
 	return counts.some((n) => n > 0);
 }
@@ -263,6 +269,10 @@ async function writeAllStores(tx: AllStoresTx, p: BackupPayload): Promise<void> 
 	for (const r of p.stats) await tx.objectStore('stats').put(r as DailyStats);
 	for (const r of p.skillProfile) await tx.objectStore('skillProfile').put(r as SkillProfileRecord);
 	for (const r of p.assessments) await tx.objectStore('assessments').put(r as AssessmentRecord);
+	for (const r of p.mistakes) await tx.objectStore('mistakes').put(r as MistakeRecord);
+	for (const r of p.practiceProgress) {
+		await tx.objectStore('practiceProgress').put(r as PracticeProgressRecord);
+	}
 }
 
 /** Reads every store inside the caller's transaction, in the plain shape an export file carries. */
@@ -275,7 +285,9 @@ async function readAllStores(tx: ReadableStoresTx): Promise<BackupPayload> {
 		streak: await tx.objectStore('streak').getAll(),
 		stats: await tx.objectStore('stats').getAll(),
 		skillProfile: await tx.objectStore('skillProfile').getAll(),
-		assessments: await tx.objectStore('assessments').getAll()
+		assessments: await tx.objectStore('assessments').getAll(),
+		mistakes: await tx.objectStore('mistakes').getAll(),
+		practiceProgress: await tx.objectStore('practiceProgress').getAll()
 	};
 	// Same JSON round trip an export goes through (dates become ISO strings, undefined fields drop).
 	// Synchronous, so the transaction stays alive.

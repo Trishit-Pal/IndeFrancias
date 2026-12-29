@@ -455,6 +455,14 @@
 				assessments: syncPreview.newAssessments
 			})}
 		</p>
+		{#if syncPreview.newPractice > 0 || syncPreview.newMistakes > 0}
+			<p class="mt-1 text-sm text-muted" data-testid="sync-preview-practice">
+				{m.sync_preview_practice({
+					practice: syncPreview.newPractice,
+					mistakes: syncPreview.newMistakes
+				})}
+			</p>
+		{/if}
 		{#if syncPreview.replaced > 0}
 			<p class="mt-1 text-sm text-muted" data-testid="sync-preview-replaced">
 				{syncPreview.replaced === 1

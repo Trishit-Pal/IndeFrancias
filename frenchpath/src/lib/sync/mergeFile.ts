@@ -58,11 +58,16 @@ export function assertNoFutureDates(payload: BackupPayload, now: number): void {
 		...payload.reviewLog.map((r) => r.ts),
 		...payload.skillProfile.map((r) => r.updatedAt),
 		...payload.assessments.flatMap((r) => [r.completedAt, r.lastFailedAt]),
+		...payload.mistakes.flatMap((r) => [r.lastMissedAt, r.resolvedAt ?? undefined]),
+		...payload.practiceProgress.map((r) => r.updatedAt),
 		...payload.srsCards.map((r) => (r.last_review ? Date.parse(r.last_review) : undefined))
 	];
 	const dateKeys = [
 		...payload.streak.map((r) => r.lastActiveDate).filter((k) => k !== ''),
-		...payload.stats.map((r) => r.date)
+		...payload.stats.map((r) => r.date),
+		...payload.practiceProgress
+			.map((r) => r.lastXpDate)
+			.filter((k): k is string => k !== undefined && k !== '')
 	];
 	const isFuture =
 		msFields.some((ms) => ms !== undefined && ms > limitMs) || dateKeys.some((k) => k > limitKey);

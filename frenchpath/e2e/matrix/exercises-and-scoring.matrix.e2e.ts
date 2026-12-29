@@ -577,7 +577,7 @@ test('EX-7: Streak freeze bridges a 2-day gap vs 3-day break, and 500th review t
 	const threeDaysAgo = localDayKey(-3);
 	await page.evaluate(async (lastDate) => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath');
 			req.onerror = () => reject(req.error);
 			req.onsuccess = () => resolve(req.result);
 		});
@@ -607,7 +607,7 @@ test('EX-7: Streak freeze bridges a 2-day gap vs 3-day break, and 500th review t
 	const twoDaysAgo = localDayKey(-2);
 	await page.evaluate(async (lastDate) => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath');
 			req.onerror = () => reject(req.error);
 			req.onsuccess = () => resolve(req.result);
 		});

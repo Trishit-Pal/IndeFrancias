@@ -5,7 +5,7 @@
 	import * as m from '$lib/paraglide/messages';
 
 	export interface NavTab {
-		readonly href: '/' | '/review' | '/progress' | '/settings';
+		readonly href: '/' | '/review' | '/practice' | '/progress' | '/settings';
 		readonly label: () => string;
 		readonly icon: IconName;
 	}
@@ -79,8 +79,11 @@
 			<li class="fp-mobile-nav-item">
 				<a
 					href={resolve(tab.href)}
-					class="fp-mobile-nav-link {active ? 'text-primary' : 'text-muted'}"
+					class="fp-mobile-nav-link {active
+						? 'fp-mobile-nav-link--active text-primary'
+						: 'text-muted'}"
 					aria-current={active ? 'page' : undefined}
+					title={tab.label()}
 				>
 					<span class="relative inline-flex">
 						<Icon name={tab.icon} size={21} />
@@ -172,8 +175,8 @@
 		gap: 0.125rem;
 		min-height: 44px;
 		min-width: 44px;
-		padding: 0.5rem 0.25rem;
-		font-size: 0.75rem;
+		padding: 0.45rem 0.125rem;
+		font-size: 0.6875rem;
 		font-weight: 500;
 		touch-action: manipulation;
 		transition: color 0.15s ease;
@@ -184,8 +187,12 @@
 		border-radius: var(--fp-r-sm);
 	}
 	.fp-mobile-nav-label {
-		line-height: 1.15;
+		max-width: 100%;
+		line-height: 1.3;
 		text-align: center;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
 	@media (max-width: 359px) {
@@ -202,7 +209,7 @@
 		}
 	}
 
-	/* Tier 2: Short landscape phone (<=500px tall) transforms bottom bar into a 64px left rail. */
+	/* Tier 2: Short landscape phone (<=500px tall) transforms bottom bar into a 64px icon rail. */
 	@media (orientation: landscape) and (max-height: 500px) {
 		.fp-mobile-nav {
 			top: 0;
@@ -210,27 +217,46 @@
 			left: 0;
 			right: auto;
 			width: var(--fp-rail-w);
+			overflow-y: auto;
 			border-top: 0;
 			border-right: 1px solid var(--fp-border);
 			padding-inline-start: var(--fp-safe-left);
 			padding-inline-end: 0;
-			padding-top: max(0.35rem, var(--fp-safe-top));
-			padding-bottom: max(0.35rem, var(--fp-safe-bottom));
+			padding-top: max(0.25rem, var(--fp-safe-top));
+			padding-bottom: max(0.25rem, var(--fp-safe-bottom));
 		}
 		.fp-mobile-nav-list {
 			flex-direction: column;
 			justify-content: space-evenly;
-			height: 100%;
+			align-items: center;
+			min-height: 100%;
 			max-width: none;
 		}
 		.fp-mobile-nav-item {
 			flex: 0 0 auto;
 			width: 100%;
+			display: flex;
+			justify-content: center;
 		}
 		.fp-mobile-nav-link {
-			padding: 0.35rem 0.25rem;
-			font-size: 0.65rem;
-			line-height: 1.1;
+			width: 44px;
+			height: 44px;
+			padding: 0;
+			border-radius: var(--fp-r-md);
+		}
+		.fp-mobile-nav-link--active {
+			background: var(--fp-jaipur-light);
+		}
+		.fp-mobile-nav-label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
 		}
 	}
 

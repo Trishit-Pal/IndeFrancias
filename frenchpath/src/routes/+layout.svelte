@@ -64,18 +64,20 @@
 	const tabs = [
 		{ href: '/', label: m.nav_learn, icon: 'learn' as IconName },
 		{ href: '/review', label: m.nav_review, icon: 'review' as IconName },
+		{ href: '/practice', label: m.nav_practice, icon: 'practice' as IconName },
 		{ href: '/progress', label: m.nav_progress, icon: 'progress' as IconName },
 		{ href: '/settings', label: m.nav_settings, icon: 'settings' as IconName }
 	] as const;
 	const path = $derived(page.url.pathname);
 	const currentCanonical = $derived(canonicalUrl(path));
-	// Lesson and review keep an in-screen Home control. Checkpoint and exam keep the tabs.
+	// Lesson, review, placement, and active dialogue scripts keep in-screen controls.
 	// Onboarding sets shellChrome.hideNav from the home page.
 	const hideNav = $derived(
 		shellChrome.hideNav ||
 			(page.route.id?.startsWith('/learn/') ?? false) ||
 			page.route.id === '/review' ||
-			page.route.id === '/placement'
+			page.route.id === '/placement' ||
+			(page.route.id?.startsWith('/practice/dialogues/') ?? false)
 	);
 	const reviewBadge = $derived(formatNavBadgeCount(shellChrome.dueCount));
 
@@ -122,7 +124,9 @@
 	let updateReady = $state(false);
 	// Held during a lesson, checkpoint, exam or review: Update reloads the page, and those
 	// screens keep their state in memory. The prompt appears on the next screen instead.
-	const showUpdatePrompt = $derived(updateReady && !isSessionRoute(page.route.id));
+	const showUpdatePrompt = $derived(
+		updateReady && !isSessionRoute(page.route.id) && !shellChrome.holdUpdateForActiveDrill
+	);
 	let updateSW: ((reloadPage?: boolean) => Promise<void>) | undefined;
 	let updateRequested = false; // this tab clicked Update
 	let workerSwapped = false; // the new worker already took over (Update clicked in another tab)
@@ -272,8 +276,8 @@
 		if (href === '/') {
 			return path === '/' || path.startsWith('/checkpoint/') || path.startsWith('/exam/');
 		}
-		if (href === '/progress') {
-			return path.startsWith('/progress') || path.startsWith('/lexicon');
+		if (href === '/practice') {
+			return path.startsWith('/practice') || path.startsWith('/lexicon');
 		}
 		if (href === '/settings') {
 			return path.startsWith('/settings') || path.startsWith('/privacy');

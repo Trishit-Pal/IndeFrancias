@@ -167,6 +167,8 @@ export interface FullIdbSnapshot {
 	stats: Record<string, unknown>[];
 	skillProfile: Record<string, unknown>[];
 	assessments: Record<string, unknown>[];
+	mistakes: Record<string, unknown>[];
+	practiceProgress: Record<string, unknown>[];
 }
 
 export async function readFullIdbState(page: Page): Promise<FullIdbSnapshot> {
@@ -194,17 +196,29 @@ export async function readFullIdbState(page: Page): Promise<FullIdbSnapshot> {
 					})
 				: Promise.resolve(undefined);
 
-		const [settings, progress, srsCards, reviewLog, streak, stats, skillProfile, assessments] =
-			await Promise.all([
-				readSettings(),
-				readAll('progress'),
-				readAll('srsCards'),
-				readAll('reviewLog'),
-				readAll('streak'),
-				readAll('stats'),
-				readAll('skillProfile'),
-				readAll('assessments')
-			]);
+		const [
+			settings,
+			progress,
+			srsCards,
+			reviewLog,
+			streak,
+			stats,
+			skillProfile,
+			assessments,
+			mistakes,
+			practiceProgress
+		] = await Promise.all([
+			readSettings(),
+			readAll('progress'),
+			readAll('srsCards'),
+			readAll('reviewLog'),
+			readAll('streak'),
+			readAll('stats'),
+			readAll('skillProfile'),
+			readAll('assessments'),
+			readAll('mistakes'),
+			readAll('practiceProgress')
+		]);
 		const version = db.version;
 		db.close();
 		return {
@@ -217,7 +231,9 @@ export async function readFullIdbState(page: Page): Promise<FullIdbSnapshot> {
 			streak,
 			stats,
 			skillProfile,
-			assessments
+			assessments,
+			mistakes,
+			practiceProgress
 		};
 	});
 }
@@ -363,7 +379,7 @@ export async function buildSignedBackupJson(
 ): Promise<string> {
 	const checksum = await sha256Hex(JSON.stringify(payload));
 	return JSON.stringify({
-		schemaVersion: 3,
+		schemaVersion: 4,
 		exportedAt: new Date().toISOString(),
 		checksum,
 		payload,
@@ -409,7 +425,7 @@ export async function seedReviewHistoryForOptimizer(
 	await page.evaluate(
 		async ({ total, ids }) => {
 			const db = await new Promise<IDBDatabase>((resolve, reject) => {
-				const req = indexedDB.open('frenchpath', 2);
+				const req = indexedDB.open('frenchpath');
 				req.onerror = () => reject(req.error);
 				req.onsuccess = () => resolve(req.result);
 			});

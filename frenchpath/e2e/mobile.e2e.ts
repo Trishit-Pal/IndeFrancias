@@ -11,8 +11,8 @@ test.describe('mobile shell', () => {
 		const nav = page.locator('nav.fp-mobile-nav');
 		await expect(nav).toBeVisible();
 		const tabs = nav.getByRole('link');
-		expect(await tabs.count()).toBe(4);
-		for (let i = 0; i < 4; i++) {
+		expect(await tabs.count()).toBe(5);
+		for (let i = 0; i < 5; i++) {
 			const box = await tabs.nth(i).boundingBox();
 			expect(box, `tab ${i} has a bounding box`).not.toBeNull();
 			expect(box!.height, `tab ${i} height`).toBeGreaterThanOrEqual(44);
