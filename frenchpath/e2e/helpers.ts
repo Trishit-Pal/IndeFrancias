@@ -116,23 +116,26 @@ export async function skipOnboardingViaIdb(page: Page, overrides: Record<string,
 		{ overrides, dbVersion: DB_VERSION }
 	);
 
-	await page.waitForFunction(async () => {
-		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath');
-			req.onerror = () => reject(req.error);
-			req.onsuccess = () => resolve(req.result);
-		});
-		const onboarded = await new Promise<boolean>((resolve, reject) => {
-			const tx = db.transaction('settings', 'readonly');
-			const get = tx.objectStore('settings').get('app');
-			get.onsuccess = () => {
-				db.close();
-				resolve(get.result?.onboarded === true);
-			};
-			get.onerror = () => reject(get.error);
-		});
-		return onboarded;
-	});
+	await expect
+		.poll(() =>
+			page.evaluate(async () => {
+				const db = await new Promise<IDBDatabase>((resolve, reject) => {
+					const req = indexedDB.open('frenchpath');
+					req.onerror = () => reject(req.error);
+					req.onsuccess = () => resolve(req.result);
+				});
+				return new Promise<boolean>((resolve, reject) => {
+					const tx = db.transaction('settings', 'readonly');
+					const get = tx.objectStore('settings').get('app');
+					get.onsuccess = () => {
+						db.close();
+						resolve(get.result?.onboarded === true);
+					};
+					get.onerror = () => reject(get.error);
+				});
+			})
+		)
+		.toBe(true);
 }
 
 /** Seeds the prerequisite CEFR milestone so a mock exam route opens its intro directly. */
