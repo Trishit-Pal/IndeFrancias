@@ -69,31 +69,44 @@ test('NET-2: /deferred-lessons.json HTTP 500 degrades silently and post-ready SW
 	// Part B: Open a fresh page without page.route interception so Chromium's real Service Worker
 	// handles navigation + warms `frenchpath-lessons`, then open deferred b2-unit-04 completely offline.
 	const swPage = await context.newPage();
-	await strictGuard.attach(swPage);
-	await swPage.goto('/');
-	await expect(swPage.getByTestId('unit-card').first()).toBeVisible({ timeout: 15_000 });
-	await swPage.evaluate(() => navigator.serviceWorker.ready);
-	await swPage.reload();
-	await expect(swPage.getByTestId('unit-card').first()).toBeVisible({ timeout: 15_000 });
+	try {
+		await strictGuard.attach(swPage);
+		await swPage.goto('/');
+		await expect(swPage.getByTestId('unit-card').first()).toBeVisible({ timeout: 15_000 });
+		await swPage.evaluate(() => navigator.serviceWorker.ready);
+		await swPage.reload();
+		await expect(swPage.getByTestId('unit-card').first()).toBeVisible({ timeout: 15_000 });
 
-	// Wait for SW controller + frenchpath-lessons cache population.
-	await swPage.waitForFunction(
-		async () => {
-			if (!navigator.serviceWorker?.controller) return false;
-			const cache = await caches.open('frenchpath-lessons');
-			const keys = await cache.keys();
-			return keys.length >= 28;
-		},
-		undefined,
-		{ timeout: 30_000 }
-	);
+		const deferredUrls = await swPage.evaluate(async () => {
+			const res = await fetch('/deferred-lessons.json', { cache: 'no-cache' });
+			if (!res.ok) return [];
+			return (await res.json()) as string[];
+		});
+		expect(deferredUrls.length).toBeGreaterThanOrEqual(28);
 
-	await context.setOffline(true);
-	await swPage.goto('/learn/b2-unit-04');
-	await expect(swPage.getByTestId('offline-banner')).toBeVisible();
-	await expect(swPage.getByTestId('start-lesson')).toBeVisible({ timeout: 15_000 });
-	await context.setOffline(false);
-	await swPage.close();
+		// expect.poll, not waitForFunction: an async predicate in waitForFunction returns a
+		// truthy Promise and resolves before warmDeferredLessons() finishes populating the cache.
+		await expect
+			.poll(
+				() =>
+					swPage.evaluate(async (urls) => {
+						if (!navigator.serviceWorker?.controller) return false;
+						const cache = await caches.open('frenchpath-lessons');
+						const matches = await Promise.all(urls.map((url) => cache.match(url)));
+						return matches.every((entry) => entry?.ok === true);
+					}, deferredUrls),
+				{ timeout: 30_000 }
+			)
+			.toBe(true);
+
+		await context.setOffline(true);
+		await swPage.goto('/learn/b2-unit-04');
+		await expect(swPage.getByTestId('offline-banner')).toBeVisible();
+		await expect(swPage.getByTestId('start-lesson')).toBeVisible({ timeout: 15_000 });
+	} finally {
+		await context.setOffline(false).catch(() => undefined);
+		await swPage.close().catch(() => undefined);
+	}
 });
 
 test('NET-3: SpeakExercise handles speaking pack HTTP 500 and >60 MB stream-cap rejection via self-assess fallback', async ({
