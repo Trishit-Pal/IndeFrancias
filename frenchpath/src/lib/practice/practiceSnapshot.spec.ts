@@ -1,10 +1,12 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { resetDatabase } from '../db/db';
 import { putCards } from '../db/repositories/srs';
+import { putMistake } from '../db/repositories/mistakes';
 import { saveSettings } from '../db/repositories/settings';
 import { createSrsCard } from '../srs/fsrs';
 import { loadUnit, totalSyllabusWordCount } from '../content/loader';
 import {
+	buildMistakeRetryDeck,
 	buildQuickDrillDeck,
 	loadPracticeSnapshot,
 	QUICK_DRILL_BATCH,
@@ -87,5 +89,45 @@ describe('practiceSnapshot', () => {
 		expect(deck.items).toHaveLength(1);
 		expect(deck.items[0]?.key).toBe(cardId);
 		expect(deck.items[0]?.card.french).toBe(first.french);
+	});
+
+	it('includes unresolved mistakes newest-first in the snapshot and resolves playable retry items', async () => {
+		const unit = await loadUnit(STARTER_DRILL_UNIT_ID);
+		const firstExercise = unit.exercises[0]!;
+		await putMistake({
+			id: `${unit.id}::${firstExercise.id}`,
+			source: 'lesson',
+			unitId: unit.id,
+			exerciseId: firstExercise.id,
+			exerciseType: firstExercise.type,
+			cefrLevel: unit.cefrLevel,
+			lastWrongAnswer: 'wrong',
+			rubricRuleIds: [],
+			missCount: 1,
+			lastMissedAt: 2_000,
+			resolvedAt: null
+		});
+		await putMistake({
+			id: `${unit.id}::cleared`,
+			source: 'lesson',
+			unitId: unit.id,
+			exerciseId: 'cleared',
+			exerciseType: 'mcq',
+			cefrLevel: unit.cefrLevel,
+			lastWrongAnswer: 'old',
+			rubricRuleIds: [],
+			missCount: 1,
+			lastMissedAt: 3_000,
+			resolvedAt: 4_000
+		});
+
+		const snapshot = await loadPracticeSnapshot();
+		expect(snapshot.activeMistakes).toHaveLength(1);
+		expect(snapshot.activeMistakes[0]?.exerciseId).toBe(firstExercise.id);
+
+		const deck = await buildMistakeRetryDeck(snapshot.activeMistakes, 'en');
+		expect(deck).toHaveLength(1);
+		expect(deck[0]?.exercise.id).toBe(firstExercise.id);
+		expect(deck[0]?.unitTitle).toBe(unit.title);
 	});
 });

@@ -1,8 +1,12 @@
 # Product
 
-## Register
+## Positioning Brief
 
-product
+- **Outcome promised:** Go from zero French to structured DELF A2–B2 / DALF C1 exam readiness through a calm 10–20 minute daily loop (lessons, FSRS-6 review, Mistake Inbox, studio offline French audio, and 4-section timed mock exams), with all 58 units and 4 mock exams transparently labelled `(beta)` until human native-speaker proofread sign-off.
+- **Who uses it:** Self-studying learners — starting with Indian college students, Canada Express Entry PR candidates (TEF/TCF/DELF), hospitality professionals, and privacy-first learners — studying on phones they already own with patchy or zero connectivity.
+- **Workaround it replaces:** Stitching together ad-heavy gamified apps (Duolingo hearts/streaks/paywalls), manual Anki decks without structured grammar/audio, and scattered PDF mock papers.
+- **Why they need it now:** Preparing for an upcoming DELF/DALF/TEF exam, moving off gamified apps after hitting a comprehension or paywall ceiling, or needing offline commute study with zero account or telemetry.
+- **Disqualifiers (not for):** Learners wanting live human 1-on-1 speaking tutors, AI conversational chatbots, cloud-synced multi-device accounts, or professionally proofread non-beta certification guarantees without an accredited teacher.
 
 ## Users
 

@@ -198,3 +198,83 @@ test("a refused backup file is explained in the learner's language", async ({ pa
 	await expect(message).toContainText(/[ऀ-ॿ]/);
 	await expect(message).not.toContainText('valid JSON');
 });
+
+test('iOS WebKit browser tab triggers backup nudge after 3 days with Add-to-Home-Screen guidance', async ({
+	page
+}) => {
+	await page.addInitScript(() => {
+		Object.defineProperty(navigator, 'userAgent', {
+			configurable: true,
+			value:
+				'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1'
+		});
+		Object.defineProperty(navigator, 'maxTouchPoints', { configurable: true, value: 5 });
+	});
+
+	const fourDaysAgo = new Date(Date.now() - 4 * 86_400_000).toISOString();
+	await gotoHome(page, { lastExportAt: fourDaysAgo });
+	await page.getByTestId('unit-card').first().click();
+	await page.getByTestId('start-lesson').click();
+	await completeLesson(page);
+	await page.getByRole('link', { name: 'Back to path' }).click();
+
+	await expect(page.getByTestId('backup-nudge')).toBeVisible();
+	await expect(page.getByTestId('ios-backup-a2hs-hint')).toBeVisible();
+});
+
+test('Web Share Level 2 shares backup files on mobile browsers and ignores share sheet cancel', async ({
+	page
+}) => {
+	await page.addInitScript(() => {
+		const calls: { mode: string; files: string[] }[] = [];
+		const win = window as unknown as {
+			__shareCalls: typeof calls;
+			__shareAborts: number;
+			__shareAbort?: boolean;
+		};
+		win.__shareCalls = calls;
+		win.__shareAborts = 0;
+		Object.defineProperty(navigator, 'canShare', {
+			configurable: true,
+			value: (data: { files?: File[] }) => Array.isArray(data?.files) && data.files.length > 0
+		});
+		Object.defineProperty(navigator, 'share', {
+			configurable: true,
+			value: async (data: { files?: File[] }) => {
+				if (win.__shareAbort) {
+					win.__shareAborts += 1;
+					const err = new Error('cancelled');
+					err.name = 'AbortError';
+					throw err;
+				}
+				calls.push({ mode: 'shared', files: (data.files ?? []).map((f) => f.name) });
+			}
+		});
+	});
+
+	await gotoHome(page);
+	await page.goto('/settings');
+
+	// Cancelled share sheet must not stamp lastExportAt or show an error.
+	await page.evaluate(() => {
+		(window as unknown as { __shareAbort?: boolean }).__shareAbort = true;
+	});
+	await page.getByTestId('backup-export').click();
+	await expect
+		.poll(() => page.evaluate(() => (window as unknown as { __shareAborts: number }).__shareAborts))
+		.toBe(1);
+	await expect(page.getByTestId('backup-export')).toBeEnabled();
+	await expect(page.getByTestId('last-export')).toHaveCount(0);
+
+	// Completed share sheet stamps lastExportAt and passes the JSON file.
+	await page.evaluate(() => {
+		(window as unknown as { __shareAbort?: boolean }).__shareAbort = false;
+	});
+	await page.getByTestId('backup-export').click();
+	await expect(page.getByTestId('last-export')).toBeVisible();
+	const calls = await page.evaluate(
+		() => (window as unknown as { __shareCalls: { files: string[] }[] }).__shareCalls
+	);
+	expect(calls).toHaveLength(1);
+	expect(calls[0]?.files[0]).toMatch(/^frenchpath-backup-.*\.json$/);
+});

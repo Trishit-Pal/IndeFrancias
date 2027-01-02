@@ -1,15 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { resolve } from '$app/paths';
 	import ExitGuard from '$lib/components/ExitGuard.svelte';
 	import { tick } from 'svelte';
 	import { tapHaptic } from '$lib/platform/haptics';
 	import { loadUnit, listUnitSummaries, buildLessonLexicon } from '$lib/content/loader';
-	import GlossMarkdown from '$lib/components/GlossMarkdown.svelte';
 	import type { Unit } from '$lib/content/schema';
 	import type { Lexicon } from '$lib/content/lexicon';
 	import { gradeExercise, scorePercent, type ExerciseResponse } from '$lib/lesson/engine';
 	import { evaluateRubric, type RubricHint } from '$lib/lesson/rubric';
+	import { recordObjectiveMistake } from '$lib/practice/mistakeCapture';
 	import { completeLesson, type CompleteOutcome } from '$lib/lesson/complete';
 	import { computeUnitStates, isUnitLocked, pickCurrentUnitId } from '$lib/lesson/progression';
 	import {
@@ -19,21 +18,18 @@
 	} from '$lib/lesson/gates';
 	import { formatLockReason } from '$lib/i18n/formatters';
 	import { passedAssessmentIds } from '$lib/assessment/checkpoint';
-	import CoachTip from '$lib/components/CoachTip.svelte';
 	import XpFloat from '$lib/components/XpFloat.svelte';
-	import { tipForUnit } from '$lib/profile/frenchTips';
 	import { progressRepo, settingsRepo } from '$lib/db';
-	import { getGloss, getBridgeCopy } from '$lib/content/gloss';
 	import type { ConfidenceSnapshot, NativeLanguage } from '$lib/db/schema';
 	import { ensurePersistence } from '$lib/pwa/persist';
 	import { shareProgress } from '$lib/share/shareCard';
-	import RecordCompare from '$lib/audio/RecordCompare.svelte';
 	import Exercise from '$lib/lesson/exercises/Exercise.svelte';
-	import GlossText from '$lib/components/GlossText.svelte';
 	import LessonShell from '$lib/components/LessonShell.svelte';
 	import ExerciseChrome from '$lib/components/ExerciseChrome.svelte';
 	import LessonComplete from '$lib/components/LessonComplete.svelte';
-	import Icon from '$lib/components/Icon.svelte';
+	import LessonStatusStage from '$lib/lesson/LessonStatusStage.svelte';
+	import LessonIntroStage from '$lib/lesson/LessonIntroStage.svelte';
+	import LessonBridgeQuiz from '$lib/lesson/LessonBridgeQuiz.svelte';
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import CharacterLeo from '$lib/components/CharacterLeo.svelte';
 	import CharacterMira from '$lib/components/CharacterMira.svelte';
@@ -41,8 +37,6 @@
 	import * as m from '$lib/paraglide/messages';
 	import { createOnceGate } from '$lib/srs/onceGate';
 	import { refreshDueCount } from '$lib/shell/chrome.svelte';
-	import { shuffledIndices } from '$lib/utils/seededShuffle';
-	import { digitKey } from '$lib/utils/digitKey';
 
 	type Phase = 'loading' | 'intro' | 'bridge-quiz' | 'exercise' | 'finished' | 'error' | 'locked';
 
@@ -62,17 +56,6 @@
 	let nextUnitId = $state<string | null>(null);
 	let nextGate = $state<GateDefinition | null>(null);
 	let xpFloat = $state(0);
-	let bridgeQuizIndex = $state<number | null>(null);
-	let bridgeQuizSubmitted = $state(false);
-	// Shuffled display order for the bridge-quiz options (see McqExercise). Fixed
-	// for this visit, so a retry after a wrong pick keeps the same layout.
-	const bridgeOrderNonce = Math.random().toString(36).slice(2);
-	const bridgeQuizOrder = $derived(
-		shuffledIndices(
-			unit?.bridge?.quiz?.options.length ?? 0,
-			`${bridgeOrderNonce}:${unit?.id ?? ''}`
-		)
-	);
 	let showConfidencePulse = $state(false);
 	let confidenceAnswered = $state(false);
 	let pendingAdvance = $state(false);
@@ -82,20 +65,8 @@
 	let hintText = $state<string | null>(null);
 	let rubricHints = $state<RubricHint[]>([]);
 	const MAX_LESSON_HINTS = 2;
-	const COMPACT_VOCAB_LIMIT = 8;
-	let vocabExpanded = $state(false);
 	let loadSeq = 0;
 	let lessonStartedAt = 0;
-
-	const visibleCards = $derived(
-		unit
-			? vocabExpanded || unit.cards.length <= COMPACT_VOCAB_LIMIT
-				? unit.cards
-				: unit.cards.slice(0, COMPACT_VOCAB_LIMIT)
-			: []
-	);
-
-	const bridgeCopy = $derived(unit?.bridge ? getBridgeCopy(unit.bridge, nativeLanguage) : null);
 
 	const current = $derived(unit?.exercises[index] ?? null);
 	const total = $derived(unit?.exercises.length ?? 0);
@@ -110,7 +81,6 @@
 		nextUnitId = null;
 		nextGate = null;
 		xpFloat = 0;
-		vocabExpanded = false;
 		advancing = false;
 		try {
 			const settings = await settingsRepo.getSettings();
@@ -151,8 +121,6 @@
 			correct = false;
 			correctCount = 0;
 			outcome = null;
-			bridgeQuizIndex = null;
-			bridgeQuizSubmitted = false;
 			confidenceAnswered = false;
 			showConfidencePulse = false;
 			pendingAdvance = false;
@@ -174,10 +142,7 @@
 	});
 
 	const hasProgress = () => index > 0 || response !== null || submitted;
-	/** Confirms before a mid-lesson departure (close glyph, tab bar, browser back). */
 	let exitGuard = $state<ExitGuard | null>(null);
-
-	/** After grading, focus the feedback so a reflex second Enter can't skip past it. */
 	let feedbackEl = $state<HTMLElement | null>(null);
 	let exerciseHostEl = $state<HTMLElement | null>(null);
 	let confidenceEl = $state<HTMLElement | null>(null);
@@ -196,19 +161,9 @@
 		if (phase === 'exercise' && showConfidencePulse && event.key === 'Escape') {
 			event.preventDefault();
 			void dismissConfidence();
-			return;
 		}
-		if (phase !== 'bridge-quiz' || !unit?.bridge?.quiz) return;
-		const key = digitKey(event);
-		if (key === null) return;
-		const target = bridgeQuizOrder[key - 1];
-		if (target === undefined) return;
-		event.preventDefault();
-		bridgeQuizIndex = target;
-		bridgeQuizSubmitted = true;
 	}
 
-	/** Enter inside the exercise form submits the answer, or continues once graded. */
 	function onAnswerSubmit(event: SubmitEvent) {
 		event.preventDefault();
 		if (submitted) void advance();
@@ -226,6 +181,16 @@
 			(response.type === 'cloze' || response.type === 'translation') && !correct
 				? evaluateRubric(response.text, current, nativeLanguage)
 				: [];
+		if (!correct && unit) {
+			void recordObjectiveMistake({
+				source: 'lesson',
+				unitId: unit.id,
+				cefrLevel: unit.cefrLevel,
+				exercise: current,
+				response,
+				rubricRuleIds: rubricHints.map((h) => h.ruleId)
+			}).catch(() => {});
+		}
 		if (!correct && 'coachNote' in current && current.coachNote) {
 			hintText = current.coachNote;
 		} else if (!correct && current.type === 'mcq' && current.explanation) {
@@ -262,13 +227,9 @@
 		await continueAdvance();
 	}
 
-	// Finishing awaits the lesson write; the Finish button and a reflex Enter must
-	// not both record the lesson (that doubled XP, lessons and attempts).
 	const advanceGate = createOnceGate();
-	let advancing = $state(false); // mirrors the gate for the disabled attribute
+	let advancing = $state(false);
 
-	// A failed save keeps the learner on the last exercise with every answer intact and offers
-	// a retry through this same gate. completeLesson is one transaction, so a failure wrote nothing.
 	async function continueAdvance() {
 		try {
 			await advanceGate.run(async () => {
@@ -285,7 +246,6 @@
 		}
 	}
 
-	/** Next unlocked lesson or newly unlocked checkpoint gate after finishing `finishedId`. */
 	async function findNextStep(
 		finishedId: string
 	): Promise<{ nextUnitId: string | null; nextGate: GateDefinition | null }> {
@@ -317,13 +277,10 @@
 		} else {
 			const durationMs = lessonStartedAt > 0 ? Date.now() - lessonStartedAt : 0;
 			outcome = await completeLesson(unit, { correct: correctCount, total, score }, { durationMs });
-			// Best-effort: the lesson is already saved, so this must not fail the finish (or a retry re-awards).
 			await ensurePersistence().catch(() => false);
 			void refreshDueCount();
 			phase = 'finished';
 			xpFloat = outcome.goalXp;
-			// The summary card is the celebration for an ordinary lesson (no second
-			// "Lesson complete" overlay to tap through); milestones keep theirs elsewhere.
 			const step = await findNextStep(unit.id).catch(() => ({
 				nextUnitId: null,
 				nextGate: null
@@ -353,7 +310,6 @@
 		}
 	}
 
-	/** Escape: skip the midpoint reflection without recording a snapshot. */
 	async function dismissConfidence() {
 		showConfidencePulse = false;
 		confidenceAnswered = true;
@@ -373,197 +329,40 @@
 			? 'max-w-4xl'
 			: 'max-w-2xl'}"
 	>
-		{#if phase === 'loading'}
-			<div class="mt-5 space-y-6" aria-busy="true">
-				<h1 class="sr-only">{m.lesson_loading()}</h1>
-				<p class="sr-only" role="status">{m.lesson_loading()}</p>
-				<div class="fp-skeleton h-8 w-44"></div>
-				<div class="fp-skeleton mt-6 h-40 w-full"></div>
-				<div class="fp-skeleton mt-4 h-24 w-full"></div>
-			</div>
-		{:else if phase === 'error'}
-			<h1 class="fp-display-md text-foreground">{m.lesson_load_error_title()}</h1>
-			<InfoBanner variant="error" role="alert" class="mt-3">
-				<p class="text-sm">{m.lesson_load_error_body()}</p>
-				<div class="mt-3 flex flex-wrap gap-2">
-					<button
-						type="button"
-						class="btn-primary min-h-11 text-sm"
-						data-testid="lesson-load-retry"
-						onclick={() => {
-							const unitId = page.params.unitId;
-							if (unitId) void loadLesson(unitId);
-						}}
-					>
-						{m.common_retry()}
-					</button>
-					<a class="btn-secondary inline-flex min-h-11 items-center text-sm" href={resolve('/')}>
-						{m.error_home()}
-					</a>
-				</div>
-			</InfoBanner>
-		{:else if phase === 'locked'}
-			<div class="surface-card p-6 text-center" data-testid="locked">
-				<span class="fp-medallion fp-medallion--quiet" aria-hidden="true">
-					<Icon name="lock" size={30} />
-				</span>
-				<h1 class="mt-2 text-lg font-semibold text-foreground">{m.lesson_locked_title()}</h1>
-				{#if lockReason}
-					<p class="text-sm text-muted">{lockReason}</p>
-				{:else}
-					<p class="text-sm text-muted">{m.lesson_locked_desc()}</p>
-				{/if}
-				<a class="btn-primary mt-4 inline-block" href={resolve('/')}>{m.common_back_to_path()}</a>
-			</div>
+		{#if phase === 'loading' || phase === 'error' || phase === 'locked'}
+			<LessonStatusStage
+				status={phase}
+				{lockReason}
+				onRetry={() => {
+					const unitId = page.params.unitId;
+					if (unitId) void loadLesson(unitId);
+				}}
+			/>
 		{:else if phase === 'intro' && unit}
-			<a
-				class="inline-flex min-h-11 items-center text-sm text-muted hover:underline"
-				href={resolve('/')}
-			>
-				{m.common_home()}
-			</a>
-			<span class="fp-skill-chip ml-2 rounded-full px-2 py-0.5 text-xs font-semibold uppercase">
-				{unit.cefrLevel}
-			</span>
-			<h1 class="mt-2 text-2xl font-bold text-foreground md:text-3xl">{unit.title}</h1>
-			<p class="mt-2 text-muted">{unit.objective}</p>
-
-			{#if showFrenchTips}
-				<div class="mt-4">
-					<CoachTip tip={tipForUnit(unit.order)} />
-				</div>
-			{/if}
-
-			{#if unit.bridge && bridgeCopy}
-				<section
-					class="mt-5 rounded-xl border p-4 text-foreground"
-					style="border-color: color-mix(in srgb, var(--fp-saffron) 45%, var(--fp-paper)); background: color-mix(in srgb, var(--fp-saffron) 12%, var(--fp-paper));"
-				>
-					<h2 class="flex items-center gap-2 font-semibold">
-						<Icon name="bridge" size={18} />
-						{bridgeCopy.title}
-					</h2>
-					<p class="mt-1 text-sm">
-						<GlossMarkdown text={bridgeCopy.body} {lexicon} />
-					</p>
-				</section>
-			{/if}
-
-			{#if unit.cards.length}
-				<section class="mt-5">
-					<div class="mb-2 flex items-baseline justify-between gap-2">
-						<h2 class="fp-eyebrow text-muted">
-							{m.lesson_new_words()}
-						</h2>
-						<span class="fp-figure text-xs text-muted">{unit.cards.length}</span>
-					</div>
-					<ul class="grid gap-2 {unit.cards.length > 6 ? 'md:grid-cols-2' : ''}">
-						{#each visibleCards as card (card.id)}
-							{@const gloss = getGloss(card, nativeLanguage)}
-							<li
-								class="surface-card fp-slide-in flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5"
-							>
-								<div class="min-w-0 flex-1">
-									<p class="font-medium text-foreground">
-										<GlossText text={card.french} {lexicon} class="inline" />
-										{#if card.gender !== 'none'}
-											<span class="text-xs text-muted">
-												({card.gender === 'masculine'
-													? m.review_gender_masculine()
-													: m.review_gender_feminine()})
-											</span>
-										{/if}
-									</p>
-									<p class="text-sm text-muted">
-										{gloss.primary}{#if gloss.secondary}
-											· {gloss.secondary}{/if}
-									</p>
-								</div>
-								<RecordCompare text={card.french} label={card.french} />
-							</li>
-						{/each}
-					</ul>
-					{#if unit.cards.length > COMPACT_VOCAB_LIMIT}
-						<button
-							type="button"
-							class="btn-secondary mt-3 w-full text-sm"
-							data-testid="vocab-toggle"
-							aria-expanded={vocabExpanded}
-							onclick={() => (vocabExpanded = !vocabExpanded)}
-						>
-							{vocabExpanded
-								? m.lesson_show_fewer_words()
-								: m.lesson_show_all_words({ count: unit.cards.length })}
-						</button>
-					{/if}
-				</section>
-			{/if}
-
-			<div class="fp-lesson-start-sticky sticky z-10 mt-6">
-				<button
-					type="button"
-					class="btn-primary w-full shadow-md"
-					data-testid="start-lesson"
-					onclick={() => {
-						if (unit?.bridge?.quiz) {
-							bridgeQuizIndex = null;
-							bridgeQuizSubmitted = false;
-							phase = 'bridge-quiz';
-						} else {
-							phase = 'exercise';
-							focusCurrentExercise();
-						}
-					}}
-				>
-					{m.lesson_start({ count: total })}
-				</button>
-			</div>
+			<LessonIntroStage
+				{unit}
+				{lexicon}
+				{nativeLanguage}
+				{showFrenchTips}
+				totalExercises={total}
+				onStart={() => {
+					if (unit?.bridge?.quiz) {
+						phase = 'bridge-quiz';
+					} else {
+						phase = 'exercise';
+						focusCurrentExercise();
+					}
+				}}
+			/>
 		{:else if phase === 'bridge-quiz' && unit?.bridge?.quiz}
-			{@const quiz = unit.bridge.quiz}
-			{@const bridgeCorrect = bridgeQuizIndex === quiz.answerIndex}
-			<h1 class="fp-display-md mt-4 text-foreground">{m.lesson_quick_check()}</h1>
-			<p class="mt-2 text-muted">{quiz.prompt}</p>
-			<ul class="mt-4 space-y-2">
-				{#each bridgeQuizOrder as i, pos (i)}
-					<li>
-						<button
-							type="button"
-							class="surface-card fp-pressable min-h-11 w-full p-3 text-left {bridgeQuizSubmitted &&
-							bridgeQuizIndex === i
-								? i === quiz.answerIndex
-									? 'option-correct'
-									: 'option-incorrect'
-								: bridgeQuizIndex === i
-									? 'ring-2 ring-primary'
-									: ''}"
-							aria-keyshortcuts={String(pos + 1)}
-							data-testid="bridge-quiz-option"
-							data-option-index={i}
-							onclick={() => {
-								bridgeQuizIndex = i;
-								bridgeQuizSubmitted = true;
-							}}
-						>
-							<kbd class="fp-key-hint" aria-hidden="true">{pos + 1}</kbd>{quiz.options[i]}
-						</button>
-					</li>
-				{/each}
-			</ul>
-			{#if bridgeQuizSubmitted && !bridgeCorrect}
-				<p class="mt-3 text-sm text-error" role="alert">{m.lesson_try_again()}</p>
-			{/if}
-			<button
-				type="button"
-				class="btn-primary mt-4 w-full"
-				disabled={!bridgeCorrect}
-				data-testid="bridge-quiz-continue"
-				onclick={() => {
+			<LessonBridgeQuiz
+				unitId={unit.id}
+				quiz={unit.bridge.quiz}
+				onContinue={() => {
 					phase = 'exercise';
 					focusCurrentExercise();
 				}}
-			>
-				{m.lesson_continue_exercises()}
-			</button>
+			/>
 		{:else if phase === 'exercise' && current && unit}
 			<h1 class="sr-only">{unit.title}</h1>
 			<LessonShell {progress} current={index + 1} {total} onExit={() => exitGuard?.requestExit()}>
@@ -579,7 +378,6 @@
 							{m.confidence_pulse_title()}
 						</h2>
 						<p class="text-sm text-muted">{m.confidence_pulse_desc()}</p>
-						<!-- Wraps to a second row when a one-word label (ml, kn, ta) outgrows a third of the card. -->
 						<div class="flex flex-wrap gap-2">
 							<button
 								type="button"
@@ -626,7 +424,6 @@
 						hintDisabled={submitted || hintsUsed >= MAX_LESSON_HINTS}
 					/>
 
-					<!-- One form so Enter in any input submits (check) or continues once graded. -->
 					<form onsubmit={onAnswerSubmit}>
 						<div class="grid grid-cols-1 grid-rows-1 overflow-x-clip">
 							{#key current.id}
@@ -779,15 +576,6 @@
 	.fp-rubric-hint__label {
 		font-weight: 700;
 		margin-right: 4px;
-	}
-
-	.fp-lesson-start-sticky {
-		bottom: max(1rem, var(--fp-safe-bottom));
-	}
-	@media (orientation: landscape) and (max-height: 500px) {
-		.fp-lesson-start-sticky {
-			position: static;
-		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

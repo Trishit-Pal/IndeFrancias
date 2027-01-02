@@ -75,6 +75,33 @@ test('About shows the version and links to the privacy page and feedback', async
 	await expect(page.getByTestId('privacy-page')).toContainText(/IndexedDB/);
 });
 
+test('About copies strictly non-PII diagnostic info to the clipboard', async ({ page }) => {
+	await page.addInitScript(() => {
+		(window as unknown as { __copiedDiag?: string }).__copiedDiag = '';
+		Object.defineProperty(navigator, 'clipboard', {
+			configurable: true,
+			value: {
+				writeText: async (text: string) => {
+					(window as unknown as { __copiedDiag?: string }).__copiedDiag = text;
+				}
+			}
+		});
+	});
+
+	await gotoHome(page);
+	await page.goto('/settings');
+	await page.getByTestId('copy-diagnostics').click();
+	await expect(page.getByTestId('diagnostics-status')).toBeVisible();
+
+	const copied = await page.evaluate(
+		() => (window as unknown as { __copiedDiag?: string }).__copiedDiag ?? ''
+	);
+	expect(copied).toContain('FrenchPath diagnostics');
+	expect(copied).toContain('dbVersion: 3');
+	expect(copied).toContain('uiLanguage: en');
+	expect(copied).not.toContain('passphrase');
+});
+
 test('Reset also clears localStorage', async ({ page }) => {
 	await gotoHome(page);
 	await page.goto('/settings');

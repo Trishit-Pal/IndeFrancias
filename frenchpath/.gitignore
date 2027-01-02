@@ -41,6 +41,9 @@ project.inlang/cache/
 # Vosk ASR model (fetched via `npm run model:fetch`, ~40MB, pinned by hash)
 static/models/
 
+# Studio French MP3 clips (fetched via `npm run audio:fetch`, ~48MB, pinned by hash)
+static/audio/
+
 # Build-time generated (scripts/emit-version-json.mjs)
 static/version.json
 

@@ -22,3 +22,13 @@ test('onboarding moves focus to the next step and hides the tab bar', async ({ p
 	await page.getByTestId('onboarding-next').click();
 	await expect(page.getByTestId('onboarding-heading')).toBeFocused();
 });
+
+test('onboarding welcome step lets returning learners jump straight to placement check', async ({
+	page
+}) => {
+	await page.goto('/');
+	await expect(page.getByTestId('onboarding-wizard')).toBeVisible();
+	await page.getByTestId('onboarding-welcome-placement').click();
+	await expect(page).toHaveURL(/\/placement$/);
+	await expect(page.getByTestId('placement-start')).toBeVisible({ timeout: 15_000 });
+});

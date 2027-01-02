@@ -9,6 +9,12 @@
 	import { UI_LANGUAGES } from '$lib/i18n/languages';
 	import { uiLanguageLabel } from '$lib/profile/types';
 	import { speakFrench, ttsAvailable } from '$lib/audio/tts';
+	import {
+		SETTINGS_PREVIEW_TEXT,
+		STUDIO_VOICE_FEMALE_URI,
+		STUDIO_VOICE_MALE_URI
+	} from '$lib/audio/audioManifest';
+	import OfflineAudioPacksCard from './OfflineAudioPacksCard.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import * as m from '$lib/paraglide/messages';
 	import { getLocale, setLocale } from '$lib/paraglide/runtime';
@@ -38,6 +44,7 @@
 	let previewingVoice = $state(false);
 	let audioSpeedOverride = $state<number | null>(null);
 	const audioSpeedDisplay = $derived(audioSpeedOverride ?? settings.audioSpeed);
+	const selectedVoiceValue = $derived(settings.ttsVoice ?? STUDIO_VOICE_FEMALE_URI);
 
 	async function changeLanguage(event: Event) {
 		const value = (event.currentTarget as HTMLSelectElement).value as UiLanguage;
@@ -52,7 +59,7 @@
 	function previewVoice() {
 		if (!canSpeak) return;
 		previewingVoice = true;
-		speakFrench('Bonjour, ravi de vous rencontrer !', {
+		speakFrench(SETTINGS_PREVIEW_TEXT, {
 			onEnd: () => (previewingVoice = false)
 		});
 	}
@@ -140,14 +147,24 @@
 				<select
 					id="tts-voice"
 					class="field-input mt-1"
-					value={settings.ttsVoice ?? ''}
-					onchange={(e) => onUpdate({ ttsVoice: e.currentTarget.value || null })}
+					value={selectedVoiceValue}
+					onchange={(e) => {
+						const v = e.currentTarget.value;
+						void onUpdate({ ttsVoice: v === STUDIO_VOICE_FEMALE_URI ? null : v });
+					}}
 					data-testid="tts-voice-select"
 				>
-					<option value="">{m.settings_tts_voice_default()}</option>
-					{#each frenchVoices as voice (voice.uri)}
-						<option value={voice.uri}>{voice.label}</option>
-					{/each}
+					<optgroup label={m.settings_tts_studio_group()}>
+						<option value={STUDIO_VOICE_FEMALE_URI}>{m.settings_tts_voice_studio_f()}</option>
+						<option value={STUDIO_VOICE_MALE_URI}>{m.settings_tts_voice_studio_m()}</option>
+					</optgroup>
+					{#if frenchVoices.length > 0}
+						<optgroup label={m.settings_tts_device_group()}>
+							{#each frenchVoices as voice (voice.uri)}
+								<option value={voice.uri}>{voice.label}</option>
+							{/each}
+						</optgroup>
+					{/if}
 				</select>
 			</div>
 
@@ -204,4 +221,6 @@
 			</details>
 		{/if}
 	</div>
+
+	<OfflineAudioPacksCard ttsVoice={settings.ttsVoice} {onMessage} />
 </section>

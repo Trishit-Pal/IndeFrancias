@@ -175,6 +175,7 @@ export default defineConfig(({ mode }) => ({
 					// social/crawler files so mobile 4G precache stays lean.
 					globIgnores: [
 						'**/models/**',
+						'**/audio/**',
 						'**/version.json',
 						'**/deferred-lessons.*',
 						'**/*-vietnamese-*',
@@ -196,7 +197,7 @@ export default defineConfig(({ mode }) => ({
 							handler: 'CacheFirst',
 							options: {
 								cacheName: 'frenchpath-audio',
-								expiration: { maxEntries: 500, maxAgeSeconds: 60 * 60 * 24 * 60 },
+								expiration: { maxEntries: 1600, maxAgeSeconds: 60 * 60 * 24 * 90 },
 								cacheableResponse: { statuses: [0, 200] }
 							}
 						},

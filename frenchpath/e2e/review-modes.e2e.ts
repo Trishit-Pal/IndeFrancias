@@ -35,8 +35,8 @@ async function openReview(page: Page, mode: string) {
 	await page.goto(`/review?mode=${mode}`);
 }
 
-async function learnOneUnit(page: Page) {
-	await gotoHome(page);
+async function learnOneUnit(page: Page, overrides: Record<string, unknown> = {}) {
+	await gotoHome(page, overrides);
 	await page.getByTestId('unit-card').first().click();
 	await page.getByTestId('start-lesson').click();
 	await completeLesson(page);
@@ -44,7 +44,7 @@ async function learnOneUnit(page: Page) {
 
 test('listen mode hides the sentence until a choice is made', async ({ page }) => {
 	await stubFrenchTts(page);
-	await learnOneUnit(page);
+	await learnOneUnit(page, { ttsVoice: 'stub' });
 	await openReview(page, 'listen');
 	await expect(page.getByTestId('listen-replay')).toBeVisible();
 	await expect(page.getByTestId('context-sentence')).toHaveCount(0);

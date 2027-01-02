@@ -156,6 +156,7 @@ describe('security headers', () => {
 	it('both hosts publish identical CORP and Cache-Control rules for static and immutable assets', () => {
 		const expectedCache: [string, string][] = [
 			['/_app/immutable/chunks/app.js', 'public, max-age=31536000, immutable'],
+			['/audio/f_0123456789abcdef.mp3', 'public, max-age=31536000, immutable'],
 			['/models/vosk-model-small-fr-0.22.zip', 'public, max-age=31536000, immutable'],
 			['/workbox-8ff3b771.js', 'public, max-age=31536000, immutable'],
 			['/theme-init.js', 'public, max-age=3600, stale-while-revalidate=86400'],

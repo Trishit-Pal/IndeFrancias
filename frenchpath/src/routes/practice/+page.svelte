@@ -1,25 +1,27 @@
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
+	import { onMount } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import {
+		buildMistakeRetryDeck,
 		buildQuickDrillDeck,
 		loadPracticeSnapshot,
+		type MistakeRetryItem,
 		type PracticeSnapshot,
 		type QuickDrillItem
 	} from '$lib/practice/practiceSnapshot';
+	import QuickDrillStage from '$lib/practice/QuickDrillStage.svelte';
+	import MistakeInboxStage from '$lib/practice/MistakeInboxStage.svelte';
 	import { shellChrome } from '$lib/shell/chrome.svelte';
-	import FlipReviewCard from '$lib/srs/FlipReviewCard.svelte';
 	import type { ReviewGrade } from '$lib/srs/fsrs';
-	import { stopSpeaking, ttsAvailable } from '$lib/audio/tts';
-	import { digitKey } from '$lib/utils/digitKey';
+	import { stopSpeaking } from '$lib/audio/tts';
 	import Icon from '$lib/components/Icon.svelte';
 	import InfoBanner from '$lib/components/InfoBanner.svelte';
 	import { logDevError } from '$lib/platform/logger';
 	import * as m from '$lib/paraglide/messages';
 
-	type DrillPhase = 'idle' | 'starting' | 'active' | 'done';
+	type StageMode = 'hub' | 'starting' | 'drill-active' | 'drill-done' | 'mistakes-active';
 
 	let loading = $state(true);
 	let loadError = $state(false);
@@ -29,38 +31,30 @@
 		learnedPct: 0,
 		nativeLanguage: 'hi',
 		difficultyTier: 'regular',
-		trickyPool: []
+		trickyPool: [],
+		activeMistakes: []
 	});
 
 	let searchQuery = $state('');
+	let mode = $state<StageMode>('hub');
 
-	let drillPhase = $state<DrillPhase>('idle');
 	let drillQueue = $state<QuickDrillItem[]>([]);
 	let drillIndex = $state(0);
 	let drillRevealed = $state(false);
 	let drillTotalUnique = $state(0);
 	let drillFirstPassRecalled = $state(0);
 	const drillRequeued = new SvelteSet<string>();
-	let drillCardArea = $state<HTMLElement>();
-	let drillGradeGroup = $state<HTMLElement>();
 
-	const canSpeak = ttsAvailable();
-	const currentDrillItem = $derived(drillQueue[drillIndex] ?? null);
-	const drillProgressPct = $derived(
-		drillQueue.length === 0 ? 0 : Math.round((drillIndex / drillQueue.length) * 100)
-	);
+	let mistakeDeck = $state<MistakeRetryItem[]>([]);
+
 	const lexiconHref = $derived(
 		snapshot.learnedCards === 0 ? `${resolve('/lexicon')}?scope=all&level=A1` : resolve('/lexicon')
 	);
-
-	const practiceGrades: readonly { grade: ReviewGrade; label: () => string }[] = [
-		{ grade: 'again', label: m.practice_drill_again },
-		{ grade: 'good', label: m.practice_drill_got_it }
-	];
+	const mistakeCount = $derived(snapshot.activeMistakes.length);
 
 	// Protect active drills from mid-session chrome distraction and SW reload prompts.
 	$effect(() => {
-		const active = drillPhase === 'active';
+		const active = mode === 'drill-active' || mode === 'mistakes-active';
 		shellChrome.hideNav = active;
 		shellChrome.holdUpdateForActiveDrill = active;
 		return () => {
@@ -84,8 +78,8 @@
 	}
 
 	async function startQuickDrill() {
-		if (drillPhase === 'starting') return;
-		drillPhase = 'starting';
+		if (mode === 'starting') return;
+		mode = 'starting';
 		loadError = false;
 		try {
 			const deck = await buildQuickDrillDeck(snapshot.trickyPool, snapshot.nativeLanguage);
@@ -95,32 +89,36 @@
 			drillTotalUnique = deck.items.length;
 			drillFirstPassRecalled = 0;
 			drillRequeued.clear();
-			drillPhase = deck.items.length > 0 ? 'active' : 'idle';
-			await tick();
-			drillCardArea?.focus();
+			mode = deck.items.length > 0 ? 'drill-active' : 'hub';
 		} catch (error) {
 			logDevError('practice', 'quick drill load failed', error);
-			drillPhase = 'idle';
+			mode = 'hub';
 			loadError = true;
 		}
 	}
 
-	async function revealDrillCard() {
-		if (drillRevealed || drillPhase !== 'active') return;
-		drillRevealed = true;
-		await tick();
-		drillGradeGroup?.focus();
+	async function startMistakeRetry() {
+		if (mode === 'starting' || mistakeCount === 0) return;
+		mode = 'starting';
+		loadError = false;
+		try {
+			const items = await buildMistakeRetryDeck(snapshot.activeMistakes, snapshot.nativeLanguage);
+			mistakeDeck = items;
+			mode = items.length > 0 ? 'mistakes-active' : 'hub';
+		} catch (error) {
+			logDevError('practice', 'mistake retry load failed', error);
+			mode = 'hub';
+			loadError = true;
+		}
 	}
 
-	async function gradeDrillCard(grade: ReviewGrade) {
-		const item = currentDrillItem;
+	function gradeDrillCard(grade: ReviewGrade) {
+		const item = drillQueue[drillIndex];
 		if (!item || !drillRevealed) return;
 		stopSpeaking();
 
 		if (grade === 'good') {
-			if (!drillRequeued.has(item.key)) {
-				drillFirstPassRecalled += 1;
-			}
+			if (!drillRequeued.has(item.key)) drillFirstPassRecalled += 1;
 		} else if (!drillRequeued.has(item.key)) {
 			drillRequeued.add(item.key);
 			drillQueue = [...drillQueue, item];
@@ -129,46 +127,17 @@
 		if (drillIndex + 1 < drillQueue.length) {
 			drillIndex += 1;
 			drillRevealed = false;
-			await tick();
-			drillCardArea?.focus();
 		} else {
-			drillPhase = 'done';
+			mode = 'drill-done';
 		}
 	}
 
-	function exitDrill() {
+	function returnToHub(shouldRefresh = false) {
 		stopSpeaking();
-		drillPhase = 'idle';
+		mode = 'hub';
 		drillRevealed = false;
-	}
-
-	function onDrillKeydown(event: KeyboardEvent) {
-		if (drillPhase !== 'active') return;
-		const target = event.target as HTMLElement | null;
-		const inInput = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA';
-		if (inInput) return;
-
-		if (event.key === 'Escape') {
-			event.preventDefault();
-			exitDrill();
-			return;
-		}
-		if (!drillRevealed && (event.key === ' ' || event.key === 'Enter')) {
-			if (target?.tagName === 'BUTTON' || target?.tagName === 'A') return;
-			event.preventDefault();
-			void revealDrillCard();
-			return;
-		}
-		if (drillRevealed) {
-			const digit = digitKey(event);
-			if (digit === 1) {
-				event.preventDefault();
-				void gradeDrillCard('again');
-			} else if (digit === 2) {
-				event.preventDefault();
-				void gradeDrillCard('good');
-			}
-		}
+		mistakeDeck = [];
+		if (shouldRefresh) void refreshSnapshot();
 	}
 
 	async function submitLexiconSearch(event: SubmitEvent) {
@@ -184,82 +153,31 @@
 	});
 </script>
 
-<svelte:window onkeydown={onDrillKeydown} />
 <svelte:head><title>{m.practice_title()} · FrenchPath</title></svelte:head>
 
-{#if drillPhase === 'active' && currentDrillItem}
-	<main class="page-shell mx-auto max-w-2xl space-y-5" data-testid="practice-drill-stage">
-		<div class="flex flex-wrap items-center justify-between gap-2">
-			<span class="fp-practice-badge">{m.practice_drill_badge()}</span>
-			<div class="flex items-center gap-3">
-				<span class="fp-figure text-xs font-medium text-muted" data-testid="practice-drill-counter">
-					{drillIndex + 1} / {drillQueue.length}
-				</span>
-				<button
-					type="button"
-					class="btn-secondary text-sm"
-					onclick={exitDrill}
-					data-testid="practice-drill-exit"
-				>
-					{m.practice_drill_exit()}
-				</button>
-			</div>
-		</div>
-
-		<div class="h-1.5 overflow-hidden rounded-full bg-subtle" aria-hidden="true">
-			<div
-				class="fp-progress-fill h-full rounded-full bg-terracotta"
-				style:width="{drillProgressPct}%"
-			></div>
-		</div>
-
-		<div bind:this={drillCardArea} tabindex="-1" class="outline-none">
-			<FlipReviewCard
-				content={currentDrillItem.card}
-				lexicon={currentDrillItem.lexicon}
-				nativeLanguage={snapshot.nativeLanguage}
-				difficultyTier={snapshot.difficultyTier}
-				{canSpeak}
-				revealed={drillRevealed}
-				grading={false}
-				grades={practiceGrades}
-				flipIntervals={null}
-				bind:gradeGroup={drillGradeGroup}
-				onReveal={() => void revealDrillCard()}
-				onGrade={(grade) => void gradeDrillCard(grade)}
-			/>
-		</div>
-	</main>
-{:else if drillPhase === 'done'}
-	<main class="page-shell mx-auto max-w-2xl" data-testid="practice-drill-done">
-		<section class="surface-card space-y-4 p-6 text-center">
-			<div class="fp-medallion mx-auto" aria-hidden="true">
-				<Icon name="check" size={30} />
-			</div>
-			<h1 class="fp-display-md text-balance text-foreground">
-				{m.practice_drill_done_title()}
-			</h1>
-			<p class="mx-auto max-w-md text-sm text-muted">
-				{m.practice_drill_done_summary({
-					count: String(drillTotalUnique),
-					recalled: String(drillFirstPassRecalled)
-				})}
-			</p>
-			<div class="flex flex-wrap justify-center gap-2 pt-2">
-				<button
-					type="button"
-					class="btn-primary text-sm"
-					onclick={() => void startQuickDrill()}
-					data-testid="practice-drill-again-btn"
-				>
-					{m.practice_drill_again_cta()}
-				</button>
-				<button type="button" class="btn-secondary text-sm" onclick={exitDrill}>
-					{m.nav_practice()}
-				</button>
-			</div>
-		</section>
-	</main>
+{#if mode === 'drill-active' || mode === 'drill-done'}
+	<QuickDrillStage
+		phase={mode === 'drill-active' ? 'active' : 'done'}
+		queue={drillQueue}
+		index={drillIndex}
+		revealed={drillRevealed}
+		totalUnique={drillTotalUnique}
+		firstPassRecalled={drillFirstPassRecalled}
+		nativeLanguage={snapshot.nativeLanguage}
+		difficultyTier={snapshot.difficultyTier}
+		onReveal={() => {
+			drillRevealed = true;
+		}}
+		onGrade={gradeDrillCard}
+		onRestart={startQuickDrill}
+		onExit={() => returnToHub(false)}
+	/>
+{:else if mode === 'mistakes-active' && mistakeDeck.length > 0}
+	<MistakeInboxStage
+		items={mistakeDeck}
+		nativeLanguage={snapshot.nativeLanguage}
+		onExit={() => returnToHub(true)}
+	/>
 {:else}
 	<main class="page-shell space-y-6" data-testid="practice-page">
 		<header class="space-y-1.5">
@@ -296,6 +214,49 @@
 		{:else}
 			<section
 				class="surface-card space-y-4 p-6"
+				aria-labelledby="practice-mistakes-heading"
+				data-testid="practice-mistake-inbox"
+			>
+				<div class="flex flex-wrap items-start justify-between gap-3">
+					<div class="min-w-0 space-y-1.5">
+						<h2
+							id="practice-mistakes-heading"
+							class="fp-serif text-xl font-semibold text-foreground"
+						>
+							{m.practice_mistakes_title()}
+						</h2>
+						<p class="fp-practice-desc max-w-prose text-sm leading-relaxed">
+							{mistakeCount > 0 ? m.practice_mistakes_desc() : m.practice_mistakes_empty()}
+						</p>
+					</div>
+					{#if mistakeCount > 0}
+						<span class="fp-practice-badge fp-figure shrink-0" data-testid="practice-mistake-count">
+							{mistakeCount === 1
+								? m.practice_mistakes_count_one()
+								: m.practice_mistakes_count_other({ count: String(mistakeCount) })}
+						</span>
+					{/if}
+				</div>
+
+				{#if mistakeCount > 0}
+					<div class="flex flex-wrap items-center gap-3 pt-1">
+						<button
+							type="button"
+							class="btn-primary gap-2"
+							disabled={mode === 'starting'}
+							aria-busy={mode === 'starting'}
+							onclick={() => void startMistakeRetry()}
+							data-testid="practice-start-mistakes"
+						>
+							<Icon name="practice" size={16} />
+							<span>{m.practice_mistakes_cta()}</span>
+						</button>
+					</div>
+				{/if}
+			</section>
+
+			<section
+				class="surface-card space-y-4 p-6"
 				aria-labelledby="practice-drill-heading"
 				data-testid="practice-quick-drill"
 			>
@@ -317,8 +278,8 @@
 					<button
 						type="button"
 						class="btn-primary gap-2"
-						disabled={drillPhase === 'starting'}
-						aria-busy={drillPhase === 'starting'}
+						disabled={mode === 'starting'}
+						aria-busy={mode === 'starting'}
 						onclick={() => void startQuickDrill()}
 						data-testid="practice-start-drill"
 					>
