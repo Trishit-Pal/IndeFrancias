@@ -703,5 +703,10 @@
 	"practice_mistakes_cta": "ਗਲਤੀਆਂ ਦੁਬਾਰਾ ਕਰੋ",
 	"practice_mistakes_badge": "ਗਲਤੀ ਸੁਧਾਰ · SRS ਬਿਨਾਂ ਬਦਲਾਅ",
 	"practice_mistakes_done_title": "ਗਲਤੀਆਂ ਸੁਧਰ ਗਈਆਂ",
-	"practice_mistakes_done_summary": "ਰਿਵਿਊ ਸ਼ਡਿਊਲ ਬਦਲੇ ਬਿਨਾਂ {total} ਵਿੱਚੋਂ {cleared} ਗਲਤ ਸਵਾਲ ਠੀਕ ਕੀਤੇ।"
+	"practice_mistakes_done_summary": "ਰਿਵਿਊ ਸ਼ਡਿਊਲ ਬਦਲੇ ਬਿਨਾਂ {total} ਵਿੱਚੋਂ {cleared} ਗਲਤ ਸਵਾਲ ਠੀਕ ਕੀਤੇ।",
+	"about_public_feedback": "ਸੁਝਾਅ ਭੇਜੋ (ਖਾਤੇ ਦੀ ਲੋੜ ਨਹੀਂ)",
+	"about_copy_diagnostics": "ਡਾਇਗਨੌਸਟਿਕ ਜਾਣਕਾਰੀ ਕਾਪੀ ਕਰੋ",
+	"about_diagnostics_copied": "ਡਾਇਗਨੌਸਟਿਕ ਜਾਣਕਾਰੀ ਕਾਪੀ ਹੋ ਗਈ (ਕੋਈ ਨਿੱਜੀ ਡੇਟਾ ਸ਼ਾਮਲ ਨਹੀਂ)।",
+	"about_diagnostics_copy_failed": "ਡਾਇਗਨੌਸਟਿਕ ਜਾਣਕਾਰੀ ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+	"onb_quick_start_a1": "ਹੁਣੇ A1 ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ"
 }

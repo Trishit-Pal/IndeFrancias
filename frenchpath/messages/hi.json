@@ -703,5 +703,10 @@
 	"practice_mistakes_cta": "गलतियाँ दोहराएँ",
 	"practice_mistakes_badge": "गलती सुधार · SRS अपरिवर्तित",
 	"practice_mistakes_done_title": "गलतियाँ सुधरीं",
-	"practice_mistakes_done_summary": "रिव्यू शेड्यूल बदले बिना {total} में से {cleared} छूटे अभ्यास सही किए।"
+	"practice_mistakes_done_summary": "रिव्यू शेड्यूल बदले बिना {total} में से {cleared} छूटे अभ्यास सही किए।",
+	"about_public_feedback": "सुझाव भेजें (खाते की ज़रूरत नहीं)",
+	"about_copy_diagnostics": "डायग्नोस्टिक जानकारी कॉपी करें",
+	"about_diagnostics_copied": "डायग्नोस्टिक जानकारी कॉपी हो गई (कोई निजी डेटा नहीं)।",
+	"about_diagnostics_copy_failed": "डायग्नोस्टिक जानकारी कॉपी नहीं हो सकी। कृपया फिर कोशिश करें।",
+	"onb_quick_start_a1": "अभी A1 से शुरू करें"
 }

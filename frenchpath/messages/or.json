@@ -703,5 +703,10 @@
 	"practice_mistakes_cta": "ଭୁଲ୍ ପୁଣି ଅଭ୍ୟାସ କରନ୍ତୁ",
 	"practice_mistakes_badge": "ଭୁଲ୍ ସଂଶୋଧନ · SRS ଅପରିବର୍ତ୍ତିତ",
 	"practice_mistakes_done_title": "ଭୁଲ୍ ସଂଶୋଧନ ସମାପ୍ତ",
-	"practice_mistakes_done_summary": "ରିଭ୍ୟୁ ସୂଚୀ ନ ବଦଳାଇ {total}ଟି ମଧ୍ୟରୁ {cleared}ଟି ଭୁଲ୍ ଅଭ୍ୟାସ ଠିକ୍ କଲେ।"
+	"practice_mistakes_done_summary": "ରିଭ୍ୟୁ ସୂଚୀ ନ ବଦଳାଇ {total}ଟି ମଧ୍ୟରୁ {cleared}ଟି ଭୁଲ୍ ଅଭ୍ୟାସ ଠିକ୍ କଲେ।",
+	"about_public_feedback": "ମତାମତ ପଠାନ୍ତୁ (ଆକାଉଣ୍ଟ ଆବଶ୍ୟକ ନାହିଁ)",
+	"about_copy_diagnostics": "ଡାଏଗ୍ନୋଷ୍ଟିକ୍ ତଥ୍ୟ କପି କରନ୍ତୁ",
+	"about_diagnostics_copied": "ଡାଏଗ୍ନୋଷ୍ଟିକ୍ ତଥ୍ୟ କପି ହୋଇଗଲା (କୌଣସି ବ୍ୟକ୍ତିଗତ ଡାଟା ନାହିଁ)।",
+	"about_diagnostics_copy_failed": "ଡାଏଗ୍ନୋଷ୍ଟିକ୍ ତଥ୍ୟ କପି ହୋଇପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+	"onb_quick_start_a1": "ଏବେ A1 ରୁ ଆରମ୍ଭ କରନ୍ତୁ"
 }

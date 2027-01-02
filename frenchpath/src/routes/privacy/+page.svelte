@@ -3,7 +3,7 @@
 	import * as m from '$lib/paraglide/messages';
 
 	// Bump with any change to the policy text.
-	const LAST_UPDATED = '2026-11-09';
+	const LAST_UPDATED = '2027-01-02';
 
 	const sections: { id: string; title: () => string; body: () => string }[] = [
 		{ id: 'ondevice', title: m.privacy_ondevice_title, body: m.privacy_ondevice_body },

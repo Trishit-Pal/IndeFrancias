@@ -703,5 +703,10 @@
 	"practice_mistakes_cta": "ભૂલો ફરી ઉકેલો",
 	"practice_mistakes_badge": "ભૂલ સુધારણા · SRS યથાવત",
 	"practice_mistakes_done_title": "ભૂલો સુધરી ગઈ",
-	"practice_mistakes_done_summary": "રિવ્યૂ શેડ્યૂલ બદલ્યા વિના {total} માંથી {cleared} ચૂકેલા પ્રશ્નો સાચા કર્યા."
+	"practice_mistakes_done_summary": "રિવ્યૂ શેડ્યૂલ બદલ્યા વિના {total} માંથી {cleared} ચૂકેલા પ્રશ્નો સાચા કર્યા.",
+	"about_public_feedback": "પ્રતિસાદ મોકલો (ખાતાની જરૂર નથી)",
+	"about_copy_diagnostics": "ડાયગ્નોસ્ટિક માહિતી કૉપિ કરો",
+	"about_diagnostics_copied": "ડાયગ્નોસ્ટિક માહિતી કૉપિ થઈ (કોઈ વ્યક્તિગત ડેટા સામેલ નથી).",
+	"about_diagnostics_copy_failed": "ડાયગ્નોસ્ટિક માહિતી કૉપિ થઈ શકી નથી. કૃપા કરીને ફરી પ્રયાસ કરો.",
+	"onb_quick_start_a1": "હમણાં A1 થી શરૂ કરો"
 }

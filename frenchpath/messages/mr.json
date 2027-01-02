@@ -703,5 +703,10 @@
 	"practice_mistakes_cta": "चुका पुन्हा सोडवा",
 	"practice_mistakes_badge": "चूक सुधारणा · SRS अपरिवर्तित",
 	"practice_mistakes_done_title": "चुका सुधारल्या",
-	"practice_mistakes_done_summary": "रिव्ह्यू वेळापत्रक न बदलता {total} पैकी {cleared} चुकलेले प्रश्न अचूक सोडवले."
+	"practice_mistakes_done_summary": "रिव्ह्यू वेळापत्रक न बदलता {total} पैकी {cleared} चुकलेले प्रश्न अचूक सोडवले.",
+	"about_public_feedback": "अभिप्राय पाठवा (खात्याची गरज नाही)",
+	"about_copy_diagnostics": "डायग्नोस्टिक माहिती कॉपी करा",
+	"about_diagnostics_copied": "डायग्नोस्टिक माहिती कॉपी झाली (कोणताही वैयक्तिक डेटा नाही).",
+	"about_diagnostics_copy_failed": "डायग्नोस्टिक माहिती कॉपी करता आली नाही. कृपया पुन्हा प्रयत्न करा.",
+	"onb_quick_start_a1": "आता A1 पासून सुरू करा"
 }

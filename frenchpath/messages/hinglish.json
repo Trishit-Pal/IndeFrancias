@@ -703,5 +703,10 @@
 	"practice_mistakes_cta": "Mistakes retry karein",
 	"practice_mistakes_badge": "Mistake retry · SRS schedule unchanged",
 	"practice_mistakes_done_title": "Mistakes clear ho gayin",
-	"practice_mistakes_done_summary": "Review schedule badle bina {total} mein se {cleared} missed exercises sahi kiye."
+	"practice_mistakes_done_summary": "Review schedule badle bina {total} mein se {cleared} missed exercises sahi kiye.",
+	"about_public_feedback": "Feedback bhejein (account ki zaroorat nahi)",
+	"about_copy_diagnostics": "Diagnostic info copy karein",
+	"about_diagnostics_copied": "Diagnostic info copy ho gayi (koi personal data shamil nahi hai).",
+	"about_diagnostics_copy_failed": "Diagnostic info copy nahi ho saki. Phir se try karein.",
+	"onb_quick_start_a1": "Abhi A1 se shuru karein"
 }

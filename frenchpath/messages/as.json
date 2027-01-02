@@ -703,5 +703,10 @@
 	"practice_mistakes_cta": "ভুলবোৰ পুনৰ কৰক",
 	"practice_mistakes_badge": "ভুল শুধৰণি · SRS অপৰিৱৰ্তিত",
 	"practice_mistakes_done_title": "ভুল শুধৰণি সম্পূৰ্ণ",
-	"practice_mistakes_done_summary": "ৰিভিউ সূচী নসলোৱাকৈ {total}টাৰ ভিতৰত {cleared}টা ভুল অনুশীলন শুদ্ধ কৰিলে।"
+	"practice_mistakes_done_summary": "ৰিভিউ সূচী নসলোৱাকৈ {total}টাৰ ভিতৰত {cleared}টা ভুল অনুশীলন শুদ্ধ কৰিলে।",
+	"about_public_feedback": "মতামত পঠিয়াওক (একাউণ্টৰ প্ৰয়োজন নাই)",
+	"about_copy_diagnostics": "ডায়াগনষ্টিক তথ্য কপি কৰক",
+	"about_diagnostics_copied": "ডায়াগনষ্টিক তথ্য কপি হ’ল (কোনো ব্যক্তিগত তথ্য অন্তৰ্ভুক্ত নহয়)।",
+	"about_diagnostics_copy_failed": "ডায়াগনষ্টিক তথ্য কপি কৰিব পৰা নগ’ল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক।",
+	"onb_quick_start_a1": "এতিয়াই A1 ৰ পৰা আৰম্ভ কৰক"
 }

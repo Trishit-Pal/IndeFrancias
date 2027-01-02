@@ -703,5 +703,10 @@
 	"practice_mistakes_cta": "തെറ്റുകൾ വീണ്ടും ചെയ്യുക",
 	"practice_mistakes_badge": "തെറ്റ് തിരുത്തൽ · SRS മാറ്റമില്ല",
 	"practice_mistakes_done_title": "തെറ്റുകൾ തിരുത്തി",
-	"practice_mistakes_done_summary": "റിവ്യൂ ഷെഡ്യൂൾ മാറ്റാതെ {total} എണ്ണത്തിൽ {cleared} തെറ്റിയ ചോദ്യങ്ങൾ ശരിയാക്കി."
+	"practice_mistakes_done_summary": "റിവ്യൂ ഷെഡ്യൂൾ മാറ്റാതെ {total} എണ്ണത്തിൽ {cleared} തെറ്റിയ ചോദ്യങ്ങൾ ശരിയാക്കി.",
+	"about_public_feedback": "അഭിപ്രായം അയയ്ക്കുക (അക്കൗണ്ട് ആവശ്യമില്ല)",
+	"about_copy_diagnostics": "ഡയഗ്നോസ്റ്റിക് വിവരം പകർത്തുക",
+	"about_diagnostics_copied": "ഡയഗ്നോസ്റ്റിക് വിവരം പകർത്തി (വ്യക്തിഗത ഡാറ്റയൊന്നും ഉൾപ്പെടുന്നില്ല).",
+	"about_diagnostics_copy_failed": "ഡയഗ്നോസ്റ്റിക് വിവരം പകർത്താനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
+	"onb_quick_start_a1": "ഇപ്പോൾ തന്നെ A1 തുടങ്ങുക"
 }

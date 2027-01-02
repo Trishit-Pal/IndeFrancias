@@ -703,5 +703,10 @@
 	"practice_mistakes_cta": "తప్పులను మళ్లీ ప్రయత్నించండి",
 	"practice_mistakes_badge": "తప్పుల సరిదిద్దుబాటు · SRS మారదు",
 	"practice_mistakes_done_title": "తప్పులు సరిదిద్దబడ్డాయి",
-	"practice_mistakes_done_summary": "రివ్యూ షెడ్యూల్ మార్చకుండా {total} లో {cleared} తప్పిన ప్రశ్నలను సరిగ్గా పూర్తి చేశారు."
+	"practice_mistakes_done_summary": "రివ్యూ షెడ్యూల్ మార్చకుండా {total} లో {cleared} తప్పిన ప్రశ్నలను సరిగ్గా పూర్తి చేశారు.",
+	"about_public_feedback": "అభిప్రాయం పంపండి (ఖాతా అవసరం లేదు)",
+	"about_copy_diagnostics": "డయాగ్నొస్టిక్ సమాచారాన్ని కాపీ చేయండి",
+	"about_diagnostics_copied": "డయాగ్నొస్టిక్ సమాచారం కాపీ చేయబడింది (వ్యక్తిగత డేటా లేదు).",
+	"about_diagnostics_copy_failed": "డయాగ్నొస్టిక్ సమాచారాన్ని కాపీ చేయడం సాధ్యపడలేదు. మళ్లీ ప్రయత్నించండి.",
+	"onb_quick_start_a1": "ఇప్పుడే A1 నుండి ప్రారంభించండి"
 }

@@ -703,5 +703,10 @@
 	"practice_mistakes_cta": "தவறுகளை மீண்டும் செய்க",
 	"practice_mistakes_badge": "தவறு திருத்தம் · SRS மாற்றமில்லை",
 	"practice_mistakes_done_title": "தவறுகள் திருத்தப்பட்டன",
-	"practice_mistakes_done_summary": "மறுபார்வை அட்டவணையை மாற்றாமல் {total} இல் {cleared} தவறவிட்ட பயிற்சிகளைச் சரியாக முடித்தீர்கள்."
+	"practice_mistakes_done_summary": "மறுபார்வை அட்டவணையை மாற்றாமல் {total} இல் {cleared} தவறவிட்ட பயிற்சிகளைச் சரியாக முடித்தீர்கள்.",
+	"about_public_feedback": "கருத்து அனுப்பவும் (கணக்கு தேவையில்லை)",
+	"about_copy_diagnostics": "கண்டறிதல் தகவலை நகலெடுக்கவும்",
+	"about_diagnostics_copied": "கண்டறிதல் தகவல் நகலெடுக்கப்பட்டது (தனிப்பட்ட தரவு எதுவும் இல்லை).",
+	"about_diagnostics_copy_failed": "கண்டறிதல் தகவலை நகலெடுக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+	"onb_quick_start_a1": "இப்போதே A1-இல் தொடங்குங்கள்"
 }

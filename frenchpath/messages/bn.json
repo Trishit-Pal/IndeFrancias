@@ -703,5 +703,10 @@
 	"practice_mistakes_cta": "ভুলগুলো আবার করুন",
 	"practice_mistakes_badge": "ভুল সংশোধন · SRS অপরিবর্তিত",
 	"practice_mistakes_done_title": "ভুল সংশোধন সম্পন্ন",
-	"practice_mistakes_done_summary": "রিভিউ সূচি না বদলে {total}টির মধ্যে {cleared}টি ভুল অনুশীলন সঠিক করেছেন।"
+	"practice_mistakes_done_summary": "রিভিউ সূচি না বদলে {total}টির মধ্যে {cleared}টি ভুল অনুশীলন সঠিক করেছেন।",
+	"about_public_feedback": "মতামত পাঠান (অ্যাকাউন্টের প্রয়োজন নেই)",
+	"about_copy_diagnostics": "ডায়াগনস্টিক তথ্য কপি করুন",
+	"about_diagnostics_copied": "ডায়াগনস্টিক তথ্য কপি হয়েছে (কোনো ব্যক্তিগত ডেটা নেই)।",
+	"about_diagnostics_copy_failed": "ডায়াগনস্টিক তথ্য কপি করা যায়নি। আবার চেষ্টা করুন।",
+	"onb_quick_start_a1": "এখনই A1 থেকে শুরু করুন"
 }

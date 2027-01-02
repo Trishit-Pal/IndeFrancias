@@ -703,5 +703,10 @@
 	"practice_mistakes_cta": "Retry mistakes",
 	"practice_mistakes_badge": "Mistake retry · no SRS changes",
 	"practice_mistakes_done_title": "Mistakes cleared",
-	"practice_mistakes_done_summary": "Cleared {cleared} of {total} missed exercises without touching your review schedule."
+	"practice_mistakes_done_summary": "Cleared {cleared} of {total} missed exercises without touching your review schedule.",
+	"about_public_feedback": "Send feedback (no account needed)",
+	"about_copy_diagnostics": "Copy diagnostic info",
+	"about_diagnostics_copied": "Diagnostic info copied (no personal data included).",
+	"about_diagnostics_copy_failed": "Could not copy diagnostic info. Please try again.",
+	"onb_quick_start_a1": "Start from A1 now"
 }
