@@ -1,30 +1,35 @@
 ## Snapshot
-- project: FrenchPath (offline-first French-learning PWA, `frenchpath/`, SvelteKit + IndexedDB)
-- stack: SvelteKit 2, Vite PWA, Tailwind v4, Paraglide i18n (13 locales), idb v8, ts-fsrs v5, Playwright 1.66, Vitest
-- branch: `feat/v1-1-wave-0-foundation` (rebased onto `main` `18e7f2d`, PR `#62`)
-- commit: `3442a84` + docs sync (`docs/spec/SPEC.md`, `memory.md`)
-- inventory: 58 units (A1–C1), 4 DELF mock exams, 10 IDB stores (`DB_VERSION=3`), backup schema v4
-- gates: `spec:validate`, `check`, `lint`, `security:pins`, `content:validate`, `content:proofread:launch`, `content:proofread`, `test:unit` (93 files, 959 tests), `vercel-build`, `e2e` Tier-1 (190: 174 pass, 16 skip) + Tier-2 matrix (35/35) PASS
+- project: FrenchPath (offline-first French-learning PWA, `frenchpath/`, SvelteKit + IndexedDB, live at `https://frenchpath.vercel.app`)
+- stack: SvelteKit 2.70.4, Vite PWA, Tailwind v4, Paraglide i18n (13 locales), idb v8, ts-fsrs v5, Playwright 1.66, Vitest
+- branch: `feat/ga-wave-2-data-safety` (GA Waves 2–6; Wave 1 merged to `main` via PR `#67`)
+- commit: `869a626` + Wave 6 launch/spec/growth docs sync
+- inventory: 58 units (A1–C1), 4 DELF/DALF mock exams, 3,092 studio French MP3 clips (1,546 × 2 voices via `audio-pack-v1`), 10 IDB stores (`DB_VERSION=3`), backup schema v4
+- gates: `spec:validate`, `check`, `lint`, `security:pins`, `security:audit`, `content:validate`, `content:proofread:launch`, `content:proofread`, `test:unit` (100 files, 987 tests), `vercel-build` (3,871.0 KiB / 4,394.5 KiB precache, 0 `/audio/*` leaks), E2E (196 Tier-1 + 35 Tier-2 matrix = 231 total)
 
 ## Architecture Map
-- App root: `frenchpath/src/routes/` (`+layout.svelte` 5-tab shell + `chrome.svelte.ts`, `/practice/+page.svelte` Quick Drill + Lexicon search, `/lexicon/+page.svelte` `?q=`/`?level=`)
-- Practice & Data: `frenchpath/src/lib/practice/practiceSnapshot.ts`, `frenchpath/src/lib/db/` (`DB_VERSION=3`, `repositories/mistakes.ts`, `repositories/practiceProgress.ts`), `frenchpath/src/lib/pwa/` (`backupSchema.ts` v4, `migrations.ts` v1→v4, `merge.ts`)
-- Authoritative spec & roadmap: `docs/spec/SPEC.md`, `docs/testing.md`, `plans/2026-12-21-v1-1-learner-experience-program-plan.md`, `DESIGN.md`
+- App root: `frenchpath/src/routes/` (`+layout.svelte` 5-tab shell, `+page.svelte` + `HomeBanners`/`HomeCompanionRail`, `/learn/[unitId]` + `LessonStatusStage`/`LessonIntroStage`/`LessonBridgeQuiz`, `/practice` + `QuickDrillStage`/`MistakeInboxStage`, `/lexicon`, `/settings`)
+- Audio & Speech: `frenchpath/src/lib/audio/` (`audioManifest.ts`, `audioManifestData.json`, `audioSource.ts`, `tts.ts`), `frenchpath/scripts/fetch-audio-pack.mjs`, `frenchpath/scripts/lib/safeTarExtract.mjs`, `frenchpath/src/lib/settings/OfflineAudioPacksCard.svelte`
+- Practice, Data & Security: `frenchpath/src/lib/practice/` (`practiceSnapshot.ts`, `mistakeCapture.ts`), `frenchpath/src/lib/pwa/` (`persist.ts` 3-day iOS nudge, `backupSchema.ts` v4), `frenchpath/src/lib/platform/` (`backup.ts` Web Share, `diagnostics.ts`), `frenchpath/scripts/verify-audit.mjs`
+- Authoritative docs: `docs/spec/SPEC.md`, `PRODUCT.md`, `docs/launch-checklist.md`, `docs/growth/first-customers-cohort-1.md`, `docs/testing.md`, `DESIGN.md`
 
 ## Invariants & Gotchas
 - No runtime backend, no in-app AI; all progress/sync is local IndexedDB or E2EE `.fpsync`.
 - Never auto-reload on SW update or backup restore; hold `UpdateToast` on active sessions (`/learn/`, `/checkpoint/`, `/exam/`, `/review`, `/placement`, `/practice/dialogues/`).
-- E2E on Windows host: set `PORT=4174`, `VITE_E2E=1` (for `preview-e2e-sw-bump`), `PLAYWRIGHT_HTML_OPEN=never`, and use explicit server start/stop to avoid Playwright `webServer` teardown hang.
+- Studio audio (`frenchpath/static/audio/`) is gitignored and SHA-256 fetched from GitHub Release `audio-pack-v1` via `npm run audio:fetch` (included in `vercel-build`, `build:cap`, `build:desktop`); `verify:dist` enforces 0 `/audio/` or `.mp3` entries in `sw.js`.
+- Invariant 5: all 58 units and 4 mock exams stay `(beta)` until human native-speaker sign-off in `docs/proofread-signoff.json`.
+- E2E on Windows host: set `PORT=4174`, `PLAYWRIGHT_HTML_OPEN=never`, `PLAYWRIGHT_CHROME_PATH` and manage `vite preview` start/stop inside the same command.
 
 ## Last Task Brief
-- Rebased `feat/v1-1-wave-0-foundation` cleanly onto `main` (`18e7f2d`) via `--onto d11a993`, resolving PR `#62` merge conflict (`0` git conflicts).
-- Ran `npm ci` in `frenchpath/` picking up main's `@anthropic-ai/sdk` `1.23.0` bump cleanly.
-- Verified full validation & build suite: `check`, `lint`, `spec:validate`, `security:pins`, `content:validate`, `content:proofread`, `content:proofread:launch`, `test:unit` (959 tests / 93 files), `vercel-build`, `npm audit --omit=dev --audit-level=high`, Tier-1 E2E (`174 passed, 16 skipped`), and Tier-2 matrix E2E (`35 passed`).
-- Synced `docs/spec/SPEC.md` (§4 `CAP-PRACTICE` & updated rows, §5 baseline, §11 log) and `memory.md` for Wave 0 DoD.
-- Next step: push `--force-with-lease`, update PR `#62`, verify CI green, and prune merged local `test/e2e-exhaustive-boundary-matrix`.
-- Blockers: none; `PR #40`, Dependabot PRs, PR `#33`, and sibling worktrees left untouched.
+- Completed production-grade Web PWA GA Waves 0–6: merged Wave 0 PRs (`#66`, `#62`) and Wave 1 supply-chain hardening + GitHub `Protect main` ruleset (`31084721`) via PR `#67`.
+- Wave 2: tightened iOS WebKit browser-tab backup nudge to 3 days with Add-to-Home-Screen hint (`persist.ts`, `HomeBanners`), added Web Share Level 2 file export (`platform/backup.ts`), and split `DataPortabilitySection`, `routes/+page.svelte`, and `routes/learn/[unitId]/+page.svelte`.
+- Wave 3: synthesized and released 3,092 studio French MP3 clips (Kokoro-82M `ff_siwis` + Piper `fr_FR-mls-medium`, release `audio-pack-v1`), built traversal-proof extractor (`safeTarExtract.mjs`), synchronous manifest lookup, per-CEFR offline pack downloads (`OfflineAudioPacksCard`), immutable `/audio/*` headers, and 0-leak `verify:dist`.
+- Wave 4–5: wired live Mistake Inbox capture (`mistakeCapture.ts`) + `/practice` retry-to-clear runner (`MistakeInboxStage`), upgraded Onboarding Step 1 to Persuade mode (`OnboardingWelcomeStep`), and added `VITE_PUBLIC_FEEDBACK_FORM_URL` + allowlisted 8-field non-PII diagnostic copy (`diagnostics.ts`).
+- Wave 6: cleaned `PRODUCT.md` with positioning brief, exported human reviewer packets (`content:export-review`), wrote verified public-post Cohort 1 outreach plan (`docs/growth/first-customers-cohort-1.md`), and synced `docs/launch-checklist.md`, `docs/spec/SPEC.md`, and `memory.md`.
+- Verified: `100` unit files / `987` tests, `security:audit`, `security:pins`, `spec:validate`, `content:validate`, `content:proofread`, `check` (0/0), `lint`, `vercel-build` (`3,871.0 KiB` precache), `impeccable detect` (`[]`), and targeted GA E2E suites.
+- Next step: rebase `feat/ga-wave-2-data-safety` onto `main` (dropping merged Wave 1 commit), open GA PR, confirm CI/E2E/Vercel checks green, and land on `main`.
+- Blockers: none; manual phone QA, Vercel `VITE_PUBLIC_FEEDBACK_FORM_URL` env var, native-speaker proofread sign-off, and human-sent Cohort 1 outreach remain human steps in `docs/launch-checklist.md`.
 
 ## Next Queue
-1. Implement v1.1 Wave 1 interactive Practice studios (`mistakes`, `verbs`, `faux-amis`, `dialogues`) on top of `DB_VERSION=3` (`plans/2026-12-21-v1-1-learner-experience-program-plan.md`).
-2. Address `v1.0.0-beta.3` launch readiness & go/no-go items (`plans/2026-12-15-v1-0-0-ga-completeness-plan.md`).
-3. Keep `docs/spec/SPEC.md` synced via `/spec-sync` at every PR DoD.
+1. Set `VITE_PUBLIC_FEEDBACK_FORM_URL` in Vercel Project Settings and complete real Android/iOS manual QA rows in `docs/launch-checklist.md`.
+2. Execute Day 1–7 manual outreach in `docs/growth/first-customers-cohort-1.md` and collect native-speaker sign-off in `docs/proofread-signoff.json`.
+3. Implement v1.1 Practice studios (`verbs`, `faux-amis`, `dialogues`) and post-GA `vosk-browser` -> `onnxruntime-web` CSP milestone (`docs/ml-roadmap.md`).
