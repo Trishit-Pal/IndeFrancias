@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { resetDatabase } from '../db/db';
 import { putCards } from '../db/repositories/srs';
-import { putMistake } from '../db/repositories/mistakes';
+import { getMistake, putMistake } from '../db/repositories/mistakes';
+import { putProgress } from '../db/repositories/progress';
 import { saveSettings } from '../db/repositories/settings';
 import { createSrsCard } from '../srs/fsrs';
 import { loadUnit, totalSyllabusWordCount } from '../content/loader';
@@ -129,5 +130,71 @@ describe('practiceSnapshot', () => {
 		expect(deck).toHaveLength(1);
 		expect(deck[0]?.exercise.id).toBe(firstExercise.id);
 		expect(deck[0]?.unitTitle).toBe(unit.title);
+	});
+
+	it('filters active mistakes to unlocked units while preserving locked records in IndexedDB', async () => {
+		const b2Unit = await loadUnit('b2-unit-01');
+		const b2Exercise = b2Unit.exercises[0]!;
+		const mistakeId = `${b2Unit.id}::${b2Exercise.id}`;
+
+		await saveSettings({ placedLevel: 'B2' });
+		await putMistake({
+			id: mistakeId,
+			source: 'lesson',
+			unitId: b2Unit.id,
+			exerciseId: b2Exercise.id,
+			exerciseType: b2Exercise.type,
+			cefrLevel: b2Unit.cefrLevel,
+			lastWrongAnswer: 'wrong b2 answer',
+			rubricRuleIds: [],
+			missCount: 1,
+			lastMissedAt: 5_000,
+			resolvedAt: null
+		});
+
+		// Unlocked when placed at B2.
+		const unlockedSnap = await loadPracticeSnapshot();
+		expect(unlockedSnap.activeMistakes.map((m) => m.id)).toEqual([mistakeId]);
+
+		// Resetting placement locks B2; Mistake Inbox hides the locked item without deleting it.
+		await saveSettings({ placedLevel: undefined });
+		const lockedSnap = await loadPracticeSnapshot();
+		expect(lockedSnap.activeMistakes).toEqual([]);
+		expect(await getMistake(mistakeId)).toBeDefined();
+
+		// Re-unlocking B2 surfaces the intact mistake record again.
+		await saveSettings({ placedLevel: 'B2' });
+		const restoredSnap = await loadPracticeSnapshot();
+		expect(restoredSnap.activeMistakes.map((m) => m.id)).toEqual([mistakeId]);
+
+		// Sequential unit completion also unlocks the next unit's mistakes via progressById.
+		await saveSettings({ placedLevel: undefined });
+		const a1u2 = await loadUnit('a1-unit-02');
+		const a1u2Ex = a1u2.exercises[0]!;
+		const a1u2MistakeId = `${a1u2.id}::${a1u2Ex.id}`;
+		await putMistake({
+			id: a1u2MistakeId,
+			source: 'lesson',
+			unitId: a1u2.id,
+			exerciseId: a1u2Ex.id,
+			exerciseType: a1u2Ex.type,
+			cefrLevel: a1u2.cefrLevel,
+			lastWrongAnswer: 'wrong a1u2',
+			rubricRuleIds: [],
+			missCount: 1,
+			lastMissedAt: 6_000,
+			resolvedAt: null
+		});
+		expect((await loadPracticeSnapshot()).activeMistakes).toEqual([]);
+
+		await putProgress({
+			lessonId: 'a1-unit-01',
+			status: 'completed',
+			score: 100,
+			attempts: 1,
+			lastVisited: 7_000,
+			cefrLevel: 'A1'
+		});
+		expect((await loadPracticeSnapshot()).activeMistakes.map((m) => m.id)).toEqual([a1u2MistakeId]);
 	});
 });

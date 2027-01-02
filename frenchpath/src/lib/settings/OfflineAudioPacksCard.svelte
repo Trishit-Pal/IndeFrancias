@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onDestroy } from 'svelte';
 	import {
 		DEFAULT_STUDIO_VOICE,
 		parseStudioVoice,
@@ -27,6 +27,12 @@
 	let statuses = $state<AudioPackStatus[]>([]);
 	let busyBand = $state<AudioPackBand | null>(null);
 	let downloadPct = $state(0);
+	let mounted = true;
+	let refreshSeq = 0;
+
+	onDestroy(() => {
+		mounted = false;
+	});
 
 	function formatMb(bytes: number): string {
 		return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
@@ -37,41 +43,43 @@
 	}
 
 	async function refresh(voice: StudioVoiceCode) {
+		const seq = ++refreshSeq;
 		try {
-			statuses = await getAudioPackStatuses(voice);
+			const next = await getAudioPackStatuses(voice);
+			if (mounted && seq === refreshSeq) statuses = next;
 		} catch {
-			statuses = [];
+			if (mounted && seq === refreshSeq) statuses = [];
 		}
 	}
 
 	async function handleDownload(band: AudioPackBand) {
 		if (busyBand) return;
+		const voice = activeVoice;
 		busyBand = band;
 		downloadPct = 0;
 		try {
-			await downloadAudioPack(band, activeVoice, (pct) => (downloadPct = pct));
+			await downloadAudioPack(band, voice, (pct) => {
+				if (mounted) downloadPct = pct;
+			});
 			await refresh(activeVoice);
 		} catch {
-			onMessage(m.settings_audio_packs_error());
+			if (mounted) onMessage(m.settings_audio_packs_error());
 		} finally {
-			busyBand = null;
+			if (mounted) busyBand = null;
 		}
 	}
 
 	async function handleRemove(band: AudioPackBand) {
 		if (busyBand) return;
+		const voice = activeVoice;
 		busyBand = band;
 		try {
-			await removeAudioPack(band, activeVoice);
+			await removeAudioPack(band, voice);
 			await refresh(activeVoice);
 		} finally {
-			busyBand = null;
+			if (mounted) busyBand = null;
 		}
 	}
-
-	onMount(() => {
-		void refresh(activeVoice);
-	});
 
 	$effect(() => {
 		void refresh(activeVoice);

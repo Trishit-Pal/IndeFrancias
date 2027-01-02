@@ -123,10 +123,11 @@ export function findBlockingAdvisories(auditReport, options = {}) {
 }
 
 // Static-SPA prerender uses hooks.server.ts only for Paraglide HTML lang/dir substitution;
-// server endpoints, form actions (+page.server / +layout.server), and remote functions
-// (*.remote.*) are what expose runtime server handlers and invalidate the allowlist.
+// server endpoints, form actions (+page.server / +layout.server), remote functions
+// (*.remote.*), and edge/auth middleware (`middleware.*` / `proxy.*`) expose runtime
+// request handlers and invalidate the static-SPA allowlist.
 const SERVER_FILE_RE =
-	/(?:^|[/\\])(?:\+server|\+page\.server|\+layout\.server)\.[jt]s$|\.remote\.[jt]s$/;
+	/(?:^|[/\\])(?:\+server|\+page\.server|\+layout\.server|middleware|proxy)\.[jt]s$|\.remote\.[jt]s$/;
 
 /**
  * Returns any server-side SvelteKit files that invalidate the static-SPA allowlist.

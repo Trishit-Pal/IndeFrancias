@@ -1,7 +1,8 @@
 // Same-origin studio audio cache and per-CEFR offline pack downloads.
 // Mirrors src/lib/speech/modelSource.ts: all clips live under same-origin /audio/*
-// (strict default-src 'self' CSP), cached in Cache Storage (`fp-audio-packs` for
-// explicit offline downloads, `frenchpath-audio` for Workbox runtime caching).
+// (strict default-src 'self' CSP) and share the Workbox runtime audio cache
+// (`frenchpath-audio`, maxEntries: 3200) so downloaded packs are served directly
+// by the Service Worker in Airplane Mode.
 import {
 	AUDIO_PACK_BANDS,
 	DEFAULT_STUDIO_VOICE,
@@ -13,8 +14,9 @@ import {
 	type StudioVoiceCode
 } from './audioManifest';
 
-export const AUDIO_PACK_CACHE_NAME = 'fp-audio-packs';
-export const RUNTIME_AUDIO_CACHE_NAME = 'frenchpath-audio';
+export const AUDIO_PACK_CACHE_NAME = 'frenchpath-audio';
+export const LEGACY_AUDIO_PACK_CACHE_NAME = 'fp-audio-packs';
+const AUDIO_CACHE_NAMES = [AUDIO_PACK_CACHE_NAME, LEGACY_AUDIO_PACK_CACHE_NAME] as const;
 const CONCURRENT_FETCHES = 6;
 
 export interface AudioPackStatus {
@@ -25,35 +27,26 @@ export interface AudioPackStatus {
 	ready: boolean;
 }
 
-let availabilityProbe: Promise<boolean> | null = null;
+const availabilityProbes = new Map<StudioVoiceCode, Promise<boolean>>();
 
-/** Resets cached studio-audio reachability probe (used in unit tests). */
+/** Resets cached studio-audio reachability probes (used in unit tests). */
 export function resetStudioAudioProbe(): void {
-	availabilityProbe = null;
+	availabilityProbes.clear();
 }
 
-/** True when a clip is already stored in either offline-packs or Workbox runtime audio cache. */
+/** True when a clip is already stored in Cache Storage. */
 export async function hasCachedStudioClip(url: string): Promise<boolean> {
-	if (typeof caches === 'undefined') return false;
-	try {
-		for (const name of [AUDIO_PACK_CACHE_NAME, RUNTIME_AUDIO_CACHE_NAME]) {
-			const cache = await caches.open(name);
-			if (await cache.match(url)) return true;
-		}
-	} catch {
-		return false;
-	}
-	return false;
+	return (await matchCachedStudioClip(url)) !== null;
 }
 
-/** Reads a cached audio blob URL from Cache Storage if available, else null. */
+/** Reads a cached studio audio Response from Cache Storage if available, else null. */
 export async function matchCachedStudioClip(url: string): Promise<Response | null> {
 	if (typeof caches === 'undefined') return null;
 	try {
-		for (const name of [AUDIO_PACK_CACHE_NAME, RUNTIME_AUDIO_CACHE_NAME]) {
+		for (const name of AUDIO_CACHE_NAMES) {
 			const cache = await caches.open(name);
 			const hit = await cache.match(url);
-			if (hit) return hit;
+			if (hit) return hit.clone();
 		}
 	} catch {
 		return null;
@@ -62,9 +55,8 @@ export async function matchCachedStudioClip(url: string): Promise<Response | nul
 }
 
 /**
- * Checks once per session whether same-origin `/audio/` clips are served by this host.
- * Returns false on plain local dev builds that haven't run `npm run audio:fetch`,
- * or when offline without cached clips — letting exercises surface text fallback cleanly.
+ * Checks whether same-origin `/audio/` clips are served by this host for `voice`.
+ * Clears failed probes so transient 4G / offline drops retry cleanly when connectivity returns.
  */
 export async function probeStudioAudioAvailable(
 	voice: StudioVoiceCode = DEFAULT_STUDIO_VOICE
@@ -75,27 +67,38 @@ export async function probeStudioAudioAvailable(
 	if (await hasCachedStudioClip(previewUrl)) return true;
 	if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
 
-	if (!availabilityProbe) {
-		availabilityProbe = fetch(previewUrl, { method: 'HEAD' })
-			.then((res) => {
-				if (!res.ok) return false;
-				const ct = (res.headers.get('content-type') ?? '').toLowerCase();
-				// Guard against SPA HTML fallback returning 200 text/html.
-				return !ct.includes('text/html');
-			})
-			.catch(() => false);
-	}
-	return availabilityProbe;
+	const existing = availabilityProbes.get(voice);
+	if (existing) return existing;
+
+	const probe = fetch(previewUrl, { method: 'HEAD' })
+		.then((res) => {
+			if (!res.ok) return false;
+			const ct = (res.headers.get('content-type') ?? '').toLowerCase();
+			return !ct.includes('text/html');
+		})
+		.catch(() => false)
+		.then((ok) => {
+			if (!ok) availabilityProbes.delete(voice);
+			return ok;
+		});
+
+	availabilityProbes.set(voice, probe);
+	return probe;
 }
 
 export async function getAudioPackStatuses(
 	voice: StudioVoiceCode = DEFAULT_STUDIO_VOICE
 ): Promise<AudioPackStatus[]> {
 	const manifest = await loadAudioManifest();
-	const cache = typeof caches !== 'undefined' ? await caches.open(AUDIO_PACK_CACHE_NAME) : null;
-	const keys = cache
-		? new Set((await cache.keys()).map((req) => new URL(req.url).pathname))
-		: new Set<string>();
+	const keys = new Set<string>();
+	if (typeof caches !== 'undefined') {
+		for (const name of AUDIO_CACHE_NAMES) {
+			const cache = await caches.open(name);
+			for (const req of await cache.keys()) {
+				keys.add(new URL(req.url).pathname);
+			}
+		}
+	}
 
 	const statuses: AudioPackStatus[] = [];
 	for (const band of AUDIO_PACK_BANDS) {
@@ -116,7 +119,7 @@ export async function getAudioPackStatuses(
 	return statuses;
 }
 
-/** Downloads all clips for one CEFR band into `fp-audio-packs` Cache Storage. */
+/** Downloads all clips for one CEFR band into `frenchpath-audio` Cache Storage. */
 export async function downloadAudioPack(
 	band: AudioPackBand,
 	voice: StudioVoiceCode = DEFAULT_STUDIO_VOICE,
@@ -150,16 +153,18 @@ export async function downloadAudioPack(
 
 	const workers = Array.from({ length: Math.min(CONCURRENT_FETCHES, urls.length) }, () => worker());
 	await Promise.all(workers);
-	availabilityProbe = Promise.resolve(true);
+	availabilityProbes.set(voice, Promise.resolve(true));
 }
 
-/** Deletes one CEFR band's clips from `fp-audio-packs` Cache Storage. */
+/** Deletes one CEFR band's clips from studio audio Cache Storage. */
 export async function removeAudioPack(
 	band: AudioPackBand,
 	voice: StudioVoiceCode = DEFAULT_STUDIO_VOICE
 ): Promise<void> {
 	if (typeof caches === 'undefined') return;
 	const urls = await getBandClipUrls(band, voice);
-	const cache = await caches.open(AUDIO_PACK_CACHE_NAME);
-	await Promise.all(urls.map((url) => cache.delete(url)));
+	for (const name of AUDIO_CACHE_NAMES) {
+		const cache = await caches.open(name);
+		await Promise.all(urls.map((url) => cache.delete(url)));
+	}
 }

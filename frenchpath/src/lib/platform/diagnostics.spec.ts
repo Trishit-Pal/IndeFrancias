@@ -15,10 +15,12 @@ describe('resolvePublicFeedbackUrl', () => {
 		);
 	});
 
-	it('rejects empty, non-https, or unsafe URLs', () => {
+	it('rejects empty, non-https, credentialed, or unsafe URLs', () => {
 		expect(resolvePublicFeedbackUrl('')).toBeNull();
 		expect(resolvePublicFeedbackUrl(undefined)).toBeNull();
 		expect(resolvePublicFeedbackUrl('http://insecure.example/form')).toBeNull();
+		expect(resolvePublicFeedbackUrl('https://user:pass@tally.so/r/frenchpath')).toBeNull();
+		expect(resolvePublicFeedbackUrl('https://user@tally.so/r/frenchpath')).toBeNull();
 		expect(resolvePublicFeedbackUrl('javascript:alert(1)')).toBeNull();
 		expect(resolvePublicFeedbackUrl('not a url')).toBeNull();
 	});
