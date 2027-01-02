@@ -12,6 +12,9 @@ test('TTS speed setting persists after reload', async ({ page }) => {
 });
 
 test('shadowing toggle reveals synced transcript on a dictation exercise', async ({ page }) => {
+	// Force fallback to Web Speech so this test deterministically exercises the
+	// Chrome speechSynthesis.cancel() -> onend loop-restart regression.
+	await page.route('**/audio/**', (route) => route.abort());
 	await page.addInitScript(() => {
 		// Minimal speechSynthesis stub mimicking Chrome: cancel() fires the
 		// active utterance's onend (the loop-restart regression trigger).
