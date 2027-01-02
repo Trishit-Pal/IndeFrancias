@@ -80,14 +80,22 @@ describe('auditPolicy', () => {
 		expect(findBlockingAdvisories(report)).toHaveLength(1);
 	});
 
-	it('detects server routes and remote functions that invalidate the static-SPA allowlist', () => {
+	it('detects server routes, remote functions, and edge middleware that invalidate the static-SPA allowlist', () => {
 		expect(
 			findServerSurfaceFiles([
 				'routes/+page.svelte',
 				'routes/api/+server.ts',
 				'routes/form/+page.server.ts',
-				'lib/rpc/data.remote.ts'
+				'lib/rpc/data.remote.ts',
+				'middleware.ts',
+				'src/proxy.ts'
 			])
-		).toEqual(['routes/api/+server.ts', 'routes/form/+page.server.ts', 'lib/rpc/data.remote.ts']);
+		).toEqual([
+			'routes/api/+server.ts',
+			'routes/form/+page.server.ts',
+			'lib/rpc/data.remote.ts',
+			'middleware.ts',
+			'src/proxy.ts'
+		]);
 	});
 });

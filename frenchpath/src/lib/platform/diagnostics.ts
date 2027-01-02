@@ -14,7 +14,8 @@ export function resolvePublicFeedbackUrl(raw: string | null | undefined): string
 	if (!trimmed) return null;
 	try {
 		const url = new URL(trimmed);
-		return url.protocol === 'https:' ? url.toString() : null;
+		if (url.protocol !== 'https:' || url.username || url.password) return null;
+		return url.toString();
 	} catch {
 		return null;
 	}

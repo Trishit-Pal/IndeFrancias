@@ -20,8 +20,18 @@ async function listFiles(dir, base = dir) {
 	return out;
 }
 
-const srcFiles = await listFiles(path.resolve('src'));
-const serverFiles = findServerSurfaceFiles(srcFiles);
+const ROOT_MIDDLEWARE_CANDIDATES = new Set([
+	'middleware.js',
+	'middleware.ts',
+	'proxy.js',
+	'proxy.ts'
+]);
+
+const rootMiddlewareFiles = (await readdir(path.resolve('.'), { withFileTypes: true }))
+	.filter((entry) => entry.isFile() && ROOT_MIDDLEWARE_CANDIDATES.has(entry.name))
+	.map((entry) => entry.name);
+const srcFiles = (await listFiles(path.resolve('src'))).map((f) => path.join('src', f));
+const serverFiles = findServerSurfaceFiles([...rootMiddlewareFiles, ...srcFiles]);
 
 const npmExecPath = process.env.npm_execpath;
 const res = npmExecPath

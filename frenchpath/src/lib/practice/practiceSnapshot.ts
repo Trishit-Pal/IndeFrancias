@@ -5,12 +5,14 @@ import {
 	type DifficultyTier,
 	type MistakeRecord,
 	type NativeLanguage,
+	type ProgressRecord,
 	type SrsCard
 } from '../db/schema';
 import { normalizeSettings } from '../db/repositories/settings';
-import { loadUnit, totalSyllabusWordCount } from '../content/loader';
+import { listUnitSummaries, loadUnit, totalSyllabusWordCount } from '../content/loader';
 import { buildLexicon, type Lexicon } from '../content/lexicon';
 import type { Card, Exercise, Unit } from '../content/schema';
+import { computeUnitStatesWithGates } from '../lesson/gates';
 import { selectTrickyCards } from '../srs/practiceQueue';
 import { parseCardId } from '../srs/review';
 
@@ -47,31 +49,54 @@ export interface MistakeRetryItem {
 }
 
 export async function loadPracticeSnapshot(): Promise<PracticeSnapshot> {
+	const summaries = listUnitSummaries();
 	const totalWords = totalSyllabusWordCount();
-	return readAtomically(['settings', 'srsCards', 'mistakes'], async (tx) => {
-		const [rawSettings, srsCards, allMistakes] = await Promise.all([
-			tx.objectStore('settings').get(SETTINGS_KEY),
-			tx.objectStore('srsCards').getAll(),
-			tx.objectStore('mistakes').getAll()
-		]);
-		const settings = normalizeSettings(rawSettings);
-		const learnedCards = srsCards.length;
-		const learnedPct =
-			totalWords === 0 ? 0 : Math.min(100, Math.round((learnedCards / totalWords) * 100));
-		const activeMistakes = allMistakes
-			.filter((row) => row.resolvedAt === null)
-			.sort((a, b) => b.lastMissedAt - a.lastMissedAt);
+	return readAtomically(
+		['settings', 'progress', 'assessments', 'srsCards', 'mistakes'],
+		async (tx) => {
+			const [rawSettings, progressRows, assessments, srsCards, allMistakes] = await Promise.all([
+				tx.objectStore('settings').get(SETTINGS_KEY),
+				tx.objectStore('progress').getAll(),
+				tx.objectStore('assessments').getAll(),
+				tx.objectStore('srsCards').getAll(),
+				tx.objectStore('mistakes').getAll()
+			]);
+			const settings = normalizeSettings(rawSettings);
+			const progressById: Record<string, ProgressRecord> = Object.fromEntries(
+				progressRows.map((row) => [row.lessonId, row])
+			);
+			const passedIds = new Set(
+				assessments.filter((a) => a.xpAwarded > 0).map((a) => a.assessmentId)
+			);
+			const unitStates = computeUnitStatesWithGates(
+				summaries,
+				progressById,
+				passedIds,
+				settings.placedLevel
+			);
 
-		return {
-			learnedCards,
-			totalWords,
-			learnedPct,
-			nativeLanguage: settings.nativeLanguage,
-			difficultyTier: settings.difficultyTier,
-			trickyPool: selectTrickyCards(srsCards, QUICK_DRILL_BATCH),
-			activeMistakes
-		};
-	});
+			const learnedCards = srsCards.length;
+			const learnedPct =
+				totalWords === 0 ? 0 : Math.min(100, Math.round((learnedCards / totalWords) * 100));
+			const activeMistakes = allMistakes
+				.filter((row) => {
+					if (row.resolvedAt !== null) return false;
+					const state = unitStates.get(row.unitId);
+					return state === 'available' || state === 'completed';
+				})
+				.sort((a, b) => b.lastMissedAt - a.lastMissedAt);
+
+			return {
+				learnedCards,
+				totalWords,
+				learnedPct,
+				nativeLanguage: settings.nativeLanguage,
+				difficultyTier: settings.difficultyTier,
+				trickyPool: selectTrickyCards(srsCards, QUICK_DRILL_BATCH),
+				activeMistakes
+			};
+		}
+	);
 }
 
 /**

@@ -1,0 +1,28 @@
+# Verified Empirical Facts Ledger (`facts.md`)
+
+**Date:** 2027-01-02  
+**Target:** FrenchPath GA [PR #69](https://github.com/Trishit-Pal/IndeFrancias/pull/69) (`2a42e7477535cc42efb6bea7f17dd6f20de1557a...ccc69c9e70873172775c0fcf0b66f35f78b09c03`, 82 files) + Wave 1 (`75d17ac...2a42e74` on `main`)  
+**Mode:** Degraded single-reviewer run (both `research` subagent seats failed to start with `RESOURCE_EXHAUSTED` HTTP 429; all claims below were empirically checked directly against source files and compiled `frenchpath/build/` output).
+
+## 1. Confirmed Defects (`VERIFIED`)
+
+| ID | Claim | Status | Empirical Proof |
+| --- | --- | --- | --- |
+| F1 | Downloaded offline studio audio packs (`OfflineAudioPacksCard`) are unreachable by Workbox `sw.js` and `tts.ts` in Airplane Mode, and `matchCachedStudioClip()` is dead code. | `VERIFIED` | `audioSource.ts:16,130` writes clips to Cache Storage `'fp-audio-packs'`. Built `frenchpath/build/sw.js:3` (`vite.config.ts:207-215`) registers `CacheFirst` on `/audio/` reading **only** `cacheName:"frenchpath-audio"` (`maxEntries: 1600`, smaller than `3,092` 2-voice clips); `Select-String -Path frenchpath/build/sw.js -Pattern 'fp-audio-packs'` returned `0` matches. `tts.ts:220` calls `new Audio(url)` directly without calling `matchCachedStudioClip` (`audioSource.ts:49-61`, `0` callers repo-wide). |
+| F2 | Onboarding Step 1 shortcuts (`onboarding-skip`, `onboarding-welcome-placement`) swallow IndexedDB save failures with zero visible UI feedback. | `VERIFIED` | `OnboardingWizard.svelte:105` sets `saveError = true` in `catch`, while `{#if saveError}<InfoBanner variant="error">` is rendered exclusively inside `{:else if step === 'ready'}` (`lines 205-209`) and omitted when `step === 'welcome'` (`lines 138-149`). |
+| F3 | `probeStudioAudioAvailable()` pins transient network failures (`false`) for the remainder of the session and shares a single unkeyed `availabilityProbe` across `'f'` and `'m'`. | `VERIFIED` | `audioSource.ts:28,79-87` caches `availabilityProbe = fetch(..., { method: 'HEAD' }).then(...).catch(() => false)` without clearing `availabilityProbe = null` on `false`, unlike `speech/asr.ts` (`asr.spec.ts:26`). |
+| F4 | `SyncMergeCard.syncExport()` lacks a re-entrancy guard across async 600k-iteration PBKDF2 + Web Share, and `OfflineAudioPacksCard.svelte` fires duplicate initial refreshes (`onMount` + `$effect`) without sequence/unmount protection. | `VERIFIED` | `SyncMergeCard.svelte:35-54,134-141` has no `syncExporting` state (`BackupRestoreCard.svelte:64-82` has `exporting`). `OfflineAudioPacksCard.svelte:72-78` runs `void refresh(activeVoice)` in both `onMount` and `$effect` (which runs on mount in Svelte 5) and reads live `activeVoice` after `await downloadAudioPack(...)` (`lines 52-53`). |
+| F5 | `MistakeInboxStage.svelte` imports from barrel `$lib/db` and increments `clearedCount` before `resolveMistake()` commits (swallowing errors). | `VERIFIED` | `MistakeInboxStage.svelte:5` imports `{ mistakesRepo } from '$lib/db'`; `lines 65-67` execute `clearedCount += 1; await mistakesRepo.resolveMistake(current.mistake.id).catch(() => {});`. |
+| F6 | `loadPracticeSnapshot()` returns all unresolved `mistakes` without filtering against unlocked units (`computeUnitStates`). | `VERIFIED` | `practiceSnapshot.ts:50-73` opens `['settings', 'srsCards', 'mistakes']` (not `progress` or `assessments`). After resetting `placedLevel` from `B2` to `A1` in Settings, `B2` units lock on `/learn/*` while `B2` mistakes remain playable on `/practice`. |
+| F7 | `build:cap` and `build:desktop` unpack `49.2 MiB` (`3,092` MP3s) into `static/audio/` -> `build/audio/`, which Tauri/Capacitor bundle (`frontendDist: "../build"`), leaving `docs/launch-checklist.md:80` (`~55–90 MB`) stale (`~105–140 MB`). | `VERIFIED` | `package.json:38,41` runs `npm run audio:fetch` in `build:cap` and `build:desktop`; `src-tauri/tauri.conf.json:7` packages `../build`; `docs/launch-checklist.md:80` still states `~55–90 MB`. |
+| F8 | `verify-audit.mjs` scans only `src/` and `SERVER_FILE_RE` does not match root/src `middleware.[jt]s` or `proxy.[jt]s`; `resolvePublicFeedbackUrl` allows `https://user:pass@host`. | `VERIFIED` | `verify-audit.mjs:23` calls `listFiles(path.resolve('src'))`; `auditPolicy.mjs:128` matches only `+server`, `+page.server`, `+layout.server`, and `.remote.`. `diagnostics.ts:16-17` checks `url.protocol === 'https:'` without checking `url.username || url.password`. |
+
+## 2. Disproved First-Pass Hypotheses (False Alarms Dropped)
+
+| Hypothesis | Verdict | Proof |
+| --- | --- | --- |
+| Missing `/audio/*.mp3` on Vercel hits SPA `/200` rewrite and poisons immutable audio cache with `200 text/html`. | `DISPROVED` | `frenchpath/vercel.json:8` negative lookahead already excludes `audio/` and `models/`: `"/((?!_app/|audio/|models/|workbox-|sw\\.js$|...).*)"`, and `audioSource.ts:83,141` also rejects `text/html`. |
+| `SyncMergeCard.svelte` forgot to wire `shareOrDownloadWebFile` into `.fpsync` export. | `DISPROVED` | `SyncMergeCard.svelte:13,48` imports and calls `shareOrDownloadWebFile(json, filename)`. |
+| `wipeLocalData.ts` leaves `fp-audio-packs` or `frenchpath-audio` behind on Reset. | `DISPROVED` | `wipeLocalData.ts:7-11` iterates `await caches.keys()` and deletes every cache (keeping only `workbox-precache*` when offline). |
+| `OfflineAudioPacksCard.svelte` `btn-secondary text-xs` violates the 44px touch-target floor (SPEC §3 Invariant 6). | `DISPROVED` | `frenchpath/src/routes/layout.css:498-501` enforces `min-height: 44px` on `.btn-secondary`. |
+| `/practice` and `/lexicon` are missing from the E2E CSP violation sweep. | `DISPROVED` | `frenchpath/e2e/app.e2e.ts:173-174` includes both `/practice` and `/lexicon` in the 12-route CSP check. |

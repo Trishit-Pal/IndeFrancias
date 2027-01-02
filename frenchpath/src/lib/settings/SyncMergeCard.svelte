@@ -28,15 +28,18 @@
 	let showPassphrase = $state(false);
 	let syncPreview = $state<MergeSummary | null>(null);
 	let pendingSyncJson = $state('');
+	let syncExporting = $state(false);
 	let syncImporting = $state(false);
 	let syncSafetyCopyFailed = $state(false);
 	let syncDone = $state(false);
 
 	async function syncExport() {
+		if (syncExporting) return;
 		if (syncPassphrase.length < MIN_SYNC_PASSPHRASE_LENGTH) {
 			onMessage(m.sync_passphrase_hint({ min: MIN_SYNC_PASSPHRASE_LENGTH }));
 			return;
 		}
+		syncExporting = true;
 		try {
 			const json = await exportSyncFile(syncPassphrase);
 			const filename = `frenchpath-sync-${todayKey()}.fpsync`;
@@ -49,6 +52,8 @@
 			onMessage(m.sync_success());
 		} catch (error) {
 			onMessage(dataFileMessage(error, m.settings_backup_export_failed()));
+		} finally {
+			syncExporting = false;
 		}
 	}
 
@@ -141,6 +146,8 @@
 		<button
 			type="button"
 			class="btn-primary text-sm"
+			disabled={syncExporting}
+			aria-busy={syncExporting}
 			onclick={syncExport}
 			data-testid="sync-export"
 		>

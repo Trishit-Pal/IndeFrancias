@@ -90,25 +90,52 @@ test('shadowing toggle reveals synced transcript on a dictation exercise', async
 	await expect(playBtn).not.toHaveAttribute('aria-label', outerLabel ?? '');
 });
 
-test('studio audio pack downloads into Cache Storage and removes cleanly in Settings', async ({
+test('studio audio pack downloads into Cache Storage, serves offline, and removes cleanly in Settings', async ({
 	page
 }) => {
 	await gotoHome(page);
+	await page.evaluate(() => navigator.serviceWorker.ready);
 	await page.goto('/settings');
 
 	const packs = page.getByTestId('offline-audio-packs');
 	await expect(packs).toBeVisible();
 	await expect(page.getByTestId('tts-voice-select')).toHaveValue('studio:f');
 
-	// Download the compact EXAMS pack (20 clips) into fp-audio-packs Cache Storage.
+	// Download the compact EXAMS pack (20 clips) into unified frenchpath-audio Cache Storage.
 	await page.getByTestId('audio-pack-download-EXAMS').click();
 	await expect(page.getByTestId('audio-pack-ready-EXAMS')).toBeVisible({ timeout: 30_000 });
 
-	const cachedCount = await page.evaluate(async () => {
-		const cache = await caches.open('fp-audio-packs');
-		return (await cache.keys()).length;
+	const { cachedCount, firstClipPath, swControlled } = await page.evaluate(async () => {
+		const cache = await caches.open('frenchpath-audio');
+		const keys = await cache.keys();
+		return {
+			cachedCount: keys.length,
+			firstClipPath: keys[0] ? new URL(keys[0].url).pathname : null,
+			swControlled: Boolean(navigator.serviceWorker?.controller)
+		};
 	});
 	expect(cachedCount).toBeGreaterThanOrEqual(20);
+	expect(firstClipPath).toMatch(/^\/audio\/f_[a-f0-9]{16}\.mp3$/);
+	expect(swControlled).toBe(true);
+
+	// Airplane-Mode verification: Workbox's /audio/ CacheFirst route serves the downloaded clip offline.
+	await page.context().setOffline(true);
+	try {
+		const offlineAudio = await page.evaluate(async (clipPath) => {
+			const res = await fetch(clipPath!);
+			const buf = await res.arrayBuffer();
+			return {
+				ok: res.ok,
+				contentType: res.headers.get('content-type') ?? '',
+				bytes: buf.byteLength
+			};
+		}, firstClipPath);
+		expect(offlineAudio.ok).toBe(true);
+		expect(offlineAudio.contentType.toLowerCase()).toContain('audio');
+		expect(offlineAudio.bytes).toBeGreaterThan(0);
+	} finally {
+		await page.context().setOffline(false);
+	}
 
 	// Remove cleanly and confirm the Download action returns.
 	await page.getByTestId('audio-pack-remove-EXAMS').click();

@@ -10,7 +10,11 @@ import {
 	resolveStudioClipUrlSync,
 	type StudioVoiceCode
 } from './audioManifest';
-import { hasCachedStudioClip, probeStudioAudioAvailable } from './audioSource';
+import {
+	hasCachedStudioClip,
+	matchCachedStudioClip,
+	probeStudioAudioAvailable
+} from './audioSource';
 
 export interface SpeakOptions {
 	voiceUri?: string | null;
@@ -24,6 +28,7 @@ export interface SpeakOptions {
 let cachedVoiceUri: string | null = null;
 let cachedRate = 1;
 let activeAudio: HTMLAudioElement | null = null;
+let activeBlobUrl: string | null = null;
 let playbackToken = 0;
 
 export function configureTts(voiceUri: string | null, rate: number): void {
@@ -137,18 +142,31 @@ export function resolveFrenchVoice(
 	return french[0];
 }
 
-function stopActiveAudio(): void {
-	if (!activeAudio) return;
-	const audio = activeAudio;
-	activeAudio = null;
-	audio.onended = null;
-	audio.onerror = null;
+function revokeActiveBlobUrl(): void {
+	if (!activeBlobUrl) return;
+	const url = activeBlobUrl;
+	activeBlobUrl = null;
 	try {
-		audio.pause();
-		audio.currentTime = 0;
+		URL.revokeObjectURL(url);
 	} catch {
-		// Ignore media element state errors during teardown.
+		// Ignore URL revocation errors in test stubs.
 	}
+}
+
+function stopActiveAudio(): void {
+	if (activeAudio) {
+		const audio = activeAudio;
+		activeAudio = null;
+		audio.onended = null;
+		audio.onerror = null;
+		try {
+			audio.pause();
+			audio.currentTime = 0;
+		} catch {
+			// Ignore media element state errors during teardown.
+		}
+	}
+	revokeActiveBlobUrl();
 }
 
 function speakViaOsFallback(
@@ -198,6 +216,44 @@ function speakViaOsFallback(
 	window.speechSynthesis.speak(utterance);
 }
 
+function startAudioElement(
+	src: string,
+	rate: number,
+	token: number,
+	onEnd: (() => void) | undefined,
+	onFail: () => void
+): void {
+	let settled = false;
+	const fail = () => {
+		if (settled || token !== playbackToken) return;
+		settled = true;
+		stopActiveAudio();
+		onFail();
+	};
+
+	const audio = new Audio(src);
+	audio.playbackRate = rate;
+	activeAudio = audio;
+
+	audio.onended = () => {
+		if (settled || token !== playbackToken) return;
+		settled = true;
+		if (activeAudio === audio) activeAudio = null;
+		revokeActiveBlobUrl();
+		onEnd?.();
+	};
+	audio.onerror = fail;
+
+	try {
+		const playPromise = audio.play();
+		if (playPromise && typeof playPromise.catch === 'function') {
+			playPromise.catch(fail);
+		}
+	} catch {
+		fail();
+	}
+}
+
 function playStudioClipUrl(
 	url: string,
 	text: string,
@@ -212,34 +268,27 @@ function playStudioClipUrl(
 		return;
 	}
 
-	let settled = false;
-	const fallback = () => {
-		if (settled || token !== playbackToken) return;
-		settled = true;
-		stopActiveAudio();
-		speakViaOsFallback(text, rate, voiceUri, options, token);
-	};
+	const fallbackToOs = () => speakViaOsFallback(text, rate, voiceUri, options, token);
 
-	const audio = new Audio(url);
-	audio.playbackRate = rate;
-	activeAudio = audio;
-
-	audio.onended = () => {
-		if (settled || token !== playbackToken) return;
-		settled = true;
-		if (activeAudio === audio) activeAudio = null;
-		options.onEnd?.();
-	};
-	audio.onerror = fallback;
-
-	try {
-		const playPromise = audio.play();
-		if (playPromise && typeof playPromise.catch === 'function') {
-			playPromise.catch(fallback);
-		}
-	} catch {
-		fallback();
-	}
+	// Play same-origin `/audio/...` synchronously first (preserves iOS Safari tap gesture;
+	// served offline by Workbox `frenchpath-audio`). If the SW has not claimed this tab yet,
+	// fall back to reading Cache Storage directly into a revocable `blob:` URL before OS TTS.
+	startAudioElement(url, rate, token, options.onEnd, () => {
+		void matchCachedStudioClip(url)
+			.then(async (cached) => {
+				if (token !== playbackToken) return;
+				if (!cached || typeof URL?.createObjectURL !== 'function') {
+					fallbackToOs();
+					return;
+				}
+				const blob = await cached.blob();
+				if (token !== playbackToken) return;
+				const blobUrl = URL.createObjectURL(blob);
+				activeBlobUrl = blobUrl;
+				startAudioElement(blobUrl, rate, token, options.onEnd, fallbackToOs);
+			})
+			.catch(fallbackToOs);
+	});
 }
 
 function speakStudio(

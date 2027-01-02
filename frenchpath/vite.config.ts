@@ -197,7 +197,7 @@ export default defineConfig(({ mode }) => ({
 							handler: 'CacheFirst',
 							options: {
 								cacheName: 'frenchpath-audio',
-								expiration: { maxEntries: 1600, maxAgeSeconds: 60 * 60 * 24 * 90 },
+								expiration: { maxEntries: 3200, maxAgeSeconds: 60 * 60 * 24 * 90 },
 								cacheableResponse: { statuses: [0, 200] }
 							}
 						},

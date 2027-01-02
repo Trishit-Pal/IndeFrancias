@@ -58,6 +58,7 @@
 	function next() {
 		const i = STEPS.indexOf(step);
 		if (i < STEPS.length - 1) {
+			saveError = false;
 			step = STEPS[i + 1]!;
 			void focusStepHeading();
 		}
@@ -66,6 +67,7 @@
 	function back() {
 		const i = STEPS.indexOf(step);
 		if (i > 0) {
+			saveError = false;
 			step = STEPS[i - 1]!;
 			void focusStepHeading();
 		}
@@ -200,12 +202,6 @@
 						<!-- eslint-enable svelte/no-navigation-without-resolve -->
 					</section>
 
-					{#if saveError}
-						<InfoBanner variant="error" role="alert" class="mt-4 text-left">
-							{m.save_failed_banner()}
-						</InfoBanner>
-					{/if}
-
 					<div class="mt-6 flex flex-wrap gap-2">
 						<button type="button" class="btn-secondary flex-1" onclick={back}>
 							{m.onb_back()}
@@ -230,6 +226,12 @@
 						{m.onb_placement_cta()}
 					</button>
 				</div>
+			{/if}
+
+			{#if saveError}
+				<InfoBanner variant="error" role="alert" class="mt-4 text-left">
+					{m.save_failed_banner()}
+				</InfoBanner>
 			{/if}
 		</div>
 	{/key}

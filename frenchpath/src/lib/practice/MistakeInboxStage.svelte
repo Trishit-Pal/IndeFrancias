@@ -2,7 +2,7 @@
 	import { tick, untrack } from 'svelte';
 	import { SvelteSet } from 'svelte/reactivity';
 	import type { NativeLanguage } from '$lib/db/schema';
-	import { mistakesRepo } from '$lib/db';
+	import { resolveMistake } from '$lib/db/repositories/mistakes';
 	import type { MistakeRetryItem } from '$lib/practice/practiceSnapshot';
 	import { gradeExercise, type ExerciseResponse } from '$lib/lesson/engine';
 	import { evaluateRubric, type RubricHint } from '$lib/lesson/rubric';
@@ -27,6 +27,7 @@
 	let queue = $state<MistakeRetryItem[]>(initialItems);
 	let index = $state(0);
 	let response = $state<ExerciseResponse | null>(null);
+	let checking = $state(false);
 	let submitted = $state(false);
 	let correct = $state(false);
 	let hintText = $state<string | null>(null);
@@ -53,28 +54,36 @@
 	}
 
 	async function check() {
-		if (!current || !response || submitted) return;
+		if (!current || !response || submitted || checking) return;
+		checking = true;
 		stopSpeaking();
-		correct = gradeExercise(current.exercise, response);
-		submitted = true;
+		const isCorrect = gradeExercise(current.exercise, response);
+		correct = isCorrect;
 		rubricHints =
-			(response.type === 'cloze' || response.type === 'translation') && !correct
+			(response.type === 'cloze' || response.type === 'translation') && !isCorrect
 				? evaluateRubric(response.text, current.exercise, nativeLanguage)
 				: [];
 
-		if (correct) {
-			clearedCount += 1;
-			await mistakesRepo.resolveMistake(current.mistake.id).catch(() => {});
-		} else {
-			if ('coachNote' in current.exercise && current.exercise.coachNote) {
-				hintText = current.exercise.coachNote;
-			} else if (current.exercise.type === 'mcq' && current.exercise.explanation) {
-				hintText = current.exercise.explanation;
+		try {
+			if (isCorrect) {
+				await resolveMistake(current.mistake.id);
+				clearedCount += 1;
+			} else {
+				if ('coachNote' in current.exercise && current.exercise.coachNote) {
+					hintText = current.exercise.coachNote;
+				} else if (current.exercise.type === 'mcq' && current.exercise.explanation) {
+					hintText = current.exercise.explanation;
+				}
+				if (!requeued.has(current.mistake.id)) {
+					requeued.add(current.mistake.id);
+					queue = [...queue, current];
+				}
 			}
-			if (!requeued.has(current.mistake.id)) {
-				requeued.add(current.mistake.id);
-				queue = [...queue, current];
-			}
+		} catch {
+			// Do not inflate clearedCount if IndexedDB rejects transiently; keep session playable.
+		} finally {
+			submitted = true;
+			checking = false;
 		}
 
 		void tick().then(() => feedbackEl?.focus({ preventScroll: true }));
@@ -98,7 +107,7 @@
 	function onSubmit(event: SubmitEvent) {
 		event.preventDefault();
 		if (submitted) next();
-		else if (response !== null) void check();
+		else if (response !== null && !checking) void check();
 	}
 
 	function onKeydown(event: KeyboardEvent) {
@@ -199,7 +208,8 @@
 				<button
 					type="submit"
 					class="btn-primary mt-6 w-full"
-					disabled={response === null}
+					disabled={response === null || checking}
+					aria-busy={checking}
 					data-testid="practice-mistakes-check"
 				>
 					{m.lesson_check()}
