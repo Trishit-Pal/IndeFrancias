@@ -22,6 +22,28 @@ test('missed lesson exercises populate /practice Mistake Inbox and clear on clea
 	await page.getByTestId('check').click();
 	await expect(page.getByTestId('feedback')).toBeVisible();
 
+	// Wait for the non-blocking mistake write to commit before hard-navigating to /practice.
+	await expect
+		.poll(() =>
+			page.evaluate(async () => {
+				const db = await new Promise<IDBDatabase>((resolve, reject) => {
+					const req = indexedDB.open('frenchpath');
+					req.onerror = () => reject(req.error);
+					req.onsuccess = () => resolve(req.result);
+				});
+				return new Promise<number>((resolve, reject) => {
+					const tx = db.transaction('mistakes', 'readonly');
+					const count = tx.objectStore('mistakes').count();
+					count.onsuccess = () => {
+						db.close();
+						resolve(count.result);
+					};
+					count.onerror = () => reject(count.error);
+				});
+			})
+		)
+		.toBe(1);
+
 	// Leave lesson cleanly via /practice (confirm exit guard if shown).
 	await page.goto('/practice');
 	const confirmExit = page.getByTestId('exit-confirm');

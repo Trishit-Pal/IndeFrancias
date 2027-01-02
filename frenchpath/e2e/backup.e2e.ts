@@ -227,8 +227,13 @@ test('Web Share Level 2 shares backup files on mobile browsers and ignores share
 }) => {
 	await page.addInitScript(() => {
 		const calls: { mode: string; files: string[] }[] = [];
-		(window as unknown as { __shareCalls: typeof calls; __shareAbort?: boolean }).__shareCalls =
-			calls;
+		const win = window as unknown as {
+			__shareCalls: typeof calls;
+			__shareAborts: number;
+			__shareAbort?: boolean;
+		};
+		win.__shareCalls = calls;
+		win.__shareAborts = 0;
 		Object.defineProperty(navigator, 'canShare', {
 			configurable: true,
 			value: (data: { files?: File[] }) => Array.isArray(data?.files) && data.files.length > 0
@@ -236,8 +241,8 @@ test('Web Share Level 2 shares backup files on mobile browsers and ignores share
 		Object.defineProperty(navigator, 'share', {
 			configurable: true,
 			value: async (data: { files?: File[] }) => {
-				const win = window as unknown as { __shareAbort?: boolean };
 				if (win.__shareAbort) {
+					win.__shareAborts += 1;
 					const err = new Error('cancelled');
 					err.name = 'AbortError';
 					throw err;
@@ -255,6 +260,10 @@ test('Web Share Level 2 shares backup files on mobile browsers and ignores share
 		(window as unknown as { __shareAbort?: boolean }).__shareAbort = true;
 	});
 	await page.getByTestId('backup-export').click();
+	await expect
+		.poll(() => page.evaluate(() => (window as unknown as { __shareAborts: number }).__shareAborts))
+		.toBe(1);
+	await expect(page.getByTestId('backup-export')).toBeEnabled();
 	await expect(page.getByTestId('last-export')).toHaveCount(0);
 
 	// Completed share sheet stamps lastExportAt and passes the JSON file.

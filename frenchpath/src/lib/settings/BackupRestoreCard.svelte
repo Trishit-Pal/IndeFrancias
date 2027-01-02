@@ -39,6 +39,7 @@
 	let importPreview = $state<BackupPreview | null>(null);
 	let pendingImportJson = $state('');
 	let importing = $state(false);
+	let exporting = $state(false);
 	let safetyCopyFailed = $state(false);
 	let restoreDone = $state(false);
 
@@ -64,6 +65,8 @@
 	}
 
 	async function exportUserBackup(): Promise<void> {
+		if (exporting) return;
+		exporting = true;
 		try {
 			const json = await exportBackup();
 			const filename = `frenchpath-backup-${todayKey()}.json`;
@@ -78,6 +81,8 @@
 			onMessage(m.settings_backup_downloaded());
 		} catch (error) {
 			onMessage(dataFileMessage(error, m.settings_backup_export_failed()));
+		} finally {
+			exporting = false;
 		}
 	}
 
@@ -156,6 +161,8 @@
 		<button
 			type="button"
 			class="btn-primary text-sm"
+			disabled={exporting}
+			aria-busy={exporting}
 			onclick={() => void exportUserBackup()}
 			data-testid="backup-export"
 		>
