@@ -3,9 +3,31 @@
 import { settingsRepo } from '../db';
 import type { Settings } from '../db/schema';
 
-const BACKUP_NUDGE_AFTER_DAYS = 14;
+export const BACKUP_NUDGE_AFTER_DAYS = 14;
+/** WebKit ITP wipes unpersisted IndexedDB in non-standalone iOS browser tabs after 7 days of inactivity. */
+export const IOS_WEBKIT_BACKUP_NUDGE_DAYS = 3;
+
 const DAY_MS = 86_400_000;
 const LEGACY_LAST_EXPORT_KEY = 'frenchpath:lastExportAt';
+
+/**
+ * True when running inside an iOS / iPadOS browser tab (Safari, Chrome, Firefox, Edge on iOS
+ * all use WebKit and share the 7-day script-writable storage eviction window). False when
+ * installed to the Home Screen (`standalone`) or on non-iOS devices.
+ */
+export function isIosWebKitBrowserTab(
+	ua: string = typeof navigator !== 'undefined' ? navigator.userAgent : '',
+	standalone: boolean = typeof window !== 'undefined' &&
+		(window.matchMedia?.('(display-mode: standalone)').matches === true ||
+			(navigator as Navigator & { standalone?: boolean }).standalone === true),
+	maxTouchPoints: number = typeof navigator !== 'undefined' ? (navigator.maxTouchPoints ?? 0) : 0
+): boolean {
+	if (standalone) return false;
+	return (
+		/iPad|iPhone|iPod/i.test(ua) ||
+		(/Macintosh/i.test(ua) && (maxTouchPoints > 1 || /Mobile/i.test(ua)))
+	);
+}
 
 export async function ensurePersistence(): Promise<boolean> {
 	if (typeof navigator === 'undefined' || !navigator.storage?.persist) return false;
@@ -28,10 +50,14 @@ export function shouldShowBackupNudge(input: {
 	lastExportAt: string | null;
 	hasProgress: boolean;
 	now: number;
+	iosBrowserTab?: boolean;
 }): boolean {
 	if (input.persisted || !input.hasProgress) return false;
+	const thresholdDays = input.iosBrowserTab
+		? IOS_WEBKIT_BACKUP_NUDGE_DAYS
+		: BACKUP_NUDGE_AFTER_DAYS;
 	const last = input.lastExportAt ? Date.parse(input.lastExportAt) : NaN;
-	return Number.isNaN(last) || input.now - last > BACKUP_NUDGE_AFTER_DAYS * DAY_MS;
+	return Number.isNaN(last) || input.now - last > thresholdDays * DAY_MS;
 }
 
 /** One-time move of `lastExportAt` from localStorage into settings (so it is backed up). */
