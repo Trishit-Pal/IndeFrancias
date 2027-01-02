@@ -694,5 +694,14 @@
 	"practice_lexicon_day1_summary": "A1–C1 तक {total} फ़्रेंच शब्द ऑफ़लाइन तैयार हैं।",
 	"practice_lexicon_browse_a1": "A1 पाठ्यक्रम देखें",
 	"practice_search_cta": "खोजें",
-	"sync_preview_practice": "साथ ही {practice} अभ्यास रिकॉर्ड और {mistakes} त्रुटि प्रविष्टियाँ भी जुड़ेंगी।"
+	"sync_preview_practice": "साथ ही {practice} अभ्यास रिकॉर्ड और {mistakes} त्रुटि प्रविष्टियाँ भी जुड़ेंगी।",
+	"practice_mistakes_title": "गलतियों का अभ्यास",
+	"practice_mistakes_desc": "पाठ या चेकपॉइंट में छूटे अभ्यास दोबारा हल करें जब तक हर गलती साफ़ न हो जाए।",
+	"practice_mistakes_empty": "अभी कोई छूटा अभ्यास बाकी नहीं है। पाठ या चेकपॉइंट में हुई गलतियाँ यहाँ दिखेंगी।",
+	"practice_mistakes_count_one": "1 गलती सुधारनी है",
+	"practice_mistakes_count_other": "{count} गलतियाँ सुधारनी हैं",
+	"practice_mistakes_cta": "गलतियाँ दोहराएँ",
+	"practice_mistakes_badge": "गलती सुधार · SRS अपरिवर्तित",
+	"practice_mistakes_done_title": "गलतियाँ सुधरीं",
+	"practice_mistakes_done_summary": "रिव्यू शेड्यूल बदले बिना {total} में से {cleared} छूटे अभ्यास सही किए।"
 }

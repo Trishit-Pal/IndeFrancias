@@ -694,5 +694,14 @@
 	"practice_lexicon_day1_summary": "A1–C1 అంతటా {total} ఫ్రెంచ్ పదాలు ఆఫ్‌లైన్‌లో సిద్ధంగా ఉన్నాయి.",
 	"practice_lexicon_browse_a1": "A1 సిలబస్ చూడండి",
 	"practice_search_cta": "వెతకండి",
-	"sync_preview_practice": "అదనంగా {practice} అభ్యాస రికార్డులు మరియు {mistakes} తప్పుల నమోదులు కూడా కలుస్తాయి."
+	"sync_preview_practice": "అదనంగా {practice} అభ్యాస రికార్డులు మరియు {mistakes} తప్పుల నమోదులు కూడా కలుస్తాయి.",
+	"practice_mistakes_title": "తప్పుల అభ్యాసం",
+	"practice_mistakes_desc": "పాఠాలు లేదా చెక్‌పాయింట్‌లలో తప్పిన ప్రశ్నలను సరిగ్గా చేసే వరకు మళ్లీ ప్రయత్నించండి.",
+	"practice_mistakes_empty": "ప్రస్తుతం తప్పిన ప్రశ్నలు ఏవీ లేవు. పాఠం లేదా చెక్‌పాయింట్‌లో జరిగే తప్పులు ఇక్కడ కనిపిస్తాయి.",
+	"practice_mistakes_count_one": "1 తప్పు సరిదిద్దాలి",
+	"practice_mistakes_count_other": "{count} తప్పులు సరిదిద్దాలి",
+	"practice_mistakes_cta": "తప్పులను మళ్లీ ప్రయత్నించండి",
+	"practice_mistakes_badge": "తప్పుల సరిదిద్దుబాటు · SRS మారదు",
+	"practice_mistakes_done_title": "తప్పులు సరిదిద్దబడ్డాయి",
+	"practice_mistakes_done_summary": "రివ్యూ షెడ్యూల్ మార్చకుండా {total} లో {cleared} తప్పిన ప్రశ్నలను సరిగ్గా పూర్తి చేశారు."
 }

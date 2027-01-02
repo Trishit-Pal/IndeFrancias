@@ -8,6 +8,7 @@
 	import type { Lexicon } from '$lib/content/lexicon';
 	import { gradeExercise, scorePercent, type ExerciseResponse } from '$lib/lesson/engine';
 	import { evaluateRubric, type RubricHint } from '$lib/lesson/rubric';
+	import { recordObjectiveMistake } from '$lib/practice/mistakeCapture';
 	import { completeLesson, type CompleteOutcome } from '$lib/lesson/complete';
 	import { computeUnitStates, isUnitLocked, pickCurrentUnitId } from '$lib/lesson/progression';
 	import {
@@ -180,6 +181,16 @@
 			(response.type === 'cloze' || response.type === 'translation') && !correct
 				? evaluateRubric(response.text, current, nativeLanguage)
 				: [];
+		if (!correct && unit) {
+			void recordObjectiveMistake({
+				source: 'lesson',
+				unitId: unit.id,
+				cefrLevel: unit.cefrLevel,
+				exercise: current,
+				response,
+				rubricRuleIds: rubricHints.map((h) => h.ruleId)
+			}).catch(() => {});
+		}
 		if (!correct && 'coachNote' in current && current.coachNote) {
 			hintText = current.coachNote;
 		} else if (!correct && current.type === 'mcq' && current.explanation) {

@@ -694,5 +694,14 @@
 	"practice_lexicon_day1_summary": "A1–C1 জুড়ে {total}টি ফরাসি শব্দ অফলাইনে প্রস্তুত।",
 	"practice_lexicon_browse_a1": "A1 পাঠ্যক্রম দেখুন",
 	"practice_search_cta": "খুঁজুন",
-	"sync_preview_practice": "পাশাপাশি {practice}টি অনুশীলন রেকর্ড এবং {mistakes}টি ভুলের তালিকা যুক্ত হবে।"
+	"sync_preview_practice": "পাশাপাশি {practice}টি অনুশীলন রেকর্ড এবং {mistakes}টি ভুলের তালিকা যুক্ত হবে।",
+	"practice_mistakes_title": "ভুলের অনুশীলন",
+	"practice_mistakes_desc": "পাঠ বা চেকপয়েন্টে ভুল হওয়া অনুশীলনগুলি সঠিক না হওয়া পর্যন্ত আবার চেষ্টা করুন।",
+	"practice_mistakes_empty": "এখন কোনো ভুল অনুশীলন বাকি নেই। পাঠ বা চেকপয়েন্টে যা ভুল হবে তা এখানে দেখা যাবে।",
+	"practice_mistakes_count_one": "১টি ভুল সংশোধন বাকি",
+	"practice_mistakes_count_other": "{count}টি ভুল সংশোধন বাকি",
+	"practice_mistakes_cta": "ভুলগুলো আবার করুন",
+	"practice_mistakes_badge": "ভুল সংশোধন · SRS অপরিবর্তিত",
+	"practice_mistakes_done_title": "ভুল সংশোধন সম্পন্ন",
+	"practice_mistakes_done_summary": "রিভিউ সূচি না বদলে {total}টির মধ্যে {cleared}টি ভুল অনুশীলন সঠিক করেছেন।"
 }

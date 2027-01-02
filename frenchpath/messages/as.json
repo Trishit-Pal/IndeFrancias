@@ -694,5 +694,14 @@
 	"practice_lexicon_day1_summary": "A1–C1 ৰ {total}টা ফৰাচী শব্দ অফলাইনত সাজু আছে।",
 	"practice_lexicon_browse_a1": "A1 পাঠ্যক্ৰম চাওক",
 	"practice_search_cta": "বিচাৰক",
-	"sync_preview_practice": "লগতে {practice}টা অভ্যাস ৰেকৰ্ড আৰু {mistakes}টা ভুলৰ তালিকা যোগ হ’ব।"
+	"sync_preview_practice": "লগতে {practice}টা অভ্যাস ৰেকৰ্ড আৰু {mistakes}টা ভুলৰ তালিকা যোগ হ’ব।",
+	"practice_mistakes_title": "ভুলৰ অনুশীলন",
+	"practice_mistakes_desc": "পাঠ বা চেকপইণ্টত ভুল হোৱা অনুশীলনবোৰ শুদ্ধ নোহোৱালৈকে পুনৰ চেষ্টা কৰক।",
+	"practice_mistakes_empty": "বৰ্তমান কোনো ভুল অনুশীলন বাকী নাই। পাঠ বা চেকপইণ্টত ভুল হ’লে ইয়াত দেখা যাব।",
+	"practice_mistakes_count_one": "১টা ভুল শুধৰাবলৈ বাকী",
+	"practice_mistakes_count_other": "{count}টা ভুল শুধৰাবলৈ বাকী",
+	"practice_mistakes_cta": "ভুলবোৰ পুনৰ কৰক",
+	"practice_mistakes_badge": "ভুল শুধৰণি · SRS অপৰিৱৰ্তিত",
+	"practice_mistakes_done_title": "ভুল শুধৰণি সম্পূৰ্ণ",
+	"practice_mistakes_done_summary": "ৰিভিউ সূচী নসলোৱাকৈ {total}টাৰ ভিতৰত {cleared}টা ভুল অনুশীলন শুদ্ধ কৰিলে।"
 }

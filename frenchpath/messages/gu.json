@@ -694,5 +694,14 @@
 	"practice_lexicon_day1_summary": "A1–C1 ના {total} ફ્રેન્ચ શબ્દો ઑફલાઇન તૈયાર છે.",
 	"practice_lexicon_browse_a1": "A1 અભ્યાસક્રમ જુઓ",
 	"practice_search_cta": "શોધો",
-	"sync_preview_practice": "સાથે {practice} અભ્યાસ રેકોર્ડ અને {mistakes} ભૂલોની નોંધો પણ ઉમેરાશે."
+	"sync_preview_practice": "સાથે {practice} અભ્યાસ રેકોર્ડ અને {mistakes} ભૂલોની નોંધો પણ ઉમેરાશે.",
+	"practice_mistakes_title": "ભૂલોનો અભ્યાસ",
+	"practice_mistakes_desc": "પાઠ કે ચેકપોઇન્ટમાં ચૂકેલા પ્રશ્નો સાચા ન થાય ત્યાં સુધી ફરી ઉકેલો.",
+	"practice_mistakes_empty": "હાલમાં કોઈ ચૂકેલા પ્રશ્નો બાકી નથી. પાઠ કે ચેકપોઇન્ટમાં થયેલી ભૂલો અહીં દેખાશે.",
+	"practice_mistakes_count_one": "૧ ભૂલ સુધારવાની છે",
+	"practice_mistakes_count_other": "{count} ભૂલો સુધારવાની છે",
+	"practice_mistakes_cta": "ભૂલો ફરી ઉકેલો",
+	"practice_mistakes_badge": "ભૂલ સુધારણા · SRS યથાવત",
+	"practice_mistakes_done_title": "ભૂલો સુધરી ગઈ",
+	"practice_mistakes_done_summary": "રિવ્યૂ શેડ્યૂલ બદલ્યા વિના {total} માંથી {cleared} ચૂકેલા પ્રશ્નો સાચા કર્યા."
 }

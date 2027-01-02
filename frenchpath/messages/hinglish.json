@@ -694,5 +694,14 @@
 	"practice_lexicon_day1_summary": "A1–C1 ke {total} French shabd offline taiyaar hain.",
 	"practice_lexicon_browse_a1": "A1 syllabus dekhein",
 	"practice_search_cta": "Khojein",
-	"sync_preview_practice": "Saath hi {practice} practice records aur {mistakes} mistake entries bhi merge hongi."
+	"sync_preview_practice": "Saath hi {practice} practice records aur {mistakes} mistake entries bhi merge hongi.",
+	"practice_mistakes_title": "Mistake inbox",
+	"practice_mistakes_desc": "Lessons ya checkpoints mein galat hue exercises phir se solve karein jab tak clear na ho jayein.",
+	"practice_mistakes_empty": "Abhi koi missed exercise pending nahi hai. Lesson ya checkpoint mein jo galat hoga woh yahan dikhega.",
+	"practice_mistakes_count_one": "1 mistake clear karni hai",
+	"practice_mistakes_count_other": "{count} mistakes clear karni hain",
+	"practice_mistakes_cta": "Mistakes retry karein",
+	"practice_mistakes_badge": "Mistake retry · SRS schedule unchanged",
+	"practice_mistakes_done_title": "Mistakes clear ho gayin",
+	"practice_mistakes_done_summary": "Review schedule badle bina {total} mein se {cleared} missed exercises sahi kiye."
 }

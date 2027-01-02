@@ -694,5 +694,14 @@
 	"practice_lexicon_day1_summary": "A1–C1 मधील {total} फ्रेंच शब्द ऑफलाइन तयार आहेत.",
 	"practice_lexicon_browse_a1": "A1 अभ्यासक्रम पहा",
 	"practice_search_cta": "शोधा",
-	"sync_preview_practice": "तसेच {practice} सराव नोंदी आणि {mistakes} चुकांच्या नोंदी एकत्र केल्या जातील."
+	"sync_preview_practice": "तसेच {practice} सराव नोंदी आणि {mistakes} चुकांच्या नोंदी एकत्र केल्या जातील.",
+	"practice_mistakes_title": "चुकांचा सराव",
+	"practice_mistakes_desc": "धडे किंवा चेकपॉइंटमध्ये चुकलेले प्रश्न अचूक होईपर्यंत पुन्हा सोडवा.",
+	"practice_mistakes_empty": "सध्या कोणतेही चुकलेले प्रश्न शिल्लक नाहीत. धडे किंवा चेकपॉइंटमधील चुका येथे दिसतील.",
+	"practice_mistakes_count_one": "१ चूक सुधारायची आहे",
+	"practice_mistakes_count_other": "{count} चुका सुधारायच्या आहेत",
+	"practice_mistakes_cta": "चुका पुन्हा सोडवा",
+	"practice_mistakes_badge": "चूक सुधारणा · SRS अपरिवर्तित",
+	"practice_mistakes_done_title": "चुका सुधारल्या",
+	"practice_mistakes_done_summary": "रिव्ह्यू वेळापत्रक न बदलता {total} पैकी {cleared} चुकलेले प्रश्न अचूक सोडवले."
 }

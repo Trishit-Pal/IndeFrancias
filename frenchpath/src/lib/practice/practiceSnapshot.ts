@@ -1,14 +1,21 @@
-// Single-transaction readonly snapshot and zero-FSRS quick drill deck builder for /practice.
+// Single-transaction readonly snapshot and zero-FSRS practice deck builders for /practice.
 import { readAtomically } from '../db/db';
-import { SETTINGS_KEY, type DifficultyTier, type NativeLanguage, type SrsCard } from '../db/schema';
+import {
+	SETTINGS_KEY,
+	type DifficultyTier,
+	type MistakeRecord,
+	type NativeLanguage,
+	type SrsCard
+} from '../db/schema';
 import { normalizeSettings } from '../db/repositories/settings';
 import { loadUnit, totalSyllabusWordCount } from '../content/loader';
 import { buildLexicon, type Lexicon } from '../content/lexicon';
-import type { Card, Unit } from '../content/schema';
+import type { Card, Exercise, Unit } from '../content/schema';
 import { selectTrickyCards } from '../srs/practiceQueue';
 import { parseCardId } from '../srs/review';
 
 export const QUICK_DRILL_BATCH = 8;
+export const MISTAKE_RETRY_BATCH = 10;
 export const STARTER_DRILL_UNIT_ID = 'a1-unit-01';
 
 export interface PracticeSnapshot {
@@ -18,6 +25,7 @@ export interface PracticeSnapshot {
 	nativeLanguage: NativeLanguage;
 	difficultyTier: DifficultyTier;
 	trickyPool: SrsCard[];
+	activeMistakes: MistakeRecord[];
 }
 
 export interface QuickDrillItem {
@@ -31,24 +39,37 @@ export interface QuickDrillDeck {
 	items: QuickDrillItem[];
 }
 
+export interface MistakeRetryItem {
+	mistake: MistakeRecord;
+	unitTitle: string;
+	exercise: Exercise;
+	lexicon: Lexicon;
+}
+
 export async function loadPracticeSnapshot(): Promise<PracticeSnapshot> {
 	const totalWords = totalSyllabusWordCount();
-	return readAtomically(['settings', 'srsCards'], async (tx) => {
-		const [rawSettings, srsCards] = await Promise.all([
+	return readAtomically(['settings', 'srsCards', 'mistakes'], async (tx) => {
+		const [rawSettings, srsCards, allMistakes] = await Promise.all([
 			tx.objectStore('settings').get(SETTINGS_KEY),
-			tx.objectStore('srsCards').getAll()
+			tx.objectStore('srsCards').getAll(),
+			tx.objectStore('mistakes').getAll()
 		]);
 		const settings = normalizeSettings(rawSettings);
 		const learnedCards = srsCards.length;
 		const learnedPct =
 			totalWords === 0 ? 0 : Math.min(100, Math.round((learnedCards / totalWords) * 100));
+		const activeMistakes = allMistakes
+			.filter((row) => row.resolvedAt === null)
+			.sort((a, b) => b.lastMissedAt - a.lastMissedAt);
+
 		return {
 			learnedCards,
 			totalWords,
 			learnedPct,
 			nativeLanguage: settings.nativeLanguage,
 			difficultyTier: settings.difficultyTier,
-			trickyPool: selectTrickyCards(srsCards, QUICK_DRILL_BATCH)
+			trickyPool: selectTrickyCards(srsCards, QUICK_DRILL_BATCH),
+			activeMistakes
 		};
 	});
 }
@@ -99,4 +120,36 @@ export async function buildQuickDrillDeck(
 		lexicon: buildLexicon([card], nativeLanguage)
 	}));
 	return { source: 'starter', items: starterItems };
+}
+
+/**
+ * Resolves active mistake records into playable Exercise items without altering FSRS or XP.
+ */
+export async function buildMistakeRetryDeck(
+	mistakes: readonly MistakeRecord[],
+	nativeLanguage: NativeLanguage,
+	limit: number = MISTAKE_RETRY_BATCH
+): Promise<MistakeRetryItem[]> {
+	if (mistakes.length === 0) return [];
+	const slice = mistakes.slice(0, limit);
+	const unitIds = [...new Set(slice.map((m) => m.unitId))];
+	const loadedUnits = await Promise.all(unitIds.map((id) => loadUnit(id).catch(() => null)));
+	const byId = new Map<string, Unit>();
+	for (const unit of loadedUnits) {
+		if (unit) byId.set(unit.id, unit);
+	}
+
+	const items: MistakeRetryItem[] = [];
+	for (const mistake of slice) {
+		const unit = byId.get(mistake.unitId);
+		const exercise = unit?.exercises.find((ex) => ex.id === mistake.exerciseId);
+		if (!unit || !exercise) continue;
+		items.push({
+			mistake,
+			unitTitle: unit.title,
+			exercise,
+			lexicon: buildLexicon(unit.cards, nativeLanguage)
+		});
+	}
+	return items;
 }

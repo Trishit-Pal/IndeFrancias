@@ -5,8 +5,9 @@
 	import { loadUnit, listUnitSummaries, buildLexiconForUnits } from '$lib/content/loader';
 	import type { Lexicon } from '$lib/content/lexicon';
 	import { assessmentsRepo, progressRepo, settingsRepo } from '$lib/db';
-	import type { DifficultyTier } from '$lib/db/schema';
+	import type { CefrLevel, DifficultyTier } from '$lib/db/schema';
 	import type { Exercise } from '$lib/content/schema';
+	import { recordObjectiveMistake } from '$lib/practice/mistakeCapture';
 	import {
 		buildCheckpointPool,
 		completeGateAssessment,
@@ -53,6 +54,7 @@
 	let cooldownHours = $state(0);
 	let lexicon = $state<Lexicon>(new Map());
 	let finishError = $state(false);
+	let exerciseOrigin = new Map<string, { unitId: string; cefrLevel: CefrLevel }>();
 
 	const current = $derived(exercises[index] ?? null);
 	const total = $derived(exercises.length);
@@ -133,6 +135,11 @@
 			}
 
 			const units = await Promise.all(gate.unitIds.map((id) => loadUnit(id)));
+			exerciseOrigin = new Map(
+				units.flatMap((u) =>
+					u.exercises.map((ex) => [ex.id, { unitId: u.id, cefrLevel: u.cefrLevel }] as const)
+				)
+			);
 			// A failed attempt moves lastFailedAt, so a retry draws new questions; a reload keeps them.
 			const stored = await assessmentsRepo.getAssessment(assessmentId);
 			exercises = buildCheckpointPool(units, tier, gateId, stored?.lastFailedAt ?? 0);
@@ -159,7 +166,20 @@
 	function submit() {
 		if (!current || !response) return;
 		submitted = true;
-		if (gradeExercise(current, response)) correct += 1;
+		if (gradeExercise(current, response)) {
+			correct += 1;
+		} else {
+			const origin = exerciseOrigin.get(current.id);
+			if (origin) {
+				void recordObjectiveMistake({
+					source: 'checkpoint',
+					unitId: origin.unitId,
+					cefrLevel: origin.cefrLevel,
+					exercise: current,
+					response
+				}).catch(() => {});
+			}
+		}
 	}
 
 	// Finishing awaits the XP award; a second tap must not submit the checkpoint twice.

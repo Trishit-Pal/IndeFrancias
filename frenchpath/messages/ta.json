@@ -694,5 +694,14 @@
 	"practice_lexicon_day1_summary": "A1–C1 முழுவதும் {total} பிரெஞ்சு சொற்கள் ஆஃப்லைனில் தயாராக உள்ளன.",
 	"practice_lexicon_browse_a1": "A1 பாடத்திட்டத்தைப் பார்",
 	"practice_search_cta": "தேடு",
-	"sync_preview_practice": "மேலும் {practice} பயிற்சி பதிவுகள் மற்றும் {mistakes} தவறுப் பதிவுகளும் இணைக்கப்படும்."
+	"sync_preview_practice": "மேலும் {practice} பயிற்சி பதிவுகள் மற்றும் {mistakes} தவறுப் பதிவுகளும் இணைக்கப்படும்.",
+	"practice_mistakes_title": "தவறுகள் பயிற்சி",
+	"practice_mistakes_desc": "பாடங்கள் அல்லது சோதனைகளில் தவறவிட்ட பயிற்சிகளை சரியாகும் வரை மீண்டும் முயற்சிக்கவும்.",
+	"practice_mistakes_empty": "தற்போது தவறவிட்ட பயிற்சிகள் எதுவும் இல்லை. பாடம் அல்லது சோதனையில் ஏற்படும் தவறுகள் இங்கே தோன்றும்.",
+	"practice_mistakes_count_one": "1 தவறைத் திருத்த வேண்டும்",
+	"practice_mistakes_count_other": "{count} தவறுகளைத் திருத்த வேண்டும்",
+	"practice_mistakes_cta": "தவறுகளை மீண்டும் செய்க",
+	"practice_mistakes_badge": "தவறு திருத்தம் · SRS மாற்றமில்லை",
+	"practice_mistakes_done_title": "தவறுகள் திருத்தப்பட்டன",
+	"practice_mistakes_done_summary": "மறுபார்வை அட்டவணையை மாற்றாமல் {total} இல் {cleared} தவறவிட்ட பயிற்சிகளைச் சரியாக முடித்தீர்கள்."
 }

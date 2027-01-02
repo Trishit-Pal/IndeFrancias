@@ -694,5 +694,14 @@
 	"practice_lexicon_day1_summary": "A1–C1 ର {total}ଟି ଫ୍ରେଞ୍ଚ୍ ଶବ୍ଦ ଅଫଲାଇନ୍ ପ୍ରସ୍ତୁତ ଅଛି।",
 	"practice_lexicon_browse_a1": "A1 ପାଠ୍ୟକ୍ରମ ଦେଖନ୍ତୁ",
 	"practice_search_cta": "ଖୋଜନ୍ତୁ",
-	"sync_preview_practice": "ସେହିପରି {practice}ଟି ଅଭ୍ୟାସ ରେକର୍ଡ ଓ {mistakes}ଟି ଭୁଲ୍ ତାଲିକା ମିଶିବ।"
+	"sync_preview_practice": "ସେହିପରି {practice}ଟି ଅଭ୍ୟାସ ରେକର୍ଡ ଓ {mistakes}ଟି ଭୁଲ୍ ତାଲିକା ମିଶିବ।",
+	"practice_mistakes_title": "ଭୁଲ୍ ଅଭ୍ୟାସ ତାଲିକା",
+	"practice_mistakes_desc": "ପାଠ କିମ୍ବା ଚେକ୍‌ପଏଣ୍ଟରେ ଭୁଲ୍ ହୋଇଥିବା ଅଭ୍ୟାସଗୁଡ଼ିକ ଠିକ୍ ହେବା ପର୍ଯ୍ୟନ୍ତ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+	"practice_mistakes_empty": "ବର୍ତ୍ତମାନ କୌଣସି ଭୁଲ୍ ଅଭ୍ୟାସ ବାକି ନାହିଁ। ପାଠ କିମ୍ବା ଚେକ୍‌ପଏଣ୍ଟରେ ହୋଇଥିବା ଭୁଲ୍ ଏଠାରେ ଦେଖାଯିବ।",
+	"practice_mistakes_count_one": "୧ଟି ଭୁଲ୍ ସଂଶୋଧନ ବାକି",
+	"practice_mistakes_count_other": "{count}ଟି ଭୁଲ୍ ସଂଶୋଧନ ବାକି",
+	"practice_mistakes_cta": "ଭୁଲ୍ ପୁଣି ଅଭ୍ୟାସ କରନ୍ତୁ",
+	"practice_mistakes_badge": "ଭୁଲ୍ ସଂଶୋଧନ · SRS ଅପରିବର୍ତ୍ତିତ",
+	"practice_mistakes_done_title": "ଭୁଲ୍ ସଂଶୋଧନ ସମାପ୍ତ",
+	"practice_mistakes_done_summary": "ରିଭ୍ୟୁ ସୂଚୀ ନ ବଦଳାଇ {total}ଟି ମଧ୍ୟରୁ {cleared}ଟି ଭୁଲ୍ ଅଭ୍ୟାସ ଠିକ୍ କଲେ।"
 }
