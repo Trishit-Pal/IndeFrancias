@@ -170,6 +170,8 @@ test('no CSP violations on core and dynamic routes', async ({ page }) => {
 	for (const path of [
 		'/',
 		'/review',
+		'/practice',
+		'/lexicon',
 		'/progress',
 		'/settings',
 		'/learn/a1-unit-01',

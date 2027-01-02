@@ -25,7 +25,7 @@ describe('backupSchema', () => {
 	it('rejects a file whose schemaVersion is not the current one', () => {
 		const file = { schemaVersion: 1, exportedAt: 'now', checksum: 'x', payload: emptyPayload };
 		expect(backupFileSchema.safeParse(file).success).toBe(false);
-		expect(CURRENT_BACKUP_VERSION).toBe(3);
+		expect(CURRENT_BACKUP_VERSION).toBe(4);
 	});
 
 	it('accepts v3 profile fields on settings', () => {
@@ -263,10 +263,78 @@ describe('backupSchema', () => {
 
 	it('rejects prototype-pollution keys on strict backup envelope', () => {
 		const crafted = JSON.parse(
-			`{"schemaVersion":3,"exportedAt":"now","checksum":"x","payload":${JSON.stringify(emptyPayload)},"__proto__":{"polluted":true}}`
+			`{"schemaVersion":4,"exportedAt":"now","checksum":"x","payload":${JSON.stringify(emptyPayload)},"__proto__":{"polluted":true}}`
 		);
 		expect(backupFileSchema.safeParse(crafted).success).toBe(false);
 		expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+	});
+
+	it('validates mistakes and practiceProgress records, rejecting duplicate ids and out-of-range fields', () => {
+		const mistakeRow = {
+			id: 'a1-unit-01::ex-1',
+			source: 'lesson' as const,
+			unitId: 'a1-unit-01',
+			exerciseId: 'ex-1',
+			exerciseType: 'cloze',
+			cefrLevel: 'A1' as const,
+			lastWrongAnswer: 'suis',
+			rubricRuleIds: ['avoir-age'],
+			missCount: 2,
+			lastMissedAt: 1000,
+			resolvedAt: null
+		};
+		const practiceRow = {
+			id: 'verb:etre:present',
+			kind: 'verb_tense' as const,
+			refId: 'etre:present',
+			cefrLevel: 'A1' as const,
+			bestScore: 88,
+			attempts: 2,
+			correctStreak: 2,
+			updatedAt: 2000,
+			lastXpDate: '2026-12-21'
+		};
+
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				mistakes: [mistakeRow],
+				practiceProgress: [practiceRow]
+			}).success
+		).toBe(true);
+		expect(
+			backupPayloadSchema.safeParse({ ...emptyPayload, mistakes: [mistakeRow, mistakeRow] }).success
+		).toBe(false);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				practiceProgress: [practiceRow, practiceRow]
+			}).success
+		).toBe(false);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				mistakes: [{ ...mistakeRow, missCount: 0 }]
+			}).success
+		).toBe(false);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				mistakes: [{ ...mistakeRow, lastWrongAnswer: 'x'.repeat(513) }]
+			}).success
+		).toBe(false);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				practiceProgress: [{ ...practiceRow, bestScore: 101 }]
+			}).success
+		).toBe(false);
+		expect(
+			backupPayloadSchema.safeParse({
+				...emptyPayload,
+				practiceProgress: [{ ...practiceRow, lastXpDate: '2026-99-99' }]
+			}).success
+		).toBe(false);
 	});
 
 	it('rejects invalid FSRS memory states that would crash ts-fsrs', () => {

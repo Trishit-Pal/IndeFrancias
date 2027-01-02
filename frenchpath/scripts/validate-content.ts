@@ -212,7 +212,8 @@ function main() {
 				cefrLevel: unit.cefrLevel,
 				order: unit.order,
 				title: unit.title,
-				objective: unit.objective
+				objective: unit.objective,
+				cardCount: unit.cards.length
 			})
 		);
 	}

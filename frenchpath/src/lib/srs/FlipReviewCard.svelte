@@ -59,7 +59,7 @@
 					{#if canSpeak}
 						<IconButton
 							icon="speaker"
-							label={m.audio_play()}
+							label={m.audio_listen_to({ text: content.french })}
 							onclick={() => speakFrench(content.french)}
 						/>
 					{/if}
@@ -113,8 +113,8 @@
 					<p class="break-words text-muted">{gloss.secondary}</p>
 				{/if}
 				{#if content.example}
-					<p class="mt-3 text-sm break-words text-muted italic">
-						"{content.example.french}"
+					<p class="fp-quote-fr mt-3 text-sm break-words text-muted" lang="fr">
+						“{content.example.french}”
 					</p>
 				{/if}
 			</div>
@@ -125,7 +125,7 @@
 {#if revealed}
 	<div
 		bind:this={gradeGroup}
-		class="mt-5 grid grid-cols-2 gap-2 min-[480px]:grid-cols-4"
+		class="mt-5 grid grid-cols-2 gap-2 {grades.length > 2 ? 'min-[480px]:grid-cols-4' : ''}"
 		role="group"
 		aria-label={m.review_grade_prompt()}
 		tabindex="-1"

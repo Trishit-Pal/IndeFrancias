@@ -34,6 +34,13 @@ interface V2Backup {
 	payload: V2Payload;
 }
 
+interface V3Backup {
+	schemaVersion: 3;
+	exportedAt: string;
+	checksum: string;
+	payload: Record<string, unknown>;
+}
+
 /** The only store keys a v2 payload may carry; anything else is dropped, not carried forward. */
 const V2_STORE_KEYS = [
 	'settings',
@@ -44,6 +51,9 @@ const V2_STORE_KEYS = [
 	'stats',
 	'skillProfile'
 ] as const;
+
+/** The only store keys a v3 payload may carry; anything else is dropped, not carried forward. */
+const V3_STORE_KEYS = [...V2_STORE_KEYS, 'assessments'] as const;
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
 	return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -69,7 +79,7 @@ async function v1ToV2(old: LegacyV1Backup): Promise<V2Backup> {
 }
 
 /** Adds assessments array for learner profile / checkpoint data (v3). */
-async function v2ToV3(old: V2Backup): Promise<unknown> {
+async function v2ToV3(old: V2Backup): Promise<V3Backup> {
 	if (!isPlainObject(old.payload)) {
 		throw new DataFileError('backup_invalid', 'Invalid backup file: payload must be an object.');
 	}
@@ -80,6 +90,26 @@ async function v2ToV3(old: V2Backup): Promise<unknown> {
 		if (key in source) payload[key] = source[key];
 	}
 	payload.assessments = [] as unknown[];
+	return {
+		schemaVersion: 3,
+		exportedAt: old.exportedAt,
+		checksum: await sha256Hex(JSON.stringify(payload)),
+		payload
+	};
+}
+
+/** Adds mistakes and practiceProgress arrays for Practice studios (v4). */
+async function v3ToV4(old: V3Backup): Promise<unknown> {
+	if (!isPlainObject(old.payload)) {
+		throw new DataFileError('backup_invalid', 'Invalid backup file: payload must be an object.');
+	}
+	const source = old.payload as Record<string, unknown>;
+	const payload: Record<string, unknown> = {};
+	for (const key of V3_STORE_KEYS) {
+		if (key in source) payload[key] = source[key];
+	}
+	payload.mistakes = [] as unknown[];
+	payload.practiceProgress = [] as unknown[];
 	return {
 		schemaVersion: CURRENT_BACKUP_VERSION,
 		exportedAt: old.exportedAt,
@@ -101,6 +131,10 @@ export async function migrateBackup(
 	}
 	if (version === 2) {
 		current = await v2ToV3(current as V2Backup);
+		version = 3;
+	}
+	if (version === 3) {
+		current = await v3ToV4(current as V3Backup);
 		version = CURRENT_BACKUP_VERSION;
 	}
 	if (version === CURRENT_BACKUP_VERSION) return current;

@@ -83,6 +83,15 @@ export default defineConfig(({ mode }) => ({
 				manualChunks(id) {
 					const packMatch = id.match(/[/\\]content[/\\]packs[/\\]([^/\\]+)[/\\]([^/\\]+)\.json/);
 					if (packMatch) return `lesson-${packMatch[1]}-${packMatch[2].replace('.json', '')}`;
+					const practiceMatch = id.match(
+						/[/\\]content[/\\](verbs|faux-amis|dialogues)[/\\]([^/\\]+)\.json$/
+					);
+					if (practiceMatch && practiceMatch[2] !== 'manifest') {
+						return `practice-${practiceMatch[1]}-${practiceMatch[2]}`;
+					}
+					if (/[/\\]lib[/\\]audio[/\\]audioManifestData\.json$/.test(id)) {
+						return 'audio-manifest-data';
+					}
 				}
 			}
 		}

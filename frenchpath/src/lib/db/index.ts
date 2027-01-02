@@ -20,3 +20,5 @@ export * as streakRepo from './repositories/streak';
 export * as statsRepo from './repositories/stats';
 export * as skillProfileRepo from './repositories/skillProfile';
 export * as assessmentsRepo from './repositories/assessments';
+export * as mistakesRepo from './repositories/mistakes';
+export * as practiceProgressRepo from './repositories/practiceProgress';

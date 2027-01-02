@@ -161,6 +161,62 @@ test('offline lexicon searches diacritic-insensitively across all syllabus and s
 	await expect(page.getByTestId('lexicon-entry').first()).toBeVisible();
 });
 
+test('practice hub runs zero-FSRS quick drill with hidden nav, inline lexicon search, URL filter persistence, and reset', async ({
+	page
+}) => {
+	await gotoHome(page);
+	await page.goto('/practice');
+	await expect(page.getByTestId('practice-page')).toBeVisible();
+	await expect(page.getByTestId('practice-quick-drill')).toBeVisible();
+	await expect(page.getByTestId('practice-word-count')).toContainText('748');
+
+	// Launch Day-1 A1 starter quick drill: nav chrome hides while active and zero FSRS rows are created.
+	await page.getByTestId('practice-start-drill').click();
+	await expect(page.getByTestId('practice-drill-stage')).toBeVisible();
+	await expect(page.getByTestId('desktop-header')).toBeHidden();
+	await expect(page.getByTestId('practice-drill-counter')).toContainText('1 / 8');
+
+	await page.getByTestId('reveal').click();
+	await page.getByTestId('grade-buttons').locator('button[data-grade="good"]').click();
+	await expect(page.getByTestId('practice-drill-counter')).toContainText('2 / 8');
+
+	await page.getByTestId('practice-drill-exit').click();
+	await expect(page.getByTestId('practice-page')).toBeVisible();
+	await expect(page.getByTestId('desktop-header')).toBeVisible();
+
+	const srsCountAfterDrill = await page.evaluate(async () => {
+		const db = await new Promise<IDBDatabase>((res, rej) => {
+			const req = indexedDB.open('frenchpath');
+			req.onerror = () => rej(req.error);
+			req.onsuccess = () => res(req.result);
+		});
+		const count = await new Promise<number>((res, rej) => {
+			const tx = db.transaction('srsCards', 'readonly');
+			const req = tx.objectStore('srsCards').count();
+			req.onsuccess = () => res(req.result);
+			req.onerror = () => rej(req.error);
+		});
+		db.close();
+		return count;
+	});
+	expect(srsCountAfterDrill).toBe(0);
+
+	// Inline lexicon search from /practice jumps straight to /lexicon?scope=all&q=enchante and survives reload.
+	await page.getByTestId('practice-lexicon-search').fill('enchante');
+	await page.getByTestId('practice-lexicon-search-form').locator('button[type="submit"]').click();
+	await expect(page).toHaveURL(/\/lexicon\?scope=all&q=enchante$/);
+	await expect(page.getByTestId('lexicon-list')).toContainText(/enchanté/i);
+
+	await page.reload();
+	await expect(page.getByTestId('lexicon-list')).toContainText(/enchanté/i);
+
+	// Zero-match state provides one-tap Reset filters.
+	await page.getByTestId('lexicon-search').fill('zzzzzznotaword');
+	await expect(page.getByTestId('lexicon-empty-search')).toBeVisible();
+	await page.getByTestId('lexicon-reset-filters').click();
+	await expect(page.getByTestId('lexicon-list')).toBeVisible();
+});
+
 test('direct /placement visitor without prior onboarding lands directly on the voyage path after applying', async ({
 	page
 }) => {

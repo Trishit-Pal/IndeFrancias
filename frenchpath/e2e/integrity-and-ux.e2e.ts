@@ -11,7 +11,7 @@ import {
 async function readIdbSnapshot(page: Page) {
 	return page.evaluate(async () => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath');
 			req.onerror = () => reject(req.error);
 			req.onsuccess = () => resolve(req.result);
 		});
@@ -76,7 +76,7 @@ test('checkpoint 24h failure cooldown persists across reload via direct URL', as
 	await seedUnlockedCheckpoint(page, 'g1');
 	await page.evaluate(async () => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath');
 			req.onerror = () => reject(req.error);
 			req.onsuccess = () => resolve(req.result);
 		});
@@ -225,7 +225,7 @@ test('1-4 MCQ shortcuts, FrenchAccentBar, inline Confidence Pulse skip, and tric
 	// Verify /progress reflects real DB state, DELF/DALF mock labels, and Passport Stamps.
 	await page.evaluate(async () => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath');
 			req.onerror = () => reject(req.error);
 			req.onsuccess = () => resolve(req.result);
 		});

@@ -274,7 +274,7 @@ test('importing the same sync file twice is idempotent with zero XP or review dr
 	const snapshot = () =>
 		page.evaluate(async () => {
 			const db = await new Promise<IDBDatabase>((resolve, reject) => {
-				const req = indexedDB.open('frenchpath', 2);
+				const req = indexedDB.open('frenchpath');
 				req.onerror = () => reject(req.error);
 				req.onsuccess = () => resolve(req.result);
 			});

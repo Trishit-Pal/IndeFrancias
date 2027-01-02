@@ -1,7 +1,11 @@
 import { countDue } from '$lib/srs/queue';
 
-/** Shared app-shell chrome state: nav visibility and live Review due count. */
-export const shellChrome = $state({ hideNav: false, dueCount: 0 });
+/** Shared app-shell chrome state: nav visibility, active drill update hold, and live Review due count. */
+export const shellChrome = $state({
+	hideNav: false,
+	holdUpdateForActiveDrill: false,
+	dueCount: 0
+});
 
 /** Refreshes the due-review badge count quietly (never raises the global error banner). */
 export async function refreshDueCount(): Promise<number> {

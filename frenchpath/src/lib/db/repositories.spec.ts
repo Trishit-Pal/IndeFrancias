@@ -8,6 +8,8 @@ import * as srsRepo from './repositories/srs';
 import * as reviewLogRepo from './repositories/reviewLog';
 import * as statsRepo from './repositories/stats';
 import * as assessmentsRepo from './repositories/assessments';
+import * as mistakesRepo from './repositories/mistakes';
+import * as practiceProgressRepo from './repositories/practiceProgress';
 import { createSrsCard } from '../srs/fsrs';
 
 beforeEach(async () => {
@@ -219,5 +221,95 @@ describe('assessments repository & cooldowns', () => {
 
 		await resetDatabase();
 		expect(await assessmentsRepo.listAssessments()).toEqual([]);
+	});
+});
+
+describe('mistakes repository', () => {
+	it('stores, filters active vs resolved mistakes by recency and CEFR level, and deletes entries', async () => {
+		await mistakesRepo.putMistake({
+			id: 'a1-unit-01::ex-1',
+			source: 'lesson',
+			unitId: 'a1-unit-01',
+			exerciseId: 'ex-1',
+			exerciseType: 'cloze',
+			cefrLevel: 'A1',
+			lastWrongAnswer: 'suis',
+			rubricRuleIds: ['avoir-age'],
+			missCount: 2,
+			lastMissedAt: 1000,
+			resolvedAt: null
+		});
+		await mistakesRepo.putMistake({
+			id: 'a2-unit-01::ex-2',
+			source: 'checkpoint',
+			unitId: 'a2-unit-01',
+			exerciseId: 'ex-2',
+			exerciseType: 'conjugation',
+			cefrLevel: 'A2',
+			lastWrongAnswer: 'vas',
+			rubricRuleIds: [],
+			missCount: 1,
+			lastMissedAt: 2000,
+			resolvedAt: null
+		});
+		await mistakesRepo.putMistake({
+			id: 'a1-unit-02::ex-3',
+			source: 'lesson',
+			unitId: 'a1-unit-02',
+			exerciseId: 'ex-3',
+			exerciseType: 'mcq',
+			cefrLevel: 'A1',
+			lastWrongAnswer: 'la',
+			rubricRuleIds: [],
+			missCount: 1,
+			lastMissedAt: 3000,
+			resolvedAt: 4000
+		});
+
+		expect((await mistakesRepo.getMistake('a1-unit-01::ex-1'))?.missCount).toBe(2);
+		expect(await mistakesRepo.countActiveMistakes()).toBe(2);
+		expect((await mistakesRepo.getActiveMistakes()).map((r) => r.id)).toEqual([
+			'a2-unit-01::ex-2',
+			'a1-unit-01::ex-1'
+		]);
+		expect(await mistakesRepo.getMistakesByLevel('A1')).toHaveLength(2);
+
+		await mistakesRepo.deleteMistake('a2-unit-01::ex-2');
+		expect(await mistakesRepo.countActiveMistakes()).toBe(1);
+		expect(await mistakesRepo.getAllMistakes()).toHaveLength(2);
+	});
+});
+
+describe('practiceProgress repository', () => {
+	it('persists and queries verb-tense mastery and dialogue records by kind and CEFR level', async () => {
+		await practiceProgressRepo.putPracticeProgress({
+			id: 'verb:etre:present',
+			kind: 'verb_tense',
+			refId: 'etre:present',
+			cefrLevel: 'A1',
+			bestScore: 88,
+			attempts: 2,
+			correctStreak: 2,
+			updatedAt: 5000,
+			lastXpDate: '2026-12-21'
+		});
+		await practiceProgressRepo.putPracticeProgress({
+			id: 'dialogue:a2-gare',
+			kind: 'dialogue',
+			refId: 'a2-gare',
+			cefrLevel: 'A2',
+			bestScore: 100,
+			attempts: 1,
+			correctStreak: 1,
+			updatedAt: 6000
+		});
+
+		expect((await practiceProgressRepo.getPracticeProgress('verb:etre:present'))?.bestScore).toBe(
+			88
+		);
+		expect(await practiceProgressRepo.getPracticeProgressByKind('verb_tense')).toHaveLength(1);
+		expect(await practiceProgressRepo.getPracticeProgressByKind('dialogue')).toHaveLength(1);
+		expect(await practiceProgressRepo.getPracticeProgressByLevel('A2')).toHaveLength(1);
+		expect(await practiceProgressRepo.getAllPracticeProgress()).toHaveLength(2);
 	});
 });

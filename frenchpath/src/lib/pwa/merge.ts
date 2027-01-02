@@ -35,7 +35,9 @@ export interface MergeSummary {
 	newProgress: number;
 	newCards: number;
 	newAssessments: number;
-	/** Records on both sides where the remote one wins (progress, cards, skills, assessments). */
+	newMistakes: number;
+	newPractice: number;
+	/** Records on both sides where the remote one wins (progress, cards, skills, assessments, mistakes, practice). */
 	replaced: number;
 }
 export interface MergeResult {
@@ -50,6 +52,8 @@ type StreakT = BackupPayload['streak'][number];
 type StatsT = BackupPayload['stats'][number];
 type SkillProfileT = BackupPayload['skillProfile'][number];
 type AssessmentT = BackupPayload['assessments'][number];
+type MistakeT = BackupPayload['mistakes'][number];
+type PracticeProgressT = BackupPayload['practiceProgress'][number];
 type SettingsT = NonNullable<BackupPayload['settings']>;
 
 const reviewKey = (r: { cardId: string; ts: number; grade: number }) =>
@@ -152,6 +156,36 @@ export function mergePayloads(local: BackupPayload, remote: BackupPayload): Merg
 		}
 	}
 
+	// mistakes: merge per id; latest activity timestamp wins, reopened if a miss happened after resolve
+	const mistakesMap = new Map<string, MistakeT>(local.mistakes.map((m) => [m.id, m]));
+	let newMistakes = 0;
+	for (const r of remote.mistakes) {
+		const l = mistakesMap.get(r.id);
+		if (!l) {
+			mistakesMap.set(r.id, r);
+			newMistakes++;
+		} else {
+			if (pickMistakeWinner(l, r) === r) replaced++;
+			mistakesMap.set(r.id, mergeMistake(l, r));
+		}
+	}
+
+	// practiceProgress: per id, monotonic max bestScore/attempts (ADR-9); later updatedAt wins streak/metadata
+	const practiceMap = new Map<string, PracticeProgressT>(
+		local.practiceProgress.map((p) => [p.id, p])
+	);
+	let newPractice = 0;
+	for (const r of remote.practiceProgress) {
+		const l = practiceMap.get(r.id);
+		if (!l) {
+			practiceMap.set(r.id, r);
+			newPractice++;
+		} else {
+			if (pickPracticeWinner(l, r) === r) replaced++;
+			practiceMap.set(r.id, mergePracticeProgress(l, r));
+		}
+	}
+
 	// settings: local wins entirely; only celebratedMilestones unions across devices
 	const mergedSettings = mergeSettings(local.settings, remote.settings);
 
@@ -163,12 +197,22 @@ export function mergePayloads(local: BackupPayload, remote: BackupPayload): Merg
 		streak: mergedStreak ? [mergedStreak] : [],
 		stats: [...statsMap.values()],
 		skillProfile: [...skillMap.values()],
-		assessments: [...assessmentsMap.values()]
+		assessments: [...assessmentsMap.values()],
+		mistakes: [...mistakesMap.values()],
+		practiceProgress: [...practiceMap.values()]
 	};
 
 	return {
 		merged,
-		summary: { newReviews, newProgress, newCards, newAssessments, replaced }
+		summary: {
+			newReviews,
+			newProgress,
+			newCards,
+			newAssessments,
+			newMistakes,
+			newPractice,
+			replaced
+		}
 	};
 }
 
@@ -297,6 +341,112 @@ function maxPlacedLevel(
 	if (!a) return b;
 	if (!b) return a;
 	return CEFR_ORDER[b] > CEFR_ORDER[a] ? b : a;
+}
+
+const MAX_MERGED_RUBRIC_RULES = 20;
+
+function mistakeActivityAt(m: MistakeT): number {
+	return Math.max(m.lastMissedAt, m.resolvedAt ?? 0);
+}
+
+function mistakeTieKey(m: MistakeT): string {
+	return [m.lastWrongAnswer, m.exerciseType, m.unitId, m.exerciseId, m.source, m.cefrLevel].join(
+		'\0'
+	);
+}
+
+/** Strict total order over distinct mistakes so equal-timestamp merges stay commutative. */
+function pickMistakeWinner(local: MistakeT, remote: MistakeT): MistakeT {
+	const lAct = mistakeActivityAt(local);
+	const rAct = mistakeActivityAt(remote);
+	if (rAct !== lAct) return rAct > lAct ? remote : local;
+	if (remote.lastMissedAt !== local.lastMissedAt) {
+		return remote.lastMissedAt > local.lastMissedAt ? remote : local;
+	}
+	const lRes = local.resolvedAt ?? -1;
+	const rRes = remote.resolvedAt ?? -1;
+	if (rRes !== lRes) return rRes > lRes ? remote : local;
+	if (remote.missCount !== local.missCount) {
+		return remote.missCount > local.missCount ? remote : local;
+	}
+	const lKey = mistakeTieKey(local);
+	const rKey = mistakeTieKey(remote);
+	return rKey > lKey ? remote : local;
+}
+
+function mergeMistake(local: MistakeT, remote: MistakeT): MistakeT {
+	const winner = pickMistakeWinner(local, remote);
+	const lastMissedAt = Math.max(local.lastMissedAt, remote.lastMissedAt);
+	const resolvedTimes = [local.resolvedAt, remote.resolvedAt].filter(
+		(t): t is number => t !== null
+	);
+	const latestResolved = resolvedTimes.length > 0 ? Math.max(...resolvedTimes) : null;
+	const resolvedAt =
+		latestResolved !== null && latestResolved >= lastMissedAt ? latestResolved : null;
+	const rubricRuleIds = [...new Set([...local.rubricRuleIds, ...remote.rubricRuleIds])]
+		.sort()
+		.slice(0, MAX_MERGED_RUBRIC_RULES);
+	return {
+		...winner,
+		rubricRuleIds,
+		missCount: Math.max(local.missCount, remote.missCount),
+		lastMissedAt,
+		resolvedAt
+	};
+}
+
+function maxDateKey(a?: string, b?: string): string | undefined {
+	if (!a) return b;
+	if (!b) return a;
+	return b > a ? b : a;
+}
+
+function practiceTieKey(p: PracticeProgressT): string {
+	return [p.cefrLevel, p.kind, p.refId, p.lastXpDate ?? ''].join('\0');
+}
+
+/** Strict total order over distinct practice rows so equal-updatedAt merges stay commutative. */
+function pickPracticeWinner(
+	local: PracticeProgressT,
+	remote: PracticeProgressT
+): PracticeProgressT {
+	if (remote.updatedAt !== local.updatedAt) {
+		return remote.updatedAt > local.updatedAt ? remote : local;
+	}
+	if (remote.bestScore !== local.bestScore) {
+		return remote.bestScore > local.bestScore ? remote : local;
+	}
+	if (remote.attempts !== local.attempts) {
+		return remote.attempts > local.attempts ? remote : local;
+	}
+	if (remote.correctStreak !== local.correctStreak) {
+		return remote.correctStreak > local.correctStreak ? remote : local;
+	}
+	const lKey = practiceTieKey(local);
+	const rKey = practiceTieKey(remote);
+	return rKey > lKey ? remote : local;
+}
+
+function mergePracticeProgress(
+	local: PracticeProgressT,
+	remote: PracticeProgressT
+): PracticeProgressT {
+	const winner = pickPracticeWinner(local, remote);
+	const lastXpDate = maxDateKey(local.lastXpDate, remote.lastXpDate);
+	const correctStreak =
+		remote.updatedAt === local.updatedAt
+			? Math.max(local.correctStreak, remote.correctStreak)
+			: winner.correctStreak;
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars -- re-added below only when defined
+	const { lastXpDate: _drop, ...rest } = winner;
+	return {
+		...rest,
+		bestScore: Math.max(local.bestScore, remote.bestScore),
+		attempts: Math.max(local.attempts, remote.attempts),
+		correctStreak,
+		updatedAt: Math.max(local.updatedAt, remote.updatedAt),
+		...(lastXpDate ? { lastXpDate } : {})
+	};
 }
 
 function mergeSettings(local: SettingsT | null, remote: SettingsT | null): SettingsT | null {

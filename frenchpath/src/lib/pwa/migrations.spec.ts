@@ -21,12 +21,12 @@ describe('migrateBackup', () => {
 		expect(backupFileSchema.safeParse(migrated).success).toBe(true);
 	});
 
-	it('passes a v3 file through unchanged', async () => {
-		const v3 = { schemaVersion: 3, exportedAt: 'now', checksum: 'x', payload: {} };
-		expect(await migrateBackup(v3)).toBe(v3);
+	it('passes a v4 file through unchanged', async () => {
+		const v4 = { schemaVersion: 4, exportedAt: 'now', checksum: 'x', payload: {} };
+		expect(await migrateBackup(v4)).toBe(v4);
 	});
 
-	it('upgrades v2 to v3 with assessments array', async () => {
+	it('upgrades v2 through v3 to v4 with assessments, mistakes, and practiceProgress arrays', async () => {
 		const payload = {
 			settings: null,
 			progress: [],
@@ -39,10 +39,50 @@ describe('migrateBackup', () => {
 		const v2 = { schemaVersion: 2, exportedAt: 'now', checksum: 'old', payload };
 		const migrated = (await migrateBackup(v2)) as {
 			schemaVersion: number;
-			payload: { assessments: unknown[] };
+			payload: { assessments: unknown[]; mistakes: unknown[]; practiceProgress: unknown[] };
 		};
-		expect(migrated.schemaVersion).toBe(3);
+		expect(migrated.schemaVersion).toBe(4);
 		expect(migrated.payload.assessments).toEqual([]);
+		expect(migrated.payload.mistakes).toEqual([]);
+		expect(migrated.payload.practiceProgress).toEqual([]);
+	});
+
+	it('upgrades v3 to v4 preserving assessments and stripping injected keys', async () => {
+		const assessment = {
+			assessmentId: 'checkpoint:g1',
+			kind: 'unit_checkpoint',
+			refId: 'g1',
+			score: 90,
+			xpAwarded: 60,
+			completedAt: 100
+		};
+		const v3 = {
+			schemaVersion: 3,
+			exportedAt: 'now',
+			checksum: 'old',
+			payload: {
+				settings: null,
+				progress: [],
+				srsCards: [],
+				reviewLog: [],
+				streak: [],
+				stats: [],
+				skillProfile: [],
+				assessments: [assessment],
+				injected: true,
+				mistakes: [{ untrusted: true }]
+			}
+		};
+		const migrated = (await migrateBackup(v3)) as {
+			schemaVersion: number;
+			payload: Record<string, unknown>;
+		};
+		expect(migrated.schemaVersion).toBe(4);
+		expect(migrated.payload.assessments).toEqual([assessment]);
+		expect(migrated.payload.mistakes).toEqual([]);
+		expect(migrated.payload.practiceProgress).toEqual([]);
+		expect(migrated.payload.injected).toBeUndefined();
+		expect(backupFileSchema.safeParse(migrated).success).toBe(true);
 	});
 
 	it('throws a version error for an unknown version', async () => {
@@ -65,9 +105,12 @@ describe('migrateBackup hardening', () => {
 		['null', null],
 		['an array', []],
 		['a number', 7]
-	])('refuses a v2 payload that is %s with a DataFileError', async (_n, payload) => {
+	])('refuses a v2 or v3 payload that is %s with a DataFileError', async (_n, payload) => {
 		await expect(
 			migrateBackup({ schemaVersion: 2, exportedAt: 'now', checksum: 'c', payload })
+		).rejects.toMatchObject({ name: 'DataFileError', code: 'backup_invalid' });
+		await expect(
+			migrateBackup({ schemaVersion: 3, exportedAt: 'now', checksum: 'c', payload })
 		).rejects.toMatchObject({ name: 'DataFileError', code: 'backup_invalid' });
 	});
 
@@ -79,9 +122,11 @@ describe('migrateBackup hardening', () => {
 			payload: { ...stores, injected: { evil: true }, assessments: [{ not: 'trusted' }] }
 		})) as { payload: Record<string, unknown> };
 		expect(Object.keys(migrated.payload).sort()).toEqual(
-			[...Object.keys(stores), 'assessments'].sort()
+			[...Object.keys(stores), 'assessments', 'mistakes', 'practiceProgress'].sort()
 		);
 		expect(migrated.payload.assessments).toEqual([]);
+		expect(migrated.payload.mistakes).toEqual([]);
+		expect(migrated.payload.practiceProgress).toEqual([]);
 		expect(migrated.payload.injected).toBeUndefined();
 	});
 });

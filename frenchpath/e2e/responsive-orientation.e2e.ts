@@ -51,8 +51,8 @@ for (const device of MATRIX) {
 			await expect(desktopHeader).toBeVisible();
 			await expect(mobileNav).toBeHidden();
 			const links = desktopHeader.locator('nav a');
-			expect(await links.count()).toBe(4);
-			for (let i = 0; i < 4; i++) {
+			expect(await links.count()).toBe(5);
+			for (let i = 0; i < 5; i++) {
 				const box = await links.nth(i).boundingBox();
 				expect(box).not.toBeNull();
 				expect(box!.height).toBeGreaterThanOrEqual(44);
@@ -73,8 +73,8 @@ for (const device of MATRIX) {
 			expect(navBox).not.toBeNull();
 			expect(navBox!.y).toBeGreaterThan(device.height - 110);
 			const links = mobileNav.locator('a');
-			expect(await links.count()).toBe(4);
-			for (let i = 0; i < 4; i++) {
+			expect(await links.count()).toBe(5);
+			for (let i = 0; i < 5; i++) {
 				const box = await links.nth(i).boundingBox();
 				expect(box).not.toBeNull();
 				expect(box!.height).toBeGreaterThanOrEqual(44);
@@ -99,7 +99,14 @@ for (const device of MATRIX) {
 			expect(Math.abs(mainBox!.x - rightGutter)).toBeLessThanOrEqual(4);
 		}
 
-		for (const route of ['/progress', '/settings', '/review', '/learn/a1-unit-01', '/privacy']) {
+		for (const route of [
+			'/practice',
+			'/progress',
+			'/settings',
+			'/review',
+			'/learn/a1-unit-01',
+			'/privacy'
+		]) {
 			await page.goto(route);
 			await expect(page.locator('#main')).toBeVisible();
 			await expectNoHorizontalOverflow(page, `${device.name} ${route}`);

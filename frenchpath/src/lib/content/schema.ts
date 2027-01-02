@@ -271,7 +271,8 @@ export const unitSummarySchema = z.object({
 	cefrLevel: cefrLevelSchema,
 	order: z.number().int().nonnegative(),
 	title: z.string().min(1),
-	objective: z.string().min(1)
+	objective: z.string().min(1),
+	cardCount: z.number().int().nonnegative().optional()
 });
 export type UnitSummary = z.infer<typeof unitSummarySchema>;
 

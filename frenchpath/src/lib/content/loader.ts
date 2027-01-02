@@ -29,6 +29,11 @@ export function listUnitSummaries(): Manifest {
 	);
 }
 
+/** Total vocabulary card count derived from the validated syllabus manifest. */
+export function totalSyllabusWordCount(): number {
+	return listUnitSummaries().reduce((sum, unit) => sum + (unit.cardCount ?? 0), 0);
+}
+
 const unitCache = new Map<string, Unit>();
 
 /** Loads, validates (zod), and caches a full unit by id. */

@@ -15,7 +15,7 @@ test('lesson summary shows XP and 7-day streak triggers dismissible celebration 
 	const today = new Date().toISOString().slice(0, 10);
 	await page.evaluate(async (todayKey) => {
 		const db = await new Promise<IDBDatabase>((resolve, reject) => {
-			const req = indexedDB.open('frenchpath', 2);
+			const req = indexedDB.open('frenchpath');
 			req.onerror = () => reject(req.error);
 			req.onsuccess = () => resolve(req.result);
 		});

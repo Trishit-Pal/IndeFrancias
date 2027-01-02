@@ -27,6 +27,7 @@ const ROUTES: { path: string; ready: (page: Page) => Locator }[] = [
 				.or(page.getByTestId('context-card'))
 				.first()
 	},
+	{ path: '/practice', ready: (page) => page.getByTestId('practice-open-lexicon') },
 	// The postcard is the last section the page loads, after the Today card.
 	{ path: '/progress', ready: (page) => page.getByTestId('weekly-postcard') },
 	{ path: '/settings', ready: (page) => page.getByTestId('theme-select') }
@@ -94,7 +95,7 @@ async function expectRouteFits(page: Page, code: UiLanguage, route: string) {
 		expect(await nav.count(), `${where}: review keeps Home inside the page`).toBe(0);
 	} else {
 		const tabs = await measure(nav.locator('a'));
-		expect(tabs.length, `${where}: bottom tab bar links`).toBe(4);
+		expect(tabs.length, `${where}: bottom tab bar links`).toBe(5);
 		expectFits(where, 'tab', tabs);
 	}
 	if (route === '/progress')

@@ -41,6 +41,16 @@ html {
 	background-color: var(--fp-background);
 	color: var(--fp-foreground);
 	overflow-x: clip;
+	scrollbar-color: var(--fp-border) transparent;
+}
+
+::selection {
+	background: var(--fp-jaipur-light);
+	color: var(--fp-ink);
+}
+
+a.underline {
+	text-underline-offset: 3px;
 }
 
 /* Riviera & Terracotta page surface (sun-baked linen / charcoal-espresso night). */
@@ -522,6 +532,7 @@ html:not(.reduce-motion) .fp-dictation-wave--active .fp-dictation-bar:nth-child(
 		border-radius: var(--fp-r-md);
 		background: var(--fp-input);
 		color: var(--fp-ink);
+		caret-color: var(--fp-primary);
 		transition: border-color 0.15s ease;
 	}
 	.field-input:focus-visible {

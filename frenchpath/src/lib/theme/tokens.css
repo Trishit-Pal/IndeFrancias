@@ -10,6 +10,7 @@
 /* progress. Dark: warm charcoal-espresso night lit by sunlit terracotta.     */
 :root,
 .light {
+	color-scheme: light;
 	/* ── Palette (Warm Mediterranean Studio) ── */
 	--fp-canvas: #f7f3ec; /* sun-baked linen app background      */
 	--fp-paper: #fdfbf7; /* crisp stoneware card surface        */
@@ -137,6 +138,7 @@
 
 /* Charcoal-Espresso night: a warm tactile studio after dusk, never cold gray. */
 .dark {
+	color-scheme: dark;
 	--fp-canvas: #14110f;
 	--fp-paper: #1d1916;
 	--fp-cream: #181412;
