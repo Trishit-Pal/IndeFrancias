@@ -24,8 +24,17 @@ export function applyTheme(theme: Theme): void {
 		// Blocked storage (private mode / quota): live theme still applies normally.
 	}
 
-	const meta = document.querySelector('meta[name="theme-color"]');
-	if (meta) meta.setAttribute('content', dark ? THEME_COLOR_DARK : THEME_COLOR_LIGHT);
+	const color = dark ? THEME_COLOR_DARK : THEME_COLOR_LIGHT;
+	const metas =
+		typeof document.querySelectorAll === 'function'
+			? document.querySelectorAll('meta[name="theme-color"]')
+			: [];
+	if (metas.length > 0) {
+		for (const meta of metas) meta.setAttribute('content', color);
+	} else {
+		const single = document.querySelector?.('meta[name="theme-color"]');
+		if (single) single.setAttribute('content', color);
+	}
 }
 
 /** Re-apply when OS preference changes (caller should re-read settings). */

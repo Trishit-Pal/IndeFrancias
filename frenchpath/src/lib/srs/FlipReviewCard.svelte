@@ -5,6 +5,7 @@
 	import type { ReviewGrade } from '$lib/srs/fsrs';
 	import { getGloss } from '$lib/content/gloss';
 	import { speakFrench } from '$lib/audio/tts';
+	import { isShortcutKey } from '$lib/utils/digitKey';
 	import GlossText from '$lib/components/GlossText.svelte';
 	import IconButton from '$lib/components/IconButton.svelte';
 	import * as m from '$lib/paraglide/messages';
@@ -38,7 +39,18 @@
 	} = $props();
 
 	const gloss = $derived(getGloss(content, nativeLanguage));
+
+	function onWindowKeydown(event: KeyboardEvent) {
+		if (!canSpeak) return;
+		if (difficultyTier === 'hard' && !revealed) return;
+		if (isShortcutKey(event, 'r')) {
+			event.preventDefault();
+			speakFrench(content.french);
+		}
+	}
 </script>
+
+<svelte:window onkeydown={onWindowKeydown} />
 
 <div class="fp-flip-card mt-4">
 	<div class="fp-flip-inner" class:fp-flipped={revealed}>
@@ -123,34 +135,38 @@
 </div>
 
 {#if revealed}
-	<div
-		bind:this={gradeGroup}
-		class="mt-5 grid grid-cols-2 gap-2 {grades.length > 2 ? 'min-[480px]:grid-cols-4' : ''}"
-		role="group"
-		aria-label={m.review_grade_prompt()}
-		tabindex="-1"
-		data-testid="grade-buttons"
-	>
-		{#each grades as g, i (g.grade)}
-			<button
-				type="button"
-				class="fp-grade-btn fp-grade-btn--{g.grade} min-w-0"
-				data-grade={g.grade}
-				aria-keyshortcuts={String(i + 1)}
-				disabled={grading}
-				onclick={() => onGrade(g.grade)}
-			>
-				<kbd class="fp-key-hint" aria-hidden="true">{i + 1}</kbd>{g.label()}
-				{#if flipIntervals}
-					<span class="fp-grade-interval" data-testid="grade-interval">
-						{flipIntervals[g.grade]}
-					</span>
-				{/if}
-			</button>
-		{/each}
+	<div class="fp-study-actions">
+		<div
+			bind:this={gradeGroup}
+			class="grid grid-cols-2 gap-2 {grades.length > 2 ? 'min-[480px]:grid-cols-4' : ''}"
+			role="group"
+			aria-label={m.review_grade_prompt()}
+			tabindex="-1"
+			data-testid="grade-buttons"
+		>
+			{#each grades as g, i (g.grade)}
+				<button
+					type="button"
+					class="fp-grade-btn fp-grade-btn--{g.grade} min-w-0"
+					data-grade={g.grade}
+					aria-keyshortcuts={String(i + 1)}
+					disabled={grading}
+					onclick={() => onGrade(g.grade)}
+				>
+					<kbd class="fp-key-hint" aria-hidden="true">{i + 1}</kbd>{g.label()}
+					{#if flipIntervals}
+						<span class="fp-grade-interval" data-testid="grade-interval">
+							{flipIntervals[g.grade]}
+						</span>
+					{/if}
+				</button>
+			{/each}
+		</div>
 	</div>
 {:else}
-	<button type="button" class="btn-primary mt-5 w-full" data-testid="reveal" onclick={onReveal}>
-		{m.review_show_answer()}
-	</button>
+	<div class="fp-study-actions">
+		<button type="button" class="btn-primary w-full" data-testid="reveal" onclick={onReveal}>
+			{m.review_show_answer()}
+		</button>
+	</div>
 {/if}

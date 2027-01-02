@@ -212,86 +212,94 @@
 				</div>
 			</div>
 		{:else}
-			<section
-				class="surface-card space-y-4 p-6"
-				aria-labelledby="practice-mistakes-heading"
-				data-testid="practice-mistake-inbox"
-			>
-				<div class="flex flex-wrap items-start justify-between gap-3">
-					<div class="min-w-0 space-y-1.5">
-						<h2
-							id="practice-mistakes-heading"
-							class="fp-serif text-xl font-semibold text-foreground"
-						>
-							{m.practice_mistakes_title()}
-						</h2>
-						<p class="fp-practice-desc max-w-prose text-sm leading-relaxed">
-							{mistakeCount > 0 ? m.practice_mistakes_desc() : m.practice_mistakes_empty()}
-						</p>
+			<div class="fp-practice-bento grid grid-cols-1 gap-5 md:grid-cols-2">
+				<section
+					class="surface-card flex flex-col justify-between space-y-4 p-6"
+					aria-labelledby="practice-mistakes-heading"
+					data-testid="practice-mistake-inbox"
+				>
+					<div class="flex flex-wrap items-start justify-between gap-3">
+						<div class="min-w-0 space-y-1.5">
+							<h2
+								id="practice-mistakes-heading"
+								class="fp-serif text-xl font-semibold text-foreground"
+							>
+								{m.practice_mistakes_title()}
+							</h2>
+							<p class="fp-practice-desc max-w-prose text-sm leading-relaxed">
+								{mistakeCount > 0 ? m.practice_mistakes_desc() : m.practice_mistakes_empty()}
+							</p>
+						</div>
+						{#if mistakeCount > 0}
+							<span
+								class="fp-practice-badge fp-figure shrink-0"
+								data-testid="practice-mistake-count"
+							>
+								{mistakeCount === 1
+									? m.practice_mistakes_count_one()
+									: m.practice_mistakes_count_other({ count: String(mistakeCount) })}
+							</span>
+						{/if}
 					</div>
-					{#if mistakeCount > 0}
-						<span class="fp-practice-badge fp-figure shrink-0" data-testid="practice-mistake-count">
-							{mistakeCount === 1
-								? m.practice_mistakes_count_one()
-								: m.practice_mistakes_count_other({ count: String(mistakeCount) })}
-						</span>
-					{/if}
-				</div>
 
-				{#if mistakeCount > 0}
+					{#if mistakeCount > 0}
+						<div class="flex flex-wrap items-center gap-3 pt-1">
+							<button
+								type="button"
+								class="btn-primary gap-2"
+								disabled={mode === 'starting'}
+								aria-busy={mode === 'starting'}
+								onclick={() => void startMistakeRetry()}
+								data-testid="practice-start-mistakes"
+							>
+								<Icon name="practice" size={16} />
+								<span>{m.practice_mistakes_cta()}</span>
+							</button>
+						</div>
+					{/if}
+				</section>
+
+				<section
+					class="surface-card flex flex-col justify-between space-y-4 p-6"
+					aria-labelledby="practice-drill-heading"
+					data-testid="practice-quick-drill"
+				>
+					<div class="flex flex-wrap items-start justify-between gap-3">
+						<div class="min-w-0 space-y-1.5">
+							<h2
+								id="practice-drill-heading"
+								class="fp-serif text-xl font-semibold text-foreground"
+							>
+								{m.practice_drill_title()}
+							</h2>
+							<p class="fp-practice-desc max-w-prose text-sm leading-relaxed">
+								{snapshot.learnedCards > 0
+									? m.practice_drill_desc_learned()
+									: m.practice_drill_desc_starter()}
+							</p>
+						</div>
+						<span class="fp-practice-badge shrink-0">{m.practice_drill_badge()}</span>
+					</div>
+
 					<div class="flex flex-wrap items-center gap-3 pt-1">
 						<button
 							type="button"
 							class="btn-primary gap-2"
 							disabled={mode === 'starting'}
 							aria-busy={mode === 'starting'}
-							onclick={() => void startMistakeRetry()}
-							data-testid="practice-start-mistakes"
+							onclick={() => void startQuickDrill()}
+							data-testid="practice-start-drill"
 						>
-							<Icon name="practice" size={16} />
-							<span>{m.practice_mistakes_cta()}</span>
+							<Icon name="play" size={16} />
+							<span>
+								{snapshot.learnedCards > 0
+									? m.practice_drill_cta_learned()
+									: m.practice_drill_cta_starter()}
+							</span>
 						</button>
 					</div>
-				{/if}
-			</section>
-
-			<section
-				class="surface-card space-y-4 p-6"
-				aria-labelledby="practice-drill-heading"
-				data-testid="practice-quick-drill"
-			>
-				<div class="flex flex-wrap items-start justify-between gap-3">
-					<div class="min-w-0 space-y-1.5">
-						<h2 id="practice-drill-heading" class="fp-serif text-xl font-semibold text-foreground">
-							{m.practice_drill_title()}
-						</h2>
-						<p class="fp-practice-desc max-w-prose text-sm leading-relaxed">
-							{snapshot.learnedCards > 0
-								? m.practice_drill_desc_learned()
-								: m.practice_drill_desc_starter()}
-						</p>
-					</div>
-					<span class="fp-practice-badge shrink-0">{m.practice_drill_badge()}</span>
-				</div>
-
-				<div class="flex flex-wrap items-center gap-3 pt-1">
-					<button
-						type="button"
-						class="btn-primary gap-2"
-						disabled={mode === 'starting'}
-						aria-busy={mode === 'starting'}
-						onclick={() => void startQuickDrill()}
-						data-testid="practice-start-drill"
-					>
-						<Icon name="play" size={16} />
-						<span>
-							{snapshot.learnedCards > 0
-								? m.practice_drill_cta_learned()
-								: m.practice_drill_cta_starter()}
-						</span>
-					</button>
-				</div>
-			</section>
+				</section>
+			</div>
 
 			<section
 				class="surface-card space-y-4 p-6"
@@ -393,5 +401,10 @@
 	}
 	.fp-practice-desc {
 		color: var(--fp-ink-soft);
+	}
+	@media (horizontal-viewport-segments: 2) {
+		.fp-practice-bento {
+			gap: 2rem;
+		}
 	}
 </style>

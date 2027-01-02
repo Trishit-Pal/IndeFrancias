@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { gotoHome } from './helpers';
+import { beginCheckpoint, gotoHome, seedUnlockedCheckpoint } from './helpers';
 
 // Multi-device, aspect-ratio, and live orientation matrix. Runs once on the
 // desktop project so every device tier (320px cover phone through 2560px ultrawide)
@@ -10,15 +10,17 @@ interface DeviceProfile {
 	name: string;
 	width: number;
 	height: number;
-	expectedNav: 'bottom' | 'rail' | 'top';
+	expectedNav: 'bottom' | 'rail' | 'medium-rail' | 'top';
 }
 
 const MATRIX: DeviceProfile[] = [
 	{ name: 'cover-phone-320', width: 320, height: 568, expectedNav: 'bottom' },
+	{ name: 'budget-android-360', width: 360, height: 800, expectedNav: 'bottom' },
 	{ name: 'phone-portrait-390', width: 390, height: 844, expectedNav: 'bottom' },
 	{ name: 'phone-landscape-844', width: 844, height: 390, expectedNav: 'rail' },
-	{ name: 'foldable-square-717', width: 717, height: 512, expectedNav: 'bottom' },
-	{ name: 'tablet-portrait-768', width: 768, height: 1024, expectedNav: 'top' },
+	{ name: 'foldable-unfolded-717', width: 717, height: 882, expectedNav: 'medium-rail' },
+	{ name: 'tauri-min-window-760', width: 760, height: 560, expectedNav: 'medium-rail' },
+	{ name: 'tablet-portrait-768', width: 768, height: 1024, expectedNav: 'medium-rail' },
 	{ name: 'tablet-landscape-1024', width: 1024, height: 768, expectedNav: 'top' },
 	{ name: 'laptop-1280', width: 1280, height: 800, expectedNav: 'top' },
 	{ name: 'ultrawide-2560', width: 2560, height: 1440, expectedNav: 'top' }
@@ -36,7 +38,7 @@ async function expectNoHorizontalOverflow(page: Page, context: string) {
 }
 
 for (const device of MATRIX) {
-	test(`${device.name} (${device.width}x${device.height}): 3-tier nav & core routes fit cleanly`, async ({
+	test(`${device.name} (${device.width}x${device.height}): 4-tier nav & core routes fit cleanly`, async ({
 		page
 	}) => {
 		await page.setViewportSize({ width: device.width, height: device.height });
@@ -58,14 +60,25 @@ for (const device of MATRIX) {
 				expect(box!.height).toBeGreaterThanOrEqual(44);
 				expect(box!.x + box!.width).toBeLessThanOrEqual(device.width + 1);
 			}
-		} else if (device.expectedNav === 'rail') {
+		} else if (device.expectedNav === 'rail' || device.expectedNav === 'medium-rail') {
 			await expect(desktopHeader).toBeHidden();
 			await expect(mobileNav).toBeVisible();
 			const navBox = await mobileNav.boundingBox();
 			expect(navBox).not.toBeNull();
 			expect(navBox!.x).toBeLessThanOrEqual(1);
-			expect(navBox!.width).toBeLessThanOrEqual(96);
+			expect(navBox!.width).toBeLessThanOrEqual(104);
 			expect(navBox!.height).toBeGreaterThanOrEqual(device.height - 2);
+			if (device.expectedNav === 'medium-rail') {
+				await expect(page.getByTestId('rail-brand')).toBeVisible();
+			}
+			const links = mobileNav.locator('a');
+			expect(await links.count()).toBe(5);
+			for (let i = 0; i < 5; i++) {
+				const box = await links.nth(i).boundingBox();
+				expect(box).not.toBeNull();
+				expect(box!.height).toBeGreaterThanOrEqual(44);
+				expect(box!.width).toBeGreaterThanOrEqual(44);
+			}
 		} else {
 			await expect(desktopHeader).toBeHidden();
 			await expect(mobileNav).toBeVisible();
@@ -94,7 +107,7 @@ for (const device of MATRIX) {
 		if (device.name === 'ultrawide-2560') {
 			const mainBox = await page.locator('main').first().boundingBox();
 			expect(mainBox).not.toBeNull();
-			expect(mainBox!.width).toBeLessThanOrEqual(1260);
+			expect(mainBox!.width).toBeLessThanOrEqual(1400);
 			const rightGutter = device.width - (mainBox!.x + mainBox!.width);
 			expect(Math.abs(mainBox!.x - rightGutter)).toBeLessThanOrEqual(4);
 		}
@@ -233,4 +246,85 @@ test('PWA web manifest unlocks orientation (not locked to portrait)', async ({ r
 	expect(res.ok()).toBe(true);
 	const manifest = (await res.json()) as { orientation?: string };
 	expect(manifest.orientation).not.toBe('portrait');
+});
+
+test('soft keyboard hides portrait bottom nav and keeps form inputs >= 16px against iOS auto-zoom', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await gotoHome(page);
+	await page.goto('/lexicon');
+	const search = page.getByTestId('lexicon-search');
+	await expect(search).toBeVisible();
+
+	const fontSizePx = await search.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+	expect(fontSizePx).toBeGreaterThanOrEqual(16);
+
+	const mobileNav = page.locator('nav.fp-mobile-nav');
+	await expect(mobileNav).toBeVisible();
+
+	await page.evaluate(() => document.documentElement.classList.add('fp-keyboard-open'));
+	await expect(mobileNav).toBeHidden();
+	await page.evaluate(() => document.documentElement.classList.remove('fp-keyboard-open'));
+	await expect(mobileNav).toBeVisible();
+});
+
+test('OS Dynamic Type (150% root font scale) preserves zero horizontal overflow across phone routes', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await gotoHome(page);
+
+	for (const route of ['/', '/practice', '/lexicon', '/settings', '/learn/a1-unit-01']) {
+		await page.goto(route);
+		await expect(page.locator('#main')).toBeVisible();
+		await page.evaluate(() => {
+			document.documentElement.style.fontSize = '24px';
+		});
+		await expectNoHorizontalOverflow(page, `DynamicType 150% ${route}`);
+	}
+});
+
+test('single theme-color meta syncs live across light/dark and shortcuts modal adapts to viewport', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1280, height: 800 });
+	await gotoHome(page, { theme: 'light' });
+
+	const lightMeta = await page.evaluate(() => {
+		const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
+		return { count: metas.length, content: metas[0]?.getAttribute('content') ?? null };
+	});
+	expect(lightMeta.count).toBe(1);
+	expect(lightMeta.content).toBe('#f7f3ec');
+
+	await page.goto('/settings');
+	await page.getByTestId('theme-select').selectOption('dark');
+	await expect
+		.poll(() =>
+			page.evaluate(
+				() => document.querySelector('meta[name="theme-color"]')?.getAttribute('content') ?? null
+			)
+		)
+		.toBe('#14110f');
+
+	// Desktop fine-pointer shortcut legend opens via trigger and closes via button/Escape.
+	await page.getByTestId('shortcut-help-trigger').click();
+	const modal = page.getByTestId('shortcuts-modal');
+	await expect(modal).toBeVisible();
+	await page.getByTestId('shortcuts-close').click();
+	await expect(modal).not.toBeVisible();
+
+	// Portrait phone (<600px) docks Modal panels as bottom sheets.
+	await seedUnlockedCheckpoint(page, 'g1');
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/checkpoint/g1');
+	await beginCheckpoint(page, 'g1', 'easy');
+	await page.locator('main a[href="/"]').first().click();
+	const exitDialog = page.getByTestId('lesson-exit-confirm');
+	await expect(exitDialog).toBeVisible();
+	const sheetBox = await exitDialog.locator('.fp-modal-panel').boundingBox();
+	expect(sheetBox).not.toBeNull();
+	expect(sheetBox!.y + sheetBox!.height).toBeGreaterThanOrEqual(840);
+	expect(sheetBox!.width).toBeGreaterThanOrEqual(388);
 });

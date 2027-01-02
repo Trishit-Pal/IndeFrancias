@@ -89,7 +89,7 @@
 	--fp-input: var(--fp-paper);
 	--fp-ring-offset: var(--fp-canvas);
 
-	/* ── Safe-area & 3-tier adaptive shell geometry ── */
+	/* ── Safe-area & 4-tier adaptive shell geometry ── */
 	--fp-safe-top: env(safe-area-inset-top, 0px);
 	--fp-safe-right: env(safe-area-inset-right, 0px);
 	--fp-safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -101,6 +101,11 @@
 	--fp-gutter-end: max(1rem, var(--fp-safe-right));
 }
 
+/* Reclaim bottom-bar space when a mobile soft keyboard is open on portrait phones. */
+html.fp-keyboard-open {
+	--fp-bottom-nav-h: 0px;
+}
+
 @media (max-width: 359px) {
 	:root {
 		--fp-gutter-start: max(0.75rem, var(--fp-safe-left));
@@ -108,24 +113,30 @@
 	}
 }
 
-/* Tablet (>=768px) through desktop/ultrawide when viewport has vertical room. */
-@media (min-width: 768px) and (min-height: 501px) {
+/* Tier 3 (600px–1023px, height > 500px): 80px labeled left navigation rail
+   for unfolded foldables, portrait tablets, split-screen windows, and compact Tauri windows. */
+@media (min-width: 600px) and (max-width: 1023px) and (min-height: 501px) {
 	:root {
-		--fp-header-h: calc(4rem + var(--fp-safe-top));
+		--fp-header-h: 0px;
 		--fp-bottom-nav-h: 0px;
-		--fp-gutter-start: max(1.5rem, var(--fp-safe-left));
-		--fp-gutter-end: max(1.5rem, var(--fp-safe-right));
+		--fp-rail-w: calc(5rem + var(--fp-safe-left));
+		--fp-gutter-start: 1.25rem;
+		--fp-gutter-end: max(1.25rem, var(--fp-safe-right));
 	}
 }
 
+/* Tier 4 (>=1024px, height > 500px): sticky editorial top header for landscape tablets through 4K. */
 @media (min-width: 1024px) and (min-height: 501px) {
 	:root {
+		--fp-header-h: calc(4rem + var(--fp-safe-top));
+		--fp-bottom-nav-h: 0px;
+		--fp-rail-w: 0px;
 		--fp-gutter-start: max(2rem, var(--fp-safe-left));
 		--fp-gutter-end: max(2rem, var(--fp-safe-right));
 	}
 }
 
-/* Short landscape phones (<=500px tall): reclaim vertical height with a 64px left rail. */
+/* Tier 2: Short landscape phones (<=500px tall) reclaim vertical height with a 64px icon rail. */
 @media (orientation: landscape) and (max-height: 500px) {
 	:root {
 		--fp-header-h: 0px;
@@ -313,5 +324,29 @@ html:is(
 		font-size: 0.75rem;
 		letter-spacing: normal;
 		text-transform: none;
+	}
+}
+
+/* ── Outdoor sunlight & OS high-contrast display fidelity ── */
+@media (prefers-contrast: more) {
+	:root,
+	.light {
+		--fp-border: color-mix(in srgb, var(--fp-ink) 34%, var(--fp-paper));
+		--fp-hairline-color: color-mix(in srgb, var(--fp-ink) 32%, transparent);
+		--fp-muted: #463d37;
+	}
+	.dark {
+		--fp-border: color-mix(in srgb, var(--fp-ink) 38%, var(--fp-paper));
+		--fp-hairline-color: color-mix(in srgb, var(--fp-ink) 36%, transparent);
+		--fp-muted: #cfc5b9;
+	}
+}
+
+@media (forced-colors: active) {
+	:root,
+	.light,
+	.dark {
+		--fp-border: CanvasText;
+		--fp-hairline-color: CanvasText;
 	}
 }

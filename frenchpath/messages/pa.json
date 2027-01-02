@@ -720,5 +720,13 @@
 	"settings_audio_packs_downloading": "ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ {pct}%",
 	"settings_audio_packs_remove": "ਹਟਾਓ",
 	"settings_audio_packs_error": "ਇਹ ਆਡੀਓ ਪੈਕ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-	"settings_audio_packs_band_exams": "ਮੌਕ ਇਮਤਿਹਾਨ"
+	"settings_audio_packs_band_exams": "ਮੌਕ ਇਮਤਿਹਾਨ",
+	"shortcuts_title": "ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ",
+	"shortcuts_trigger_label": "ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ",
+	"shortcuts_choose_grade": "ਵਿਕਲਪ ਚੁਣੋ ਜਾਂ ਰਿਵਿਊ ਕਾਰਡ ਨੂੰ ਗ੍ਰੇਡ ਦਿਓ",
+	"shortcuts_submit_next": "ਜਵਾਬ ਜਾਂਚੋ ਜਾਂ ਅੱਗੇ ਵਧੋ",
+	"shortcuts_replay_audio": "ਫ੍ਰੈਂਚ ਆਡੀਓ ਦੁਬਾਰਾ ਸੁਣੋ",
+	"shortcuts_search_lexicon": "ਸ਼ਬਦਕੋਸ਼ ਖੋਜ ਉੱਤੇ ਜਾਓ",
+	"shortcuts_exit_close": "ਅਭਿਆਸ ਛੱਡੋ ਜਾਂ ਡਾਇਲਾਗ ਬੰਦ ਕਰੋ",
+	"shortcuts_close": "ਬੰਦ ਕਰੋ"
 }

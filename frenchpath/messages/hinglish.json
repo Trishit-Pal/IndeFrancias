@@ -720,5 +720,13 @@
 	"settings_audio_packs_downloading": "Download ho raha hai {pct}%",
 	"settings_audio_packs_remove": "Hatayein",
 	"settings_audio_packs_error": "Yeh audio pack download nahi ho saka. Apna connection check karein aur phir try karein.",
-	"settings_audio_packs_band_exams": "Mock exams"
+	"settings_audio_packs_band_exams": "Mock exams",
+	"shortcuts_title": "Keyboard shortcuts dekhen",
+	"shortcuts_trigger_label": "Keyboard shortcuts kholen",
+	"shortcuts_choose_grade": "Option chunen ya review card grade karen",
+	"shortcuts_submit_next": "Jawab check karen ya aage badhen",
+	"shortcuts_replay_audio": "French aawaz phir se sunen",
+	"shortcuts_search_lexicon": "Lexicon search par jayen",
+	"shortcuts_exit_close": "Drill band karen ya dialog close karen",
+	"shortcuts_close": "Band karen"
 }

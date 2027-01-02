@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { digitKey } from './digitKey';
+import { digitKey, isShortcutKey } from './digitKey';
 
 const press = (key: string, extra: Partial<KeyboardEvent> = {}) =>
 	({ key, target: { tagName: 'BODY' }, ...extra }) as unknown as KeyboardEvent;
@@ -32,5 +32,26 @@ describe('digitKey', () => {
 		expect(
 			digitKey(press('1', { target: { isContentEditable: true } as unknown as EventTarget }))
 		).toBeNull();
+	});
+});
+
+describe('isShortcutKey', () => {
+	it('matches single keys case-insensitively outside editable elements', () => {
+		expect(isShortcutKey(press('r'), 'r')).toBe(true);
+		expect(isShortcutKey(press('R'), 'r')).toBe(true);
+		expect(isShortcutKey(press('?'), '?')).toBe(true);
+		expect(isShortcutKey(press('x'), 'r')).toBe(false);
+	});
+
+	it('rejects repeated keys, modifier chords, and editable targets', () => {
+		expect(isShortcutKey(press('r', { repeat: true }), 'r')).toBe(false);
+		expect(isShortcutKey(press('r', { ctrlKey: true }), 'r')).toBe(false);
+		expect(isShortcutKey(press('r', { metaKey: true }), 'r')).toBe(false);
+		expect(
+			isShortcutKey(press('r', { target: { tagName: 'INPUT' } as unknown as EventTarget }), 'r')
+		).toBe(false);
+		expect(
+			isShortcutKey(press('?', { target: { tagName: 'TEXTAREA' } as unknown as EventTarget }), '?')
+		).toBe(false);
 	});
 });

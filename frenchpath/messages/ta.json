@@ -720,5 +720,13 @@
 	"settings_audio_packs_downloading": "பதிவிறக்குகிறது {pct}%",
 	"settings_audio_packs_remove": "நீக்கு",
 	"settings_audio_packs_error": "இந்த ஆடியோ தொகுப்பைப் பதிவிறக்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
-	"settings_audio_packs_band_exams": "மாதிரி தேர்வுகள்"
+	"settings_audio_packs_band_exams": "மாதிரி தேர்வுகள்",
+	"shortcuts_title": "விசைப்பலகை குறுக்குவழிகள்",
+	"shortcuts_trigger_label": "விசைப்பலகை குறுக்குவழிகள்",
+	"shortcuts_choose_grade": "விருப்பத்தைத் தேர்ந்தெடுக்கவும் அல்லது அட்டையை மதிப்பிடவும்",
+	"shortcuts_submit_next": "பதிலைச் சரிபார்க்கவும் அல்லது தொடரவும்",
+	"shortcuts_replay_audio": "பிரெஞ்சு ஒலியை மீண்டும் கேட்கவும்",
+	"shortcuts_search_lexicon": "சொற்களஞ்சிய தேடலுக்குச் செல்லவும்",
+	"shortcuts_exit_close": "பயிற்சியிலிருந்து வெளியேறவும் அல்லது சாளரத்தை மூடவும்",
+	"shortcuts_close": "மூடு"
 }

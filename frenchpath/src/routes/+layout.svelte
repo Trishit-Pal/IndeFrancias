@@ -315,7 +315,6 @@
 		content="Offline-first French PWA with Indian language bridges and FSRS spaced repetition."
 	/>
 	<meta name="twitter:image" content="https://frenchpath.vercel.app/og-card.png" />
-	<meta name="theme-color" content="#f7f3ec" />
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- trusted build-time string -->
 	{@html webManifestLink}
 </svelte:head>
@@ -443,7 +442,7 @@
 		padding-inline-start: var(--fp-gutter-start);
 		padding-inline-end: var(--fp-gutter-end);
 	}
-	@media (min-width: 768px) and (min-height: 501px) {
+	@media (min-width: 1024px) and (min-height: 501px) {
 		.fp-app-shell:not([data-hide-nav]) .fp-offline-banner {
 			/* Desktop header already absorbs top safe area above this banner. */
 			padding-top: 0.375rem;
@@ -460,10 +459,14 @@
 	.fp-app-shell[data-offline] .fp-main {
 		padding-top: 0;
 	}
-	@media (min-width: 768px) and (min-height: 501px) {
+	@media (min-width: 600px) and (min-height: 501px) {
+		.fp-app-shell:not([data-hide-nav]) .fp-main {
+			padding-bottom: max(1.5rem, var(--fp-safe-bottom));
+		}
+	}
+	@media (min-width: 1024px) and (min-height: 501px) {
 		.fp-app-shell:not([data-hide-nav]) .fp-main {
 			padding-top: 0;
-			padding-bottom: max(1.5rem, var(--fp-safe-bottom));
 		}
 	}
 	@media (orientation: landscape) and (max-height: 500px) {

@@ -204,7 +204,7 @@
 	}
 	.fp-voyage-hero-meta {
 		margin: 4px 0 0;
-		font-size: 12px;
+		font-size: 0.75rem;
 		color: var(--fp-muted);
 	}
 	.fp-beta-badge {
@@ -212,7 +212,7 @@
 		margin-left: 6px;
 		padding: 1px 6px;
 		font-family: var(--fp-font-mono);
-		font-size: 9px;
+		font-size: 0.625rem;
 		font-weight: 500;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
@@ -231,7 +231,7 @@
 		background: transparent;
 		cursor: pointer;
 		padding: 0 10px;
-		font-size: 11px;
+		font-size: 0.6875rem;
 		touch-action: manipulation;
 	}
 	@media (hover: hover) and (pointer: fine) {
@@ -280,7 +280,7 @@
 		flex-direction: column;
 	}
 	.fp-voyage-hero-cta-label {
-		font-size: 12px;
+		font-size: 0.75rem;
 		font-weight: 500;
 	}
 	.fp-voyage-hero-cta-title {
@@ -289,7 +289,7 @@
 		-webkit-line-clamp: 2;
 		line-clamp: 2;
 		overflow: hidden;
-		font-size: 15px;
+		font-size: 0.9375rem;
 		line-height: 1.25;
 	}
 	.fp-voyage-hero-due {
@@ -299,7 +299,7 @@
 		margin-top: 10px;
 		min-height: 44px;
 		padding: 0 4px;
-		font-size: 14px;
+		font-size: 0.875rem;
 		font-weight: 600;
 		color: var(--fp-jaipur-text);
 		text-decoration: none;

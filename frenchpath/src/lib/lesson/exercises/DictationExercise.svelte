@@ -9,6 +9,7 @@
 	import FrenchAccentBar from '$lib/components/FrenchAccentBar.svelte';
 	import ShadowingPlayer from '$lib/lesson/ShadowingPlayer.svelte';
 	import IconButton from '$lib/components/IconButton.svelte';
+	import { isShortcutKey } from '$lib/utils/digitKey';
 	import * as m from '$lib/paraglide/messages';
 	import Icon from '$lib/components/Icon.svelte';
 
@@ -58,7 +59,17 @@
 		playing = true;
 		speakFrench(exercise.audioText, { onEnd: () => (playing = false) });
 	}
+
+	function onKeydown(event: KeyboardEvent) {
+		if (!canSpeak) return;
+		if (isShortcutKey(event, 'r')) {
+			event.preventDefault();
+			play();
+		}
+	}
 </script>
+
+<svelte:window onkeydown={onKeydown} />
 
 <div class="space-y-3">
 	<p class="text-lg font-semibold text-foreground">{m.dictation_prompt()}</p>

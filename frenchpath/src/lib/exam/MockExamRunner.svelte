@@ -213,7 +213,8 @@
 
 <main class="page-shell">
 	<div
-		class="mx-auto w-full {phase === 'section' && isObjective && objItem?.type === 'reading'
+		class="mx-auto w-full {phase === 'section' &&
+		((isObjective && objItem?.type === 'reading') || Boolean(section && 'prompt' in section))
 			? 'max-w-4xl'
 			: 'max-w-2xl'}"
 	>
@@ -297,67 +298,79 @@
 					<Exercise exercise={objItem} bind:response {submitted} lexicon={new Map()} />
 				{/key}
 				{#if submitted}
-					<button
-						type="button"
-						class="btn-primary mt-5 w-full"
-						data-testid="exam-continue"
-						onclick={advanceObjective}
-					>
-						{m.exam_continue()}
-					</button>
+					<div class="fp-study-actions">
+						<button
+							type="button"
+							class="btn-primary w-full"
+							data-testid="exam-continue"
+							onclick={advanceObjective}
+						>
+							{m.exam_continue()}
+						</button>
+					</div>
 				{:else}
-					<button
-						type="button"
-						class="btn-primary mt-5 w-full"
-						data-testid="exam-check"
-						disabled={response === null}
-						onclick={checkItem}
-					>
-						{m.exam_check()}
-					</button>
+					<div class="fp-study-actions">
+						<button
+							type="button"
+							class="btn-primary w-full"
+							data-testid="exam-check"
+							disabled={response === null}
+							onclick={checkItem}
+						>
+							{m.exam_check()}
+						</button>
+					</div>
 				{/if}
 			{:else if section && 'prompt' in section}
-				<p class="surface-card mt-4 bg-subtle p-4 text-foreground">{section.prompt}</p>
-				<textarea
-					name="exam-response"
-					autocomplete="off"
-					class="field-input mt-3"
-					rows="4"
-					placeholder={m.exam_notes_placeholder()}
-					aria-label={m.productive_response_label()}></textarea>
-				<button
-					type="button"
-					class="btn-secondary mt-3 text-sm"
-					onclick={() => (modelShown = !modelShown)}
-				>
-					{modelShown ? m.exam_hide_model() : m.exam_show_model()}
-				</button>
-				{#if modelShown}
-					<p class="feedback-correct mt-2 rounded-lg p-3 text-sm italic">{section.modelAnswer}</p>
-				{/if}
-				<fieldset class="mt-4">
-					<legend class="text-sm font-semibold text-foreground">{m.exam_self_assess()}</legend>
-					<div class="mt-2 space-y-2">
-						{#each section.rubric as item, i (i)}
-							<label class="flex min-h-11 items-start gap-3 py-2.5 text-sm text-foreground">
-								<input
-									type="checkbox"
-									class="h-5 w-5 shrink-0 accent-primary"
-									bind:checked={checkedRubric[i]}
-								/>
-								{item}
-							</label>
-						{/each}
+				<div class="fp-exam-productive mt-4 space-y-4">
+					<div class="fp-exam-prompt-pane space-y-3">
+						<p class="surface-card bg-subtle p-4 text-foreground">{section.prompt}</p>
+						<button
+							type="button"
+							class="btn-secondary text-sm"
+							onclick={() => (modelShown = !modelShown)}
+						>
+							{modelShown ? m.exam_hide_model() : m.exam_show_model()}
+						</button>
+						{#if modelShown}
+							<p class="feedback-correct rounded-lg p-3 text-sm italic">{section.modelAnswer}</p>
+						{/if}
 					</div>
-				</fieldset>
-				<button
-					type="button"
-					class="btn-primary mt-5 w-full"
-					data-testid="exam-submit-section"
-					onclick={submitProductive}
-				>
-					{m.exam_submit_section()}
-				</button>
+					<div class="fp-exam-work-pane min-w-0 space-y-4">
+						<textarea
+							name="exam-response"
+							autocomplete="off"
+							class="field-input"
+							rows="6"
+							placeholder={m.exam_notes_placeholder()}
+							aria-label={m.productive_response_label()}></textarea>
+						<fieldset>
+							<legend class="text-sm font-semibold text-foreground">{m.exam_self_assess()}</legend>
+							<div class="mt-2 space-y-2">
+								{#each section.rubric as item, i (i)}
+									<label class="flex min-h-11 items-start gap-3 py-2.5 text-sm text-foreground">
+										<input
+											type="checkbox"
+											class="h-5 w-5 shrink-0 accent-primary"
+											bind:checked={checkedRubric[i]}
+										/>
+										{item}
+									</label>
+								{/each}
+							</div>
+						</fieldset>
+						<div class="fp-study-actions">
+							<button
+								type="button"
+								class="btn-primary w-full"
+								data-testid="exam-submit-section"
+								onclick={submitProductive}
+							>
+								{m.exam_submit_section()}
+							</button>
+						</div>
+					</div>
+				</div>
 			{/if}
 		{:else if phase === 'result' && result}
 			{#if saveError}
@@ -463,3 +476,21 @@
 	{reduceMotion}
 	onDismiss={() => (celebration = null)}
 />
+
+<style>
+	@media (min-width: 1024px) and (min-height: 501px) {
+		.fp-exam-productive {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+			align-items: start;
+			gap: 1.5rem;
+		}
+		.fp-exam-productive > :global(* + *) {
+			margin-top: 0;
+		}
+		.fp-exam-prompt-pane {
+			position: sticky;
+			top: calc(var(--fp-header-h) + 1rem);
+		}
+	}
+</style>

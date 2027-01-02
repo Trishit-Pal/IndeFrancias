@@ -34,7 +34,7 @@
 		padding-inline-start: calc(var(--fp-rail-w) + var(--fp-gutter-start));
 		padding-inline-end: var(--fp-gutter-end);
 	}
-	@media (min-width: 768px) and (min-height: 501px) {
+	@media (min-width: 600px) and (min-height: 501px) {
 		.fp-update-toast {
 			bottom: max(1.5rem, var(--fp-safe-bottom));
 		}

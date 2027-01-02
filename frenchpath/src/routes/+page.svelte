@@ -406,7 +406,7 @@
 />
 
 <style>
-	@media (min-width: 768px) and (min-height: 501px) {
+	@media (min-width: 1024px) and (min-height: 501px) {
 		.fp-home-mobile-header {
 			position: absolute;
 			width: 1px;

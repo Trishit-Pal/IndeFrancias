@@ -356,25 +356,29 @@
 				{/key}
 			</div>
 			{#if !submitted}
-				<button
-					type="button"
-					class="btn-primary mt-4 w-full"
-					disabled={!response}
-					data-testid="checkpoint-check"
-					onclick={submit}
-				>
-					{m.lesson_check()}
-				</button>
+				<div class="fp-study-actions">
+					<button
+						type="button"
+						class="btn-primary w-full"
+						disabled={!response}
+						data-testid="checkpoint-check"
+						onclick={submit}
+					>
+						{m.lesson_check()}
+					</button>
+				</div>
 			{:else}
-				<button
-					type="button"
-					class="btn-primary mt-4 w-full"
-					data-testid="checkpoint-continue"
-					disabled={finishing}
-					onclick={next}
-				>
-					{index + 1 >= total ? m.lesson_finish() : m.lesson_continue()}
-				</button>
+				<div class="fp-study-actions">
+					<button
+						type="button"
+						class="btn-primary w-full"
+						data-testid="checkpoint-continue"
+						disabled={finishing}
+						onclick={next}
+					>
+						{index + 1 >= total ? m.lesson_finish() : m.lesson_continue()}
+					</button>
+				</div>
 				{#if finishError}
 					<InfoBanner variant="error" role="alert" class="mt-4">
 						<p>{m.checkpoint_save_error()}</p>

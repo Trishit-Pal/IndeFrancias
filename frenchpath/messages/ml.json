@@ -720,5 +720,13 @@
 	"settings_audio_packs_downloading": "ഡൗൺലോഡ് ചെയ്യുന്നു {pct}%",
 	"settings_audio_packs_remove": "നീക്കം ചെയ്യുക",
 	"settings_audio_packs_error": "ഈ ഓഡിയോ പാക്ക് ഡൗൺലോഡ് ചെയ്യാനായില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
-	"settings_audio_packs_band_exams": "മോക്ക് പരീക്ഷകൾ"
+	"settings_audio_packs_band_exams": "മോക്ക് പരീക്ഷകൾ",
+	"shortcuts_title": "കീബോർഡ് കുറുക്കുവഴികൾ",
+	"shortcuts_trigger_label": "കീബോർഡ് കുറുക്കുവഴികൾ",
+	"shortcuts_choose_grade": "ഓപ്ഷൻ തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ കാർഡ് ഗ്രേഡ് ചെയ്യുക",
+	"shortcuts_submit_next": "ഉത്തരം പരിശോധിക്കുക അല്ലെങ്കിൽ തുടരുക",
+	"shortcuts_replay_audio": "ഫ്രഞ്ച് ഓഡിയോ വീണ്ടും കേൾക്കുക",
+	"shortcuts_search_lexicon": "നിഘണ്ടു തിരയലിലേക്ക് പോകുക",
+	"shortcuts_exit_close": "പരിശീലനം നിർത്തുക അല്ലെങ്കിൽ ഡയലോഗ് അടയ്ക്കുക",
+	"shortcuts_close": "അടയ്ക്കുക"
 }

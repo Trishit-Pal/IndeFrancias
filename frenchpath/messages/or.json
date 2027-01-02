@@ -720,5 +720,13 @@
 	"settings_audio_packs_downloading": "ଡାଉନଲୋଡ୍ ହେଉଛି {pct}%",
 	"settings_audio_packs_remove": "ହଟାନ୍ତୁ",
 	"settings_audio_packs_error": "ଏହି ଅଡିଓ ପ୍ୟାକ୍ ଡାଉନଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
-	"settings_audio_packs_band_exams": "ମକ୍ ପରୀକ୍ଷା"
+	"settings_audio_packs_band_exams": "ମକ୍ ପରୀକ୍ଷା",
+	"shortcuts_title": "କିବୋର୍ଡ ସର୍ଟକଟ୍",
+	"shortcuts_trigger_label": "କିବୋର୍ଡ ସର୍ଟକଟ୍",
+	"shortcuts_choose_grade": "ବିକଳ୍ପ ବାଛନ୍ତୁ କିମ୍ବା ରିଭ୍ୟୁ କାର୍ଡ ଗ୍ରେଡ୍ ଦିଅନ୍ତୁ",
+	"shortcuts_submit_next": "ଉତ୍ତର ଯାଞ୍ଚ କରନ୍ତୁ କିମ୍ବା ଆଗକୁ ବଢ଼ନ୍ତୁ",
+	"shortcuts_replay_audio": "ଫରାସୀ ଅଡିଓ ପୁଣି ଶୁଣନ୍ତୁ",
+	"shortcuts_search_lexicon": "ଶବ୍ଦକୋଷ ଖୋଜକୁ ଯାଆନ୍ତୁ",
+	"shortcuts_exit_close": "ଅଭ୍ୟାସ ଛାଡ଼ନ୍ତୁ କିମ୍ବା ଡାଏଲଗ୍ ବନ୍ଦ କରନ୍ତୁ",
+	"shortcuts_close": "ବନ୍ଦ କରନ୍ତୁ"
 }

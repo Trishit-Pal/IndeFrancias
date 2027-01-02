@@ -472,14 +472,16 @@
 									{/each}
 								</div>
 							</div>
-							<button
-								type="submit"
-								class="btn-primary mt-4 w-full"
-								data-testid="continue"
-								disabled={advancing}
-							>
-								{index + 1 < total ? m.lesson_continue() : m.lesson_finish()}
-							</button>
+							<div class="fp-study-actions">
+								<button
+									type="submit"
+									class="btn-primary w-full"
+									data-testid="continue"
+									disabled={advancing}
+								>
+									{index + 1 < total ? m.lesson_continue() : m.lesson_finish()}
+								</button>
+							</div>
 							{#if saveError}
 								<InfoBanner variant="error" role="alert" class="mt-4">
 									<p>{m.lesson_save_error()}</p>
@@ -494,14 +496,16 @@
 								</InfoBanner>
 							{/if}
 						{:else}
-							<button
-								type="submit"
-								class="btn-primary mt-6 w-full"
-								data-testid="check"
-								disabled={response === null}
-							>
-								{m.lesson_check()}
-							</button>
+							<div class="fp-study-actions">
+								<button
+									type="submit"
+									class="btn-primary w-full"
+									data-testid="check"
+									disabled={response === null}
+								>
+									{m.lesson_check()}
+								</button>
+							</div>
 						{/if}
 					</form>
 				{/if}

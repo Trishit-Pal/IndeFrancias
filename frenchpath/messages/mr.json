@@ -720,5 +720,13 @@
 	"settings_audio_packs_downloading": "डाउनलोड होत आहे {pct}%",
 	"settings_audio_packs_remove": "काढा",
 	"settings_audio_packs_error": "हा ऑडिओ पॅक डाउनलोड होऊ शकला नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
-	"settings_audio_packs_band_exams": "सराव परीक्षा"
+	"settings_audio_packs_band_exams": "सराव परीक्षा",
+	"shortcuts_title": "कीबोर्ड शॉर्टकट",
+	"shortcuts_trigger_label": "कीबोर्ड शॉर्टकट",
+	"shortcuts_choose_grade": "पर्याय निवडा किंवा रिव्ह्यू कार्डला ग्रेड द्या",
+	"shortcuts_submit_next": "उत्तर तपासा किंवा पुढे जा",
+	"shortcuts_replay_audio": "फ्रेंच ऑडिओ पुन्हा ऐका",
+	"shortcuts_search_lexicon": "शब्दकोश शोधावर जा",
+	"shortcuts_exit_close": "सराव सोडा किंवा संवाद बंद करा",
+	"shortcuts_close": "बंद करा"
 }

@@ -720,5 +720,13 @@
 	"settings_audio_packs_downloading": "ডাউনলোড হৈছে {pct}%",
 	"settings_audio_packs_remove": "আঁতৰাওক",
 	"settings_audio_packs_error": "এই অডিঅ’ পেক ডাউনলোড কৰিব পৰা নগ’ল। আপোনাৰ সংযোগ পৰীক্ষা কৰি পুনৰ চেষ্টা কৰক।",
-	"settings_audio_packs_band_exams": "মক পৰীক্ষা"
+	"settings_audio_packs_band_exams": "মক পৰীক্ষা",
+	"shortcuts_title": "কীব'ৰ্ড শ্বৰ্টকাট",
+	"shortcuts_trigger_label": "কীব'ৰ্ড শ্বৰ্টকাট",
+	"shortcuts_choose_grade": "বিকল্প বাছক বা ৰিভিউ কাৰ্ড গ্ৰেড দিয়ক",
+	"shortcuts_submit_next": "উত্তৰ পৰীক্ষা কৰক বা আগবাঢ়ক",
+	"shortcuts_replay_audio": "ফৰাচী অডিঅ' পুনৰ শুনক",
+	"shortcuts_search_lexicon": "শব্দকোষ অনুসন্ধানলৈ যাওক",
+	"shortcuts_exit_close": "অনুশীলন এৰক বা ডায়লগ বন্ধ কৰক",
+	"shortcuts_close": "বন্ধ কৰক"
 }

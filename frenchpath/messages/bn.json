@@ -720,5 +720,13 @@
 	"settings_audio_packs_downloading": "ডাউনলোড হচ্ছে {pct}%",
 	"settings_audio_packs_remove": "সরান",
 	"settings_audio_packs_error": "এই অডিও প্যাকটি ডাউনলোড করা যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
-	"settings_audio_packs_band_exams": "মক পরীক্ষা"
+	"settings_audio_packs_band_exams": "মক পরীক্ষা",
+	"shortcuts_title": "কীবোর্ড শর্টকাট",
+	"shortcuts_trigger_label": "কীবোর্ড শর্টকাট",
+	"shortcuts_choose_grade": "বিকল্প বাছুন বা রিভিউ কার্ড গ্রেড দিন",
+	"shortcuts_submit_next": "উত্তর যাচাই করুন বা এগিয়ে যান",
+	"shortcuts_replay_audio": "ফরাসি অডিও আবার শুনুন",
+	"shortcuts_search_lexicon": "শব্দকোষ অনুসন্ধানে যান",
+	"shortcuts_exit_close": "অনুশীলন ছাড়ুন বা ডায়ালগ বন্ধ করুন",
+	"shortcuts_close": "বন্ধ করুন"
 }

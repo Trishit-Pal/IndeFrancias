@@ -29,6 +29,9 @@
 	const orderNonce = Math.random().toString(36).slice(2);
 	const order = $derived(shuffledIndices(exercise.options.length, `${orderNonce}:${exercise.id}`));
 	const visibleOrder = $derived(order.filter((i) => !hiddenMcqIndices.includes(i)));
+	const compactGrid = $derived(
+		visibleOrder.length >= 4 && visibleOrder.every((i) => (exercise.options[i]?.length ?? 0) <= 48)
+	);
 
 	function choose(i: number) {
 		if (submitted) return;
@@ -47,7 +50,7 @@
 
 	function optionClass(i: number): string {
 		const base =
-			'min-h-11 w-full rounded-xl border px-4 py-3 text-left text-base transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-ring-offset';
+			'min-h-11 w-full rounded-xl border px-4 py-3 text-left text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)]';
 		if (submitted && i === exercise.answerIndex) return `${base} option-correct`;
 		if (submitted && i === selected) return `${base} option-incorrect`;
 		if (i === selected) return `${base} option-selected`;
@@ -57,21 +60,36 @@
 
 <svelte:window onkeydown={onKeydown} />
 
-<fieldset class="space-y-3" disabled={submitted}>
-	<legend class="mb-2 text-lg font-semibold text-foreground">
+<fieldset disabled={submitted}>
+	<legend class="mb-3 text-lg font-semibold text-foreground">
 		<GlossText text={exercise.prompt} {lexicon} forceGlossWords={exercise.promptGlosses ?? []} />
 	</legend>
-	{#each visibleOrder as i, pos (i)}
-		<button
-			type="button"
-			class={optionClass(i)}
-			aria-pressed={i === selected}
-			aria-keyshortcuts={String(pos + 1)}
-			data-testid="mcq-option"
-			data-option-index={i}
-			onclick={() => choose(i)}
-		>
-			<kbd class="fp-key-hint" aria-hidden="true">{pos + 1}</kbd>{exercise.options[i]}
-		</button>
-	{/each}
+	<div class="fp-choice-grid" class:fp-choice-grid--compact={compactGrid}>
+		{#each visibleOrder as i, pos (i)}
+			<button
+				type="button"
+				class={optionClass(i)}
+				aria-pressed={i === selected}
+				aria-keyshortcuts={String(pos + 1)}
+				data-testid="mcq-option"
+				data-option-index={i}
+				onclick={() => choose(i)}
+			>
+				<kbd class="fp-key-hint" aria-hidden="true">{pos + 1}</kbd>{exercise.options[i]}
+			</button>
+		{/each}
+	</div>
 </fieldset>
+
+<style>
+	.fp-choice-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.75rem;
+	}
+	@media (min-width: 640px), (orientation: landscape) and (max-height: 500px) {
+		.fp-choice-grid--compact {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

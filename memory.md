@@ -1,10 +1,10 @@
 ## Snapshot
 - project: FrenchPath (offline-first French-learning PWA, `frenchpath/`, SvelteKit + IndexedDB, live at `https://frenchpath.vercel.app`)
 - stack: SvelteKit 2.70.4, Vite PWA, Tailwind v4, Paraglide i18n (13 locales), idb v8, ts-fsrs v5, Playwright 1.66, Vitest
-- branch: `fix/ga-pr69-review-remediation` (follow-up remediation PR against `main` after PR `#69` squash-merged at `222b8b2`)
-- commit: `222b8b2` (`main`) + GA review remediation (`L1`–`L7`, `D1`–`D2`)
+- branch: `feat/universal-device-ux` (universal multi-device UI/UX upgrade off `main` `07aa3ea` after PRs `#69` & `#70` merged)
+- commit: `07aa3ea` (`main`) + Waves 1–5 universal device & resolution UX upgrade
 - inventory: 58 units (A1–C1), 4 DELF/DALF mock exams, 3,092 studio French MP3 clips (1,546 × 2 voices via `audio-pack-v1`), 10 IDB stores (`DB_VERSION=3`), backup schema v4
-- gates: `spec:validate`, `check`, `lint`, `security:pins`, `security:audit`, `content:validate`, `content:proofread:launch`, `content:proofread`, `test:unit` (100 files, 991 tests), `vercel-build` (3,871.0 KiB / 4,394.5 KiB precache, 0 `/audio/*` leaks), E2E (196 Tier-1 + 35 Tier-2 matrix = 231 total)
+- gates: `spec:validate`, `check`, `lint`, `security:pins`, `security:audit`, `content:validate`, `content:proofread:launch`, `content:proofread`, `test:unit` (100 files, 995 tests), `vercel-build` (0 `/audio/*` leaks), E2E (201 Tier-1 + 35 Tier-2 matrix = 236 total)
 
 ## Architecture Map
 - App root: `frenchpath/src/routes/` (`+layout.svelte` 5-tab shell, `+page.svelte` + `HomeBanners`/`HomeCompanionRail`, `/learn/[unitId]` + `LessonStatusStage`/`LessonIntroStage`/`LessonBridgeQuiz`, `/practice` + `QuickDrillStage`/`MistakeInboxStage`, `/lexicon`, `/settings`)
@@ -20,12 +20,13 @@
 - E2E on Windows host: set `PORT=4174`, `PLAYWRIGHT_HTML_OPEN=never`, `PLAYWRIGHT_CHROME_PATH` and manage `vite preview` start/stop inside the same command.
 
 ## Last Task Brief
-- Executed adversarial, code-quality, and auth review of GA PR `#69` (squash-merged on `main` at `222b8b2`) and shipped full `L1`–`L7` + `D1`–`D2` remediation on `fix/ga-pr69-review-remediation`.
-- Audio (`L1`, `L3`): unified `AUDIO_PACK_CACHE_NAME = 'frenchpath-audio'` (`maxEntries: 3200` in `vite.config.ts`, legacy `'fp-audio-packs'` fallback), wired pre-SW-claim `matchCachedStudioClip` -> revocable `blob:` playback fallback in `tts.ts`, made `probeStudioAudioAvailable` per-voice and retry-safe, and added Airplane-Mode SW playback verification in `e2e/tts.e2e.ts`.
-- Practice & UI (`D1`, `L2`, `L4`, `L5`): filtered `loadPracticeSnapshot()` `activeMistakes` to unlocked units via `computeUnitStatesWithGates` while preserving locked rows in IndexedDB; hardened `MistakeInboxStage` (`resolveMistake` direct import, `checking` guard, post-commit `clearedCount`), `OnboardingWizard` (cross-step `saveError` alert), `SyncMergeCard` (`syncExporting` guard), and `OfflineAudioPacksCard` (single sequence-guarded `$effect` refresh).
-- Security & Docs (`L6`, `L7`, `D2`): rejected credentialed `https://user:pass@...` URLs in `resolvePublicFeedbackUrl` (`diagnostics.ts`), extended `auditPolicy.mjs` + `verify-audit.mjs` to detect root/source `middleware.*` and `proxy.*` handlers, updated `docs/launch-checklist.md` native `.apk`/`.exe` bundle size range to `~105–140 MB`, and synced `docs/spec/SPEC.md` (`991` unit tests across `100` files).
-- Next step: obtain final human sign-off and merge the `fix/ga-pr69-review-remediation` follow-up PR into `main`, then complete real-device QA and `VITE_PUBLIC_FEEDBACK_FORM_URL` configuration in `docs/launch-checklist.md`.
-- Blockers: none; follow-up remediation PR merge is held open for final human sign-off (`D3`).
+- PRs `#69` (`222b8b2`) and `#70` (`07aa3ea`) merged to `main`; shipped universal multi-device, screen-dimension, resolution, and input-modality UI/UX upgrade across Waves 1–5 on `feat/universal-device-ux`.
+- Wave 1 (4-tier adaptive shell): added `80px` labeled left Navigation Rail (`600–1023px`, `h > 500px`) for foldables, portrait tablets, and compact Tauri `760×560` windows, wired `html.fp-keyboard-open` bottom-nav hiding, and expanded `viewportGeometry.ts` (`medium-rail`, `ultrawide`, `dualHorizontalSegments`, `dpr`).
+- Wave 2 (device-adaptive study stage): added `.fp-study-actions` coarse-pointer portrait thumb-zone CTA dock, `8px`-gap `48px` keyboard-scrollable `FrenchAccentBar`, `<600px` portrait bottom-sheet `<Modal>`, `2×2` concise MCQ/bridge grids, `r` audio replay (`isShortcutKey`), and fine-pointer `?` `ShortcutHelpPopover` (13 locales).
+- Wave 3 (studio layouts): 2-col `/practice` bento (`horizontal-viewport-segments: 2`), 3-col `/lexicon` (`>=1280px`) + sticky toolbar, sticky left `/settings` TOC (`>=1024px`), and 2-col Writing/Speaking split desk in `MockExamRunner`.
+- Wave 4–5 (resolution & verification): migrated fixed `px` type scales to `rem`, enforced `48px` touch targets and `>=16px` inputs on `pointer: coarse`, removed duplicate `<meta name="theme-color">` from `+layout.svelte`, added `@media (prefers-contrast: more)` AAA muted tokens, expanded `e2e/responsive-orientation.e2e.ts` to 10 devices + Dynamic Type / soft-keyboard / `theme-color` / bottom-sheet checks, and synced `DESIGN.md` + `docs/spec/SPEC.md`.
+- Next step: merge the `feat/universal-device-ux` PR after CI green, then complete real-device phone QA and `VITE_PUBLIC_FEEDBACK_FORM_URL` in `docs/launch-checklist.md`.
+- Blockers: none.
 
 ## Next Queue
 1. Set `VITE_PUBLIC_FEEDBACK_FORM_URL` in Vercel Project Settings and complete real Android/iOS manual QA rows in `docs/launch-checklist.md`.

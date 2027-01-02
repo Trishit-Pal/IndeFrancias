@@ -720,5 +720,13 @@
 	"settings_audio_packs_downloading": "ડાઉનલોડ થઈ રહ્યું છે {pct}%",
 	"settings_audio_packs_remove": "દૂર કરો",
 	"settings_audio_packs_error": "આ ઑડિયો પૅક ડાઉનલોડ થઈ શક્યો નથી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
-	"settings_audio_packs_band_exams": "મૉક પરીક્ષાઓ"
+	"settings_audio_packs_band_exams": "મૉક પરીક્ષાઓ",
+	"shortcuts_title": "કીબોર્ડ શૉર્ટકટ્સ",
+	"shortcuts_trigger_label": "કીબોર્ડ શૉર્ટકટ્સ",
+	"shortcuts_choose_grade": "વિકલ્પ પસંદ કરો અથવા રિવ્યુ કાર્ડને ગ્રેડ આપો",
+	"shortcuts_submit_next": "જવાબ તપાસો અથવા આગળ વધો",
+	"shortcuts_replay_audio": "ફ્રેન્ચ ઑડિઓ ફરીથી સાંભળો",
+	"shortcuts_search_lexicon": "શબ્દકોશ શોધ પર જાઓ",
+	"shortcuts_exit_close": "અભ્યાસ છોડો અથવા સંવાદ બંધ કરો",
+	"shortcuts_close": "બંધ કરો"
 }

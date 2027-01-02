@@ -119,6 +119,13 @@ describe('token contrast (WCAG AA)', () => {
 		});
 	}
 
+	it('outdoor sunlight prefers-contrast: more muted tokens exceed WCAG AAA (7:1) in both themes', () => {
+		expect(contrast('#463d37', themes.light['--fp-canvas'])).toBeGreaterThanOrEqual(7);
+		expect(contrast('#463d37', themes.light['--fp-paper'])).toBeGreaterThanOrEqual(7);
+		expect(contrast('#cfc5b9', themes.dark['--fp-canvas'])).toBeGreaterThanOrEqual(7);
+		expect(contrast('#cfc5b9', themes.dark['--fp-paper'])).toBeGreaterThanOrEqual(7);
+	});
+
 	it('maps every custom brand color utility used in src/ inside layout.css @theme inline', () => {
 		const layoutCss = readFileSync(
 			fileURLToPath(new URL('../../routes/layout.css', import.meta.url)),

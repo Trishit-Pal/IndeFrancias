@@ -227,7 +227,10 @@
 		</InfoBanner>
 	{/if}
 
-	<section class="mt-5 space-y-4 border-b border-border pb-4" aria-label={m.lexicon_search_label()}>
+	<section
+		class="fp-lexicon-toolbar mt-5 space-y-4 border-b border-border pb-4"
+		aria-label={m.lexicon_search_label()}
+	>
 		<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 			<div
 				class="inline-flex rounded-[12px] border border-border bg-subtle p-1"
@@ -289,7 +292,7 @@
 		</div>
 
 		<div class="flex flex-wrap items-center justify-between gap-2">
-			<div class="flex flex-wrap gap-1.5" role="group" aria-label={m.lexicon_filter_cefr()}>
+			<div class="flex flex-wrap gap-2" role="group" aria-label={m.lexicon_filter_cefr()}>
 				{#each CEFR_FILTERS as lvl (lvl)}
 					<button
 						type="button"
@@ -325,7 +328,7 @@
 		class="outline-none"
 	>
 		{#if loading || loadingAll}
-			<div class="mt-5 grid gap-3 sm:grid-cols-2" aria-busy="true">
+			<div class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true">
 				<div class="fp-skeleton h-28 w-full"></div>
 				<div class="fp-skeleton h-28 w-full"></div>
 				<div class="fp-skeleton h-28 w-full"></div>
@@ -367,7 +370,10 @@
 				</button>
 			</section>
 		{:else}
-			<ul class="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2" data-testid="lexicon-list">
+			<ul
+				class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3"
+				data-testid="lexicon-list"
+			>
 				{#each visibleEntries as entry (entry.id)}
 					<LexiconCard {entry} {canSpeak} speaking={speakingId === entry.id} onPlay={playWord} />
 				{/each}
@@ -387,3 +393,15 @@
 		{/if}
 	</div>
 </main>
+
+<style>
+	@media (min-width: 1024px) and (min-height: 720px) {
+		.fp-lexicon-toolbar {
+			position: sticky;
+			top: var(--fp-header-h);
+			z-index: 10;
+			background: var(--fp-canvas);
+			padding-top: 0.75rem;
+		}
+	}
+</style>

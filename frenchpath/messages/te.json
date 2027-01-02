@@ -720,5 +720,13 @@
 	"settings_audio_packs_downloading": "డౌన్‌లోడ్ అవుతోంది {pct}%",
 	"settings_audio_packs_remove": "తొలగించు",
 	"settings_audio_packs_error": "ఈ ఆడియో ప్యాక్ డౌన్‌లోడ్ కాలేదు. మీ కనెక్షన్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
-	"settings_audio_packs_band_exams": "మాక్ పరీక్షలు"
+	"settings_audio_packs_band_exams": "మాక్ పరీక్షలు",
+	"shortcuts_title": "కీబోర్డ్ షార్ట్‌కట్‌లు",
+	"shortcuts_trigger_label": "కీబోర్డ్ షార్ట్‌కట్‌లు",
+	"shortcuts_choose_grade": "ఎంపికను ఎంచుకోండి లేదా రివ్యూ కార్డ్ గ్రేడ్ చేయండి",
+	"shortcuts_submit_next": "సమాధానాన్ని తనిఖీ చేయండి లేదా కొనసాగండి",
+	"shortcuts_replay_audio": "ఫ్రెంచ్ ఆడియోను మళ్ళీ వినండి",
+	"shortcuts_search_lexicon": "పదకోశ శోధనకు వెళ్ళండి",
+	"shortcuts_exit_close": "సాధన నుండి నిష్క్రమించండి లేదా డైలాగ్ మూసివేయండి",
+	"shortcuts_close": "మూసివేయి"
 }

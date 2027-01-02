@@ -73,4 +73,17 @@ describe('applyTheme', () => {
 		expect(classList.contains('dark')).toBe(true);
 		expect(meta.setAttribute).toHaveBeenCalledWith('content', '#14110f');
 	});
+
+	it('updates every theme-color meta tag when querySelectorAll is present', () => {
+		const metaA = { setAttribute: vi.fn() };
+		const metaB = { setAttribute: vi.fn() };
+		vi.stubGlobal('document', {
+			documentElement: { classList },
+			querySelectorAll: vi.fn(() => [metaA, metaB]),
+			querySelector: vi.fn(() => metaA)
+		});
+		applyTheme('dark');
+		expect(metaA.setAttribute).toHaveBeenCalledWith('content', '#14110f');
+		expect(metaB.setAttribute).toHaveBeenCalledWith('content', '#14110f');
+	});
 });

@@ -165,7 +165,7 @@
 	.fp-voyage-leg-label {
 		font-family: var(--fp-font-display);
 		font-weight: 500;
-		font-size: 18px;
+		font-size: 1.125rem;
 		color: var(--fp-ink);
 		margin: 0;
 		display: flex;
@@ -177,7 +177,7 @@
 		margin-left: 4px;
 		padding: 1px 6px;
 		font-family: var(--fp-font-mono);
-		font-size: 9px;
+		font-size: 0.625rem;
 		font-weight: 500;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
@@ -223,12 +223,12 @@
 		min-width: 0;
 	}
 	.fp-leg-group-title {
-		font-size: 13px;
+		font-size: 0.8125rem;
 		font-weight: 600;
 		color: var(--fp-ink);
 	}
 	.fp-leg-group-reason {
-		font-size: 12px;
+		font-size: 0.75rem;
 		color: var(--fp-muted);
 	}
 	.fp-leg-group-meta {
@@ -236,7 +236,7 @@
 		align-items: center;
 		gap: 6px;
 		flex-shrink: 0;
-		font-size: 12px;
+		font-size: 0.75rem;
 		color: var(--fp-muted);
 	}
 	.fp-leg-group-chevron {
@@ -334,14 +334,14 @@
 		min-width: 0;
 	}
 	.fp-lesson-node-title {
-		font-size: 14px;
+		font-size: 0.875rem;
 		font-weight: 600;
 		line-height: 1.2;
 		color: var(--fp-ink);
 		overflow-wrap: break-word;
 	}
 	.fp-lesson-node-reason {
-		font-size: 12px;
+		font-size: 0.75rem;
 		line-height: 1.2;
 		color: var(--fp-muted);
 	}

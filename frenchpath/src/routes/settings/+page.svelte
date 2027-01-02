@@ -71,52 +71,54 @@
 	<h1 class="fp-display-lg text-balance text-foreground">{m.settings_title()}</h1>
 
 	{#if settings}
-		<div class="fp-jump-pills mt-4" role="group" aria-label={m.settings_title()}>
-			<a class="fp-jump-pill" href="#learning">{m.settings_my_learning()}</a>
-			<a class="fp-jump-pill" href="#appearance">{m.settings_section_appearance_audio()}</a>
-			<a class="fp-jump-pill" href="#data">{m.settings_section_data_privacy()}</a>
-			<a class="fp-jump-pill" href="#about">{m.settings_section_updates_about()}</a>
-		</div>
+		<div class="fp-settings-layout mt-4">
+			<div class="fp-jump-pills fp-settings-toc" role="group" aria-label={m.settings_title()}>
+				<a class="fp-jump-pill" href="#learning">{m.settings_my_learning()}</a>
+				<a class="fp-jump-pill" href="#appearance">{m.settings_section_appearance_audio()}</a>
+				<a class="fp-jump-pill" href="#data">{m.settings_section_data_privacy()}</a>
+				<a class="fp-jump-pill" href="#about">{m.settings_section_updates_about()}</a>
+			</div>
 
-		<div class="mt-5 space-y-6">
-			<LearningPrefsSection
-				{settings}
-				onUpdate={update}
-				onRefreshSettings={refreshSettings}
-				onMessage={(text) => (message = text)}
-			/>
+			<div class="fp-settings-sections mt-5 space-y-6">
+				<LearningPrefsSection
+					{settings}
+					onUpdate={update}
+					onRefreshSettings={refreshSettings}
+					onMessage={(text) => (message = text)}
+				/>
 
-			<AudioAppearanceSection
-				{settings}
-				{frenchVoices}
-				onUpdate={update}
-				onMessage={(text) => (message = text)}
-			/>
+				<AudioAppearanceSection
+					{settings}
+					{frenchVoices}
+					onUpdate={update}
+					onMessage={(text) => (message = text)}
+				/>
 
-			<DataPortabilitySection
-				{settings}
-				{persisted}
-				{localeTag}
-				onSettingsChanged={(next) => (settings = next)}
-				onPersistedChanged={(next) => (persisted = next)}
-				onMessage={(text) => (message = text)}
-			/>
+				<DataPortabilitySection
+					{settings}
+					{persisted}
+					{localeTag}
+					onSettingsChanged={(next) => (settings = next)}
+					onPersistedChanged={(next) => (persisted = next)}
+					onMessage={(text) => (message = text)}
+				/>
 
-			<UpdatesAndResetSection
-				{settings}
-				version={pkg.version}
-				onUpdate={update}
-				onMessage={(text) => (message = text)}
-			/>
+				<UpdatesAndResetSection
+					{settings}
+					version={pkg.version}
+					onUpdate={update}
+					onMessage={(text) => (message = text)}
+				/>
 
-			{#if message}
-				<!-- Sticky so feedback is visible next to whatever control triggered it, not at the page foot. -->
-				<div class="fp-settings-feedback">
-					<p class="text-sm text-foreground" role="alert" data-testid="settings-message">
-						{message}
-					</p>
-				</div>
-			{/if}
+				{#if message}
+					<!-- Sticky so feedback is visible next to whatever control triggered it, not at the page foot. -->
+					<div class="fp-settings-feedback">
+						<p class="text-sm text-foreground" role="alert" data-testid="settings-message">
+							{message}
+						</p>
+					</div>
+				{/if}
+			</div>
 		</div>
 	{:else if loadError}
 		<InfoBanner variant="error" role="alert" class="mt-5">
@@ -150,9 +152,30 @@
 		border-radius: var(--fp-r-md);
 		box-shadow: var(--fp-elevation-2);
 	}
-	@media (min-width: 768px) and (min-height: 501px) {
+	@media (min-width: 600px) and (min-height: 501px) {
 		.fp-settings-feedback {
 			bottom: max(1rem, var(--fp-safe-bottom));
+		}
+	}
+	@media (min-width: 1024px) and (min-height: 501px) {
+		.fp-settings-layout {
+			display: grid;
+			grid-template-columns: 13.5rem minmax(0, 46rem);
+			align-items: start;
+			gap: 2rem;
+		}
+		.fp-settings-toc {
+			position: sticky;
+			top: calc(var(--fp-header-h) + 1.5rem);
+			flex-direction: column;
+			align-items: stretch;
+		}
+		.fp-settings-toc :global(.fp-jump-pill) {
+			justify-content: flex-start;
+			border-radius: var(--fp-r-md);
+		}
+		.fp-settings-sections {
+			margin-top: 0;
 		}
 	}
 	@media (orientation: landscape) and (max-height: 500px) {

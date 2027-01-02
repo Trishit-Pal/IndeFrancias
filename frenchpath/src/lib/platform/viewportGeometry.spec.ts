@@ -8,16 +8,28 @@ describe('classifyViewport', () => {
 			orientation: 'portrait',
 			compactLandscape: false,
 			keyboardOpen: false,
+			dualHorizontalSegments: false,
 			tier: 'cover'
 		});
 	});
 
-	it('classifies standard portrait phones and unfolded foldables cleanly', () => {
+	it('classifies portrait phones, unfolded foldables, portrait tablets, and compact Tauri windows', () => {
 		expect(classifyViewport({ width: 390, height: 844, pointerCoarse: true }).tier).toBe('phone');
-		const foldable = classifyViewport({ width: 717, height: 512, pointerCoarse: true });
-		expect(foldable.orientation).toBe('landscape');
+		const foldable = classifyViewport({
+			width: 717,
+			height: 882,
+			pointerCoarse: true,
+			dualHorizontalSegments: true
+		});
+		expect(foldable.orientation).toBe('portrait');
 		expect(foldable.compactLandscape).toBe(false);
-		expect(foldable.tier).toBe('phone');
+		expect(foldable.dualHorizontalSegments).toBe(true);
+		expect(foldable.tier).toBe('medium-rail');
+
+		expect(classifyViewport({ width: 760, height: 560, pointerCoarse: false }).tier).toBe(
+			'medium-rail'
+		);
+		expect(classifyViewport({ width: 768, height: 1024 }).tier).toBe('medium-rail');
 	});
 
 	it('switches short landscape phones (even >=768px wide) into landscape-rail tier', () => {
@@ -38,11 +50,10 @@ describe('classifyViewport', () => {
 		}
 	});
 
-	it('classifies portrait tablets, landscape tablets, laptops, and ultrawides', () => {
-		expect(classifyViewport({ width: 768, height: 1024 }).tier).toBe('tablet');
+	it('classifies landscape tablets, laptops, wide desktops, and ultrawides', () => {
 		expect(classifyViewport({ width: 1024, height: 768 }).tier).toBe('desktop');
 		expect(classifyViewport({ width: 1280, height: 800 }).tier).toBe('wide');
-		expect(classifyViewport({ width: 2560, height: 1440 }).tier).toBe('wide');
+		expect(classifyViewport({ width: 2560, height: 1440 }).tier).toBe('ultrawide');
 	});
 
 	it('detects virtual keyboard on touch/mobile viewports without false positives on desktop', () => {

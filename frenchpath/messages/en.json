@@ -720,5 +720,13 @@
 	"settings_audio_packs_downloading": "Downloading {pct}%",
 	"settings_audio_packs_remove": "Remove",
 	"settings_audio_packs_error": "Could not download this audio pack. Check your connection and try again.",
-	"settings_audio_packs_band_exams": "Mock exams"
+	"settings_audio_packs_band_exams": "Mock exams",
+	"shortcuts_title": "Keyboard shortcuts",
+	"shortcuts_trigger_label": "Keyboard shortcuts",
+	"shortcuts_choose_grade": "Pick an option or grade a review card",
+	"shortcuts_submit_next": "Check answer or continue",
+	"shortcuts_replay_audio": "Replay French audio",
+	"shortcuts_search_lexicon": "Focus lexicon search",
+	"shortcuts_exit_close": "Exit drill or close dialog",
+	"shortcuts_close": "Close"
 }

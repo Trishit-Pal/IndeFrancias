@@ -296,17 +296,17 @@
 	.fp-city-name {
 		font-family: var(--fp-font-display);
 		font-weight: 500;
-		font-size: 16px;
+		font-size: 1rem;
 		line-height: 1.05;
 		color: var(--fp-ink);
 	}
 	.fp-active-city {
 		color: var(--fp-jaipur-text);
-		font-size: 18px;
+		font-size: 1.125rem;
 	}
 	.fp-city-cefr {
 		font-family: var(--fp-font-mono);
-		font-size: 11px;
+		font-size: 0.6875rem;
 		letter-spacing: 0.06em;
 		color: var(--fp-muted);
 	}
@@ -315,7 +315,7 @@
 		margin-left: 4px;
 		padding: 1px 5px;
 		font-family: var(--fp-font-mono);
-		font-size: 9px;
+		font-size: 0.625rem;
 		font-weight: 500;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;

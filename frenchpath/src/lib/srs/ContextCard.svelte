@@ -10,7 +10,7 @@
 	import type { ContextPrompt } from '$lib/srs/contextCard';
 	import type { ReviewMode } from '$lib/gamification/todayPlan';
 	import { gradeChoice, gradeSpoken, gradeTyped } from '$lib/srs/contextGrade';
-	import { digitKey } from '$lib/utils/digitKey';
+	import { digitKey, isShortcutKey } from '$lib/utils/digitKey';
 
 	interface Props {
 		prompt: ContextPrompt;
@@ -175,8 +175,13 @@
 		if ((await onAnswered(finalGrade, durationMs)) === false) finished = false;
 	}
 
-	// 1–4 pick a choice; typed and spoken answers have no numbered options
+	// 1–4 pick a choice; r replays audio in listen mode
 	function onKeydown(event: KeyboardEvent) {
+		if (isListen && isShortcutKey(event, 'r')) {
+			event.preventDefault();
+			replay();
+			return;
+		}
 		if (isSpeak || isType || isGlossOnly || picked !== null) return;
 		const choice = prompt.choices[(digitKey(event) ?? 0) - 1];
 		if (choice) choose(choice);
@@ -337,15 +342,17 @@
 		</div>
 
 		{#if answered}
-			<button
-				type="button"
-				class="btn-primary w-full"
-				data-testid="continue"
-				bind:this={continueBtn}
-				onclick={next}
-			>
-				{m.review_context_continue()}
-			</button>
+			<div class="fp-study-actions mt-0">
+				<button
+					type="button"
+					class="btn-primary w-full"
+					data-testid="continue"
+					bind:this={continueBtn}
+					onclick={next}
+				>
+					{m.review_context_continue()}
+				</button>
+			</div>
 		{/if}
 	</div>
 </section>
@@ -383,6 +390,13 @@
 		border-radius: 0.75rem;
 		background: transparent;
 		color: inherit;
+		font-size: max(1rem, 16px);
+	}
+	@media (pointer: coarse) {
+		.fp-recall-input,
+		.fp-context-choice {
+			min-height: 3rem;
+		}
 	}
 	.fp-recall-input:focus-visible {
 		outline: 2px solid var(--fp-ink);

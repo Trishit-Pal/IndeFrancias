@@ -23,6 +23,8 @@ export interface ReactiveViewportState {
 	compactLandscape: boolean;
 	keyboardOpen: boolean;
 	pointerCoarse: boolean;
+	dualHorizontalSegments: boolean;
+	dpr: number;
 	tier: ViewportTier;
 	/** Monotonic counter bumped on resize/orientation/visualViewport changes. */
 	revision: number;
@@ -40,6 +42,8 @@ export const viewport = $state<ReactiveViewportState>({
 	compactLandscape: false,
 	keyboardOpen: false,
 	pointerCoarse: false,
+	dualHorizontalSegments: false,
+	dpr: 1,
 	tier: 'phone',
 	revision: 0
 });
@@ -77,6 +81,7 @@ export function initViewportObserver(): () => void {
 
 	const coarseQuery = window.matchMedia?.('(pointer: coarse)');
 	const landscapeQuery = window.matchMedia?.('(orientation: landscape)');
+	const dualSegmentQuery = window.matchMedia?.('(horizontal-viewport-segments: 2)');
 	let rafId: number | null = null;
 	let insetRafId: number | null = null;
 	let settleTimer: ReturnType<typeof setTimeout> | null = null;
@@ -90,6 +95,11 @@ export function initViewportObserver(): () => void {
 		const visualOffsetTop = vv?.offsetTop ?? 0;
 		const visualOffsetLeft = vv?.offsetLeft ?? 0;
 		const pointerCoarse = Boolean(coarseQuery?.matches);
+		const dualHorizontalSegments = Boolean(dualSegmentQuery?.matches);
+		const dpr =
+			typeof window.devicePixelRatio === 'number' && window.devicePixelRatio > 0
+				? window.devicePixelRatio
+				: 1;
 
 		// Prefer Screen Orientation API when available, falling back to matchMedia / dimensions.
 		const screenType =
@@ -106,7 +116,8 @@ export function initViewportObserver(): () => void {
 			height,
 			orientationType: screenType,
 			visualHeight,
-			pointerCoarse
+			pointerCoarse,
+			dualHorizontalSegments
 		});
 
 		const prevKeyboard = viewport.keyboardOpen;
@@ -137,13 +148,18 @@ export function initViewportObserver(): () => void {
 		viewport.compactLandscape = next.compactLandscape;
 		viewport.keyboardOpen = next.keyboardOpen;
 		viewport.pointerCoarse = pointerCoarse;
+		viewport.dualHorizontalSegments = next.dualHorizontalSegments;
+		viewport.dpr = dpr;
 		viewport.tier = next.tier;
 
 		if (bumpRevision) viewport.revision += 1;
 
 		// Expose semantic state attributes for CSS diagnostics & soft-keyboard scroll recovery.
 		document.documentElement.dataset.orientation = next.orientation;
+		document.documentElement.dataset.tier = next.tier;
+		document.documentElement.dataset.pointer = pointerCoarse ? 'coarse' : 'fine';
 		document.documentElement.classList.toggle('fp-keyboard-open', next.keyboardOpen);
+		document.documentElement.classList.toggle('fp-dual-segment', next.dualHorizontalSegments);
 
 		if (!prevKeyboard && next.keyboardOpen) {
 			const active = document.activeElement;
@@ -187,6 +203,7 @@ export function initViewportObserver(): () => void {
 	window.visualViewport?.addEventListener('scroll', scheduleSync, { passive: true });
 	coarseQuery?.addEventListener?.('change', scheduleSync);
 	landscapeQuery?.addEventListener?.('change', onOrientationChange);
+	dualSegmentQuery?.addEventListener?.('change', scheduleSync);
 
 	return () => {
 		if (rafId !== null) window.cancelAnimationFrame(rafId);
@@ -199,5 +216,6 @@ export function initViewportObserver(): () => void {
 		window.visualViewport?.removeEventListener('scroll', scheduleSync);
 		coarseQuery?.removeEventListener?.('change', scheduleSync);
 		landscapeQuery?.removeEventListener?.('change', onOrientationChange);
+		dualSegmentQuery?.removeEventListener?.('change', scheduleSync);
 	};
 }

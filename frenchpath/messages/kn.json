@@ -720,5 +720,13 @@
 	"settings_audio_packs_downloading": "ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ {pct}%",
 	"settings_audio_packs_remove": "ತೆಗೆದುಹಾಕಿ",
 	"settings_audio_packs_error": "ಈ ಆಡಿಯೋ ಪ್ಯಾಕ್ ಡೌನ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-	"settings_audio_packs_band_exams": "ಮಾದರಿ ಪರೀಕ್ಷೆಗಳು"
+	"settings_audio_packs_band_exams": "ಮಾದರಿ ಪರೀಕ್ಷೆಗಳು",
+	"shortcuts_title": "ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು",
+	"shortcuts_trigger_label": "ಕೀಬೋರ್ಡ್ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು",
+	"shortcuts_choose_grade": "ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ ಅಥವಾ ರಿವ್ಯೂ ಕಾರ್ಡ್ ಗ್ರೇಡ್ ಮಾಡಿ",
+	"shortcuts_submit_next": "ಉತ್ತರ ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಮುಂದುವರಿಸಿ",
+	"shortcuts_replay_audio": "ಫ್ರೆಂಚ್ ಆಡಿಯೋ ಮತ್ತೆ ಕೇಳಿ",
+	"shortcuts_search_lexicon": "ಪದಕೋಶ ಹುಡುಕಾಟಕ್ಕೆ ಹೋಗಿ",
+	"shortcuts_exit_close": "ಅಭ್ಯಾಸದಿಂದ ನಿರ್ಗಮಿಸಿ ಅಥವಾ ಸಂವಾದ ಮುಚ್ಚಿ",
+	"shortcuts_close": "ಮುಚ್ಚಿ"
 }

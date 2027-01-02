@@ -197,23 +197,23 @@
 						{/each}
 					</div>
 				</div>
-				<button
-					type="submit"
-					class="btn-primary mt-4 w-full"
-					data-testid="practice-mistakes-continue"
-				>
-					{index + 1 < queue.length ? m.lesson_continue() : m.lesson_finish()}
-				</button>
+				<div class="fp-study-actions">
+					<button type="submit" class="btn-primary w-full" data-testid="practice-mistakes-continue">
+						{index + 1 < queue.length ? m.lesson_continue() : m.lesson_finish()}
+					</button>
+				</div>
 			{:else}
-				<button
-					type="submit"
-					class="btn-primary mt-6 w-full"
-					disabled={response === null || checking}
-					aria-busy={checking}
-					data-testid="practice-mistakes-check"
-				>
-					{m.lesson_check()}
-				</button>
+				<div class="fp-study-actions">
+					<button
+						type="submit"
+						class="btn-primary w-full"
+						disabled={response === null || checking}
+						aria-busy={checking}
+						data-testid="practice-mistakes-check"
+					>
+						{m.lesson_check()}
+					</button>
+				</div>
 			{/if}
 		</form>
 	</main>

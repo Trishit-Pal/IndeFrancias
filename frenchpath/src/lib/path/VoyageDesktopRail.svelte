@@ -267,13 +267,13 @@
 	.fp-voyage-city-label {
 		font-family: var(--fp-font-display);
 		font-weight: 500;
-		font-size: clamp(12px, 1.4vw, 18px);
+		font-size: clamp(0.75rem, 0.7rem + 0.55vw, 1.125rem);
 		line-height: 1.05;
 		color: var(--fp-ink);
 	}
 	.fp-voyage-city-sublabel {
 		font-family: var(--fp-font-mono);
-		font-size: 10px;
+		font-size: 0.6875rem;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
 		color: var(--fp-muted);
@@ -302,7 +302,7 @@
 			height: 56px;
 		}
 		.fp-voyage-city-sublabel {
-			font-size: 11px;
+			font-size: 0.6875rem;
 			letter-spacing: 0.14em;
 			margin-bottom: 34px;
 		}
@@ -357,13 +357,13 @@
 		justify-content: center;
 		gap: 4px;
 		font-family: var(--fp-font-mono);
-		font-size: 11px;
+		font-size: 0.6875rem;
 		color: var(--fp-muted);
 		margin-top: 8px;
 	}
 	.fp-voyage-city--active .fp-voyage-city-label {
 		color: var(--fp-jaipur-text);
-		font-size: clamp(14px, 1.6vw, 20px);
+		font-size: clamp(0.875rem, 0.8rem + 0.6vw, 1.25rem);
 	}
 	.fp-voyage-city--active .fp-voyage-city-status {
 		color: var(--fp-jaipur-text);
@@ -383,7 +383,7 @@
 		margin-left: 4px;
 		padding: 1px 5px;
 		font-family: var(--fp-font-mono);
-		font-size: 9px;
+		font-size: 0.625rem;
 		font-weight: 500;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;

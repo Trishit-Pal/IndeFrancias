@@ -720,5 +720,13 @@
 	"settings_audio_packs_downloading": "डाउनलोड हो रहा है {pct}%",
 	"settings_audio_packs_remove": "हटाएँ",
 	"settings_audio_packs_error": "यह ऑडियो पैक डाउनलोड नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।",
-	"settings_audio_packs_band_exams": "मॉक परीक्षाएँ"
+	"settings_audio_packs_band_exams": "मॉक परीक्षाएँ",
+	"shortcuts_title": "कीबोर्ड शॉर्टकट",
+	"shortcuts_trigger_label": "कीबोर्ड शॉर्टकट",
+	"shortcuts_choose_grade": "विकल्प चुनें या समीक्षा कार्ड को ग्रेड दें",
+	"shortcuts_submit_next": "उत्तर जांचें या आगे बढ़ें",
+	"shortcuts_replay_audio": "फ़्रेंच ऑडियो फिर से सुनें",
+	"shortcuts_search_lexicon": "शब्दकोश खोज पर जाएं",
+	"shortcuts_exit_close": "अभ्यास छोड़ें या संवाद बंद करें",
+	"shortcuts_close": "बंद करें"
 }

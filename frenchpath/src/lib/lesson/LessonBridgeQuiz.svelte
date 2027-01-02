@@ -21,6 +21,9 @@
 
 	const orderNonce = Math.random().toString(36).slice(2);
 	const optionOrder = $derived(shuffledIndices(quiz.options.length, `${orderNonce}:${unitId}`));
+	const compactGrid = $derived(
+		optionOrder.length >= 4 && optionOrder.every((i) => (quiz.options[i]?.length ?? 0) <= 48)
+	);
 
 	let selectedIndex = $state<number | null>(null);
 	let submitted = $state(false);
@@ -45,12 +48,12 @@
 
 <h1 class="fp-display-md mt-4 text-foreground">{m.lesson_quick_check()}</h1>
 <p class="mt-2 text-muted">{quiz.prompt}</p>
-<ul class="mt-4 space-y-2">
+<ul class="fp-bridge-grid mt-4" class:fp-bridge-grid--compact={compactGrid}>
 	{#each optionOrder as i, pos (i)}
-		<li>
+		<li class="min-w-0">
 			<button
 				type="button"
-				class="surface-card fp-pressable min-h-11 w-full p-3 text-left {submitted &&
+				class="surface-card fp-pressable min-h-11 w-full p-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fp-ink)] {submitted &&
 				selectedIndex === i
 					? i === quiz.answerIndex
 						? 'option-correct'
@@ -71,12 +74,27 @@
 {#if submitted && !isCorrect}
 	<p class="mt-3 text-sm text-error" role="alert">{m.lesson_try_again()}</p>
 {/if}
-<button
-	type="button"
-	class="btn-primary mt-4 w-full"
-	disabled={!isCorrect}
-	data-testid="bridge-quiz-continue"
-	onclick={onContinue}
->
-	{m.lesson_continue_exercises()}
-</button>
+<div class="fp-study-actions">
+	<button
+		type="button"
+		class="btn-primary w-full"
+		disabled={!isCorrect}
+		data-testid="bridge-quiz-continue"
+		onclick={onContinue}
+	>
+		{m.lesson_continue_exercises()}
+	</button>
+</div>
+
+<style>
+	.fp-bridge-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.5rem;
+	}
+	@media (min-width: 640px), (orientation: landscape) and (max-height: 500px) {
+		.fp-bridge-grid--compact {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>

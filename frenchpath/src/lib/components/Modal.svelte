@@ -106,6 +106,35 @@
 			transform: translateY(0) scale(1);
 		}
 	}
+	@keyframes fp-sheet-in {
+		from {
+			opacity: 0;
+			transform: translateY(20px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	/* Portrait phones (<600px): morph dialog into a thumb-reachable stoneware bottom sheet. */
+	@media (max-width: 599px) and (orientation: portrait) {
+		.fp-modal {
+			padding: max(2rem, var(--fp-safe-top)) 0 0;
+		}
+		.fp-modal[open] {
+			align-items: flex-end;
+		}
+		.fp-modal-panel {
+			margin: auto 0 0;
+			max-width: none;
+			border-bottom-left-radius: 0;
+			border-bottom-right-radius: 0;
+			border-bottom: 0;
+			padding-bottom: max(1.25rem, var(--fp-safe-bottom));
+			max-height: calc(100dvh - max(2rem, var(--fp-safe-top)));
+			animation: fp-sheet-in var(--fp-duration-normal) var(--fp-ease-out);
+		}
+	}
 	:global(html.reduce-motion) .fp-modal-panel {
 		animation: none;
 	}

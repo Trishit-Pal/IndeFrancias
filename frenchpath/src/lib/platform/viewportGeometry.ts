@@ -1,6 +1,7 @@
 export type ScreenOrientationKind = 'portrait' | 'landscape';
 
-export type ViewportTier = 'cover' | 'phone' | 'landscape-rail' | 'tablet' | 'desktop' | 'wide';
+export type ViewportTier =
+	'cover' | 'phone' | 'landscape-rail' | 'medium-rail' | 'desktop' | 'wide' | 'ultrawide';
 
 export interface ViewportMetrics {
 	width: number;
@@ -8,12 +9,14 @@ export interface ViewportMetrics {
 	orientationType?: string | null;
 	visualHeight?: number | null;
 	pointerCoarse?: boolean;
+	dualHorizontalSegments?: boolean;
 }
 
 export interface ViewportClassification {
 	orientation: ScreenOrientationKind;
 	compactLandscape: boolean;
 	keyboardOpen: boolean;
+	dualHorizontalSegments: boolean;
 	tier: ViewportTier;
 }
 
@@ -56,22 +59,26 @@ export function classifyViewport(metrics: ViewportMetrics): ViewportClassificati
 		heightDrop >= KEYBOARD_MIN_DELTA_PX &&
 		visualHeight / height <= KEYBOARD_MAX_HEIGHT_RATIO;
 
+	const dualHorizontalSegments = Boolean(metrics.dualHorizontalSegments);
+
 	let tier: ViewportTier;
 	if (compactLandscape) {
 		tier = 'landscape-rail';
 	} else if (width < 360) {
 		tier = 'cover';
-	} else if (width < 768) {
+	} else if (width < 600) {
 		tier = 'phone';
 	} else if (width < 1024) {
-		tier = 'tablet';
+		tier = 'medium-rail';
 	} else if (width < 1280) {
 		tier = 'desktop';
-	} else {
+	} else if (width < 1600) {
 		tier = 'wide';
+	} else {
+		tier = 'ultrawide';
 	}
 
-	return { orientation, compactLandscape, keyboardOpen, tier };
+	return { orientation, compactLandscape, keyboardOpen, dualHorizontalSegments, tier };
 }
 
 export interface RectBox {

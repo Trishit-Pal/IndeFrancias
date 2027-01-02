@@ -15,6 +15,8 @@
 	var root = document.documentElement;
 	root.classList.remove('light', 'dark');
 	root.classList.add(dark ? 'dark' : 'light');
-	var meta = document.querySelector('meta[name="theme-color"]');
-	if (meta) meta.setAttribute('content', dark ? DARK : LIGHT);
+	var metas = document.querySelectorAll('meta[name="theme-color"]');
+	for (var i = 0; i < metas.length; i++) {
+		metas[i].setAttribute('content', dark ? DARK : LIGHT);
+	}
 })();
