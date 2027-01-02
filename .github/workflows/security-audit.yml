@@ -81,9 +81,13 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # Same gate as ci.yml: what ships to the learner's browser must have no high or critical advisory.
+      # Same gates as ci.yml: zero high/critical advisories in runtime dependencies
+      # or browser-bundled devDependencies.
       - name: Shipped packages audit (blocking)
         run: npm audit --omit=dev --audit-level=high
+
+      - name: Full-tree policy audit (blocking)
+        run: npm run security:audit
 
   cargo-audit:
     runs-on: ubuntu-24.04

@@ -34,7 +34,7 @@ Privacy-first, offline-only. No user accounts. All inference on-device unless no
 | Feature | Technology | Notes |
 |---------|------------|-------|
 | On-device writing LLM | Transformers.js + Qwen2.5-0.5B-Instruct or Phi-3-mini | WebGPU when available; rubric fallback |
-| On-device ASR upgrade | whisper.cpp WASM (tiny/base) | Optional download (~40–75 MB) |
+| On-device ASR upgrade (CSP hardening) | `onnxruntime-web` + Moonshine / Whisper tiny/base WASM | Immediate post-GA security milestone: replaces unmaintained `vosk-browser@0.0.8` (which requires `'unsafe-eval'` + `uuid@7`) so `svelte.config.js` and `tauri.conf.json` drop `'unsafe-eval'` in favour of `'wasm-unsafe-eval'`. |
 | DALF C1 prep module | Content + exam schema | No ML required for MVP |
 
 ## Build-time only (CI / scripts)
