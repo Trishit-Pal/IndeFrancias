@@ -708,5 +708,17 @@
 	"about_copy_diagnostics": "ડાયગ્નોસ્ટિક માહિતી કૉપિ કરો",
 	"about_diagnostics_copied": "ડાયગ્નોસ્ટિક માહિતી કૉપિ થઈ (કોઈ વ્યક્તિગત ડેટા સામેલ નથી).",
 	"about_diagnostics_copy_failed": "ડાયગ્નોસ્ટિક માહિતી કૉપિ થઈ શકી નથી. કૃપા કરીને ફરી પ્રયાસ કરો.",
-	"onb_quick_start_a1": "હમણાં A1 થી શરૂ કરો"
+	"onb_quick_start_a1": "હમણાં A1 થી શરૂ કરો",
+	"settings_tts_studio_group": "સ્ટુડિયો ફ્રેન્ચ અવાજો (બિલ્ટ-ઇન)",
+	"settings_tts_device_group": "ડિવાઇસ અવાજો",
+	"settings_tts_voice_studio_f": "સિવિસ — સ્ટુડિયો ફ્રેન્ચ (સ્ત્રી)",
+	"settings_tts_voice_studio_m": "લુકાસ — સ્ટુડિયો ફ્રેન્ચ (પુરુષ)",
+	"settings_audio_packs_title": "ઑફલાઇન સ્ટુડિયો ઑડિયો પૅક",
+	"settings_audio_packs_desc": "એકવાર સ્તર ડાઉનલોડ કરો અને સંપૂર્ણપણે ઑફલાઇન સ્પષ્ટ સ્ટુડિયો ફ્રેન્ચ સાંભળો.",
+	"settings_audio_packs_ready": "ઑફલાઇન તૈયાર",
+	"settings_audio_packs_download": "ડાઉનલોડ",
+	"settings_audio_packs_downloading": "ડાઉનલોડ થઈ રહ્યું છે {pct}%",
+	"settings_audio_packs_remove": "દૂર કરો",
+	"settings_audio_packs_error": "આ ઑડિયો પૅક ડાઉનલોડ થઈ શક્યો નથી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.",
+	"settings_audio_packs_band_exams": "મૉક પરીક્ષાઓ"
 }

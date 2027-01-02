@@ -708,5 +708,17 @@
 	"about_copy_diagnostics": "ਡਾਇਗਨੌਸਟਿਕ ਜਾਣਕਾਰੀ ਕਾਪੀ ਕਰੋ",
 	"about_diagnostics_copied": "ਡਾਇਗਨੌਸਟਿਕ ਜਾਣਕਾਰੀ ਕਾਪੀ ਹੋ ਗਈ (ਕੋਈ ਨਿੱਜੀ ਡੇਟਾ ਸ਼ਾਮਲ ਨਹੀਂ)।",
 	"about_diagnostics_copy_failed": "ਡਾਇਗਨੌਸਟਿਕ ਜਾਣਕਾਰੀ ਕਾਪੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-	"onb_quick_start_a1": "ਹੁਣੇ A1 ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ"
+	"onb_quick_start_a1": "ਹੁਣੇ A1 ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ",
+	"settings_tts_studio_group": "ਸਟੂਡੀਓ ਫ਼ਰੈਂਚ ਆਵਾਜ਼ਾਂ (ਬਿਲਟ-ਇਨ)",
+	"settings_tts_device_group": "ਡਿਵਾਈਸ ਦੀਆਂ ਆਵਾਜ਼ਾਂ",
+	"settings_tts_voice_studio_f": "ਸਿਵਿਸ — ਸਟੂਡੀਓ ਫ਼ਰੈਂਚ (ਮਹਿਲਾ)",
+	"settings_tts_voice_studio_m": "ਲੁਕਾਸ — ਸਟੂਡੀਓ ਫ਼ਰੈਂਚ (ਪੁਰਸ਼)",
+	"settings_audio_packs_title": "ਆਫ਼ਲਾਈਨ ਸਟੂਡੀਓ ਆਡੀਓ ਪੈਕ",
+	"settings_audio_packs_desc": "ਇੱਕ ਵਾਰ ਲੈਵਲ ਡਾਊਨਲੋਡ ਕਰੋ ਅਤੇ ਪੂਰੀ ਤਰ੍ਹਾਂ ਆਫ਼ਲਾਈਨ ਸਾਫ਼ ਸਟੂਡੀਓ ਫ਼ਰੈਂਚ ਸੁਣੋ।",
+	"settings_audio_packs_ready": "ਆਫ਼ਲਾਈਨ ਤਿਆਰ",
+	"settings_audio_packs_download": "ਡਾਊਨਲੋਡ",
+	"settings_audio_packs_downloading": "ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ {pct}%",
+	"settings_audio_packs_remove": "ਹਟਾਓ",
+	"settings_audio_packs_error": "ਇਹ ਆਡੀਓ ਪੈਕ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+	"settings_audio_packs_band_exams": "ਮੌਕ ਇਮਤਿਹਾਨ"
 }

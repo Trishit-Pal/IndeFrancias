@@ -708,5 +708,17 @@
 	"about_copy_diagnostics": "డయాగ్నొస్టిక్ సమాచారాన్ని కాపీ చేయండి",
 	"about_diagnostics_copied": "డయాగ్నొస్టిక్ సమాచారం కాపీ చేయబడింది (వ్యక్తిగత డేటా లేదు).",
 	"about_diagnostics_copy_failed": "డయాగ్నొస్టిక్ సమాచారాన్ని కాపీ చేయడం సాధ్యపడలేదు. మళ్లీ ప్రయత్నించండి.",
-	"onb_quick_start_a1": "ఇప్పుడే A1 నుండి ప్రారంభించండి"
+	"onb_quick_start_a1": "ఇప్పుడే A1 నుండి ప్రారంభించండి",
+	"settings_tts_studio_group": "స్టూడియో ఫ్రెంచ్ వాయిస్‌లు (బిల్ట్-ఇన్)",
+	"settings_tts_device_group": "డివైస్ వాయిస్‌లు",
+	"settings_tts_voice_studio_f": "సివిస్ — స్టూడియో ఫ్రెంచ్ (స్త్రీ)",
+	"settings_tts_voice_studio_m": "లూకాస్ — స్టూడియో ఫ్రెంచ్ (పురుషుడు)",
+	"settings_audio_packs_title": "ఆఫ్‌లైన్ స్టూడియో ఆడియో ప్యాక్‌లు",
+	"settings_audio_packs_desc": "ఒకసారి స్థాయిని డౌన్‌లోడ్ చేసుకుంటే పూర్తిగా ఆఫ్‌లైన్‌లో స్పష్టమైన స్టూడియో ఫ్రెంచ్ వినవచ్చు.",
+	"settings_audio_packs_ready": "ఆఫ్‌లైన్‌లో సిద్ధం",
+	"settings_audio_packs_download": "డౌన్‌లోడ్",
+	"settings_audio_packs_downloading": "డౌన్‌లోడ్ అవుతోంది {pct}%",
+	"settings_audio_packs_remove": "తొలగించు",
+	"settings_audio_packs_error": "ఈ ఆడియో ప్యాక్ డౌన్‌లోడ్ కాలేదు. మీ కనెక్షన్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+	"settings_audio_packs_band_exams": "మాక్ పరీక్షలు"
 }

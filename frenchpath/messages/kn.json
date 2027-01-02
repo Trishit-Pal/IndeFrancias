@@ -708,5 +708,17 @@
 	"about_copy_diagnostics": "ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಮಾಹಿತಿ ನಕಲಿಸಿ",
 	"about_diagnostics_copied": "ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಮಾಹಿತಿ ನಕಲಿಸಲಾಗಿದೆ (ಯಾವುದೇ ವೈಯಕ್ತಿಕ ಡೇಟಾ ಇಲ್ಲ).",
 	"about_diagnostics_copy_failed": "ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಮಾಹಿತಿ ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-	"onb_quick_start_a1": "ಈಗಲೇ A1 ನಿಂದ ಪ್ರಾರಂಭಿಸಿ"
+	"onb_quick_start_a1": "ಈಗಲೇ A1 ನಿಂದ ಪ್ರಾರಂಭಿಸಿ",
+	"settings_tts_studio_group": "ಸ್ಟುಡಿಯೋ ಫ್ರೆಂಚ್ ಧ್ವನಿಗಳು (ಬಿಲ್ಟ್-ಇನ್)",
+	"settings_tts_device_group": "ಸಾಧನದ ಧ್ವನಿಗಳು",
+	"settings_tts_voice_studio_f": "ಸಿವಿಸ್ — ಸ್ಟುಡಿಯೋ ಫ್ರೆಂಚ್ (ಮಹಿಳೆ)",
+	"settings_tts_voice_studio_m": "ಲೂಕಾಸ್ — ಸ್ಟುಡಿಯೋ ಫ್ರೆಂಚ್ (ಪುರುಷ)",
+	"settings_audio_packs_title": "ಆಫ್‌ಲೈನ್ ಸ್ಟುಡಿಯೋ ಆಡಿಯೋ ಪ್ಯಾಕ್‌ಗಳು",
+	"settings_audio_packs_desc": "ಒಮ್ಮೆ ಹಂತವನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿಕೊಂಡರೆ ಸಂಪೂರ್ಣ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಸ್ಪಷ್ಟ ಸ್ಟುಡಿಯೋ ಫ್ರೆಂಚ್ ಕೇಳಬಹುದು.",
+	"settings_audio_packs_ready": "ಆಫ್‌ಲೈನ್ ಸಿದ್ಧ",
+	"settings_audio_packs_download": "ಡೌನ್‌ಲೋಡ್",
+	"settings_audio_packs_downloading": "ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ {pct}%",
+	"settings_audio_packs_remove": "ತೆಗೆದುಹಾಕಿ",
+	"settings_audio_packs_error": "ಈ ಆಡಿಯೋ ಪ್ಯಾಕ್ ಡೌನ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+	"settings_audio_packs_band_exams": "ಮಾದರಿ ಪರೀಕ್ಷೆಗಳು"
 }

@@ -86,3 +86,28 @@ test('shadowing toggle reveals synced transcript on a dictation exercise', async
 	// toggle's name (screen readers would hear two identical buttons).
 	await expect(playBtn).not.toHaveAttribute('aria-label', outerLabel ?? '');
 });
+
+test('studio audio pack downloads into Cache Storage and removes cleanly in Settings', async ({
+	page
+}) => {
+	await gotoHome(page);
+	await page.goto('/settings');
+
+	const packs = page.getByTestId('offline-audio-packs');
+	await expect(packs).toBeVisible();
+	await expect(page.getByTestId('tts-voice-select')).toHaveValue('studio:f');
+
+	// Download the compact EXAMS pack (20 clips) into fp-audio-packs Cache Storage.
+	await page.getByTestId('audio-pack-download-EXAMS').click();
+	await expect(page.getByTestId('audio-pack-ready-EXAMS')).toBeVisible({ timeout: 30_000 });
+
+	const cachedCount = await page.evaluate(async () => {
+		const cache = await caches.open('fp-audio-packs');
+		return (await cache.keys()).length;
+	});
+	expect(cachedCount).toBeGreaterThanOrEqual(20);
+
+	// Remove cleanly and confirm the Download action returns.
+	await page.getByTestId('audio-pack-remove-EXAMS').click();
+	await expect(page.getByTestId('audio-pack-download-EXAMS')).toBeVisible({ timeout: 15_000 });
+});

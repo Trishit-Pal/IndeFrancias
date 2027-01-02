@@ -37,6 +37,16 @@
 		},
 		{ name: 'Vosk French small model 0.22 (vosk-model-small-fr-0.22)', licence: 'Apache 2.0' },
 		{ name: 'vosk-browser', licence: 'Apache 2.0' },
+		{
+			name: 'Kokoro-82M (ff_siwis / SIWIS French Speech Synthesis Database)',
+			licence: 'Apache 2.0 / CC-BY 4.0',
+			notice: 'University of Edinburgh SIWIS French Speech Synthesis Database'
+		},
+		{
+			name: 'Piper French MLS (fr_FR-mls-medium / OpenSLR 94)',
+			licence: 'MIT / CC-BY 4.0',
+			notice: 'Multilingual LibriSpeech French corpus (OpenSLR 94)'
+		},
 		{ name: 'fsrs-browser', licence: 'BSD 3-Clause', notice: 'Copyright 2023 Alex Nguyen' },
 		{ name: 'ts-fsrs', licence: 'MIT', notice: 'Copyright (c) 2026 Open Spaced Repetition' },
 		{ name: 'Svelte and SvelteKit', licence: 'MIT' },

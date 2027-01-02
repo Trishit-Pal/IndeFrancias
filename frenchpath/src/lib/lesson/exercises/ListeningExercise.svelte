@@ -40,7 +40,7 @@
 			return;
 		}
 		let alive = true;
-		void hasFrenchVoice().then((ok) => {
+		void hasFrenchVoice(800, exercise.audioText).then((ok) => {
 			if (alive && !ok) {
 				missingFrenchVoice = true;
 			}

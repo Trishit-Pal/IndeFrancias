@@ -252,6 +252,8 @@ test('missing French TTS voice surfaces Settings install guide and Dictation rea
 			});
 		}
 	});
+	// Simulate an offline / uncached environment where studio /audio/* clips cannot load either.
+	await page.route('**/audio/**', (route) => route.abort());
 
 	await gotoHome(page, { placedLevel: 'A2' });
 	await page.goto('/settings');

@@ -708,5 +708,17 @@
 	"about_copy_diagnostics": "डायग्नोस्टिक जानकारी कॉपी करें",
 	"about_diagnostics_copied": "डायग्नोस्टिक जानकारी कॉपी हो गई (कोई निजी डेटा नहीं)।",
 	"about_diagnostics_copy_failed": "डायग्नोस्टिक जानकारी कॉपी नहीं हो सकी। कृपया फिर कोशिश करें।",
-	"onb_quick_start_a1": "अभी A1 से शुरू करें"
+	"onb_quick_start_a1": "अभी A1 से शुरू करें",
+	"settings_tts_studio_group": "स्टूडियो फ़्रेंच आवाज़ें (बिल्ट-इन)",
+	"settings_tts_device_group": "डिवाइस की आवाज़ें",
+	"settings_tts_voice_studio_f": "सिविस — स्टूडियो फ़्रेंच (महिला)",
+	"settings_tts_voice_studio_m": "लुकास — स्टूडियो फ़्रेंच (पुरुष)",
+	"settings_audio_packs_title": "ऑफ़लाइन स्टूडियो ऑडियो पैक",
+	"settings_audio_packs_desc": "किसी भी स्तर का पैक एक बार डाउनलोड करें और पूरी तरह ऑफ़लाइन साफ़ स्टूडियो फ़्रेंच सुनें।",
+	"settings_audio_packs_ready": "ऑफ़लाइन तैयार",
+	"settings_audio_packs_download": "डाउनलोड करें",
+	"settings_audio_packs_downloading": "डाउनलोड हो रहा है {pct}%",
+	"settings_audio_packs_remove": "हटाएँ",
+	"settings_audio_packs_error": "यह ऑडियो पैक डाउनलोड नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।",
+	"settings_audio_packs_band_exams": "मॉक परीक्षाएँ"
 }

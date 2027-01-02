@@ -63,10 +63,10 @@ jobs:
       - name: Content proofread (all 58 units & 4 exams)
         run: npm run content:proofread
 
-      # verify:dist needs the gitignored speech model and version.json; build
-      # them exactly as `vercel-build` does (model:fetch is SHA-256 pinned).
-      - name: Fetch speech model + emit version.json
-        run: npm run model:fetch && npm run version:emit
+      # verify:dist needs the gitignored speech model, studio audio pack, and version.json;
+      # fetch and build them exactly as `vercel-build` does (both artifacts are SHA-256 pinned).
+      - name: Fetch speech model + studio audio pack + emit version.json
+        run: npm run model:fetch && npm run audio:fetch && npm run version:emit
 
       - name: Build
         run: npm run build

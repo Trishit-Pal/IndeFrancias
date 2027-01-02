@@ -9,7 +9,8 @@ function stubBrowser(overrides: { localStorage?: unknown; caches?: unknown; navi
 	vi.stubGlobal(
 		'caches',
 		overrides.caches ?? {
-			keys: () => Promise.resolve(['fp-asr-model', 'workbox-precache']),
+			keys: () =>
+				Promise.resolve(['fp-asr-model', 'fp-audio-packs', 'frenchpath-audio', 'workbox-precache']),
 			delete: (name: string) => {
 				deleted.push(name);
 				return Promise.resolve(true);
@@ -32,7 +33,12 @@ describe('wipeLocalData', () => {
 		const spies = stubBrowser({});
 		await wipeLocalData();
 		expect(spies.clear).toHaveBeenCalledOnce();
-		expect(spies.deleted).toEqual(['fp-asr-model', 'workbox-precache']);
+		expect(spies.deleted).toEqual([
+			'fp-asr-model',
+			'fp-audio-packs',
+			'frenchpath-audio',
+			'workbox-precache'
+		]);
 		expect(spies.unregister).toHaveBeenCalledTimes(2);
 	});
 
@@ -45,7 +51,7 @@ describe('wipeLocalData', () => {
 			}
 		});
 		await expect(wipeLocalData()).resolves.toBeUndefined();
-		expect(spies.deleted).toHaveLength(2);
+		expect(spies.deleted).toHaveLength(4);
 		expect(spies.unregister).toHaveBeenCalledTimes(2);
 	});
 
@@ -66,7 +72,7 @@ describe('wipeLocalData', () => {
 		});
 		await wipeLocalData();
 		expect(spies.clear).toHaveBeenCalledOnce();
-		expect(spies.deleted).toEqual(['fp-asr-model']);
+		expect(spies.deleted).toEqual(['fp-asr-model', 'fp-audio-packs', 'frenchpath-audio']);
 		expect(unregister).not.toHaveBeenCalled();
 	});
 
@@ -78,7 +84,12 @@ describe('wipeLocalData', () => {
 			serviceWorker: { getRegistrations: () => Promise.resolve([{ unregister }]) }
 		});
 		await wipeLocalData();
-		expect(spies.deleted).toEqual(['fp-asr-model', 'workbox-precache']);
+		expect(spies.deleted).toEqual([
+			'fp-asr-model',
+			'fp-audio-packs',
+			'frenchpath-audio',
+			'workbox-precache'
+		]);
 		expect(unregister).toHaveBeenCalledOnce();
 	});
 

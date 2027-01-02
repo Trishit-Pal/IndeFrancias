@@ -708,5 +708,17 @@
 	"about_copy_diagnostics": "ഡയഗ്നോസ്റ്റിക് വിവരം പകർത്തുക",
 	"about_diagnostics_copied": "ഡയഗ്നോസ്റ്റിക് വിവരം പകർത്തി (വ്യക്തിഗത ഡാറ്റയൊന്നും ഉൾപ്പെടുന്നില്ല).",
 	"about_diagnostics_copy_failed": "ഡയഗ്നോസ്റ്റിക് വിവരം പകർത്താനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
-	"onb_quick_start_a1": "ഇപ്പോൾ തന്നെ A1 തുടങ്ങുക"
+	"onb_quick_start_a1": "ഇപ്പോൾ തന്നെ A1 തുടങ്ങുക",
+	"settings_tts_studio_group": "സ്റ്റുഡിയോ ഫ്രഞ്ച് ശബ്ദങ്ങൾ (ബിൽറ്റ്-ഇൻ)",
+	"settings_tts_device_group": "ഡിവൈസ് ശബ്ദങ്ങൾ",
+	"settings_tts_voice_studio_f": "സിവിസ് — സ്റ്റുഡിയോ ഫ്രഞ്ച് (സ്ത്രീ)",
+	"settings_tts_voice_studio_m": "ലൂക്കാസ് — സ്റ്റുഡിയോ ഫ്രഞ്ച് (പുരുഷൻ)",
+	"settings_audio_packs_title": "ഓഫ്‌ലൈൻ സ്റ്റുഡിയോ ഓഡിയോ പാക്കുകൾ",
+	"settings_audio_packs_desc": "ഒരു തവണ ലെവൽ ഡൗൺലോഡ് ചെയ്താൽ പൂർണ്ണമായും ഓഫ്‌ലൈനായി വ്യക്തമായ സ്റ്റുഡിയോ ഫ്രഞ്ച് കേൾക്കാം.",
+	"settings_audio_packs_ready": "ഓഫ്‌ലൈനിൽ തയ്യാർ",
+	"settings_audio_packs_download": "ഡൗൺലോഡ്",
+	"settings_audio_packs_downloading": "ഡൗൺലോഡ് ചെയ്യുന്നു {pct}%",
+	"settings_audio_packs_remove": "നീക്കം ചെയ്യുക",
+	"settings_audio_packs_error": "ഈ ഓഡിയോ പാക്ക് ഡൗൺലോഡ് ചെയ്യാനായില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+	"settings_audio_packs_band_exams": "മോക്ക് പരീക്ഷകൾ"
 }

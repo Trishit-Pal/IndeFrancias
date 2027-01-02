@@ -708,5 +708,17 @@
 	"about_copy_diagnostics": "Diagnostic info copy karein",
 	"about_diagnostics_copied": "Diagnostic info copy ho gayi (koi personal data shamil nahi hai).",
 	"about_diagnostics_copy_failed": "Diagnostic info copy nahi ho saki. Phir se try karein.",
-	"onb_quick_start_a1": "Abhi A1 se shuru karein"
+	"onb_quick_start_a1": "Abhi A1 se shuru karein",
+	"settings_tts_studio_group": "Studio French aawazein (built-in)",
+	"settings_tts_device_group": "Device voices",
+	"settings_tts_voice_studio_f": "Siwis — Studio French (Female aawaz)",
+	"settings_tts_voice_studio_m": "Lucas — Studio French (Male aawaz)",
+	"settings_audio_packs_title": "Offline studio French aawaz packs",
+	"settings_audio_packs_desc": "Ek baar level download karein aur bilkul offline clear studio French sunein.",
+	"settings_audio_packs_ready": "Offline ready",
+	"settings_audio_packs_download": "Download",
+	"settings_audio_packs_downloading": "Download ho raha hai {pct}%",
+	"settings_audio_packs_remove": "Hatayein",
+	"settings_audio_packs_error": "Yeh audio pack download nahi ho saka. Apna connection check karein aur phir try karein.",
+	"settings_audio_packs_band_exams": "Mock exams"
 }

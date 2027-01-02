@@ -708,5 +708,17 @@
 	"about_copy_diagnostics": "கண்டறிதல் தகவலை நகலெடுக்கவும்",
 	"about_diagnostics_copied": "கண்டறிதல் தகவல் நகலெடுக்கப்பட்டது (தனிப்பட்ட தரவு எதுவும் இல்லை).",
 	"about_diagnostics_copy_failed": "கண்டறிதல் தகவலை நகலெடுக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
-	"onb_quick_start_a1": "இப்போதே A1-இல் தொடங்குங்கள்"
+	"onb_quick_start_a1": "இப்போதே A1-இல் தொடங்குங்கள்",
+	"settings_tts_studio_group": "ஸ்டுடியோ பிரெஞ்சு குரல்கள் (உள்ளமைந்தவை)",
+	"settings_tts_device_group": "சாதன குரல்கள்",
+	"settings_tts_voice_studio_f": "சிவிஸ் — ஸ்டுடியோ பிரெஞ்சு (பெண்)",
+	"settings_tts_voice_studio_m": "லூகாஸ் — ஸ்டுடியோ பிரெஞ்சு (ஆண்)",
+	"settings_audio_packs_title": "ஆஃப்லைன் ஸ்டுடியோ ஆடியோ தொகுப்புகள்",
+	"settings_audio_packs_desc": "ஒரு நிலையை ஒருமுறை பதிவிறக்கினால் முற்றிலும் ஆஃப்லைனில் தெளிவான பிரெஞ்சு ஒலியைக் கேட்கலாம்.",
+	"settings_audio_packs_ready": "ஆஃப்லைனில் தயார்",
+	"settings_audio_packs_download": "பதிவிறக்கு",
+	"settings_audio_packs_downloading": "பதிவிறக்குகிறது {pct}%",
+	"settings_audio_packs_remove": "நீக்கு",
+	"settings_audio_packs_error": "இந்த ஆடியோ தொகுப்பைப் பதிவிறக்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+	"settings_audio_packs_band_exams": "மாதிரி தேர்வுகள்"
 }

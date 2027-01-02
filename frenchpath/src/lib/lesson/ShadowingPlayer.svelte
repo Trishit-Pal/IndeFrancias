@@ -83,7 +83,7 @@
 
 	onMount(() => {
 		let alive = true;
-		void hasFrenchVoice().then((ok) => {
+		void hasFrenchVoice(800, audioText).then((ok) => {
 			if (alive) missingFrenchVoice = !ok;
 		});
 		play();

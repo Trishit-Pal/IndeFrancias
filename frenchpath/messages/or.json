@@ -708,5 +708,17 @@
 	"about_copy_diagnostics": "ଡାଏଗ୍ନୋଷ୍ଟିକ୍ ତଥ୍ୟ କପି କରନ୍ତୁ",
 	"about_diagnostics_copied": "ଡାଏଗ୍ନୋଷ୍ଟିକ୍ ତଥ୍ୟ କପି ହୋଇଗଲା (କୌଣସି ବ୍ୟକ୍ତିଗତ ଡାଟା ନାହିଁ)।",
 	"about_diagnostics_copy_failed": "ଡାଏଗ୍ନୋଷ୍ଟିକ୍ ତଥ୍ୟ କପି ହୋଇପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
-	"onb_quick_start_a1": "ଏବେ A1 ରୁ ଆରମ୍ଭ କରନ୍ତୁ"
+	"onb_quick_start_a1": "ଏବେ A1 ରୁ ଆରମ୍ଭ କରନ୍ତୁ",
+	"settings_tts_studio_group": "ଷ୍ଟୁଡିଓ ଫ୍ରେଞ୍ଚ ସ୍ୱର (ବିଲ୍ଟ-ଇନ୍)",
+	"settings_tts_device_group": "ଡିଭାଇସ୍ ସ୍ୱର",
+	"settings_tts_voice_studio_f": "ସିୱିସ୍ — ଷ୍ଟୁଡିଓ ଫ୍ରେଞ୍ଚ (ମହିଳା)",
+	"settings_tts_voice_studio_m": "ଲୁକାସ୍ — ଷ୍ଟୁଡିଓ ଫ୍ରେଞ୍ଚ (ପୁରୁଷ)",
+	"settings_audio_packs_title": "ଅଫଲାଇନ୍ ଷ୍ଟୁଡିଓ ଅଡିଓ ପ୍ୟାକ୍",
+	"settings_audio_packs_desc": "ଥରେ ସ୍ତର ଡାଉନଲୋଡ୍ କରନ୍ତୁ ଏବଂ ସମ୍ପୂର୍ଣ୍ଣ ଅଫଲାଇନରେ ସ୍ପଷ୍ଟ ଷ୍ଟୁଡିଓ ଫ୍ରେଞ୍ଚ ଶୁଣନ୍ତୁ।",
+	"settings_audio_packs_ready": "ଅଫଲାଇନ୍ ପ୍ରସ୍ତୁତ",
+	"settings_audio_packs_download": "ଡାଉନଲୋଡ୍",
+	"settings_audio_packs_downloading": "ଡାଉନଲୋଡ୍ ହେଉଛି {pct}%",
+	"settings_audio_packs_remove": "ହଟାନ୍ତୁ",
+	"settings_audio_packs_error": "ଏହି ଅଡିଓ ପ୍ୟାକ୍ ଡାଉନଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ଆପଣଙ୍କ ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+	"settings_audio_packs_band_exams": "ମକ୍ ପରୀକ୍ଷା"
 }

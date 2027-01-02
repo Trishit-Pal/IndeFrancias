@@ -17,6 +17,10 @@ const manifestSrc = await readFile('src/lib/speech/modelManifest.ts', 'utf8');
 const MODEL_FILENAME = manifestSrc.match(/MODEL_FILENAME = '([^']+)'/)?.[1];
 if (!MODEL_FILENAME) fail('could not read MODEL_FILENAME from modelManifest.ts');
 
+const audioManifestSrc = await readFile('src/lib/audio/audioManifest.ts', 'utf8');
+const AUDIO_PACK_SHA256 = audioManifestSrc.match(/AUDIO_PACK_SHA256\s*=\s*'([a-f0-9]{64})'/)?.[1];
+if (!AUDIO_PACK_SHA256) fail('could not read AUDIO_PACK_SHA256 from audioManifest.ts');
+
 const BUILD_DIR = path.resolve('build');
 
 function fail(message) {
@@ -31,10 +35,23 @@ async function fileExists(filePath) {
 	);
 }
 
-// (a) the bundled ASR model must be present
+// (a) the bundled ASR model and studio audio pack must be present
 const modelPath = path.join(BUILD_DIR, 'models', MODEL_FILENAME);
 if (!(await fileExists(modelPath))) {
 	fail(`missing bundled model at build/models/${MODEL_FILENAME}`);
+}
+const audioDir = path.join(BUILD_DIR, 'audio');
+const audioStampPath = path.join(audioDir, '.pack-sha256');
+if (!(await fileExists(audioStampPath))) {
+	fail('missing studio audio pack at build/audio/.pack-sha256 (run npm run audio:fetch)');
+}
+const audioStamp = (await readFile(audioStampPath, 'utf8')).trim();
+if (audioStamp !== AUDIO_PACK_SHA256) {
+	fail(`build/audio/.pack-sha256 mismatch: expected ${AUDIO_PACK_SHA256}, got ${audioStamp}`);
+}
+const audioFiles = (await readdir(audioDir)).filter((f) => f.endsWith('.mp3'));
+if (audioFiles.length < 3000) {
+	fail(`expected >= 3000 studio audio MP3 clips in build/audio/, found ${audioFiles.length}`);
 }
 
 // (b) the model must NOT leak into the service worker's precache
@@ -63,6 +80,9 @@ for (const name of swFiles) {
 		const urls = [...contents.matchAll(/url:[`"']([^`"']+)[`"']/g)].map((m) => m[1]);
 		precacheEntries = urls.length;
 		for (const rawUrl of urls) {
+			if (/(?:^|\/)audio\//.test(rawUrl) || /\.mp3(?:$|\?)/.test(rawUrl)) {
+				fail(`studio audio clip "${rawUrl}" leaked into service worker precache (${name})`);
+			}
 			const clean = rawUrl.replace(/^\/?(?:client\/)?/, '');
 			const candidates =
 				clean === ''
